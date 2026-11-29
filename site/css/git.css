@@ -251,7 +251,9 @@
   font-size: var(--fs-body);
 }
 .git-page .links .g-help {
-  font: 700 var(--fs-body)/1.35 var(--mono); /* 18px: the whole «Розділ у git help: …» line at one size (Maryna 2026-11-29) */
+  /* 18px mono at 600, as «git help» before it: one font and one weight in the line (Maryna 2026-11-29: not extra bold,
+     and no second font of another height). Only the 600 and 800 files of JetBrains Mono are shipped; 700 drew as 800. */
+  font: 600 var(--fs-body) / 1.35 var(--mono);
 }
 /* The prompt before a command: shown, but not copied with it. */
 .g-ps {
