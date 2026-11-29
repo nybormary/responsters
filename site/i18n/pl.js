@@ -455,6 +455,26 @@ export default {
     bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     entries: {
+      'git-launch': {
+        title: 'Git otwiera drzwi',
+        line: 'Adwent się zaczął: od 1 do 25 grudnia codziennie otwiera się nowe polecenie git, wyjaśnione domową scenką.',
+        items: [
+          'Ściana adwentowa: okienko otwiera się w swoim dniu, przegapione dni też można otworzyć, a ściana pamięta otwarte.',
+          'Każde polecenie ma ilustrację-skojarzenie: domową scenkę, w której często podpowiada zwierzątko.',
+          'Strona każdego polecenia: co robi, przydatne parametry jako pełne polecenia i domowe wyjaśnienie do każdego.',
+          'Niebezpieczne polecenia mają znak „!” i ramkę „Uwaga”: jak nie stracić tego, co zrobione.',
+          '„Dokumentacja” na każdej karcie: polecenie dla git help i link do podręcznika na git-scm.com.',
+          'Pod kartą są kółka sąsiednich dni, więc nie trzeba wracać na ścianę.',
+        ],
+      },
+      'site-look': {
+        title: 'Nowy wygląd strony',
+        line: 'Stronę łatwiej czytać, a o bugu można dać znać z każdej wiadomości.',
+        items: [
+          'Większe czcionki, równe odstępy i ciepłe kolory na całej stronie.',
+          'Pod każdą wiadomością jest link, by zgłosić buga. Wskazówki rodzimych użytkowników języka są bardzo mile widziane.',
+        ],
+      },
       'advent-preview': {
         title: 'Git się wprowadza',
         line: 'Git w Mnemozoo: od 1 grudnia codziennie nowe polecenie wyjaśnione domową scenką.',

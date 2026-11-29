@@ -456,6 +456,26 @@ export default {
     bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     entries: {
+      'git-launch': {
+        title: 'Git opens its doors',
+        line: 'The advent has begun: from 1 to 25 December, a new git command opens every day, explained through a household scene.',
+        items: [
+          'The advent wall: a door opens on its day, missed days open too, and the wall remembers the ones you opened.',
+          'Every command has an associative illustration: a household scene, often with a little animal as a hint.',
+          'A page for every command: what it does, useful options as full commands, each with a household explanation.',
+          'Dangerous commands carry a "!" mark and a "Careful" box: how not to lose what you’ve done.',
+          '"Documentation" on every card: the git help command and a link to the manual on git-scm.com.',
+          'Circles for the neighbouring days under each card: no need to go back to the wall.',
+        ],
+      },
+      'site-look': {
+        title: 'A new look for the site',
+        line: 'The site is easier to read, and you can report a bug from any news entry.',
+        items: [
+          'Larger type, even spacing and warm colours across the site.',
+          'Under every news entry, a link to report a bug. Tips from native speakers are very welcome.',
+        ],
+      },
       'advent-preview': {
         title: 'Git moves in',
         line: 'Git at Mnemozoo: from 1 December, a new command every day, explained with a household scene.',

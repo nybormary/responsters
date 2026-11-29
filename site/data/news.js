@@ -1,10 +1,13 @@
 // "What's new" (RSP-145): one entry per release that changes something a visitor sees (cards, rules, pages), newest
 // first. Releases with only tests, CI or docs get none. date: 'YYYY-MM' until the release day (shown as the month),
 // then 'YYYY-MM-DD' (shown as the day) — set on release day, a step of the release flow. kinds: one per item, in the
-// order of the texts: 'new' | 'improved' | 'fixed'. Texts (title, one line, up to 3 items) in i18n/<lang>.js under
+// order of the texts: 'new' | 'improved' | 'fixed'. Texts (title, one line, up to 3 items; the Git launch rubric
+// entry has 6, Maryna 2026-11-29, a launch is the exception) in i18n/<lang>.js under
 // news.entries.<id>: what the change brings the visitor, in everyday words — not how it works ("the Collection page
 // is now much faster", not "modulepreloads"); no ticket numbers. Tone set by Maryna, 2026-11-13.
 export const NEWS = [
+  { id: 'git-launch', date: '2026-12', kinds: ['new', 'new', 'new', 'new', 'new', 'new'] },
+  { id: 'site-look', date: '2026-12', kinds: ['improved', 'new'] },
   { id: 'advent-preview', date: '2026-11-19', kinds: ['new', 'improved', 'improved'] },
   { id: 'footer-news', date: '2026-11-13', kinds: ['new', 'new', 'improved'] },
   { id: 'visitors', date: '2026-11-12', kinds: ['improved', 'improved', 'new'] },

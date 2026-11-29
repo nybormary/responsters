@@ -452,6 +452,26 @@ export default {
     bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     entries: {
+      'git-launch': {
+        title: 'Git åbner dørene',
+        line: 'Julekalenderen er begyndt: fra 1. til 25. december åbner en ny git-kommando hver dag, forklaret med en scene fra hjemmet.',
+        items: [
+          'Julekalender-væggen: en låge åbner på sin dag, glemte dage kan også åbnes, og væggen husker dem, du har åbnet.',
+          'Hver kommando har en associativ illustration: en scene fra hjemmet, ofte med et lille dyr som hint.',
+          'En side for hver kommando: hvad den gør, nyttige parametre som hele kommandoer og en forklaring fra hjemmet til hver.',
+          'Farlige kommandoer har et „!“ og en „Pas på“-boks: sådan mister du ikke det, du har lavet.',
+          '„Dokumentation“ på hvert kort: kommandoen til git help og et link til manualen på git-scm.com.',
+          'Under kortet er der cirkler for nabodagene, så du ikke behøver at gå tilbage til væggen.',
+        ],
+      },
+      'site-look': {
+        title: 'Sitet har fået nyt udseende',
+        line: 'Sitet er lettere at læse, og du kan melde en bug fra enhver nyhed.',
+        items: [
+          'Større skrift, jævne afstande og varme farver på hele sitet.',
+          'Under hver nyhed er der et link til at melde en bug. Tips fra modersmålstalere er meget velkomne.',
+        ],
+      },
       'advent-preview': {
         title: 'Git flytter ind',
         line: 'Git i Mnemozoo: fra 1. december en ny kommando hver dag, forklaret med en scene fra hjemmet.',

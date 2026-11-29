@@ -452,6 +452,26 @@ export default {
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     entries: {
+      'git-launch': {
+        title: 'Git avab uksed',
+        line: 'Advent on alanud: 1.–25. detsembrini avaneb iga päev uus git-käsk, mida selgitab koduelu stseen.',
+        items: [
+          'Advendisein: uks avaneb oma päeval, vahelejäänud päevi saab samuti avada ja sein mäletab avatuid.',
+          'Igal käsul on assotsiatiivne illustratsioon: koduelu stseen, kus sageli annab vihje väike loom.',
+          'Iga käsu leht: mida see teeb, kasulikud parameetrid täiskäskudena ja igaühe juurde koduelu selgitus.',
+          'Ohtlikel käskudel on märk „!“ ja kast „Ettevaatust“: kuidas tehtut mitte kaotada.',
+          '„Dokumentatsioon“ igal kaardil: käsk git help jaoks ja link käsiraamatule git-scm.com-is.',
+          'Kaardi all on naaberpäevade ringid, nii et seinale tagasi minna pole vaja.',
+        ],
+      },
+      'site-look': {
+        title: 'Saidi uus välimus',
+        line: 'Saiti on lihtsam lugeda ja vigadest saab teada anda igast uudisest.',
+        items: [
+          'Suurem kiri, ühtlased vahed ja soojad värvid kogu saidil.',
+          'Iga uudise all on link vea teatamiseks. Emakeelsete kõnelejate vihjed on väga oodatud.',
+        ],
+      },
       'advent-preview': {
         title: 'Git kolib sisse',
         line: 'Git Mnemozoos: alates 1. detsembrist iga päev uus käsk, mida selgitab kodune stseen.',

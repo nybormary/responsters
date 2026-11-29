@@ -455,6 +455,26 @@ export default {
     bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     entries: {
+      'git-launch': {
+        title: 'Git atveria duris',
+        line: 'Adventas prasidėjo: nuo gruodžio 1 iki 25 d. kasdien atsidaro nauja git komanda, paaiškinta buitine scenele.',
+        items: [
+          'Advento siena: durelės atsidaro savo dieną, praleistas dienas irgi galima atidaryti, o siena prisimena atidarytas.',
+          'Kiekviena komanda turi asociatyvią iliustraciją: buitinę scenelę, kurioje dažnai pagelbsti gyvūnėlis.',
+          'Kiekvienos komandos puslapis: ką ji daro, naudingi parametrai kaip pilnos komandos ir buitinis paaiškinimas kiekvienam.',
+          'Pavojingos komandos pažymėtos ženklu „!“ ir rėmeliu „Atsargiai“: kaip neprarasti to, kas padaryta.',
+          '„Dokumentacija“ kiekvienoje kortelėje: komanda git help ir nuoroda į vadovą git-scm.com.',
+          'Po kortele yra gretimų dienų skrituliukai, tad grįžti į sieną nereikia.',
+        ],
+      },
+      'site-look': {
+        title: 'Nauja svetainės išvaizda',
+        line: 'Svetainę lengviau skaityti, o apie klaidą galima pranešti iš bet kurios naujienos.',
+        items: [
+          'Didesnis šriftas, lygūs tarpai ir šiltos spalvos visoje svetainėje.',
+          'Po kiekviena naujiena yra nuoroda pranešti apie klaidą. Gimtakalbių patarimai labai laukiami.',
+        ],
+      },
       'advent-preview': {
         title: 'Git įsikelia',
         line: 'Git Mnemozoo: nuo gruodžio 1 d. kasdien nauja komanda, paaiškinta buitine scenele.',
