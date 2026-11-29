@@ -449,6 +449,8 @@ export default {
     h1: 'Nyheder',
     lead: 'Hvad der er ændret på Mnemozoo, nyeste først.',
     kinds: { new: 'Nyt', improved: 'Forbedret', fixed: 'Rettet' },
+    bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
+    bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     entries: {
       'advent-preview': {
         title: 'Git flytter ind',
@@ -892,7 +894,7 @@ export default {
         ],
       },
       diff: {
-        title: 'Find forskellene',
+        title: 'Alt efter planen?',
         art: 'En person i en stue holder lejlighedens plantegning og sammenligner den med det, vedkommende ser. På tegningen er der et rundt bord, men i stuen er kun omridset tilbage på gulvet; på tegningen står standerlampen ved lænestolen, i stuen i den anden ende; den gamle lænestol er den samme. På væggen et portræt af en kamæleon, der holder et foto af sig selv i en anden farve, med et ikke-lig-med-tegn imellem.',
         line: 'Find tre forskelle',
         move: '$ git diff',

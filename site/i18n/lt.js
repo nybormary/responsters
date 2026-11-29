@@ -452,6 +452,8 @@ export default {
     h1: 'Kas naujo',
     lead: 'Kas pasikeitė Mnemozoo, naujausi viršuje.',
     kinds: { new: 'Nauja', improved: 'Patobulinta', fixed: 'Ištaisyta' },
+    bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
+    bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     entries: {
       'advent-preview': {
         title: 'Git įsikelia',
@@ -887,7 +889,7 @@ export default {
         ],
       },
       diff: {
-        title: 'Rask skirtumus',
+        title: 'Ar viskas pagal planą?',
         art: 'Žmogus kambaryje laiko buto planą ir lygina jį su tuo, ką mato. Plane yra apvalus stalas, o kambaryje iš jo liko tik kontūras ant grindų; plane toršeras stovi prie fotelio, o kambaryje – kitame gale; senas fotelis tas pats. Ant sienos portretas chameleono, kuris laiko savo nuotrauką, kur jis kitos spalvos, o tarp jų ženklas „nelygu“.',
         line: 'Rask tris skirtumus',
         move: '$ git diff',

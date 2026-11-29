@@ -34,7 +34,7 @@ import {
   siteFooter,
   APP_LANG_MENU,
 } from '../site/js/render.js';
-import { cls, art, addDays, dayMonth } from '../site/js/util.js';
+import { cls, art, addDays, dayMonth, contactHref } from '../site/js/util.js';
 
 // The Git trademark line (git-scm.com/about/trademark, checked 2026-11-21): as the policy words it, in English on every
 // page, under the logo credit in "About"; the intro above the advent wall marks the first prominent "Git™".
@@ -676,6 +676,8 @@ function homePage(lang, tx) {
 /**
  * "What's new" page (RSP-145), one per language: release notes for visitors, newest first (data/news.js). An entry's
  * date is a month until the release day ('2026-11' → "November 2026"), then a day; formatted in the page language.
+ * Every entry ends with a "Spotted a bug?" line (RSP-230, Maryna 2026-11-29): the footer's mail, with the entry's title in
+ * the subject and the page in the body, from the template, so no entry can miss it (da/lt/et ship as drafts).
  */
 function newsPage(lang, tx) {
   const n = tx.news;
@@ -700,6 +702,7 @@ function newsPage(lang, tx) {
               <ul class="news-items">
               ${items}
               </ul>
+              <p class="news-bug"><a href="${esc(contactHref(n.bugSubject(t.title), tx.site.page, `${ORIGIN}${newsUrl(lang)}`))}" data-testid="news-bug-${e.id}">${esc(n.bug)}<span class="sr-only"> (${esc(tx.site.mail)})</span></a></p>
             </div>
           </li>`;
   }).join('\n          ');

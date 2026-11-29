@@ -449,6 +449,8 @@ export default {
     h1: 'Mis on uut',
     lead: 'Mis Mnemozoos muutus, uuemad eespool.',
     kinds: { new: 'Uus', improved: 'Täiustatud', fixed: 'Parandatud' },
+    bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
+    bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     entries: {
       'advent-preview': {
         title: 'Git kolib sisse',
@@ -889,7 +891,7 @@ export default {
         ],
       },
       diff: {
-        title: 'Leia erinevused',
+        title: 'Kas kõik on plaanipärane?',
         art: 'Inimene toas hoiab korteri plaani ja võrdleb seda sellega, mida näeb. Plaanil on ümmargune laud, aga toas on sellest järel ainult kontuur põrandal; plaanil on põrandalamp tugitooli kõrval, toas aga teises otsas; vana tugitool on sama. Seinal portree kameeleonist, kes hoiab oma fotot, kus ta on teist värvi, ja nende vahel märk „ei võrdu“.',
         line: 'Leia kolm erinevust',
         move: '$ git diff',

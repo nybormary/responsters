@@ -452,6 +452,8 @@ export default {
     h1: 'Co nowego',
     lead: 'Co się zmieniło w Mnemozoo, od najnowszych.',
     kinds: { new: 'Nowe', improved: 'Ulepszone', fixed: 'Naprawione' },
+    bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
+    bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     entries: {
       'advent-preview': {
         title: 'Git się wprowadza',
@@ -890,7 +892,7 @@ export default {
         ],
       },
       diff: {
-        title: 'Znajdź różnice',
+        title: 'Wszystko zgodnie z planem?',
         art: 'Osoba w pokoju trzyma plan mieszkania i porównuje go z tym, co widzi. Na planie jest okrągły stół, a w pokoju został po nim tylko kontur na podłodze; na planie lampa stojąca jest przy fotelu, a w pokoju w drugim końcu; stary fotel jest ten sam. Na ścianie portret kameleona, który trzyma swoje zdjęcie w innym kolorze, a między nimi znak „nie równa się”.',
         line: 'Znajdź trzy różnice',
         move: '$ git diff',

@@ -453,6 +453,8 @@ export default {
     h1: "What's new",
     lead: 'What changed on Mnemozoo, newest first.',
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
+    bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
+    bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     entries: {
       'advent-preview': {
         title: 'Git moves in',
@@ -902,7 +904,7 @@ export default {
         ],
       },
       diff: {
-        title: 'Spot the difference',
+        title: 'All according to plan?',
         art: 'A person in a room holds the floor plan of the flat and compares it with what they see. The plan has a round table, but in the room only its outline is left on the floor; on the plan the floor lamp is next to the armchair, in the room it is at the other end; the old armchair is the same. On the wall, a portrait of a chameleon holding a photo of itself in another colour, with a not-equal sign between them.',
         line: 'Spot three differences',
         move: '$ git diff',
