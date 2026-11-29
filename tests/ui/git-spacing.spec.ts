@@ -18,6 +18,14 @@ test(
     for (const g of GIT_CARDS) {
       await test.step(`${g.name}: heading → content and section → section`, async () => {
         await gitCardPage.open(lang, g.id);
+        // the site's own fonts only: a browser fallback ("monospace") has other line metrics on every system, so the
+        // spacing would hold on Linux and break on macOS (production run 2026-11-29)
+        const fallback = await gitCardPage.page.evaluate(() =>
+          [...document.querySelectorAll('.git-page code')]
+            .map((c) => getComputedStyle(c).fontFamily)
+            .filter((f) => !f.startsWith('"JetBrains Mono"')),
+        );
+        expect(fallback, 'code without the site mono font').toEqual([]);
         const gaps = await opticalGaps(gitCardPage.page);
         expect(gaps.length, 'gaps measured on the page').toBeGreaterThanOrEqual(6);
         for (const x of gaps)
