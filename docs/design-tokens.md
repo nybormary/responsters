@@ -42,3 +42,12 @@ Git groups (`site/data/git/groups.js`, also used in the pictures `site/img/git/*
 | Пошта (post) | `#DE9668` |
 
 Red stays for danger only (`--bad`, the brick-red "!" frame on dangerous git commands).
+
+## Spacing on the git card pages (RSP-220 AC5)
+
+24px **as the eye sees it**, both from a heading to its content and between sections (Maryna, 2026-11-28). Measured
+from a heading's or a text's baseline, or a box's edge, to the cap height of the next block's first line, or the edge of
+a box in it. Inline pills in running text count as text; the pill that starts an option line and the chips are boxes.
+The CSS (`site/css/git.css`, "Optical spacing") subtracts the empty parts of the line boxes from the margins; they
+depend on the fonts and line heights, so a change of the type scale needs new values there. The UI test
+`tests/ui/git-spacing.spec.ts` checks 24 ± 1.5px on every git card. HTTP card pages: RSP-229.

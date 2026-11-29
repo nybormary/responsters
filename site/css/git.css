@@ -113,7 +113,7 @@
   box-decoration-break: clone;
 }
 .g-tip {
-  margin: 18px 0 0;
+  margin: 0;
   padding: 12px 14px;
   background: #fbf3e2;
   color: #2b211a;
@@ -198,11 +198,10 @@
   font-size: var(--fs-2);
   color: #2b211a;
 }
-/* Spacing standard of the git card page (RSP-221, Maryna 2026-11-22): 18px between sections (a heading or a box), 4px
-   from a heading to its content, also inside a box; the two boxes «Обережно» and «Порада» have one shape (padding
-   12 × 14, radius 12, border 2px), only their look differs by meaning: solid brick-red / dashed ink. */
+/* The two boxes «Обережно» and «Порада» have one shape (RSP-221: padding 12 × 14, radius 12, border 2px), only their
+   look differs by meaning: solid brick-red / dashed ink. Spacing around them: "Optical spacing" at the end of this file
+   (RSP-220 AC5, it replaced RSP-221's 18px and 4px). */
 .g-careful {
-  margin-top: 18px;
   padding: 12px 14px;
   background: #fbedea;
   color: #2b211a;
@@ -260,17 +259,8 @@
   margin-right: 6px;
   vertical-align: -2px;
 }
-/* The tip is a section of its own: 18px above it like any section (the general `.sheet p { margin: 0 }` would win
-   over `.g-tip`, hence the longer selector). */
-.git-page .page-side .g-tip {
-  margin-top: 18px;
-}
-/* "Often confused with": 4px from its heading, like every section (RSP-221 standard; the shared .mini has 6px). */
-.git-page .page-side .mini {
-  margin-top: 4px;
-}
-/* "Careful" opens the side column (review 2026-11-20). On a phone the side column follows the options, so 18px above it
-   like any section (RSP-221; it was 0); on wide screens it is the column's top: none. */
+/* "Careful" opens the side column (review 2026-11-20). On a phone the side column follows the options, so a section's
+   space above it (optical spacing below); on wide screens it is the column's top: none. */
 @media (min-width: 900px) {
   .git-page .page-side .g-careful {
     margin-top: 0;
@@ -283,15 +273,11 @@
    `$ git help <id>` with its git help line under the card, "Section in git help" (the longest phrase) under the main
    text, git-scm.com under the side column (review of 2026-11-22). The section and git-scm.com span both rows, so the
    command and its line sit close together. */
-.git-page .g-docs {
-  margin-top: 18px;
-}
 @media (min-width: 900px) {
   .git-page .g-docs {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: subgrid;
-    padding-top: 18px;
     border-top: 1.5px dashed var(--ink);
   }
   .git-page .g-docs > * {
@@ -332,7 +318,7 @@
 
 /* The day row under the card (RSP-226, layout of 2026-11-28): previous left, this day centred, next right. A neighbour
    is a 48px circle (a finger-sized target) with its day number, filled with its group colour (--day-c, set by the
-   build), and an arrow; this day is a filled ink circle; a day that hasn't come is a dashed, dimmed circle without
+   build), and an arrow; this day is a filled ink circle; a day that hasn't come is a dashed, muted circle without
    an arrow. Ink on the group colours is ≥ 6:1 (RSP-227). */
 .git-page .g-days {
   display: grid;
@@ -375,12 +361,12 @@
 .git-page a.g-day[href]:hover .g-day-num {
   box-shadow: 0 0 0 3px var(--day-c);
 }
-.git-page .g-day.locked {
-  opacity: 0.55;
-}
+/* A day that hasn't come: dashed and muted. Not by opacity (it was .55): the number then fell below 4.5:1, which axe
+   reports (T4354a333 on stash, day 10, 2026-11-28); --muted is 6.67:1 light / 8.14:1 dark. */
 .git-page .g-day.locked .g-day-num {
   background: none;
-  color: var(--ink);
+  color: var(--muted);
+  border-color: var(--muted);
   border-style: dashed;
 }
 .git-page .g-day.locked .g-day-arrow,
@@ -392,4 +378,94 @@
   background: var(--ink);
   color: var(--bg);
   font-weight: 800;
+}
+
+/* Optical spacing (RSP-220 AC5, Maryna 2026-11-28; replaces the box-to-box 4px / 18px of RSP-221): 24px as the eye
+   sees it, both from a heading to its content and between sections. Measured from a heading's baseline (a box: its
+   edge) to the first ink below: letters, a pill's background, a border. Inline pills inside running text count as text.
+   Each margin is 24px minus the empty part of the line boxes on both sides; those parts depend on the fonts and the
+   line heights (RSP-220 scale B), so a change there means new values here. The UI test measures the 24px on a
+   screenshot (git-spacing.spec.ts). Values measured on 2026-11-28:
+     --below-h2  heading baseline → bottom of its box (descent and half of the leading)  6.7px
+     --above-h2  top of a heading's box → its letters                                    3.5px
+     --above-tx  top of a paragraph's box → its letters                                   5.5px
+     --below-tx  baseline of a paragraph's last line → bottom of its box                  6.7px
+     --above-pl  top of an options line's box → the top of its pill                       1.8px
+     --above-cd  top of the «$ git help» line → its letters                               4.5px */
+.git-page {
+  --eye: 24px;
+  --below-h2: 6.7px;
+  --above-h2: 5.3px;
+  --above-tx: 5.5px;
+  --below-tx: 6.7px;
+  --above-pl: 1.8px;
+  --above-cd: 5.8px;
+  --above-bd: 6.8px;
+}
+.git-page .sheet h2 {
+  margin-bottom: 0;
+}
+/* heading → its content */
+.git-page .page-main > h2 + div {
+  margin-top: calc(var(--eye) - var(--below-h2) - var(--above-tx));
+}
+.git-page .sheet .g-careful h2 + p {
+  margin-top: calc(var(--eye) - var(--below-h2) - var(--above-bd));
+}
+.git-page .page-main > h2 + .g-opts {
+  margin-top: calc(var(--eye) - var(--below-h2) - var(--above-pl));
+}
+.git-page .page-side > h2 + .mini,
+.git-page .page-main > h2 + .g-file {
+  margin-top: calc(var(--eye) - var(--below-h2));
+}
+.git-page .g-docs .links,
+.git-page .page-main > h2 + .links {
+  margin-top: calc(var(--eye) - var(--below-h2) - var(--above-cd));
+}
+.git-page .g-docs .links > li:first-child {
+  padding-top: 0;
+}
+/* section → section: after text, after a box (border or background), and box after box */
+.git-page .page-main > * + h2,
+.git-page .page-side > * + h2 {
+  margin-top: calc(var(--eye) - var(--below-tx) - var(--above-h2));
+}
+.git-page .page-main > .g-file + h2,
+.git-page .page-side > .g-careful + h2,
+.git-page .page-side > .g-tip + h2 {
+  margin-top: calc(var(--eye) - var(--above-h2));
+}
+.git-page .page-side .g-tip,
+.git-page .page-side > * + .g-careful {
+  margin-top: var(--eye);
+}
+/* The end of a column counts like a box edge: a column that ends with text loses the empty part under its last line,
+   so whatever follows (the side column on phones, the «Документація» strip on wide screens, whichever column is the
+   tallest) is measured from the letters. */
+.git-page .page-main > :last-child:not(.g-file),
+.git-page .page-side > :last-child:not(.g-tip, .g-careful, .mini) {
+  margin-bottom: calc(-1 * var(--below-tx));
+}
+/* One column (phones, portrait tablets): the side column and «Документація» follow the options. */
+@media (max-width: 899px) {
+  .git-page .page-side > h2:first-child {
+    margin-top: calc(var(--eye) - var(--above-h2));
+  }
+  .git-page .page-side .g-careful {
+    margin-top: var(--eye);
+  }
+  .git-page .g-docs {
+    margin-top: 0;
+  }
+  .git-page .g-docs h2 {
+    margin-top: calc(var(--eye) - var(--above-h2));
+  }
+}
+/* Wide screens: «Документація» is a strip under the columns, behind a dashed line. */
+@media (min-width: 900px) {
+  .git-page .g-docs {
+    margin-top: var(--eye);
+    padding-top: calc(var(--eye) - var(--above-h2));
+  }
 }

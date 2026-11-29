@@ -44,7 +44,7 @@ test(
         await expect(page).toHaveTitle(new RegExp(`^${g.name.replace('.', '\\.')}(: .+)? · Mnemozoo$`));
         expect(plain(await gitCardPage.command.textContent())).toBe(g.name);
         await expect(gitCardPage.group).toHaveText(texts.git.groups[g.group as keyof typeof texts.git.groups]);
-        // the picture URL carries its content version (RSP-228): /img/git/init.svg?v=<8 hex>
+        // the picture URL carries the build's version (RSP-228): /img/git/init.svg?v=<7 hex of the commit>
         if (g.art) await expect(gitCardPage.art).toHaveAttribute('src', versioned(g.art));
         else {
           await expect(gitCardPage.art).toHaveAttribute('src', versioned(GIT_EGG.src));
@@ -59,7 +59,7 @@ test(
 
 // ── b91ec8f5 ────────────────────────────────────────────────────────────────────────────────────
 
-/** A picture URL with its content version (RSP-228), e.g. /img/git/init.svg?v=d2079b29. */
+/** A picture URL with the build's version (RSP-228), e.g. /img/git/init.svg?v=f46b32c. */
 const versioned = (src: string) => new RegExp(`^${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=[0-9a-f]{7}$`);
 test.describe('Builds with a pinned date', () => {
   test.setTimeout(120_000); // four builds of the whole site
