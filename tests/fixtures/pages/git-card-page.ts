@@ -66,6 +66,21 @@ export class GitCardPage {
     return this.root.locator('.page-main').getByRole('heading', { level: 2 });
   }
 
+  /** The day row under the card (RSP-226): the previous day, this day, the next day. A neighbour is an <a>; it has an
+   * href only when its day has come for the visitor (class "locked" otherwise). */
+  get dayRow(): Locator {
+    return this.root.getByTestId('git-days');
+  }
+  get dayPrev(): Locator {
+    return this.dayRow.getByTestId('git-day-prev');
+  }
+  get dayNow(): Locator {
+    return this.dayRow.getByTestId('git-day-now');
+  }
+  get dayNext(): Locator {
+    return this.dayRow.getByTestId('git-day-next');
+  }
+
   /** Card texts (RSP-200): scene title, caption, the "$" line and its hint. */
   get title(): Locator {
     return this.root.getByTestId(TID.gitTitle);
