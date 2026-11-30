@@ -242,8 +242,18 @@
 .git-page .links .g-help-cmd {
   padding: 6px 0;
 }
+/* «$ git help add» and «Section in `git help`» in the site's mono font. Without it they fell back to the browser's own
+   "monospace" (DejaVu Sans Mono on Linux, Courier / Menlo on macOS): a different line box on each system, which the
+   optical spacing test caught on macOS (production run 2026-11-29: 27.6px instead of 24). 18px, as the text next to it
+   (Maryna 2026-11-29). */
+.git-page .links code {
+  font-family: var(--mono);
+  font-size: var(--fs-body);
+}
 .git-page .links .g-help {
-  font: 700 var(--fs-code)/1.35 var(--mono);
+  /* 18px mono at 600, as «git help» before it: one font and one weight in the line (Maryna 2026-11-29: not extra bold,
+     and no second font of another height). Only the 600 and 800 files of JetBrains Mono are shipped; 700 drew as 800. */
+  font: 600 var(--fs-body) / 1.35 var(--mono);
 }
 /* The prompt before a command: shown, but not copied with it. */
 .g-ps {
@@ -391,7 +401,7 @@
      --above-tx  top of a paragraph's box → its letters                                   5.5px
      --below-tx  baseline of a paragraph's last line → bottom of its box                  6.7px
      --above-pl  top of an options line's box → the top of its pill                       1.8px
-     --above-cd  top of the «$ git help» line → its letters                               4.5px */
+     --above-cd  top of the «$ git help» line → its letters                               5.8px */
 .git-page {
   --eye: 24px;
   --below-h2: 6.7px;
