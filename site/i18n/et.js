@@ -458,6 +458,7 @@ export default {
         items: [
           '„Testimine ringiratast“: BVT, smoke, sanity, regressioon ja kordustest ühel tooteringil.',
           '„Dokumentatsioon“ git-kaartidel on nüüd kõikjal sama suuruse ja ühe kirjatüübiga, ka Macis.',
+          'Labor ja külalisnäitus on nüüd avalehe loomaaia kaardil.',
         ],
       },
       'git-launch': {
@@ -515,13 +516,12 @@ export default {
     description: 'Minu enda mnemoonikad ja skeemid testijatele: testiliigid ühel tooteringil ja muud.',
     sign: 'Labor · omad meetodid',
     h1: 'Labor',
-    lead: 'Mnemoonikad ja skeemid, mille olen ise välja mõelnud. Need on minu kokkulepped, mitte standard: kus need ISTQB-st erinevad, ütlen seda otse.',
     name: 'Labor',
     crumbs: 'Leivapururada',
     geometry: {
       title: 'Testimise geomeetria · Labor · Mnemozoo',
       name: 'Testimise geomeetria',
-      lead: 'Testiliigid kujunditena: millist osa tootest me kontrollime ja kui sügavalt.',
+      description: 'Testiliigid kujunditena: millist osa tootest me kontrollime ja kui sügavalt.',
     },
     circles: {
       title: 'Testimine ringiratast · Labor · Mnemozoo',
@@ -612,11 +612,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Lemmikloomad · avatud',
     gitEnter: 'Ava jõulukalender →',
-    gitText: 'Git-käsud igapäevaste stseenidena. Avame jõulukalendriga: iga päev uus kaart.',
+    gitText: 'Git-käsud igapäevaste stseenidena. Ava iga päev uus kaart.',
     pavilionSign: 'Teemapaviljon', // singular: the sign hangs on the pavilion itself
     pairsName: 'Sarnased liigid',
     pairsText: 'Paarid, mida aetakse segi: 401 ja 403, 502 ja 504. Reegel ja olukorrad sorteerimiseks.',
     pairsLink: (n) => `${n} ${n === 1 ? 'paar' : 'paari'} HTTP aedikus →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Labor · avatud',
+    labName: 'DIY mnemoonikad',
+    labText: 'Samuti visualiseeringud ja tõlked.',
+    labEnter: 'Astu laborisse →',
+    guestSign: 'Külalisnäitus · varsti',
+    guestName: 'Lemmikleidude kogu',
+    guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
     howTitle: 'Kuidas see töötab',
     steps: [
       ['Tutvu', 'Olendi kaart: mida kood tähendab, kus sellega kokku puutud ja mida testida.'],

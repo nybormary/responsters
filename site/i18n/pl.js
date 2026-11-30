@@ -461,6 +461,7 @@ export default {
         items: [
           '„Testowanie w kółko”: BVT, smoke, sanity, regresja i retest na jednym kole produktu.',
           '„Dokumentacja” na kartach git ma teraz wszędzie ten sam rozmiar i jedną czcionkę, także na Macu.',
+          'Laboratorium i ekspozycja gościnna są teraz na mapie zoo na stronie głównej.',
         ],
       },
       'git-launch': {
@@ -518,13 +519,12 @@ export default {
     description: 'Moje własne mnemoniki i schematy dla testerów: rodzaje testów na jednym kole produktu i nie tylko.',
     sign: 'Laboratorium · własne metody',
     h1: 'Laboratorium',
-    lead: 'Mnemoniki i schematy, które wymyśliłam sama. To moje umowy, nie standard: tam, gdzie różnią się od ISTQB, piszę o tym wprost.',
     name: 'Laboratorium',
     crumbs: 'Okruszki',
     geometry: {
       title: 'Geometria testowania · Laboratorium · Mnemozoo',
       name: 'Geometria testowania',
-      lead: 'Rodzaje testów jako figury: którą część produktu sprawdzamy i jak głęboko.',
+      description: 'Rodzaje testów jako figury: którą część produktu sprawdzamy i jak głęboko.',
     },
     circles: {
       title: 'Testowanie w kółko · Laboratorium · Mnemozoo',
@@ -614,11 +614,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Zwierzęta domowe · otwarte',
     gitEnter: 'Otwórz kalendarz adwentowy →',
-    gitText: 'Polecenia gita jako scenki z codzienności. Zaczynamy od kalendarza adwentowego: codziennie nowa karta.',
+    gitText: 'Polecenia gita jako scenki z codzienności. Otwieraj nową kartę codziennie.',
     pavilionSign: 'Pawilon tematyczny', // singular: the sign hangs on the pavilion itself
     pairsName: 'Podobne gatunki',
     pairsText: 'Pary, które się mylą: 401 i 403, 502 i 504. Reguła i sytuacje do przyporządkowania.',
     pairsLink: (n) => `${n} ${plural(n, { one: 'para', few: 'pary', many: 'par', other: 'pary' })} na wybiegu HTTP →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Laboratorium · otwarte',
+    labName: 'Mnemoniki DIY',
+    labText: 'A także wizualizacje i tłumaczenia.',
+    labEnter: 'Wejdź do laboratorium →',
+    guestSign: 'Ekspozycja gościnna · wkrótce',
+    guestName: 'Kolekcja ulubionych znalezisk',
+    guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
     howTitle: 'Jak to działa',
     steps: [
       ['Poznaj', 'Karta stworka: co znaczy kod, gdzie go spotkasz i co testować.'],

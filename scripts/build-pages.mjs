@@ -244,11 +244,23 @@ const gitUrl = (lang, id) => `${gitHome(lang)}${id}/`;
 const BUILD_DATE =
   process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen' }).format(new Date());
 const ADVENT_START = process.env.ADVENT_START || '2026-12-01';
+// Indexing can run ahead of the build date (RSP-232, Maryna 2026-11-30): with one production publish a week,
+// INDEX_UNTIL=YYYY-MM-DD lets search engines in to the wall and the card pages up to that day now. It changes only
+// noindex and the sitemap; the doors, the day row and the home enclosure still follow BUILD_DATE. Default: BUILD_DATE.
+// A value left behind in netlify.toml that is older than the build date is ignored (the build date wins), so a
+// forgotten setting never hides open pages or stops a build.
+const INDEX_UNTIL_SET = process.env.INDEX_UNTIL || BUILD_DATE;
 for (const [name, value] of [
   ['BUILD_DATE', BUILD_DATE],
   ['ADVENT_START', ADVENT_START],
+  ['INDEX_UNTIL', INDEX_UNTIL_SET],
 ])
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`build-pages: ${name}=${value} is not YYYY-MM-DD`);
+const INDEX_UNTIL = INDEX_UNTIL_SET > BUILD_DATE ? INDEX_UNTIL_SET : BUILD_DATE;
+if (INDEX_UNTIL_SET < BUILD_DATE)
+  console.warn(
+    `build-pages: INDEX_UNTIL=${INDEX_UNTIL_SET} is before BUILD_DATE=${BUILD_DATE}; indexing by the build date`,
+  );
 /** The advent days (25 since init joined on 2026-11-17); cards added after the season have no day. */
 const ADVENT_DAYS = GIT.filter((g) => g.day).length;
 /** The date a card opens: adventDay(1) is ADVENT_START; a card without a day opens the day after the advent. */
@@ -259,6 +271,9 @@ const adventStarted = BUILD_DATE >= ADVENT_START;
 const gitColourVar = (g) => GROUPS[g.group].c || 'var(--line)';
 /** True when the card's advent day has been reached on the build date. */
 const gitOpen = (g) => BUILD_DATE >= adventDay(g.day);
+/** Indexing (RSP-232): the wall from the advent start, a card from its day — both counted up to INDEX_UNTIL. */
+const wallIndexed = INDEX_UNTIL >= ADVENT_START;
+const gitIndexed = (g) => INDEX_UNTIL >= adventDay(g.day);
 
 /**
  * hreflang links of one page in every language. x-default names the language-less URL,
@@ -386,7 +401,7 @@ function gitPage(lang, tx, g) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    ${BEACON}${gitOpen(g) ? '' : '\n    <meta name="robots" content="noindex" />'}
+    ${BEACON}${gitIndexed(g) ? '' : '\n    <meta name="robots" content="noindex" />'}
     <title>${esc(title)} · Mnemozoo</title>${description ? `\n    <meta name="description" content="${esc(description)}" />` : ''}
     <link rel="canonical" href="${ORIGIN}${gitUrl(lang, g.id)}" />
     ${alternates((l) => gitUrl(l, g.id))}
@@ -514,7 +529,7 @@ function gitWallPage(lang, tx) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    ${BEACON}${adventStarted ? '' : '\n    <meta name="robots" content="noindex" />'}
+    ${BEACON}${wallIndexed ? '' : '\n    <meta name="robots" content="noindex" />'}
     <title>${esc(w.title)} · Mnemozoo</title>
     <meta name="description" content="${esc(lead)}" />
     <link rel="canonical" href="${ORIGIN}${gitHome(lang)}" />
@@ -650,6 +665,21 @@ function homePage(lang, tx) {
             </a>
           </li>
           ${gitEnclosure(lang, h)}
+        </ul>
+        <ul class="enclosures" data-testid="zoo-map-row-lab">
+          <li class="enclosure" style="--stripe: var(--c1)" data-testid="enclosure-lab">
+            <a href="${labUrl(lang)}" data-testid="enclosure-lab-link">
+              <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-lab">${esc(h.labSign)}</span></span>
+              <span class="enclosure-name">${esc(h.labName)}</span>
+              <span>${esc(h.labText)}</span>
+              <span class="enclosure-go">${esc(h.labEnter)}</span>
+            </a>
+          </li>
+          <li class="enclosure enclosure-soon" style="--stripe: var(--guest)" data-testid="enclosure-guest">
+            <span class="enclosure-top"><span class="sign sign-notice" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
+            <span class="enclosure-name">${esc(h.guestName)}</span>
+            <span>${esc(h.guestText)}</span>
+          </li>
         </ul>
         <div class="pavilions">
           <ul class="pavilion-list">
@@ -815,7 +845,11 @@ const circlesCard = (lang, t) => `<div class="lab-card" data-testid="lab-card-ci
           ${TEASER}
         </div>`;
 
-/** The Lab /<lang>/lab/ (RSP-209): my own mnemonics; for now the Geometry rubric with "In circles". */
+/**
+ * The Lab /<lang>/lab/ (RSP-209): my own mnemonics; for now the Geometry rubric with "In circles". No lead under the
+ * titles of the Lab and Geometry pages (RSP-233, Maryna 2026-11-30: the home tile already says it); a longer general
+ * Lab lead comes later (P-32 in RSP-96).
+ */
 function labSectionPage(lang, tx) {
   const t = tx.lab;
   return labPage(lang, tx, labUrl, {
@@ -826,11 +860,9 @@ function labSectionPage(lang, tx) {
       <section class="lab-intro" aria-labelledby="lab-title">
         <p class="sign sign-open" data-testid="lab-sign">${esc(t.sign)}</p>
         <h1 id="lab-title">${esc(t.h1)}</h1>
-        <p class="lab-lead">${esc(t.lead)}</p>
       </section>
       <section class="lab-section" aria-labelledby="lab-geometry" data-testid="lab-rubric-geometry">
         <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.name)}</a></h2>
-        <p>${esc(t.geometry.lead)}</p>
         ${circlesCard(lang, t)}
       </section>`,
   });
@@ -841,13 +873,12 @@ function labGeometryPage(lang, tx) {
   const t = tx.lab;
   return labPage(lang, tx, labGeometryUrl, {
     title: t.geometry.title,
-    description: t.geometry.lead,
+    description: t.geometry.description,
     testid: 'lab-geometry-page',
     body: `${circleDefs}
       <section class="lab-intro" aria-labelledby="lab-title">
         ${labCrumbs(lang, t, 1)}
         <h1 id="lab-title">${esc(t.geometry.name)}</h1>
-        <p class="lab-lead">${esc(t.geometry.lead)}</p>
       </section>
       ${circlesCard(lang, t)}`,
   });
@@ -1014,13 +1045,13 @@ function redirects() {
 
 /**
  * sitemap.xml: the home page, the app, "What's new", the Lab pages (RSP-209), every creature page and every git card page whose advent day
- * has come (gitOpen, RSP-199) in every language, each with its hreflang alternates.
+ * has come (gitIndexed: by INDEX_UNTIL, RSP-199, RSP-232) in every language, each with its hreflang alternates.
  */
 function sitemap(today) {
   const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS]
     .concat(D.map((d) => (l) => creatureUrl(l, d.c)))
-    .concat(adventStarted ? [gitHome] : [])
-    .concat(GIT.filter(gitOpen).map((g) => (l) => gitUrl(l, g.id)));
+    .concat(wallIndexed ? [gitHome] : [])
+    .concat(GIT.filter(gitIndexed).map((g) => (l) => gitUrl(l, g.id)));
   const alt = (url) =>
     LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${url(l)}" />`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${url(null)}" />`)
@@ -1209,7 +1240,7 @@ async function build() {
   await checkBeacons();
   const pictures = await stampPictures();
   console.log(
-    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
+    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
   );
 }
 

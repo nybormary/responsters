@@ -62,7 +62,7 @@ test(
 /** A picture URL with the build's version (RSP-228), e.g. /img/git/init.svg?v=f46b32c. */
 const versioned = (src: string) => new RegExp(`^${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=[0-9a-f]{7}$`);
 test.describe('Builds with a pinned date', () => {
-  test.setTimeout(120_000); // four builds of the whole site
+  test.setTimeout(240_000); // six builds of the whole site (RSP-232 adds two)
 
   const opensBy = (g: GitCard, date: string) => date >= `2026-12-${String(g.day).padStart(2, '0')}`;
 
@@ -101,6 +101,47 @@ test.describe('Builds with a pinned date', () => {
           });
         });
       }
+
+      // RSP-232: INDEX_UNTIL lets the index run ahead of the build date; the wall and home HTML stay as built.
+      await test.step('build on 2026-11-30 with INDEX_UNTIL=2026-12-07: days 1–7 and the wall indexed, the rest noindex; doors and home unchanged', async () => {
+        const [plainBuild, ahead] = await Promise.all([
+          buildOn('2026-11-30', testInfo.outputPath('build-plain')),
+          buildOn('2026-11-30', testInfo.outputPath('build-ahead'), '2026-12-01', '2026-12-07'),
+        ]);
+        const sitemap = await ahead.file('sitemap.xml');
+        for (const lang of LANGS) {
+          for (const g of GIT_CARDS) {
+            const url = `/${lang}/git/${g.id}/`;
+            const indexed = opensBy(g, '2026-12-07');
+            const html = await ahead.file(`${lang}/git/${g.id}/index.html`);
+            expect(html.includes('<meta name="robots" content="noindex"'), `${url} noindex`).toBe(!indexed);
+            expect(sitemap.includes(`<loc>https://mnemozoo.com${url}</loc>`), `${url} in sitemap`).toBe(indexed);
+          }
+          const wall = await ahead.file(`${lang}/git/index.html`);
+          expect(wall.includes('<meta name="robots" content="noindex"'), `/${lang}/git/ noindex`).toBe(false);
+          expect(sitemap.includes(`<loc>https://mnemozoo.com/${lang}/git/</loc>`), `/${lang}/git/ in sitemap`).toBe(
+            true,
+          );
+          // Only the robots line may differ: the doors (locked on 30 Nov) and the home Git enclosure stay as built.
+          const noRobots = (s: string) => s.replace('\n    <meta name="robots" content="noindex" />', '');
+          expect(noRobots(wall), `/${lang}/git/ doors as built on 2026-11-30`).toBe(
+            noRobots(await plainBuild.file(`${lang}/git/index.html`)),
+          );
+          expect(await ahead.file(`${lang}/index.html`), `/${lang}/ as built on 2026-11-30`).toBe(
+            await plainBuild.file(`${lang}/index.html`),
+          );
+        }
+      });
+
+      await test.step('an INDEX_UNTIL older than the build date is ignored: the build date decides', async () => {
+        const behind = await buildOn('2026-12-09', testInfo.outputPath('build-behind'), '2026-12-01', '2026-12-01');
+        const sitemap = await behind.file('sitemap.xml');
+        for (const g of GIT_CARDS)
+          expect(
+            sitemap.includes(`<loc>https://mnemozoo.com/en/git/${g.id}/</loc>`),
+            `/en/git/${g.id}/ in sitemap`,
+          ).toBe(opensBy(g, '2026-12-09'));
+      });
 
       await test.step('a date that is not YYYY-MM-DD stops the build', async () => {
         await expect(buildOn('not-a-date', testInfo.outputPath('build-bad'))).rejects.toThrow(

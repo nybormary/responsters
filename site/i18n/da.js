@@ -458,6 +458,7 @@ export default {
         items: [
           '„Test i ring“: BVT, smoke, sanity, regression og retest på én produktcirkel.',
           '„Dokumentation“ på git-kortene har nu samme størrelse og skrifttype overalt, også på Mac.',
+          'Laboratoriet og gæsteudstillingen er nu på zookortet på forsiden.',
         ],
       },
       'git-launch': {
@@ -515,13 +516,12 @@ export default {
     description: 'Mine egne huskeregler og skemaer for testere: testtyper på én produktcirkel og mere.',
     sign: 'Laboratoriet · egne metoder',
     h1: 'Laboratoriet',
-    lead: 'Huskeregler og skemaer, som jeg selv har fundet på. Det er mine aftaler, ikke en standard: hvor de afviger fra ISTQB, skriver jeg det.',
     name: 'Laboratoriet',
     crumbs: 'Brødkrummer',
     geometry: {
       title: 'Testgeometri · Laboratoriet · Mnemozoo',
       name: 'Testgeometri',
-      lead: 'Testtyper som figurer: hvilken del af produktet vi tjekker, og hvor dybt.',
+      description: 'Testtyper som figurer: hvilken del af produktet vi tjekker, og hvor dybt.',
     },
     circles: {
       title: 'Test i ring · Laboratoriet · Mnemozoo',
@@ -611,11 +611,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Kæledyr · åbent',
     gitEnter: 'Åbn julekalenderen →',
-    gitText: 'Git-kommandoer som scener fra hverdagen. Vi åbner med en julekalender: et nyt kort hver dag.',
+    gitText: 'Git-kommandoer som scener fra hverdagen. Åbn et nyt kort hver dag.',
     pavilionSign: 'Temapavillon', // singular: the sign hangs on the pavilion itself
     pairsName: 'Arter, der ligner hinanden',
     pairsText: 'Par, som folk forveksler: 401 og 403, 502 og 504. En regel og situationer, der skal sorteres.',
     pairsLink: (n) => `${n} par i HTTP-anlægget →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Laboratoriet · åbent',
+    labName: 'DIY-huskeregler',
+    labText: 'Og også visualiseringer og oversættelser.',
+    labEnter: 'Gå ind i laboratoriet →',
+    guestSign: 'Gæsteudstilling · snart',
+    guestName: 'En samling af yndlingsfund',
+    guestText: 'De bedste huskeregler og heuristikker fra andre forfattere',
     howTitle: 'Sådan virker det',
     steps: [
       ['Mød væsenet', 'Væsenets kort: hvad koden betyder, hvor du møder den, og hvad du skal teste.'],

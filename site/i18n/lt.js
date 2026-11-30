@@ -461,6 +461,7 @@ export default {
         items: [
           '„Testavimas ratu“: BVT, smoke, sanity, regresija ir pakartotinis testavimas viename produkto rate.',
           '„Dokumentacija“ git kortelėse dabar visur vienodo dydžio ir vienu šriftu, taip pat ir Mac kompiuteriuose.',
+          'Laboratorija ir svečių ekspozicija dabar yra zoologijos sodo žemėlapyje pagrindiniame puslapyje.',
         ],
       },
       'git-launch': {
@@ -518,13 +519,12 @@ export default {
     description: 'Mano pačios mnemonikos ir schemos testuotojams: testavimo rūšys viename produkto apskritime ir kt.',
     sign: 'Laboratorija · savi metodai',
     h1: 'Laboratorija',
-    lead: 'Mnemonikos ir schemos, kurias sugalvojau pati. Tai mano susitarimai, o ne standartas: kur jie skiriasi nuo ISTQB, taip ir parašau.',
     name: 'Laboratorija',
     crumbs: 'Naršymo kelias',
     geometry: {
       title: 'Testavimo geometrija · Laboratorija · Mnemozoo',
       name: 'Testavimo geometrija',
-      lead: 'Testavimo rūšys kaip figūros: kurią produkto dalį tikriname ir kaip giliai.',
+      description: 'Testavimo rūšys kaip figūros: kurią produkto dalį tikriname ir kaip giliai.',
     },
     circles: {
       title: 'Testavimas ratu · Laboratorija · Mnemozoo',
@@ -615,11 +615,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Naminiai gyvūnai · atidaryta',
     gitEnter: 'Atidaryti advento kalendorių →',
-    gitText: 'Git komandos kaip buitinės scenos. Pradedame advento kalendoriumi: kasdien nauja kortelė.',
+    gitText: 'Git komandos kaip buitinės scenos. Atidaryk naują kortelę kasdien.',
     pavilionSign: 'Teminis paviljonas', // singular: the sign hangs on the pavilion itself
     pairsName: 'Panašios rūšys',
     pairsText: 'Poros, kurias painioja: 401 ir 403, 502 ir 504. Taisyklė ir situacijos rūšiavimui.',
     pairsLink: (n) => `${n} ${plural(n, { one: 'pora', few: 'poros', many: 'poros', other: 'porų' })} HTTP aptvare →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Laboratorija · atidaryta',
+    labName: 'DIY mnemonikos',
+    labText: 'Taip pat vizualizacijos ir vertimai.',
+    labEnter: 'Užeik į laboratoriją →',
+    guestSign: 'Svečių ekspozicija · netrukus',
+    guestName: 'Mėgstamų radinių kolekcija',
+    guestText: 'Geriausios kitų autorių mnemonikos ir euristikos',
     howTitle: 'Kaip tai veikia',
     steps: [
       ['Susipažink', 'Padaro kortelė: ką reiškia kodas, kur su juo susiduri ir ką testuoti.'],

@@ -135,6 +135,8 @@ The pages around the rubrics (RSP-156; the header and footer on every page since
 | 87 | in circles | The first subsection of test geometry, `/<lang>/lab/geometry/circles/` (RSP-211): test types on one product circle; how to read it (the legend), six panels, the ISTQB note. | `labCirclesPage()`, `labCirclesUrl()`; `scripts/lab-circle.mjs`; texts `lab.circles.*` | `lab-circles-page`, `lab-how`, `lab-legend`, `lab-panels`, `lab-istqb`; the link card `lab-card-circles`, `lab-link-circles` | circle diagram, pie |
 | 88 | circle panel | One test type on the product circle: the picture (outer circle = functionality, inner blue circle = critical functionality, centre = build (deploy), dashed sector = new functionality, red dot = fixed bug) and a caption: name, short caption, one sentence that reads the picture. Depth is the fill: hatching shallow, solid deep, stripes either. | `PANELS`, `circleSvg()` in `scripts/lab-circle.mjs`; `.lab-panel`, `.lab-circle`; texts `lab.circles.panels.<id>` (`name`, `caption`, `line`, `alt`) | `lab-panel-<id>` (`bvt`, `smoke`, `sanity`, `regression`, `retest`, `tuesday`) | chart, diagram |
 | 89 | breadcrumbs | The path above a Lab page's h1: Lab › Test geometry › In circles; the current page is text (`aria-current="page"`). | `labCrumbs()`, `.lab-crumbs`; texts `lab.crumbs`, `lab.name`, `lab.geometry.name`, `lab.circles.crumb` | `lab-crumbs` | path, trail |
+| 90 | guest exhibition | The section for other people's mnemonics and heuristics (RSP-6, RSP-165). Not built yet: on the home page's zoo map it is a "soon" tile without a link and without a date (RSP-233). | `.enclosure-soon`, `--guest` (`#93B3C8`); texts `home.guestSign`, `home.guestName`, `home.guestText` | `enclosure-guest`, `sign-guest` | guest exhibit, exhibition (alone) |
+| 91 | index until | Build setting `INDEX_UNTIL=YYYY-MM-DD` (RSP-232): search engines may index the advent wall and the git card pages up to this day, ahead of the build date; doors and the home enclosure still follow the build date. Production value in `netlify.toml`; an older value is ignored. | `INDEX_UNTIL`, `wallIndexed`, `gitIndexed()` in `scripts/build-pages.mjs` | — | index date |
 
 ## Translations
 
@@ -173,6 +175,7 @@ The words as they appear on the site (`site/i18n/<lang>.js`). Names, moves, stat
 | 85 | Lab | Lab | Лабораторія | Laboratorium | Laboratoriet | Laboratorija | Labor |
 | 86 | test geometry | Test geometry | Геометрія тестування | Geometria testowania | Testgeometri | Testavimo geometrija | Testimise geomeetria |
 | 87 | in circles (page, crumb) | Testing in circles / In circles | Тестування по колу / По колу | Testowanie w kółko / W kółko | Test i ring / I ring | Testavimas ratu / Ratu | Testimine ringiratast / Ringiratast |
+| 90 | guest exhibition | Guest exhibition | Гостьова експозиція | Ekspozycja gościnna | Gæsteudstilling | Svečių ekspozicija | Külalisnäitus |
 
 ### Class names
 

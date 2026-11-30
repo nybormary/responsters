@@ -462,6 +462,7 @@ export default {
         items: [
           '"Testing in circles": BVT, smoke, sanity, regression and retest on one product circle.',
           '"Documentation" on the git cards now has the same size and font everywhere, Mac included.',
+          'The Lab and the guest exhibition are now on the zoo map on the home page.',
         ],
       },
       'git-launch': {
@@ -521,13 +522,12 @@ export default {
     description: 'My own mnemonics and schemes for testers: test types on one product circle and more.',
     sign: 'Lab · own methods',
     h1: 'Lab',
-    lead: 'Mnemonics and schemes I came up with myself. These are my conventions, not a standard: where they differ from ISTQB, I say so.',
     name: 'Lab',
     crumbs: 'Breadcrumbs',
     geometry: {
       title: 'Test geometry · Lab · Mnemozoo',
       name: 'Test geometry',
-      lead: 'Test types as shapes: which part of the product we check, and how deep.',
+      description: 'Test types as shapes: which part of the product we check, and how deep.',
     },
     circles: {
       title: 'Testing in circles · Lab · Mnemozoo',
@@ -618,11 +618,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Pets · open',
     gitEnter: 'Open the advent calendar →',
-    gitText: 'Git commands as everyday scenes. Opening with an advent calendar: a new card every day.',
+    gitText: 'Git commands as everyday scenes. Open a new card every day.',
     pavilionSign: 'Themed pavilion', // singular: the sign hangs on the pavilion itself
     pairsName: 'Look-alike species',
     pairsText: 'Pairs people mix up: 401 and 403, 502 and 504. A rule and situations to sort them.',
     pairsLink: (n) => `${n} pairs in the HTTP enclosure →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'The Lab · open',
+    labName: 'DIY mnemonics',
+    labText: 'Plus visualisations and translations.',
+    labEnter: 'Enter the Lab →',
+    guestSign: 'Guest exhibition · soon',
+    guestName: 'A collection of favourite finds',
+    guestText: 'The best mnemonics and heuristics by other authors',
     howTitle: 'How it works',
     steps: [
       ['Meet it', 'The creature’s card: what the code means, where you meet it and what to test.'],
