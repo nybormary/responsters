@@ -61,6 +61,11 @@ Search engines see a card page from its advent day on: the build compares `day` 
 time; `BUILD_DATE=YYYY-MM-DD` pins it). Days not reached yet: `noindex`, not in `sitemap.xml`. So each deploy in
 December opens the days reached by then, the first deploy after the advent all of them.
 
+Indexing may run ahead of the build date (RSP-232): `INDEX_UNTIL=YYYY-MM-DD` (production, in `netlify.toml`) indexes
+the wall and the card pages up to that day; doors, the day row and the home enclosure still follow the build date.
+With one production publish a week, each publish sets `INDEX_UNTIL` to the day before the next planned publish. A
+value older than the build date is ignored.
+
 ## Adding a rubric
 
 1. Add it to `site/data/rubrics.js` with its own path and its own storage prefix.

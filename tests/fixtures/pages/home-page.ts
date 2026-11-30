@@ -152,11 +152,20 @@ export class HomePage {
     return this.root.getByTestId(TID.enclosureGitLink);
   }
 
-  /** Signs (RSP-170): the kicker above the h1 and the signs of the HTTP and Git enclosures and of the pavilion. */
+  /** The Lab's tile on the zoo map (RSP-233): a link to /<lang>/lab/. */
+  get labLink(): Locator {
+    return this.root.getByTestId(TID.enclosureLabLink);
+  }
+  /** The guest exhibition's "soon" tile on the zoo map (RSP-233): no link while it is not open. */
+  get guestLinks(): Locator {
+    return this.root.getByTestId(TID.enclosure('guest')).locator('a');
+  }
+
+  /** Signs (RSP-170): the kicker above the h1, the signs of the enclosures (HTTP, Git, Lab, guest exhibition) and of the pavilion. */
   get kicker(): Locator {
     return this.root.getByTestId(TID.homeKicker);
   }
-  sign(name: 'http' | 'git' | 'pavilion'): Locator {
+  sign(name: 'http' | 'git' | 'lab' | 'guest' | 'pavilion'): Locator {
     return this.root.getByTestId(TID.sign(name));
   }
   /** "About the project": a normal heading now (RSP-170 AC7). */

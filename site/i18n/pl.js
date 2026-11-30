@@ -455,6 +455,15 @@ export default {
     bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Laboratorium',
+        line: 'Mnemoniki stworzone dla siebie.',
+        items: [
+          '„Testowanie w kółko”: BVT, smoke, sanity, regresja i retest na jednym kole produktu.',
+          '„Dokumentacja” na kartach git ma teraz wszędzie ten sam rozmiar i jedną czcionkę, także na Macu.',
+          'Laboratorium i ekspozycja gościnna są teraz na mapie zoo na stronie głównej.',
+        ],
+      },
       'git-launch': {
         title: 'Git otwiera drzwi',
         line: 'Adwent się zaczął: od 1 do 25 grudnia codziennie otwiera się nowe polecenie git, wyjaśnione domową scenką.',
@@ -504,6 +513,82 @@ export default {
       },
     },
   },
+  // Laboratorium /<lang>/lab/ (RSP-209) i „Testowanie w kółko" /<lang>/lab/geometry/circles/ (RSP-211). Wersja robocza.
+  lab: {
+    title: 'Laboratorium · Mnemozoo',
+    description: 'Moje własne mnemoniki i schematy dla testerów: rodzaje testów na jednym kole produktu i nie tylko.',
+    sign: 'Laboratorium · własne metody',
+    h1: 'Laboratorium',
+    name: 'Laboratorium',
+    crumbs: 'Okruszki',
+    geometry: {
+      title: 'Geometria testowania · Laboratorium · Mnemozoo',
+      name: 'Geometria testowania',
+      description: 'Rodzaje testów jako figury: którą część produktu sprawdzamy i jak głęboko.',
+    },
+    circles: {
+      title: 'Testowanie w kółko · Laboratorium · Mnemozoo',
+      description: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu.',
+      name: 'Testowanie w kółko',
+      crumb: 'W kółko',
+      card: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu. Wypełnienie pokazuje głębokość, wewnętrzne koło — funkcjonalność krytyczną.',
+      go: 'Zobacz koło →',
+      lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest bardzo uproszczony i nie próbuje zilustrować wszystkich rodzajów. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
+      howTitle: 'Jak czytać koło',
+      legend: {
+        core: 'funkcjonalność krytyczna',
+        build: 'build (wdrożenie)',
+        new: 'nowa funkcjonalność',
+        bug: 'naprawiony błąd',
+        shallow: 'płytko',
+        deep: 'głęboko',
+        either: 'głębokość testów zależy od tego, jak ważna jest funkcjonalność',
+      },
+      panelsLabel: 'Sześć rodzajów testów',
+      panels: {
+        bvt: {
+          name: 'BVT',
+          caption: 'build żyje',
+          line: 'Zakreskowany jest tylko środek: sprawdzamy, że build się wdrożył i uruchamia. Funkcjonalności jeszcze nie ruszamy.',
+          alt: 'Zakreskowane tylko fioletowe kółko w środku.',
+        },
+        smoke: {
+          name: 'Smoke',
+          caption: 'krytyczne, płytko',
+          line: 'Funkcjonalność krytyczna jest zakreskowana: przechodzimy wszystkie główne scenariusze, ale płytko. Czy ten build w ogóle da się testować?',
+          alt: 'Zakreskowane wewnętrzne koło, środek nie.',
+        },
+        sanity: {
+          name: 'Sanity',
+          caption: 'przekrój do krytycznego',
+          line: 'Cienki pełny klin: jedna ścieżka przez nową funkcjonalność aż do funkcjonalności krytycznej. Czy zmianę warto testować dalej?',
+          alt: 'Cienki pełny klin od nowego sektora przez funkcjonalność krytyczną do środka.',
+        },
+        regression: {
+          name: 'Regresja',
+          caption: 'stare w całości',
+          line: 'Wszystko stare jest w paski: sprawdzamy, że zmiana niczego nie zepsuła. Płytko lub głęboko — zależnie od ryzyka.',
+          alt: 'Całe koło w paski oprócz nowego sektora i środka.',
+        },
+        retest: {
+          name: 'Retest',
+          aka: '(confirmation testing)',
+          caption: 'tylko ten błąd',
+          line: 'Wypełniony jest tylko pierścień wokół błędu: sprawdzamy, że naprawiono właśnie ten błąd, i nic obok.',
+          alt: 'Tylko pełny pierścień wokół błędu.',
+        },
+        tuesday: {
+          name: 'Zwykły wtorek',
+          caption: 'wszystko razem',
+          line: 'Build zakreskowany, nowe — pełne aż do funkcjonalności krytycznej, stare — w paski, do tego pierścień retestu: tak zwykle wygląda cykl wydania.',
+          alt: 'Zakreskowany środek, nowy sektor pełny aż do środka, reszta w paski, pełny pierścień wokół błędu.',
+        },
+      },
+      istqbTitle: 'Uczciwie o terminach',
+      istqb:
+        'W glosariuszu ISTQB sanity test to synonim smoke test. W praktyce często się je rozróżnia: smoke — szeroko i płytko, sanity — wąsko i głęboko. Ta strona pokazuje znaczenie praktyczne. Retest w ISTQB to confirmation testing.',
+    },
+  },
   // Strona główna /<lang>/ (RSP-156).
   notFound: {
     title: '404: nikt tu nie mieszka · Mnemozoo',
@@ -529,11 +614,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Zwierzęta domowe · otwarte',
     gitEnter: 'Otwórz kalendarz adwentowy →',
-    gitText: 'Polecenia gita jako scenki z codzienności. Zaczynamy od kalendarza adwentowego: codziennie nowa karta.',
+    gitText: 'Polecenia gita jako scenki z codzienności. Otwieraj nową kartę codziennie.',
     pavilionSign: 'Pawilon tematyczny', // singular: the sign hangs on the pavilion itself
     pairsName: 'Podobne gatunki',
     pairsText: 'Pary, które się mylą: 401 i 403, 502 i 504. Reguła i sytuacje do przyporządkowania.',
     pairsLink: (n) => `${n} ${plural(n, { one: 'para', few: 'pary', many: 'par', other: 'pary' })} na wybiegu HTTP →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Laboratorium · otwarte',
+    labName: 'Mnemoniki DIY',
+    labText: 'A także wizualizacje i tłumaczenia.',
+    labEnter: 'Wejdź do laboratorium →',
+    guestSign: 'Ekspozycja gościnna · wkrótce',
+    guestName: 'Kolekcja ulubionych znalezisk',
+    guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
     howTitle: 'Jak to działa',
     steps: [
       ['Poznaj', 'Karta stworka: co znaczy kod, gdzie go spotkasz i co testować.'],

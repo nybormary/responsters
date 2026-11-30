@@ -87,14 +87,15 @@ export const TID = {
   homePage: 'home-page',
   homeHero: 'home-hero',
   zooMap: 'zoo-map',
-  enclosure: (rubric: 'http' | 'git') => `enclosure-${rubric}`,
+  enclosure: (rubric: 'http' | 'git' | 'lab' | 'guest') => `enclosure-${rubric}`,
   enclosureGitLink: 'enclosure-git-link', // the open Git enclosure's link to the advent wall (RSP-195)
+  enclosureLabLink: 'enclosure-lab-link', // the Lab's tile on the zoo map leads to /<lang>/lab/ (RSP-233)
   pavilionTraps: 'pavilion-traps',
   homeAbout: 'home-about',
   heroCard: (code: number) => `hero-card-${code}`, // one creature in the hero (RSP-172)
   // Signs (RSP-170; glossary sign): the kicker and the zone / pavilion signs on the home page
   homeKicker: 'home-kicker',
-  sign: (name: 'http' | 'git' | 'pavilion') => `sign-${name}`,
+  sign: (name: 'http' | 'git' | 'lab' | 'guest' | 'pavilion') => `sign-${name}`,
 
   // Path steps (RSP-172; glossary path steps, step marker, step art): the same component on the home page and in the app
   homeSteps: 'home-steps', // "How it works" on the home page

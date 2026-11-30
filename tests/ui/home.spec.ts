@@ -149,7 +149,7 @@ test(
 // plate. Colours are compared with the tokens as the browser resolves them, so a palette change needs no test change.
 
 test(
-  'Home page signs: kicker, open zone, announcement and pavilion, with the status in words @T73d1e2d9',
+  'Home page signs: kicker, open zones, announcements and pavilion, with the status in words @T73d1e2d9',
   { tag: [TAG.home] },
   async ({ homePage, lang, texts, page }) => {
     // The Git enclosure is an announcement until the advent start and open from it (RSP-195): which one is due
@@ -167,6 +167,8 @@ test(
       ['kicker', homePage.kicker, texts.home.kicker, 'open'],
       ['HTTP enclosure', homePage.sign('http'), texts.home.httpSign, 'open'],
       [git[0], homePage.sign('git'), git[1], git[2]],
+      ['Lab enclosure', homePage.sign('lab'), texts.home.labSign, 'open'], // RSP-233
+      ['guest exhibition (soon, no date)', homePage.sign('guest'), texts.home.guestSign, 'notice'], // RSP-233
       ['pavilion', homePage.sign('pavilion'), texts.home.pavilionSign, 'plain'],
     ] as const;
 
@@ -187,6 +189,11 @@ test(
         }
       });
     }
+
+    await test.step(`the Lab leads to /${lang}/lab/; the guest exhibition has no link yet (RSP-233)`, async () => {
+      await expect(homePage.labLink).toHaveAttribute('href', `/${lang}/lab/`);
+      await expect(homePage.guestLinks).toHaveCount(0);
+    });
 
     await test.step('"About the project" is a normal heading', async () => {
       await expect(homePage.aboutHeading).toBeVisible();

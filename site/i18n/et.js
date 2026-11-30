@@ -452,6 +452,15 @@ export default {
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Labor',
+        line: 'Enda jaoks loodud mnemoonikad.',
+        items: [
+          '„Testimine ringiratast“: BVT, smoke, sanity, regressioon ja kordustest ühel tooteringil.',
+          '„Dokumentatsioon“ git-kaartidel on nüüd kõikjal sama suuruse ja ühe kirjatüübiga, ka Macis.',
+          'Labor ja külalisnäitus on nüüd avalehe loomaaia kaardil.',
+        ],
+      },
       'git-launch': {
         title: 'Git avab uksed',
         line: 'Advent on alanud: 1.–25. detsembrini avaneb iga päev uus git-käsk, mida selgitab koduelu stseen.',
@@ -501,6 +510,82 @@ export default {
       },
     },
   },
+  // Labor /<lang>/lab/ (RSP-209) ja „Testimine ringiratast" /<lang>/lab/geometry/circles/ (RSP-211). Mustand.
+  lab: {
+    title: 'Labor · Mnemozoo',
+    description: 'Minu enda mnemoonikad ja skeemid testijatele: testiliigid ühel tooteringil ja muud.',
+    sign: 'Labor · omad meetodid',
+    h1: 'Labor',
+    name: 'Labor',
+    crumbs: 'Leivapururada',
+    geometry: {
+      title: 'Testimise geomeetria · Labor · Mnemozoo',
+      name: 'Testimise geomeetria',
+      description: 'Testiliigid kujunditena: millist osa tootest me kontrollime ja kui sügavalt.',
+    },
+    circles: {
+      title: 'Testimine ringiratast · Labor · Mnemozoo',
+      description: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil.',
+      name: 'Testimine ringiratast',
+      crumb: 'Ringiratast',
+      card: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil. Täide näitab sügavust, sisemine ring kriitilist funktsionaalsust.',
+      go: 'Vaata ringi →',
+      lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on väga lihtsustatud ega püüa näidata kõiki liike. Aga kontrolli, kas see klapib sinu kogemusega.',
+      howTitle: 'Kuidas ringi lugeda',
+      legend: {
+        core: 'kriitiline funktsionaalsus',
+        build: 'build (paigaldus)',
+        new: 'uus funktsionaalsus',
+        bug: 'parandatud viga',
+        shallow: 'pinnapealselt',
+        deep: 'sügavuti',
+        either: 'testimise sügavus sõltub sellest, kui oluline on funktsionaalsus',
+      },
+      panelsLabel: 'Kuus testiliiki',
+      panels: {
+        bvt: {
+          name: 'BVT',
+          caption: 'build elab',
+          line: 'Viirutatud on ainult keskpunkt: kontrollime, et build on paigaldatud ja käivitub. Funktsionaalsust veel ei puuduta.',
+          alt: 'Viirutatud on ainult lilla keskpunkt.',
+        },
+        smoke: {
+          name: 'Smoke',
+          caption: 'kriitiline, pinnapealselt',
+          line: 'Kriitiline funktsionaalsus on viirutatud: läbime kõik peamised stsenaariumid, kuid mitte sügavuti. Kas seda buildi saab üldse testida?',
+          alt: 'Sisemine ring on viirutatud, keskpunkt mitte.',
+        },
+        sanity: {
+          name: 'Sanity',
+          caption: 'lõige kriitiliseni',
+          line: 'Õhuke täidetud kiil: üks tee läbi uue funktsionaalsuse kuni kriitilise funktsionaalsuseni välja. Kas muudatust tasub edasi testida?',
+          alt: 'Õhuke täidetud kiil uuest sektorist läbi kriitilise funktsionaalsuse keskpunktini.',
+        },
+        regression: {
+          name: 'Regressioon',
+          caption: 'vana jääb terveks',
+          line: 'Kõik vana on triibuline: kontrollime, et muudatus ei rikkunud midagi. Pinnapealselt või sügavuti, sõltuvalt riskist.',
+          alt: 'Kogu ring on triibuline, välja arvatud uus sektor ja keskpunkt.',
+        },
+        retest: {
+          name: 'Korduvtest',
+          aka: '(confirmation testing)',
+          caption: 'ainult see viga',
+          line: 'Täidetud on ainult rõngas vea ümber: kontrollime, et parandati just see viga, ja mitte midagi selle ümber.',
+          alt: 'Ainult täidetud rõngas vea ümber.',
+        },
+        tuesday: {
+          name: 'Tavaline teisipäev',
+          caption: 'kõik koos',
+          line: 'Build on viirutatud, uus täidetud kuni kriitilise funktsionaalsuseni, vana triibuline, lisaks korduvtesti rõngas: nii näeb väljalasketsükkel tavaliselt välja.',
+          alt: 'Viirutatud keskpunkt, uus sektor täidetud kuni keskpunktini, ülejäänu triibuline, täidetud rõngas vea ümber.',
+        },
+      },
+      istqbTitle: 'Ausalt terminitest',
+      istqb:
+        'ISTQB sõnastikus on sanity test smoke testi sünonüüm. Praktikas eristatakse neid sageli: smoke on lai ja pinnapealne, sanity kitsas ja sügav. Sellel lehel on näidatud praktiline tähendus. Korduvtesti nimetab ISTQB confirmation testing.',
+    },
+  },
   // Avaleht /<lang>/ (RSP-156).
   notFound: {
     title: '404: siin ei ela kedagi · Mnemozoo',
@@ -527,11 +612,19 @@ export default {
     // from the advent start: the Git enclosure is open and links to the advent wall
     gitOpenSign: 'Lemmikloomad · avatud',
     gitEnter: 'Ava jõulukalender →',
-    gitText: 'Git-käsud igapäevaste stseenidena. Avame jõulukalendriga: iga päev uus kaart.',
+    gitText: 'Git-käsud igapäevaste stseenidena. Ava iga päev uus kaart.',
     pavilionSign: 'Teemapaviljon', // singular: the sign hangs on the pavilion itself
     pairsName: 'Sarnased liigid',
     pairsText: 'Paarid, mida aetakse segi: 401 ja 403, 502 ja 504. Reegel ja olukorrad sorteerimiseks.',
     pairsLink: (n) => `${n} ${n === 1 ? 'paar' : 'paari'} HTTP aedikus →`,
+    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    labSign: 'Labor · avatud',
+    labName: 'DIY mnemoonikad',
+    labText: 'Samuti visualiseeringud ja tõlked.',
+    labEnter: 'Astu laborisse →',
+    guestSign: 'Külalisnäitus · varsti',
+    guestName: 'Lemmikleidude kogu',
+    guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
     howTitle: 'Kuidas see töötab',
     steps: [
       ['Tutvu', 'Olendi kaart: mida kood tähendab, kus sellega kokku puutud ja mida testida.'],

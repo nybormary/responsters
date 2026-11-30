@@ -40,6 +40,7 @@
   --c1: #9b8be8;
   --c2: #4fc38f;
   --c3: #78b6e2;
+  --guest: #93b3c8; /* the guest exhibition's stripe on the home map: a warmer blue than --c3 (RSP-233) */
   --c4: #f2a15a;
   --c5: #ee776b;
   /* Class colours as text (RSP-156, the Mnemozoo logo): the class colours are too light for text on the light

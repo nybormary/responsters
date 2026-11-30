@@ -33,9 +33,15 @@ export class Build {
  * RSP-195; the production default unless a test says otherwise, so a test's dates don't depend on how the run was
  * started). Rejects with the build's error when it stops.
  */
-export async function buildOn(date: string, out: string, start = '2026-12-01'): Promise<Build> {
-  await run(process.execPath, ['scripts/build-pages.mjs'], {
-    env: { ...process.env, BUILD_DATE: date, BUILD_OUT: out, ADVENT_START: start },
-  });
+export async function buildOn(
+  date: string,
+  out: string,
+  start = '2026-12-01',
+  indexUntil?: string, // INDEX_UNTIL (RSP-232); unset = the build date
+): Promise<Build> {
+  const env: NodeJS.ProcessEnv = { ...process.env, BUILD_DATE: date, BUILD_OUT: out, ADVENT_START: start };
+  delete env.INDEX_UNTIL; // a value from the shell must not leak into a test's build
+  if (indexUntil) env.INDEX_UNTIL = indexUntil;
+  await run(process.execPath, ['scripts/build-pages.mjs'], { env });
   return new Build(out);
 }

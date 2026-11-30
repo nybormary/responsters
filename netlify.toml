@@ -18,3 +18,9 @@
 # before the season (deploy previews are not indexed).
 [context.deploy-preview.environment]
   ADVENT_START = "2026-11-01"
+
+# Indexing a week ahead (RSP-232): production indexes the wall and the git card pages up to INDEX_UNTIL, so one
+# publish a week covers the week. Each weekly publish moves it to the day before the next planned publish (release
+# flow, RSP-122). Older than the build date = ignored. Doors and the home enclosure still follow the build date.
+[context.production.environment]
+  INDEX_UNTIL = "2026-12-06"

@@ -41,6 +41,9 @@ Git groups (`site/data/git/groups.js`, also used in the pictures `site/img/git/*
 | Горище (archive) | `#EFE05A` (lemon-lime; straw `#E8D48C` blended into the paper on small picture details) |
 | Пошта (post) | `#DE9668` |
 
+Home map (RSP-233, chosen by Maryna 2026-11-30): the Lab's stripe is `--c1` (lilac), the guest exhibition's `--guest`
+`#93B3C8` (a warmer blue than `--c3`, picked from four swatches).
+
 Red stays for danger only (`--bad`, the brick-red "!" frame on dangerous git commands).
 
 ## Spacing on the git card pages (RSP-220 AC5)
