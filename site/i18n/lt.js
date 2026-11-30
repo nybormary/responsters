@@ -455,6 +455,14 @@ export default {
     bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Laboratorija',
+        line: 'Mnemonikos, sukurtos sau.',
+        items: [
+          '„Testavimas ratu“: BVT, smoke, sanity, regresija ir pakartotinis testavimas viename produkto rate.',
+          '„Dokumentacija“ git kortelėse dabar visur vienodo dydžio ir vienu šriftu, taip pat ir Mac kompiuteriuose.',
+        ],
+      },
       'git-launch': {
         title: 'Git atveria duris',
         line: 'Adventas prasidėjo: nuo gruodžio 1 iki 25 d. kasdien atsidaro nauja git komanda, paaiškinta buitine scenele.',

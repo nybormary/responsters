@@ -452,6 +452,14 @@ export default {
     bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Laboratoriet',
+        line: 'Huskeregler lavet til eget brug.',
+        items: [
+          '„Test i ring“: BVT, smoke, sanity, regression og retest på én produktcirkel.',
+          '„Dokumentation“ på git-kortene har nu samme størrelse og skrifttype overalt, også på Mac.',
+        ],
+      },
       'git-launch': {
         title: 'Git åbner dørene',
         line: 'Julekalenderen er begyndt: fra 1. til 25. december åbner en ny git-kommando hver dag, forklaret med en scene fra hjemmet.',

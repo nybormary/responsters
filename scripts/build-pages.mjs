@@ -103,11 +103,13 @@ const FIRST_SCREEN_FONTS = {
     pl: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
     lt: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
-  // "What's new" (RSP-145): no codes (no JetBrains Mono); headings in Bitter 800 (h1) and 700 (entries).
+  // "What's new" (RSP-145): no codes (no JetBrains Mono); headings in Bitter 800 (h1) and 700 (entries). The newest
+  // entry's title decides latin-ext: «Laboratorium» / «Laboratorija» (RSP-209) have none, so pl and lt preload
+  // Atkinson latin-ext only. Re-check with the preload test in every language when a new entry goes on top.
   news: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
-    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
   },
   // Lab pages (RSP-209, RSP-211): like "What's new", no codes; headings in Bitter 800 (h1, h2) and 700 (signs).
   lab: {

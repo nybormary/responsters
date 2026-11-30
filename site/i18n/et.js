@@ -452,6 +452,14 @@ export default {
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Labor',
+        line: 'Enda jaoks loodud mnemoonikad.',
+        items: [
+          '„Testimine ringiratast“: BVT, smoke, sanity, regressioon ja kordustest ühel tooteringil.',
+          '„Dokumentatsioon“ git-kaartidel on nüüd kõikjal sama suuruse ja ühe kirjatüübiga, ka Macis.',
+        ],
+      },
       'git-launch': {
         title: 'Git avab uksed',
         line: 'Advent on alanud: 1.–25. detsembrini avaneb iga päev uus git-käsk, mida selgitab koduelu stseen.',

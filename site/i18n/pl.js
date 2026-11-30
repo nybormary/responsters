@@ -455,6 +455,14 @@ export default {
     bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Laboratorium',
+        line: 'Mnemoniki stworzone dla siebie.',
+        items: [
+          '„Testowanie w kółko”: BVT, smoke, sanity, regresja i retest na jednym kole produktu.',
+          '„Dokumentacja” na kartach git ma teraz wszędzie ten sam rozmiar i jedną czcionkę, także na Macu.',
+        ],
+      },
       'git-launch': {
         title: 'Git otwiera drzwi',
         line: 'Adwent się zaczął: od 1 do 25 grudnia codziennie otwiera się nowe polecenie git, wyjaśnione domową scenką.',

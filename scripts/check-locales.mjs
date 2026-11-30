@@ -26,9 +26,8 @@ const problems = [];
 // native review). Add an id here only while its translations wait for Maryna's approval of uk/en.
 const PENDING = new Set([]);
 const pending = [];
-// new interface texts that wait the same way (RSP-226: the day row under a git card; the Lab news entry, RSP-209,
-// until Maryna approves its uk/en locally — empty this list before the Lab release)
-const PENDING_UI = ['news.entries.lab'];
+// new interface texts that wait the same way (RSP-226: the day row under a git card)
+const PENDING_UI = [];
 const isPending = (path) => {
   if (PENDING_UI.some((p) => path === p || path.startsWith(p + '.'))) return true;
   const m = /^git\.cards\.([^.[]+)/.exec(path);
