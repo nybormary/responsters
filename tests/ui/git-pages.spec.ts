@@ -44,9 +44,10 @@ test(
         await expect(page).toHaveTitle(new RegExp(`^${g.name.replace('.', '\\.')}(: .+)? · Mnemozoo$`));
         expect(plain(await gitCardPage.command.textContent())).toBe(g.name);
         await expect(gitCardPage.group).toHaveText(texts.git.groups[g.group as keyof typeof texts.git.groups]);
-        if (g.art) await expect(gitCardPage.art).toHaveAttribute('src', g.art);
+        // the picture URL carries the build's version (RSP-228): /img/git/init.svg?v=<7 hex of the commit>
+        if (g.art) await expect(gitCardPage.art).toHaveAttribute('src', versioned(g.art));
         else {
-          await expect(gitCardPage.art).toHaveAttribute('src', GIT_EGG.src);
+          await expect(gitCardPage.art).toHaveAttribute('src', versioned(GIT_EGG.src));
           await expect(gitCardPage.art).toHaveAttribute('alt', GIT_EGG.alt);
         }
         await expect.poll(() => gitCardPage.artLoaded()).toBe(true);
@@ -58,6 +59,8 @@ test(
 
 // ── b91ec8f5 ────────────────────────────────────────────────────────────────────────────────────
 
+/** A picture URL with the build's version (RSP-228), e.g. /img/git/init.svg?v=f46b32c. */
+const versioned = (src: string) => new RegExp(`^${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=[0-9a-f]{7}$`);
 test.describe('Builds with a pinned date', () => {
   test.setTimeout(120_000); // four builds of the whole site
 
@@ -160,24 +163,28 @@ test(
     // A card can have its picture's text (art) before its other texts (init, RSP-191): "with texts" means a title.
     const cards = texts.git.cards as unknown as Record<string, (Partial<CardTexts> & { art?: string }) | undefined>;
 
-    // "Read more" ends with "Section in `git help`: <section>", the terminal command `git help <id>`, the command's
-    // line from git help in English (`init — Create an empty Git repository…`, Maryna, 2026-11-21) and the manual on
-    // git-scm.com: Ukrainian where git-scm.com has it, otherwise English (2026-11-20).
+    // «Документація» (RSP-221; "Read more" until then), in this order (review of 2026-11-22): the terminal command
+    // `git help <id>`, the command's line from git help in English without its name (`Create an empty Git repository…`),
+    // "Section in `git help`: <section>" and the manual on git-scm.com: Ukrainian where git-scm.com has it, otherwise
+    // English (2026-11-20).
     const expectReadMore = async (id: string) => {
       const g = GIT_CARDS.find((x) => x.id === id)!;
       const h = gitHelpOf(g);
-      await expect(gitCardPage.helpTitle, 'read more: section label').toHaveText(
+      await expect(gitCardPage.helpTitle, 'documentation: section label').toHaveText(
         visible(texts.git.ui.help(`\`git help${h.list ? ' ' + h.list : ''}\``)),
       );
-      await expect(gitCardPage.helpSection, 'read more: section, English').toHaveText(h.section);
-      await expect(gitCardPage.helpMore, 'read more: git help').toHaveText(`$ git help ${id}`);
-      await expect(gitCardPage.helpName, 'read more: the git help line, English').toHaveText(
-        `${id} — ${GIT_ABOUT[id]}`,
-      );
+      await expect(gitCardPage.helpSection, 'documentation: section, English').toHaveText(h.section);
+      await expect(gitCardPage.helpMore, 'documentation: git help').toHaveText(`$ git help ${id}`);
+      await expect(gitCardPage.helpName, 'documentation: the git help line, English').toHaveText(GIT_ABOUT[id]);
       if (lang !== 'en') await expect(gitCardPage.helpName).toHaveAttribute('lang', 'en');
+      const items = gitCardPage.links.getByRole('listitem');
+      await expect(items.nth(0), 'documentation, 1st: git help <id>').toContainText(`$ git help ${id}`);
+      await expect(items.nth(1), 'documentation, 2nd: the git help line').toHaveText(GIT_ABOUT[id]);
+      await expect(items.nth(2), 'documentation, 3rd: section in git help').toContainText(h.section);
+      await expect(items.nth(3), 'documentation, 4th: git-scm.com').toContainText(texts.git.ui.manual);
       const page = id === 'gitignore' ? 'gitignore' : `git-${id}`;
       const manual = gitCardPage.manual.getByRole('link', { name: texts.git.ui.manual });
-      await expect(manual, 'read more: git-scm.com').toHaveAttribute(
+      await expect(manual, 'documentation: git-scm.com').toHaveAttribute(
         'href',
         `https://git-scm.com/docs/${page}${lang === 'uk' ? '/uk' : ''}`,
       );
@@ -192,7 +199,9 @@ test(
       await expect(gitCardPage.hint).toHaveText(t.hint);
       await expect(gitCardPage.does).toContainText(visible(t.does.text));
       await expect(gitCardPage.metaOf(gitCardPage.does)).toHaveText(visible(t.does.meta));
-      if (t.tip) await expect(gitCardPage.tip).toHaveText(`${texts.git.ui.tip}. ${visible(t.tip)}`);
+      // outside links (not git's documentation, e.g. GitHub Docs on fork for clone) end the tip (RSP-221)
+      const outside = (g.links ?? []).map((l) => ` ${l.label[lang] ?? l.label.en} ↗`).join('');
+      if (t.tip) await expect(gitCardPage.tip).toHaveText(`${texts.git.ui.tip}. ${visible(t.tip)}${outside}`);
       // "Careful" on every card with careful texts, danger mark or not (RSP-200 AC5, 2026-11-21)
       const careful = t.careful ?? [];
       await expect(gitCardPage.careful).toHaveCount(careful.length ? 1 : 0);
@@ -227,9 +236,11 @@ test(
         else await expect(gitCardPage.confused.getByRole('link', { name })).toHaveCount(0);
       }
       for (const l of g.links ?? []) {
-        const a = gitCardPage.links.getByRole('link', { name: new RegExp(l.label[lang] ?? l.label.en) });
-        await expect(a, `read more: ${l.u}`).toHaveAttribute('href', l.u);
+        const a = gitCardPage.tip.getByRole('link', { name: new RegExp(l.label[lang] ?? l.label.en) });
+        await expect(a, `tip link: ${l.u}`).toHaveAttribute('href', l.u);
       }
+      // «Документація» holds git's own documentation only: no outside link there (RSP-221 AC3)
+      await expect(gitCardPage.links.getByRole('listitem')).toHaveCount(4);
       await expectReadMore(g.id);
       await expect(gitCardPage.root).not.toContainText('undefined');
     });
@@ -244,8 +255,8 @@ test(
       await expect(gitCardPage.careful).toHaveCount(0);
       await expect(gitCardPage.confused).toHaveCount(0);
       await expect(gitCardPage.tip).toHaveCount(0);
-      // only the "Read more" items every card has: "Section in git help: <section>", `$ git help <id>`, its git help
-      // line, git-scm.com
+      // only the «Документація» items every card has: "Section in git help: <section>", `$ git help <id>`, its git
+      // help line, git-scm.com
       await expect(gitCardPage.links.getByRole('listitem')).toHaveCount(4);
       await expectReadMore(b.id);
       await expect(gitCardPage.helpSection).toBeVisible();
@@ -265,16 +276,18 @@ test(
   async ({ gitCardPage, adventWall, axe, lang }) => {
     const g = pick(GIT_CARDS.filter((x) => x.conf?.length && x.day <= 10));
     for (const theme of THEMES) {
-      await test.step(`${theme}: ${g.name} card page (chips, code pills, tip, Read more)`, async () => {
+      await test.step(`${theme}: ${g.name} card page (chips, code pills, tip, Documentation)`, async () => {
         await axe.theme(theme);
+        // The browser clock on advent day 10 first (it stays for the next pages): the card page marks its door opened
+        // only once its day has come (RSP-226), so without it the result would depend on today's date.
+        await adventWall.openOnDay(lang, 10);
         await gitCardPage.open(lang, g.id);
         await axe.expectNoViolations(`${theme}, git card page ${g.name}`);
       });
-      // The first theme opens the door; the wall remembers it (RSP-196), so in the second theme it is already open.
-      const first = theme === THEMES[0];
-      await test.step(`${theme}: the advent wall on day 10, door ${g.day} ${first ? 'opened' : 'still open (remembered)'}`, async () => {
+      // The card page just visited marks its door opened (RSP-226, 2026-11-27), and the wall remembers it (RSP-196):
+      // door g.day is open on the wall without a click, in both themes.
+      await test.step(`${theme}: the advent wall on day 10, door ${g.day} open (its card page was visited)`, async () => {
         await adventWall.openOnDay(lang, 10);
-        if (first) await adventWall.door(g.day).click();
         await expect(adventWall.door(g.day)).toHaveClass(/\bopen\b/);
         await adventWall.settled(g.day);
         await axe.expectNoViolations(`${theme}, advent wall`);
