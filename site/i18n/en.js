@@ -456,6 +456,14 @@ export default {
     bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'The Lab',
+        line: 'Hand-made mnemonics.',
+        items: [
+          '"Testing in circles": BVT, smoke, sanity, regression and retest on one product circle.',
+          '"Documentation" on the git cards now has the same size and font everywhere, Mac included.',
+        ],
+      },
       'git-launch': {
         title: 'Git opens its doors',
         line: 'The advent has begun: from 1 to 25 December, a new git command opens every day, explained through a household scene.',

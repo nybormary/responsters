@@ -455,6 +455,14 @@ export default {
     bug: 'Бачиш баг? Дай знати в зоо', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Баг у релізі «${t}»`, // subject of that mail; t = the entry's title
     entries: {
+      lab: {
+        title: 'Лабораторія',
+        line: 'Мнемоніки, створені для себе.',
+        items: [
+          '«Тестування по колу»: BVT, smoke, sanity, регресія і ретест на одному колі продукту.',
+          '«Документація» на git-картках тепер скрізь однакового розміру й одним шрифтом, зокрема на Mac.',
+        ],
+      },
       'git-launch': {
         title: 'Git відчиняє двері',
         line: 'Адвент почався: з 1 до 25 грудня щодня відчиняється нова git-команда, пояснена побутовою сценкою.',

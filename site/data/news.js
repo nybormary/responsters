@@ -6,6 +6,7 @@
 // news.entries.<id>: what the change brings the visitor, in everyday words — not how it works ("the Collection page
 // is now much faster", not "modulepreloads"); no ticket numbers. Tone set by Maryna, 2026-11-13.
 export const NEWS = [
+  { id: 'lab', date: '2026-11', kinds: ['new', 'fixed'] },
   { id: 'git-launch', date: '2026-11-29', kinds: ['new', 'new', 'new', 'new', 'new', 'new'] },
   { id: 'site-look', date: '2026-11-29', kinds: ['improved', 'new'] },
   { id: 'advent-preview', date: '2026-11-19', kinds: ['new', 'improved', 'improved'] },
