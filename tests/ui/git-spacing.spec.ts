@@ -33,5 +33,27 @@ test(
       });
     }
     expect(off, `gaps that are not ${EYE} ± ${SLACK}px by the eye`).toEqual([]);
+
+    // RSP-236 (found on production 2026-12-01): on a desktop window that needs vertical scroll the sticky card slid
+    // over «Документація». Scrolling the longest card page on a short wide window, the card never reaches the strip.
+    const longest = GIT_CARDS.reduce((a, b) => ((b.conf?.length ?? 0) > (a.conf?.length ?? 0) ? b : a));
+    await test.step(`${longest.name} on a 1280×600 window: scrolling, the card never covers «Документація»`, async () => {
+      const page = gitCardPage.page;
+      await page.setViewportSize({ width: 1280, height: 600 });
+      await gitCardPage.open(lang, longest.id);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      const hits: string[] = [];
+      for (let y = 0; y <= height; y += 100) {
+        await page.evaluate((top) => window.scrollTo(0, top), y);
+        const r = await page.evaluate(() => {
+          const card = document.querySelector('.page-card')!.getBoundingClientRect();
+          const docs = document.querySelector('[data-testid="git-docs"], .g-docs')!.getBoundingClientRect();
+          return { cardBottom: card.bottom, docsTop: docs.top };
+        });
+        if (r.cardBottom > r.docsTop + 0.5)
+          hits.push(`scrollY ${y}: card bottom ${r.cardBottom} > strip top ${r.docsTop}`);
+      }
+      expect(hits, 'the card overlaps «Документація» while scrolling').toEqual([]);
+    });
   },
 );

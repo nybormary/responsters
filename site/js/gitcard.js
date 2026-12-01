@@ -117,17 +117,20 @@ export function gitMain(g, tx) {
  * mark: 'github' = GitHub's own logo file, unchanged, as their brand rules allow for a link to GitHub,
  * brand.github.com/foundations/logo. git's own documentation is a strip of its own: gitDocs.
  * href(id) = the URL of another git card page in the same language; lang = the page language.
+ * day(other) = { date, open } for a card in the advent (RSP-237): a card whose day hasn't come is a chip without href,
+ * like a command without a card; advent.js turns it into a link on its day by the visitor's date.
  */
-export function gitSide(g, tx, href, lang) {
+export function gitSide(g, tx, href, lang, day = () => null) {
   const ui = tx.git.ui;
   const t = tx.git.cards[g.id] || {};
   const byName = (name) => Object.values(BY_ID).find((x) => x.name === name);
   const conf = (g.conf || [])
     .map((name) => {
       const other = byName(name);
-      return other
-        ? `<a href="${href(other.id)}"><code>${esc(name)}</code></a>`
-        : `<span><code>${esc(name)}</code></span>`;
+      if (!other) return `<span><code>${esc(name)}</code></span>`;
+      const d = day(other);
+      if (!d) return `<a href="${href(other.id)}"><code>${esc(name)}</code></a>`;
+      return `<a${d.open ? ` href="${href(other.id)}"` : ''} data-date="${d.date}" data-href="${href(other.id)}"><code>${esc(name)}</code></a>`;
     })
     .join('');
   const careful = t.careful?.length

@@ -221,7 +221,8 @@
   color: inherit; /* the chip's own text colour: the pill colour above is for code on light paper (dark theme, RSP-199) */
   padding: 0;
 }
-.git-page .mini span {
+.git-page .mini span,
+.git-page .mini a:not([href]) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -229,6 +230,14 @@
   border-radius: 999px;
   padding: 6px 14px;
   box-sizing: border-box;
+}
+/* A card whose advent day hasn't come (RSP-237): the same dashed chip, no hover, until advent.js gives it its href. */
+.git-page .mini a:not([href]) {
+  background: none;
+  cursor: default;
+}
+.git-page .mini a:not([href]):hover {
+  border-color: var(--ink);
 }
 .sheet .g-help-from {
   margin: 4px 0 0;
@@ -284,6 +293,14 @@
    text, git-scm.com under the side column (review of 2026-11-22). The section and git-scm.com span both rows, so the
    command and its line sit close together. */
 @media (min-width: 900px) {
+  /* The three columns in a box of their own (RSP-236): the sticky card stops at the bottom of the columns instead of
+     the whole page grid, so it never slides over the «Документація» strip when the page scrolls. */
+  .git-page .page-cols {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
   .git-page .g-docs {
     grid-column: 1 / -1;
     display: grid;
