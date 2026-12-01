@@ -419,13 +419,21 @@ function gitPage(lang, tx, g) {
         <article class="sheet" style="--cls: ${gitColourVar(g)}">
           <div class="in page-grid">
             <h1 class="sr">${esc(title)}</h1>
+            <div class="page-cols">
             <div class="page-card"><div class="card cf-static git${g.danger ? ' danger' : ''}" data-testid="git-card">${gitCardBody(g, tx)}</div>${gitDays(lang, tx, g)}</div>
             <div class="page-main">
               ${gitMain(g, tx)}
             </div>
             <aside class="page-side">
-              ${gitSide(g, tx, (id) => gitUrl(lang, id), lang)}
+              ${gitSide(
+                g,
+                tx,
+                (id) => gitUrl(lang, id),
+                lang,
+                (x) => (x.day ? { date: adventDay(x.day), open: BUILD_DATE >= adventDay(x.day) } : null),
+              )}
             </aside>
+            </div>
             ${gitDocs(g, tx, lang)}
           </div>
           <div class="page-bottom">

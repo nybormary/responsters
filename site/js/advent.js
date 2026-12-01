@@ -120,8 +120,22 @@ function paintDays(row) {
   }
 }
 
+/**
+ * "Often confused with" on a git card page (RSP-237): a card whose day hasn't come by the visitor's date is a chip
+ * without href (not a link, not in the Tab order), like the day row; from its day a link.
+ */
+function paintConf(box) {
+  const today = localToday();
+  for (const a of box.querySelectorAll('a[data-date]')) {
+    if (a.dataset.date > today) a.removeAttribute('href');
+    else a.setAttribute('href', a.dataset.href);
+  }
+}
+
 const days = document.querySelector('[data-testid="git-days"]');
 if (days) paintDays(days);
+const conf = document.querySelector('[data-testid="git-conf"]');
+if (conf) paintConf(conf);
 const wall = document.querySelector('[data-testid="advent-wall"]');
 if (wall) setUpWall(wall);
 const enclosure = document.querySelector('[data-testid="enclosure-git"][data-advent-start]');
