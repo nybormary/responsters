@@ -75,7 +75,7 @@ value older than the build date is ignored.
 ## Advent wall and start (RSP-195)
 
 `/<lang>/git/` shows one door per advent day (25: 5 × 5 on a wide screen; on a phone 4 in a row with today's door big above) in the order of `WALL` (with `TILT`, both in `cards.js`). Day N opens `ADVENT_START`
-+ (N−1) days; `ADVENT_START` is a build setting (default `2026-12-01`, deploy previews `2026-11-01` in `netlify.toml`).
++ (N−1) days; `ADVENT_START` is a build setting (default `2026-12-01`; deploy previews used `2026-11-01` until the advent began, since 2026-12-01 every build uses the default).
 The build writes each door's state and the home page's Git enclosure as on the build date (`BUILD_DATE`): that is
 what search engines and visitors without JS get, and it decides `noindex` and the sitemap. `site/js/advent.js`
 repaints both by the visitor's own date, so nothing needs a deploy on the day a door opens.

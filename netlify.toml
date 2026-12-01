@@ -13,11 +13,10 @@
 # path (RSP-136; only that exact host, deploy previews are not redirected) and /security.txt →
 # /.well-known/security.txt (RSP-137, RFC 9116).
 
-# The advent start (RSP-196 comment 10499): production builds with the default in scripts/build-pages.mjs (1 December
-# 2026); deploy previews start the advent on 1 November, so the wall and the home page's Git enclosure can be tested
-# before the season (deploy previews are not indexed).
-[context.deploy-preview.environment]
-  ADVENT_START = "2026-11-01"
+# The advent start (RSP-196 comment 10499): every build uses the default in scripts/build-pages.mjs (1 December 2026).
+# Until 2026-11-30 deploy previews started it on 1 November to test the wall before the season; since the advent has
+# begun, previews and local builds show the same days as production (Maryna, 2026-12-01). Tests set the browser clock
+# relative to the start written on the page, so they don't depend on it.
 
 # Indexing a week ahead (RSP-232): production indexes the wall and the git card pages up to INDEX_UNTIL, so one
 # publish a week covers the week. Each weekly publish moves it to the day before the next planned publish (release

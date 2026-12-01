@@ -430,7 +430,7 @@ function gitPage(lang, tx, g) {
                 tx,
                 (id) => gitUrl(lang, id),
                 lang,
-                (x) => (x.day ? { date: adventDay(x.day), open: BUILD_DATE >= adventDay(x.day) } : null),
+                (x) => ({ date: adventDay(x.day), open: BUILD_DATE >= adventDay(x.day) }),
               )}
             </aside>
             </div>
