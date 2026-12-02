@@ -429,6 +429,9 @@ export default {
   },
   // Шапка і футер сайту (RSP-156): однакові на всіх сторінках зоопарку.
   site: {
+    home: 'Головна', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Хлібні крихти', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Меню сайту',
     langHint: {
       label: 'Мова сайту',
@@ -520,7 +523,6 @@ export default {
     sign: 'Лабораторія · власні методи',
     h1: 'Лабораторія',
     name: 'Лабораторія',
-    crumbs: 'Хлібні крихти',
     geometry: {
       title: 'Геометрія тестування · Лабораторія · Mnemozoo',
       name: 'Геометрія тестування',

@@ -275,7 +275,7 @@ export {
   type Look,
   type Shouting,
 } from './pages/styles';
-export { opticalGaps, type Gap } from './pages/optical-spacing';
+export { opticalGaps, crumbsGaps, type Gap } from './pages/optical-spacing';
 export { markOf, boxes, controlBorderContrasts, type Mark, type BorderContrast } from './pages/answer-marks';
 export { focusRingsByTab, type FocusRing } from './pages/focus';
 export { textsFor, langName, LANGS, type Lang, type Texts } from './texts';

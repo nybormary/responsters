@@ -429,6 +429,9 @@ export default {
   },
   // Site header and footer (RSP-156, RSP-155): the same on every page of the zoo.
   site: {
+    home: 'Home', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Breadcrumbs', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Site menu',
     // the hint on the language-less pages (RSP-216), shown in the visitor's language; en is never shown
     langHint: {
@@ -523,7 +526,6 @@ export default {
     sign: 'Lab · own methods',
     h1: 'Lab',
     name: 'Lab',
-    crumbs: 'Breadcrumbs',
     geometry: {
       title: 'Test geometry · Lab · Mnemozoo',
       name: 'Test geometry',

@@ -5,7 +5,7 @@ import { state, t, tx, LANGS, LANG_NAMES } from './state.js';
 import { $, contactHref, contactOnClick } from './util.js';
 import { MODES } from './modes.js';
 import { GLOBE, CHEVRON, CHECK } from './icons.js';
-import { homeUrl } from './render.js';
+import { homeUrl, crumbs } from './render.js';
 
 // Language menu (RSP-109): a button with the current language; the list holds every language that has texts,
 // each written in its own language and marked with its own lang, so screen readers pronounce it right.
@@ -47,6 +47,8 @@ function renderHead() {
 function renderSite() {
   const site = tx().site;
   const home = homeUrl(state.lang);
+  const nav = document.querySelector('[data-testid="crumbs"]'); // RSP-234: Home › HTTP status codes
+  if (nav) nav.outerHTML = crumbs(state.lang, site, [{ name: tx().home.httpName }]);
   document.querySelector('.site-logo')?.setAttribute('href', home);
   document.querySelector('.site-nav')?.setAttribute('aria-label', site.nav);
   for (const [id, hash, text] of [

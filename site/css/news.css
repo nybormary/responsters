@@ -1,7 +1,10 @@
 /* "What's new" page /<lang>/news/ (RSP-145): Shottr-style release notes. Mockup: inline prototype, 2026-11-13. */
 .news {
-  margin-top: 40px;
+  margin-top: 0; /* RSP-234: the breadcrumbs open the page and keep 24 px to the header */
   font-size: var(--fs-body);
+}
+.news .crumbs {
+  margin-bottom: 11.5px; /* baseline → the h1's caps 24 */
 }
 .news h1 {
   margin: 0 0 8px;

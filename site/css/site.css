@@ -155,3 +155,43 @@
   flex: 0 1 260px;
   margin-inline: auto;
 }
+
+/* Breadcrumbs on every page below home (RSP-234; the Lab's style made site-wide): Home › rubric › page. The current
+   page is text, not a link. 24 px by the eye above and below (RSP-220 AC5), measured from the header's edge to the
+   crumbs' cap height and from their baseline to what follows; the line box adds ~6 px above the caps, ~5 px below. */
+.crumbs {
+  margin: 19px 0 12.5px; /* card pages and the app: header → caps 24, baseline → the sheet's edge 24 */
+}
+@media (max-width: 599.98px) {
+  .crumbs {
+    margin-top: 2.5px; /* phones: the header's second row (nav) already ends 16.5 px lower */
+  }
+  .crumbs + .enclosure-header {
+    padding-top: 2px; /* the app's smaller phone heading sits higher in its box */
+  }
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-min);
+  font-weight: 700;
+}
+.crumbs li + li::before {
+  content: '›';
+  margin-right: 8px;
+  color: var(--muted);
+}
+.crumbs a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.crumbs a:hover {
+  color: var(--accent);
+}
+.crumbs + .enclosure-header {
+  margin-top: 0; /* the crumbs' own bottom margin sets the gap */
+}
