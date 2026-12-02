@@ -598,11 +598,7 @@ export default {
   },
   home: {
     title: 'Mnemozoo: techniczne zoo dla twojej pamięci',
-    description:
-      'Oryginalne stworki dla kodów statusu HTTP: karta każdego kodu, trening i pułapki z podobnymi kodami. We wszystkich językach strony.',
     kicker: 'IT memo zoo',
-    h1: 'Otrzymaj odpowiedź, zanim w ogóle zapytasz',
-    lead: 'Oryginalne stworki dla kodów statusu HTTP, które spotykasz codziennie w przeglądarce, logach i konsoli. Karta, trening, pułapki z podobnymi kodami. We wszystkich językach strony.',
     mapTitle: 'Mapa zoo',
     httpSign: 'Dzikie zwierzęta · otwarte', // zone sign with its status (RSP-170)
     httpName: 'Kody statusu HTTP',

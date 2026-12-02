@@ -595,11 +595,7 @@ export default {
   },
   home: {
     title: 'Mnemozoo: tehnikaloomaaed sinu mälule',
-    description:
-      'Originaalsed olendid HTTP olekukoodidele: kaart iga koodi kohta, harjutamine ja lõksud sarnaste koodidega. Kõigis saidi keeltes.',
     kicker: 'IT memo zoo',
-    h1: 'Saa vastus enne, kui küsidki',
-    lead: 'Originaalsed olendid HTTP olekukoodidele, mida kohtad iga päev brauseris, logides ja konsoolis. Kaart, harjutamine, lõksud sarnaste koodidega. Kõigis saidi keeltes.',
     mapTitle: 'Loomaaia kaart',
     httpSign: 'Metsloomad · avatud', // zone sign with its status (RSP-170)
     httpName: 'HTTP olekukoodid',

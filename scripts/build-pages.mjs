@@ -90,7 +90,9 @@ const ATKINSON_EXT = ['atkinson latin-ext 400', 'atkinson latin-ext 700']; // ą
 const FIRST_SCREEN_FONTS = {
   home: {
     uk: [...PAGE_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    pl: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
+    // RSP-239: the new hero is English in pl until its translation, so no Bitter latin-ext 800 (the Polish h1 had
+    // ę, ż); add it back with the translation, the preload test pinned to pl will ask for it.
+    pl: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
     lt: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
     et: [...PAGE_FONTS, 'atkinson latin-ext 400'],
   },
@@ -202,6 +204,55 @@ const WEBSITE = JSON.stringify({
 // UI tests also block the beacon's hosts (tests/fixtures/analytics.ts), in case a run targets production.
 const ANALYTICS_HOST = 'mnemozoo.com';
 const ANALYTICS_TOKEN = '0b35d40b48384f0eac7566c199b949a6'; // public: it is in every page's source anyway
+/**
+ * Site icons (RSP-239): the round amber bug for the browser tab (SVG, with PNG 48/96 for search results, which want a
+ * square whose side is a multiple of 48 px), /favicon.ico (16 + 32) for browsers that ask for it at the root, and the
+ * home-screen icon. Under /img/brand/ they get the build's ?v= like every picture (RSP-228), so a new icon is a new URL.
+ */
+const ICONS = [
+  '<link rel="icon" href="/favicon.ico" sizes="32x32" />',
+  '<link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml" />',
+  '<link rel="icon" href="/img/brand/favicon-48.png" type="image/png" sizes="48x48" />',
+  '<link rel="icon" href="/img/brand/favicon-96.png" type="image/png" sizes="96x96" />',
+  '<link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png" />',
+  // December colours (RSP-239 AC6) by the visitor's own date, before the first paint, like the advent's day logic.
+  "<script>if (new Date().getMonth() === 11) document.documentElement.dataset.season = 'dec';</script>",
+].join('\n    ');
+
+/**
+ * Link previews (RSP-239 AC4): messengers, LinkedIn and search engines read Open Graph and Twitter tags. Every page with
+ * a canonical link gets them, from its own <title>, description and canonical URL; one picture for all pages and
+ * languages (the bug, "Mnemozoo" and the home h1 in English), 1200×630, under /img/brand/ so it carries ?v=.
+ */
+const OG_IMAGE = `${ORIGIN}/img/brand/og.png`;
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+function shareTags(html) {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)" \/>/);
+  if (!canonical) return html;
+  const unesc = (s) =>
+    s
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] || 'Mnemozoo');
+  const description = unesc(html.match(/<meta name="description" content="([^"]*)" \/>/)?.[1] || '');
+  const tags = [
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="Mnemozoo" />',
+    `<meta property="og:title" content="${attr(title)}" />`,
+    ...(description ? [`<meta property="og:description" content="${attr(description)}" />`] : []),
+    `<meta property="og:url" content="${canonical[1]}" />`,
+    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Mnemozoo" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+  ].join('\n    ');
+  return html.replace(canonical[0], `${canonical[0]}\n    ${tags}`);
+}
+
 const BEACON = `<script data-analytics="cloudflare">
       if (location.hostname === '${ANALYTICS_HOST}') {
         const beacon = document.createElement('script');
@@ -304,12 +355,11 @@ function creaturePage(lang, tx, d) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     ${BEACON}
-    <title>${esc(title)} · Responsters</title>
+    <title>${esc(title)} · Mnemozoo</title>
     <meta name="description" content="${esc(`${title}. ${L.mean}`)}" />
     <link rel="canonical" href="${ORIGIN}${creatureUrl(lang, c)}" />
     ${alternates((l) => creatureUrl(l, c))}
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    ${ICONS}
     ${styles('creature')}
     ${preloads('creature', lang, c)}
     <script type="module" src="/js/site.js"></script>
@@ -405,8 +455,7 @@ function gitPage(lang, tx, g) {
     <title>${esc(title)} · Mnemozoo</title>${description ? `\n    <meta name="description" content="${esc(description)}" />` : ''}
     <link rel="canonical" href="${ORIGIN}${gitUrl(lang, g.id)}" />
     ${alternates((l) => gitUrl(l, g.id))}
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    ${ICONS}
     ${styles('git')}
     ${preloads('creature', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -542,8 +591,7 @@ function gitWallPage(lang, tx) {
     <meta name="description" content="${esc(lead)}" />
     <link rel="canonical" href="${ORIGIN}${gitHome(lang)}" />
     ${alternates(gitHome)}
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    ${ICONS}
     ${styles('wall')}
     ${preloads('home', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -640,8 +688,7 @@ function homePage(lang, tx) {
     <link rel="canonical" href="${ORIGIN}${homeUrl(lang)}" />
     ${alternates(homeOrRoot)}
     <script type="application/ld+json">${WEBSITE}</script>
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    ${ICONS}
     ${styles('home')}
     ${preloads('home', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -653,7 +700,7 @@ function homePage(lang, tx) {
       <section class="home-hero" aria-labelledby="home-title">
         <div class="home-hero-text">
           <p class="sign sign-open home-kicker" data-testid="home-kicker">${esc(h.kicker)}</p>
-          <h1 id="home-title">${esc(h.h1)}</h1>
+          <h1 id="home-title">${esc(h.h1)} <span class="h1-2" data-testid="home-h1-2">${esc(h.h1Line2)}</span></h1>
           <p class="home-lead">${esc(h.lead)}</p>
         </div>
         <div class="home-hero-cards" data-testid="home-hero">
@@ -773,7 +820,7 @@ function newsPage(lang, tx) {
     <meta name="description" content="${esc(n.lead)}" />
     <link rel="canonical" href="${ORIGIN}${newsUrl(lang)}" />
     ${alternates(newsUrl)}
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    ${ICONS}
     ${styles('news')}
     ${preloads('news', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -810,7 +857,7 @@ function labPage(lang, tx, url, { title, description, testid, body }) {
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${ORIGIN}${url(lang)}" />
     ${alternates(url)}
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    ${ICONS}
     ${styles('lab')}
     ${preloads('lab', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -963,7 +1010,7 @@ function notFoundPage(lang, tx) {
     ${BEACON}
     <meta name="robots" content="noindex" />
     <title>${esc(t.title)}</title>
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    ${ICONS}
     ${styles('not-found')}
     ${preloads('not-found', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -1003,6 +1050,7 @@ function appPage(lang, tx) {
     ['<!-- build: site header -->', siteHeader(lang, tx.site, APP_LANG_MENU)],
     ['<!-- build: site footer -->', siteFooter(lang, tx.site, COPY, `${ORIGIN}${appUrl(lang)}`)],
     ['<!-- build: analytics -->', BEACON],
+    ['<!-- build: icons -->', ICONS],
   ];
   return fills.reduce((html, [from, to]) => {
     if (!html.match(from)) throw new Error(`build-pages: site/app.html has no ${from}`);
@@ -1076,11 +1124,11 @@ ${entries.join('\n')}
 `;
 }
 
-/** Write one page to dist/<url>index.html. */
+/** Write one page to dist/<url>index.html, with its link preview tags (shareTags; once: bare pages reuse English HTML). */
 async function page(url, html) {
   const dir = path.join(DIST, url);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, 'index.html'), html);
+  await writeFile(path.join(dir, 'index.html'), html.includes('property="og:title"') ? html : shareTags(html));
 }
 
 /** Writes dist/css/page-<type>.css for every page type in STYLES (RSP-160). */

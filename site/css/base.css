@@ -28,6 +28,10 @@
   --soft: #efe7d8;
   /* Hot Cacao (RSP-227, Maryna 2026-11-28: warm and in harmony with the paper; was the green #1e5a45) */
   --accent: #562400;
+  /* Brand mark (RSP-239): always a different colour from the word (Maryna). Forest green; December: fir green
+     (html[data-season='dec'], set in <head> by the visitor's date). Also the second line of the home h1. */
+  --mark: #2e5e3e;
+  --mark-bug: #b0641a;
   --sign: #562400;
   --sign-ink: #fbf6ea;
   --notice: #f2c230;
@@ -57,6 +61,15 @@
   --body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
+/* December (RSP-239 AC6): fir green on the light theme; the dark theme keeps its colours. */
+:root[data-season='dec']:not([data-theme='dark']) {
+  --mark: #1f4a2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season='dec']:not([data-theme='light']) {
+    --mark: #8fbf8f;
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #1b1713;
@@ -66,6 +79,8 @@
     --line: #40372d;
     --soft: #2e2820;
     --accent: #e8b48a; /* milk cocoa for the dark background (RSP-227) */
+    --mark: #8fbf8f;
+    --mark-bug: #e8a54a;
     --sign: #6b3a1c;
     --good: #5dd29c;
     --bad: #f07f74;
@@ -85,6 +100,8 @@
   --line: #40372d;
   --soft: #2e2820;
   --accent: #e8b48a; /* milk cocoa for the dark background (RSP-227) */
+  --mark: #8fbf8f;
+  --mark-bug: #e8a54a;
   --sign: #6b3a1c;
   --good: #5dd29c;
   --bad: #f07f74;

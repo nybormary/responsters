@@ -47,6 +47,10 @@
   letter-spacing: -0.015em;
   overflow-wrap: break-word;
 }
+.home-hero h1 .h1-2 {
+  display: block; /* RSP-239: the second sentence on its own line, in the brand mark colour */
+  color: var(--mark);
+}
 .home-lead {
   font-size: var(--fs-lead);
   max-width: 34em;

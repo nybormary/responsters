@@ -599,11 +599,7 @@ export default {
   },
   home: {
     title: 'Mnemozoo: technologijų zoologijos sodas tavo atminčiai',
-    description:
-      'Originalūs padarai HTTP būsenos kodams: kortelė kiekvienam kodui, treniruotė ir spąstai su panašiais kodais. Visomis svetainės kalbomis.',
     kicker: 'IT memo zoo',
-    h1: 'Gauk atsakymą dar prieš klausimą',
-    lead: 'Originalūs padarai HTTP būsenos kodams, kuriuos kasdien sutinki naršyklėje, žurnaluose ir konsolėje. Kortelė, treniruotė, spąstai su panašiais kodais. Visomis svetainės kalbomis.',
     mapTitle: 'Zoologijos sodo žemėlapis',
     httpSign: 'Laukiniai gyvūnai · atidaryta', // zone sign with its status (RSP-170)
     httpName: 'HTTP būsenos kodai',

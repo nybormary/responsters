@@ -37,12 +37,10 @@ export function cardLinks(c, lang, toolLabels) {
 // RSP-155 puts them on the app and the card pages. Pure markup, like the card above.
 
 /**
- * The Mnemozoo logo: each letter in the next status class colour, 1xx to 5xx and round again (M n e m o = 1–5).
- * Screen readers get the word once; the coloured letters are hidden from them (some read single spans letter by letter).
+ * The Mnemozoo logo (RSP-239): the word in one colour, the site accent. The status-class rainbow letters are gone; the
+ * brand mark (the flytrap) will stand left of the word once it is drawn. The link's accessible name is the word itself.
  */
-const LOGO = `<span class="logo-text">Mnemozoo</span><span aria-hidden="true">${[...'Mnemozoo']
-  .map((ch, i) => `<span class="k${(i % 5) + 1}">${ch}</span>`)
-  .join('')}</span>`;
+const LOGO = '<span class="logo-word">Mnemozoo</span>';
 
 /** Path of the home page, e.g. homeUrl('uk') → '/uk/'. */
 export const homeUrl = (lang) => `/${lang}/`;
