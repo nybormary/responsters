@@ -42,11 +42,16 @@
   border-radius: var(--r-s);
 }
 .logo-mark {
-  /* Masik stands on the word's baseline and is about as tall as the capitals plus a little */
-  width: 1.48em;
-  height: 1.15em;
-  margin: -0.1em 0.2em -0.1em 0; /* a touch taller than the line: the header keeps its height */
-  vertical-align: -0.2em;
+  /* Masik stands for the "o" of "memo": a little taller than the lowercase letters, sitting on the baseline */
+  width: 0.82em;
+  height: 0.64em;
+  margin: 0 0.02em;
+  vertical-align: -0.03em;
+}
+.logo-o {
+  /* the "o" Masik stands for: in the text (the link's name, copy and paste), not on screen. Inline and zero-size rather
+     than .sr-only, which lifts it out of the line, so the name would be read "Mnem o zoo" */
+  font-size: 0; /* fs-exempt: hidden letter */
 }
 .site-logo:focus-visible,
 .site-nav a:focus-visible,

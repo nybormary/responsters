@@ -67,7 +67,7 @@ test(
 );
 
 test(
-  'The logo is Masik the guinea pig and the word Mnemozoo in one colour, the site accent',
+  'The logo is the word Mnemozoo in one colour, the site accent, with Masik the guinea pig as the "o" of "memo"',
   { tag: [TAG.home] },
   async ({ homePage, page, lang }) => {
     await homePage.open(lang);
@@ -79,12 +79,13 @@ test(
       [a, ...a.querySelectorAll(':not(svg, svg *)')].map((e) => getComputedStyle(e).color),
     );
     expect(new Set(colours), 'every part of the word has the accent colour').toEqual(new Set([accent]));
-    // Masik: decoration left of the word (the link's name is the word), drawn, not a blank box
+    // Masik in place of the "o" of "memo": decoration (the hidden "o" keeps the name), drawn, not a blank box
     const mark = logo.getByTestId('logo-mark');
     await expect(mark).toHaveAttribute('aria-hidden', 'true');
     const [m, w] = await Promise.all([mark.boundingBox(), logo.locator('.logo-word').boundingBox()]);
-    expect(m!.width, 'Masik is visible').toBeGreaterThan(20);
-    expect(m!.x + m!.width, 'Masik stands left of the word').toBeLessThanOrEqual(w!.x);
+    expect(m!.width, 'Masik is visible').toBeGreaterThan(14);
+    expect(m!.x, 'Masik stands inside the word, after "Mnem"').toBeGreaterThan(w!.x + w!.width / 4);
+    expect(m!.x + m!.width, 'Masik stands inside the word, before "zoo"').toBeLessThan(w!.x + (w!.width * 3) / 4);
   },
 );
 

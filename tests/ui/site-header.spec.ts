@@ -1,6 +1,6 @@
 // Site header and footer on the app and the card pages (RSP-155; made for the home page in RSP-156).
 // testomat.io folder "Navigation", suite "Site header and footer (RSP-155)".
-import { test, expect, TAG, ORIGIN, textsFor, langName, type App, type CardPage, type Lang } from '../fixtures';
+import { test, expect, TAG, ORIGIN, LANGS, textsFor, langName, type App, type CardPage, type Lang } from '../fixtures';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The footer's years, as the page build writes them (scripts/build-pages.mjs, RSP-139). */
@@ -225,5 +225,29 @@ test(
       expect(mailParts(await site.foot('contact').getAttribute('href')).subject).toBe(`Mnemozoo: ${t.site.contact}`);
       await expect(site.foot('credits')).toHaveText(t.site.foot);
     });
+  },
+);
+
+// RSP-239 (found 2026-12-02): a wider logo pushed the menu onto two lines at 600–645 px in lt, en and uk. From 600 px
+// the logo, the menu and the language button share one row, in every language.
+test(
+  'From 600 px the logo, the menu and the language button stand in one row, in every language',
+  { tag: [TAG.navigation] },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 800 });
+    for (const lang of LANGS)
+      await test.step(lang, async () => {
+        await page.goto(`/${lang}/http/502/`);
+        const rows = await page.evaluate(() =>
+          ['.site-logo', '.site-nav', '.site-header .langbtn'].map((s) => {
+            const r = document.querySelector(s)!.getBoundingClientRect();
+            return { s, top: r.top, bottom: r.bottom };
+          }),
+        );
+        const nav = rows[1];
+        expect(nav.bottom - nav.top, `${lang}: the menu wraps`).toBeLessThan(50);
+        for (const r of rows)
+          expect(Math.abs(r.top - nav.top), `${lang}: ${r.s} is not in the menu's row`).toBeLessThan(26);
+      });
   },
 );
