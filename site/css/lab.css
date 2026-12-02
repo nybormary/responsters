@@ -12,6 +12,10 @@
 .lab-intro > .crumbs {
   margin-bottom: -4px; /* with the intro's gap: baseline → the h1's caps 24 */
 }
+.lab-intro > .crumbs + h1 {
+  /* baseline → the h1's caps 24 at every width (the fluid h1's half-leading: 0.214 px per px) */
+  margin-top: calc(8.78px - 0.214 * clamp(34px, 6vw, 48px));
+}
 .lab-intro > .crumbs + .sign {
   margin-top: 5.5px; /* baseline → the sign's edge 24 */
 }

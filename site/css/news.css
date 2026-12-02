@@ -4,7 +4,8 @@
   font-size: var(--fs-body);
 }
 .news .crumbs {
-  margin-bottom: 11.5px; /* baseline → the h1's caps 24 */
+  /* baseline → the h1's caps 24 at every width: the fluid h1's half-leading grows with its size (0.2 px per px) */
+  margin-bottom: calc(18.5px - 0.2 * clamp(30px, 6vw, 40px));
 }
 .news h1 {
   margin: 0 0 8px;
