@@ -595,7 +595,12 @@ export default {
   },
   home: {
     title: 'Mnemozoo: teknisk zoo for din hukommelse',
+    description:
+      'Det er normalt at glemme. Her bliver regler til billeder og historier, og så er de nemmere at huske. Et hyggeligt sted, hvor det er okay at tage fejl.',
     kicker: 'IT memo zoo',
+    h1: 'Spørg ikke chatbotten en tredje gang.',
+    h1Line2: 'Lad hukommelsen gøre arbejdet.', // RSP-239: second line, in the mark colour
+    lead: 'Det er normalt at glemme. Her bliver regler til billeder og historier, og så er de nemmere at huske. Et hyggeligt sted, hvor det er okay at tage fejl.',
     mapTitle: 'Zookort',
     httpSign: 'Vilde dyr · åbent', // zone sign with its status (RSP-170)
     httpName: 'HTTP-statuskoder',

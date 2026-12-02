@@ -598,7 +598,12 @@ export default {
   },
   home: {
     title: 'Mnemozoo: techniczne zoo dla twojej pamięci',
+    description:
+      'Zapominanie jest czymś normalnym. Tutaj reguły zamieniają się w obrazy i historie, a te łatwiej zapamiętać. Przytulne miejsce, gdzie wolno się mylić.',
     kicker: 'IT memo zoo',
+    h1: 'Nie pytaj czatbota po raz trzeci.',
+    h1Line2: 'Pozwól pamięci popracować.', // RSP-239: second line, in the mark colour
+    lead: 'Zapominanie jest czymś normalnym. Tutaj reguły zamieniają się w obrazy i historie, a te łatwiej zapamiętać. Przytulne miejsce, gdzie wolno się mylić.',
     mapTitle: 'Mapa zoo',
     httpSign: 'Dzikie zwierzęta · otwarte', // zone sign with its status (RSP-170)
     httpName: 'Kody statusu HTTP',

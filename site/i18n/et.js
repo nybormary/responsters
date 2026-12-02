@@ -595,7 +595,12 @@ export default {
   },
   home: {
     title: 'Mnemozoo: tehnikaloomaaed sinu mälule',
+    description:
+      'Unustamine on normaalne. Siin muutuvad reeglid piltideks ja lugudeks ning neid on lihtsam meelde jätta. Hubane koht, kus võib eksida.',
     kicker: 'IT memo zoo',
+    h1: 'Ära küsi juturobotilt kolmandat korda.',
+    h1Line2: 'Lase mälul tööd teha.', // RSP-239: second line, in the mark colour
+    lead: 'Unustamine on normaalne. Siin muutuvad reeglid piltideks ja lugudeks ning neid on lihtsam meelde jätta. Hubane koht, kus võib eksida.',
     mapTitle: 'Loomaaia kaart',
     httpSign: 'Metsloomad · avatud', // zone sign with its status (RSP-170)
     httpName: 'HTTP olekukoodid',

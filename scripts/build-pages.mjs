@@ -90,9 +90,7 @@ const ATKINSON_EXT = ['atkinson latin-ext 400', 'atkinson latin-ext 700']; // ą
 const FIRST_SCREEN_FONTS = {
   home: {
     uk: [...PAGE_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    // RSP-239: the new hero is English in pl until its translation, so no Bitter latin-ext 800 (the Polish h1 had
-    // ę, ż); add it back with the translation, the preload test pinned to pl will ask for it.
-    pl: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
+    pl: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'], // RSP-239 hero: «Pozwól pamięci»
     lt: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
     et: [...PAGE_FONTS, 'atkinson latin-ext 400'],
   },

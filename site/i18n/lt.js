@@ -599,7 +599,12 @@ export default {
   },
   home: {
     title: 'Mnemozoo: technologijų zoologijos sodas tavo atminčiai',
+    description:
+      'Pamiršti – normalu. Čia taisyklės virsta vaizdais ir istorijomis, todėl jas lengviau įsiminti. Jauki vieta, kur galima klysti.',
     kicker: 'IT memo zoo',
+    h1: 'Neklausk pokalbių roboto trečią kartą.',
+    h1Line2: 'Leisk atminčiai padirbėti.', // RSP-239: second line, in the mark colour
+    lead: 'Pamiršti – normalu. Čia taisyklės virsta vaizdais ir istorijomis, todėl jas lengviau įsiminti. Jauki vieta, kur galima klysti.',
     mapTitle: 'Zoologijos sodo žemėlapis',
     httpSign: 'Laukiniai gyvūnai · atidaryta', // zone sign with its status (RSP-170)
     httpName: 'HTTP būsenos kodai',
