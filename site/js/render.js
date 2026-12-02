@@ -37,10 +37,16 @@ export function cardLinks(c, lang, toolLabels) {
 // RSP-155 puts them on the app and the card pages. Pure markup, like the card above.
 
 /**
- * The Mnemozoo logo (RSP-239): the word in one colour, the site accent. The status-class rainbow letters are gone; the
- * brand mark (the flytrap) will stand left of the word once it is drawn. The link's accessible name is the word itself.
+ * The Mnemozoo logo (RSP-239): Masik the guinea pig as a painted pebble (Maryna's stone of 2016), then the word in one
+ * colour, the site accent. Masik keeps his own colours in both themes; only his outline follows the theme
+ * (--masik-line), so he stays visible on the dark background. The mark is decoration: the link's accessible name is the
+ * word itself. The same drawing is site/img/brand/favicon.svg.
  */
-const LOGO = '<span class="logo-word">Mnemozoo</span>';
+const MASIK = `<svg class="logo-mark" viewBox="3 13 59 46" aria-hidden="true" focusable="false" data-testid="logo-mark">
+<clipPath id="masik-pebble"><path id="masik-shape" d="M5 43C4 29 15 16 31 15C46 14 57.5 23.5 59.5 36C61 45.5 56.5 53.5 44.5 55.5C34 57.2 19.5 57.2 11.5 53.6C7.2 51.6 5.2 47.6 5 43Z"/></clipPath>
+<use href="#masik-shape" fill="#b8621f"/><g clip-path="url(#masik-pebble)"><path d="M-2 30C4 26 9 30 9 40C9 50 5 56-2 58Z" fill="#9a4f18"/><path d="M40 12C35.5 18 37.5 24 36 29.5C34.6 35 38.6 39 37.6 45C36.8 50 40 55 42 60H66V12Z" fill="#5a4632"/><path d="M40 12C35.5 18 37.5 24 36 29.5C34.6 35 38.6 39 37.6 45C36.8 50 40 55 42 60" fill="none" stroke="#7a5a40" stroke-width="2"/><path d="M42 23.4C42.6 19.4 47.2 18.2 49.4 20.6C50 23.4 46.8 25.8 43.2 25.2Z" fill="#3f2f22" stroke="#2e2118" stroke-width=".9"/><path d="M43.6 22.8C44.4 20.8 46.8 20.2 48 21.4" fill="none" stroke="#c98a7e" stroke-width="1.1" stroke-linecap="round"/></g>
+<use href="#masik-shape" fill="none" stroke="var(--masik-line)" stroke-width="1.8"/><circle cx="50.5" cy="31.5" r="2.5" fill="#140c07"/><circle cx="49.6" cy="30.5" r="1.05" fill="#fff"/></svg>`;
+const LOGO = `${MASIK}<span class="logo-word">Mnemozoo</span>`;
 
 /** Path of the home page, e.g. homeUrl('uk') → '/uk/'. */
 export const homeUrl = (lang) => `/${lang}/`;

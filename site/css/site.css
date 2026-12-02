@@ -41,6 +41,13 @@
   text-decoration: none;
   border-radius: var(--r-s);
 }
+.logo-mark {
+  /* Masik stands on the word's baseline and is about as tall as the capitals plus a little */
+  width: 1.48em;
+  height: 1.15em;
+  margin: -0.1em 0.2em -0.1em 0; /* a touch taller than the line: the header keeps its height */
+  vertical-align: -0.2em;
+}
 .site-logo:focus-visible,
 .site-nav a:focus-visible,
 .site-footer a:focus-visible {

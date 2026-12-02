@@ -1,5 +1,6 @@
-// Brand in the browser (RSP-239): site icons and link previews in every page's head, the logo word in one colour,
-// and the home h1's second line in the brand mark colour, fir green in December by the visitor's date.
+// Brand in the browser (RSP-239): site icons and link previews in every page's head, the logo (Masik the guinea pig and
+// the word in one colour; Masik's outline visible in both themes), and the home h1's second line in the mark colour:
+// grass, fir green in December by the visitor's date.
 // testomat.io cases: to be created after Maryna's words; the tests run without an id until then.
 import { test, expect, TAG, ORIGIN, resolveColor } from '../fixtures';
 
@@ -66,7 +67,7 @@ test(
 );
 
 test(
-  'The logo is the word Mnemozoo in one colour, the site accent',
+  'The logo is Masik the guinea pig and the word Mnemozoo in one colour, the site accent',
   { tag: [TAG.home] },
   async ({ homePage, page, lang }) => {
     await homePage.open(lang);
@@ -74,17 +75,59 @@ test(
     await expect(logo).toHaveAccessibleName('Mnemozoo');
     await expect(logo).toHaveText('Mnemozoo');
     const accent = await resolveColor(page, '--accent');
-    const colours = await logo.evaluate((a) => [a, ...a.querySelectorAll('*')].map((e) => getComputedStyle(e).color));
-    expect(new Set(colours), 'every part of the logo has the accent colour').toEqual(new Set([accent]));
+    const colours = await logo.evaluate((a) =>
+      [a, ...a.querySelectorAll(':not(svg, svg *)')].map((e) => getComputedStyle(e).color),
+    );
+    expect(new Set(colours), 'every part of the word has the accent colour').toEqual(new Set([accent]));
+    // Masik: decoration left of the word (the link's name is the word), drawn, not a blank box
+    const mark = logo.getByTestId('logo-mark');
+    await expect(mark).toHaveAttribute('aria-hidden', 'true');
+    const [m, w] = await Promise.all([mark.boundingBox(), logo.locator('.logo-word').boundingBox()]);
+    expect(m!.width, 'Masik is visible').toBeGreaterThan(20);
+    expect(m!.x + m!.width, 'Masik stands left of the word').toBeLessThanOrEqual(w!.x);
   },
 );
 
+for (const scheme of ['light', 'dark'] as const)
+  test(
+    `Masik's outline stands out against the ${scheme} page`,
+    { tag: [TAG.home] },
+    async ({ homePage, page, lang }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await homePage.open(lang);
+      const [line, bg] = await Promise.all([resolveColor(page, '--masik-line'), resolveColor(page, '--bg')]);
+      const outline = await page
+        .getByTestId('logo-mark')
+        .evaluate((s) => getComputedStyle(s.querySelector('use[stroke]')!).stroke);
+      expect(outline, 'the outline takes --masik-line').toBe(line);
+      // WCAG contrast of the outline against the page: a non-text graphic needs 3:1
+      const ratio = await page.evaluate(
+        ([a, b]) => {
+          const lum = (c: string) => {
+            const [r, g, bl] = c
+              .match(/\d+/g)!
+              .slice(0, 3)
+              .map((v) => {
+                const x = Number(v) / 255;
+                return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+              });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+          };
+          const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+          return (hi + 0.05) / (lo + 0.05);
+        },
+        [line, bg],
+      );
+      expect(ratio, `outline ${line} on ${bg}`).toBeGreaterThanOrEqual(3);
+    },
+  );
+
 for (const [when, date, token] of [
-  ['in November', '2026-11-20T12:00:00', '#2e5e3e'],
+  ['in November', '2026-11-20T12:00:00', '#247b49'],
   ['in December', '2026-12-10T12:00:00', '#1f4a2c'],
 ] as const)
   test(
-    `Home h1: the second sentence on its own line in the brand mark colour, ${when}`,
+    `Home h1: the second sentence on its own line in the mark colour (grass; fir in December), ${when}`,
     { tag: [TAG.home] },
     async ({ homePage, page, lang, texts }) => {
       await page.emulateMedia({ colorScheme: 'light' });
