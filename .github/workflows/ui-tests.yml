@@ -140,6 +140,29 @@ jobs:
           gh api "repos/$REPO/commits/$HEAD_SHA/status" --jq '.statuses[] | "\(.context): \(.state)"'
           exit 1
 
+      - name: Warm up the deploy preview
+        # RSP-243: the first requests to a deploy preview can hang for 40 s and abort (net::ERR_ABORTED on the
+        # first wave of tests, PR #79 and #80, 2026-12-03); with failOnFlakyTests one such retry turns the job red.
+        # Ask for the pages the tests open first, before Playwright does. A slow page is fine (logged); the job
+        # stops only when a page never answers 200: then the preview itself is broken.
+        if: steps.preview.outputs.ready == 'true'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          base="https://deploy-preview-$PR--responsters.netlify.app"
+          broken=""
+          for path in / /en/git/status/ $(for l in en uk pl da lt et; do echo "/$l/ /$l/http/"; done); do
+            ok=""
+            for try in 1 2 3; do
+              out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 45 "$base$path" || echo "000 45")
+              echo "$path try $try: HTTP ${out% *}, ${out#* } s"
+              [ "${out% *}" = "200" ] && { ok=1; break; }
+              sleep 5
+            done
+            [ -n "$ok" ] || broken="$broken $path"
+          done
+          if [ -n "$broken" ]; then echo "::error::The deploy preview never answered 200 for:$broken"; exit 1; fi
+
       - name: UI tests on the deploy preview (variant 8, reported to testomat.io)
         id: tests-preview
         if: steps.preview.outputs.ready == 'true'
