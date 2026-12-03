@@ -472,7 +472,7 @@ function gitPage(lang, tx, g) {
             <div class="page-cols">
             <div class="page-card"><div class="card cf-static git${g.danger ? ' danger' : ''}" data-testid="git-card">${gitCardBody(g, tx)}</div>${gitDays(lang, tx, g)}</div>
             <div class="page-main">
-              ${gitMain(g, tx)}
+              ${gitMain(g, tx, lang)}
             </div>
             <aside class="page-side">
               ${gitSide(

@@ -110,6 +110,11 @@ export class GitCardPage {
     return this.root.getByTestId(TID.gitOpt);
   }
 
+  /** Links from option texts to a section of the command's manual ("etc." → Output, RSP-242). */
+  get manualSectionLinks(): Locator {
+    return this.options.getByTestId(TID.gitManualSection);
+  }
+
   /** .gitignore: the piece of the file (name in its caption) and its lines, each with its explanation. */
   get file(): Locator {
     return this.root.getByTestId(TID.gitFile);

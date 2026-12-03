@@ -361,3 +361,28 @@ test(
     }
   },
 );
+
+// RSP-242 (Maryna, 2026-12-02): the status card names the short marks it needs (M, A, ??, U — a conflict to resolve)
+// and links "etc." to the Output section of the git-status manual, where every mark is listed. The address is checked
+// against the manual itself: the anchor must exist on the page git-scm.com serves today.
+test(
+  '"etc." in the git status -s option links to the Output section of the manual, in the page language where git-scm.com has it',
+  { tag: [TAG.git] },
+  async ({ gitCardPage, adventWall, page, lang }) => {
+    await adventWall.openOnDay(lang, 2); // the status card's day: its page is open
+    await gitCardPage.open(lang, 'status');
+    const link = gitCardPage.manualSectionLinks;
+    await expect(link, 'one "etc." link, in the git status -s option').toHaveCount(1);
+    await expect(gitCardPage.options.filter({ hasText: 'git status -s' }).getByRole('link')).toHaveCount(1);
+    const href = (await link.getAttribute('href'))!;
+    const manual = (await gitCardPage.manual.getByRole('link').getAttribute('href'))!;
+    const [base, anchor] = href.split('#');
+    expect(base, 'the same manual as «Документація»').toBe(manual);
+    await expect(link).toHaveAttribute('target', '_blank');
+    if (manual.endsWith(`/${lang}`)) await expect(link).not.toHaveAttribute('hreflang', /./);
+    else await expect(link).toHaveAttribute('hreflang', 'en');
+    const target = await page.request.get(base);
+    expect(target.status(), base).toBe(200);
+    expect(await target.text(), `section #${anchor} on ${base}`).toContain(`id="${anchor}"`);
+  },
+);

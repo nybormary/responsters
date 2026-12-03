@@ -917,7 +917,7 @@ export default {
         opts: [
           {
             cmd: 'git status -s',
-            text: '— én linje pr. fil; venstre kolonne er indekset, højre arbejdsmappen (`M` ændret, `A` tilføjet, `??` untracked).',
+            text: '— en kort form: kun filerne med korte statusmærker (`M` ændret, `A` tilføjet, `??` ikke sporet, `U` konflikt — løs den, [osv.](#output)).',
             meta: 'Samme overblik, én linje pr. ting.',
           },
           {

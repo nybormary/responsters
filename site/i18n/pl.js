@@ -915,7 +915,7 @@ export default {
         opts: [
           {
             cmd: 'git status -s',
-            text: '— jedna linijka na plik; lewa kolumna to indeks, prawa to katalog roboczy (`M` zmieniony, `A` dodany, `??` untracked).',
+            text: '— krótki zapis: tylko pliki z krótkimi znacznikami stanu (`M` zmieniony, `A` dodany, `??` nieśledzony, `U` konflikt — rozwiąż go, [itd.](#output)).',
             meta: 'Ten sam przegląd, jedna linijka na rzecz.',
           },
           {
