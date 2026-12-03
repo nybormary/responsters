@@ -24,7 +24,10 @@
   grid-area: menu;
   justify-self: end;
 }
-@media (min-width: 600px) {
+/* One row from 680 px, not the site's usual 600 (RSP-239, 2026-12-02): with Masik in the logo, the menu and the
+   language name had only 3–21 px to spare at 600 px (lt, uk) and wrapped on CI. Below 680 the header is the phone's
+   two rows; everything else keeps the 600 breakpoint. */
+@media (min-width: 680px) {
   .site-header {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'logo nav menu';
@@ -41,30 +44,17 @@
   text-decoration: none;
   border-radius: var(--r-s);
 }
-/* Logo letters in the status class colours (--c1-ink … --c5-ink, base.css). */
-.site-logo .k1 {
-  color: var(--c1-ink);
+.logo-mark {
+  /* Masik stands for the "o" of "memo": a little taller than the lowercase letters, sitting on the baseline */
+  width: 0.82em;
+  height: 0.64em;
+  margin: 0 0.02em;
+  vertical-align: -0.03em;
 }
-.site-logo .k2 {
-  color: var(--c2-ink);
-}
-.site-logo .k3 {
-  color: var(--c3-ink);
-}
-.site-logo .k4 {
-  color: var(--c4-ink);
-}
-.site-logo .k5 {
-  color: var(--c5-ink);
-}
-/* The word for screen readers: hidden on screen, read once. */
-.logo-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.logo-o {
+  /* the "o" Masik stands for: in the text (the link's name, copy and paste), not on screen. Inline and zero-size rather
+     than .sr-only, which lifts it out of the line, so the name would be read "Mnem o zoo" */
+  font-size: 0; /* fs-exempt: hidden letter */
 }
 .site-logo:focus-visible,
 .site-nav a:focus-visible,

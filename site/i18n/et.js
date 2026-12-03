@@ -5,7 +5,7 @@ export default {
   // Interface. Functions build texts that contain numbers or names.
   ui: {
     tag: 'Originaalsed olendid HTTP olekukoodide meeldejätmiseks. Igal koodil on oma Responster ja iga liigutus selgitab, mida kood tähendab.',
-    appTitle: 'Responsters: jäta meelde, mõista ja testi HTTP olekukoode',
+    appTitle: 'Jäta meelde, mõista ja testi HTTP olekukoode · Mnemozoo',
     tabs: ['Kogu', 'Harjutamine', 'Lõksud'],
     all: 'Kõik',
     mastered: (a, b) => `${a}/${b} selgeks õpitud`,
@@ -596,10 +596,11 @@ export default {
   home: {
     title: 'Mnemozoo: tehnikaloomaaed sinu mälule',
     description:
-      'Originaalsed olendid HTTP olekukoodidele: kaart iga koodi kohta, harjutamine ja lõksud sarnaste koodidega. Kõigis saidi keeltes.',
+      'Unustamine on normaalne. Siin muutuvad reeglid piltideks ja lugudeks ning neid on lihtsam meelde jätta. Hubane koht, kus võib eksida.',
     kicker: 'IT memo zoo',
-    h1: 'Saa vastus enne, kui küsidki',
-    lead: 'Originaalsed olendid HTTP olekukoodidele, mida kohtad iga päev brauseris, logides ja konsoolis. Kaart, harjutamine, lõksud sarnaste koodidega. Kõigis saidi keeltes.',
+    h1: 'Ära küsi juturobotilt kolmandat korda.',
+    h1Line2: 'Lase mälul tööd teha.', // RSP-239: second line, in the mark colour
+    lead: 'Unustamine on normaalne. Siin muutuvad reeglid piltideks ja lugudeks ning neid on lihtsam meelde jätta. Hubane koht, kus võib eksida.',
     mapTitle: 'Loomaaia kaart',
     httpSign: 'Metsloomad · avatud', // zone sign with its status (RSP-170)
     httpName: 'HTTP olekukoodid',

@@ -28,6 +28,10 @@
   --soft: #efe7d8;
   /* Hot Cacao (RSP-227, Maryna 2026-11-28: warm and in harmony with the paper; was the green #1e5a45) */
   --accent: #562400;
+  /* Mark colour (RSP-239): the second line of the home h1. Grass, what Masik (the logo) eats (Maryna 2026-12-02);
+     December: fir green (html[data-season='dec'], set in <head> by the visitor's date). 4.6:1 on the paper. */
+  --mark: #247b49;
+  --masik-line: #33241a; /* Masik's outline in the logo; his fur keeps its own colours in both themes */
   --sign: #562400;
   --sign-ink: #fbf6ea;
   --notice: #f2c230;
@@ -57,6 +61,15 @@
   --body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
+/* December (RSP-239 AC6): fir green on the light theme; the dark theme keeps its colours. */
+:root[data-season='dec']:not([data-theme='dark']) {
+  --mark: #1f4a2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season='dec']:not([data-theme='light']) {
+    --mark: #3ebb75;
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #1b1713;
@@ -66,6 +79,8 @@
     --line: #40372d;
     --soft: #2e2820;
     --accent: #e8b48a; /* milk cocoa for the dark background (RSP-227) */
+    --mark: #3ebb75; /* young grass, 7:1 */
+    --masik-line: #f1e6d4;
     --sign: #6b3a1c;
     --good: #5dd29c;
     --bad: #f07f74;
@@ -85,6 +100,8 @@
   --line: #40372d;
   --soft: #2e2820;
   --accent: #e8b48a; /* milk cocoa for the dark background (RSP-227) */
+  --mark: #3ebb75; /* young grass, 7:1 */
+  --masik-line: #f1e6d4;
   --sign: #6b3a1c;
   --good: #5dd29c;
   --bad: #f07f74;

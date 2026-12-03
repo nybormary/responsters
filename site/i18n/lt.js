@@ -8,7 +8,7 @@ export default {
   // Interface. Functions build texts that contain numbers or names.
   ui: {
     tag: 'Originalūs padarai HTTP būsenos kodams įsiminti. Kiekvienas kodas turi savo Responsterį, o kiekvienas jo judesys paaiškina, ką kodas reiškia.',
-    appTitle: 'Responsters: įsimink, suprask ir testuok HTTP būsenos kodus',
+    appTitle: 'Įsimink, suprask ir testuok HTTP būsenos kodus · Mnemozoo',
     tabs: ['Kolekcija', 'Treniruotė', 'Spąstai'],
     all: 'Visi',
     mastered: (a, b) => `Išmokta ${a} iš ${b}`,
@@ -600,10 +600,11 @@ export default {
   home: {
     title: 'Mnemozoo: technologijų zoologijos sodas tavo atminčiai',
     description:
-      'Originalūs padarai HTTP būsenos kodams: kortelė kiekvienam kodui, treniruotė ir spąstai su panašiais kodais. Visomis svetainės kalbomis.',
+      'Pamiršti – normalu. Čia taisyklės virsta vaizdais ir istorijomis, todėl jas lengviau įsiminti. Jauki vieta, kur galima klysti.',
     kicker: 'IT memo zoo',
-    h1: 'Gauk atsakymą dar prieš klausimą',
-    lead: 'Originalūs padarai HTTP būsenos kodams, kuriuos kasdien sutinki naršyklėje, žurnaluose ir konsolėje. Kortelė, treniruotė, spąstai su panašiais kodais. Visomis svetainės kalbomis.',
+    h1: 'Neklausk pokalbių roboto trečią kartą.',
+    h1Line2: 'Leisk atminčiai padirbėti.', // RSP-239: second line, in the mark colour
+    lead: 'Pamiršti – normalu. Čia taisyklės virsta vaizdais ir istorijomis, todėl jas lengviau įsiminti. Jauki vieta, kur galima klysti.',
     mapTitle: 'Zoologijos sodo žemėlapis',
     httpSign: 'Laukiniai gyvūnai · atidaryta', // zone sign with its status (RSP-170)
     httpName: 'HTTP būsenos kodai',

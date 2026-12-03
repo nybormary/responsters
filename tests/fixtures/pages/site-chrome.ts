@@ -48,6 +48,42 @@ export class SiteChrome {
   get logo(): Locator {
     return this.header.getByTestId(TID.siteLogo);
   }
+  /** Masik in the logo, in place of the "o" of "memo" (RSP-239). */
+  get logoMark(): Locator {
+    return this.logo.getByTestId(TID.logoMark);
+  }
+  /** The logo word around Masik. */
+  get logoWord(): Locator {
+    return this.logo.locator('.logo-word');
+  }
+  /** The text colour of the logo link and every element of its word, Masik's drawing left out. */
+  async logoTextColours(): Promise<string[]> {
+    return this.logo.evaluate((a) =>
+      [a, ...a.querySelectorAll(':not(svg, svg *)')].map((e) => getComputedStyle(e).color),
+    );
+  }
+  /** The outline of Masik's pebble: the one part that follows the theme (--masik-line). */
+  get logoMarkOutline(): Locator {
+    return this.logoMark.locator('use[stroke]');
+  }
+  /**
+   * The header's three parts as drawn, after the site's fonts have arrived (before that the fallback font is wider):
+   * the logo, the menu and the language button, with their top and bottom in CSS px.
+   */
+  async headerParts(): Promise<{ part: string; top: number; bottom: number }[]> {
+    await this.page.evaluate(() => document.fonts.ready);
+    const parts: [string, Locator][] = [
+      ['logo', this.logo],
+      ['menu', this.nav],
+      ['language button', this.langButton],
+    ];
+    return Promise.all(
+      parts.map(async ([part, l]) => {
+        const b = (await l.boundingBox())!;
+        return { part, top: b.y, bottom: b.y + b.height };
+      }),
+    );
+  }
   get mapLink(): Locator {
     return this.header.getByTestId(TID.navMap);
   }

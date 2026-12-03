@@ -5,7 +5,7 @@ export default {
   // Interface. Functions build texts that contain numbers or names.
   ui: {
     tag: 'Originale væsner, der hjælper dig med at huske HTTP-statuskoder. Hver kode har sin egen Responster, og hvert træk forklarer, hvad koden betyder.',
-    appTitle: 'Responsters: husk, forstå og test HTTP-statuskoder',
+    appTitle: 'Husk, forstå og test HTTP-statuskoder · Mnemozoo',
     tabs: ['Samling', 'Træning', 'Fælder'],
     all: 'Alle',
     mastered: (a, b) => `${a} af ${b} lært`,
@@ -596,10 +596,11 @@ export default {
   home: {
     title: 'Mnemozoo: teknisk zoo for din hukommelse',
     description:
-      'Originale væsner til HTTP-statuskoder: et kort for hver kode, træning og fælder med koder, der ligner hinanden. På alle sidens sprog.',
+      'Det er normalt at glemme. Her bliver regler til billeder og historier, og så er de nemmere at huske. Et hyggeligt sted, hvor det er okay at tage fejl.',
     kicker: 'IT memo zoo',
-    h1: 'Få svaret, før du overhovedet spørger',
-    lead: 'Originale væsner til de HTTP-statuskoder, du møder hver dag i browseren, logfilerne og konsollen. Kort, træning, fælder med koder, der ligner hinanden. På alle sidens sprog.',
+    h1: 'Spørg ikke AI en tredje gang.',
+    h1Line2: 'Lad hukommelsen arbejde.', // RSP-239: second line, in the mark colour
+    lead: 'Det er normalt at glemme. Her bliver regler til billeder og historier, og så er de nemmere at huske. Et hyggeligt sted, hvor det er okay at tage fejl.',
     mapTitle: 'Zookort',
     httpSign: 'Vilde dyr · åbent', // zone sign with its status (RSP-170)
     httpName: 'HTTP-statuskoder',

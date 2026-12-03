@@ -6,7 +6,7 @@ export default {
   ui: {
     tag: 'Original creatures for memorizing HTTP status codes. Every code has its own Responster, and every move explains what the code means.',
     // Title of the app page /<lang>/http/ (RSP-138): browser tab and search results.
-    appTitle: 'Responsters: memorize, understand and test HTTP status codes',
+    appTitle: 'Memorize, understand and test HTTP status codes · Mnemozoo',
     tabs: ['Collection', 'Practice', 'Traps'],
     all: 'All',
     mastered: (a, b) => `${a} of ${b} learned`,
@@ -603,10 +603,11 @@ export default {
   home: {
     title: 'Mnemozoo: tech zoo for your memory',
     description:
-      'Original creatures for HTTP status codes: a card for every code, practice and traps with look-alike codes. In every language of the site.',
+      'Forgetting is normal. Here rules turn into images and stories, and they’re easier to remember. A cosy place where it’s fine to get things wrong.',
     kicker: 'IT memo zoo',
-    h1: 'Get the response before you even ask',
-    lead: 'Original creatures for the HTTP status codes you meet every day in the browser, logs and console. A card, practice, traps with look-alike codes. In every language of the site.',
+    h1: 'Don’t ask the chatbot a third time.',
+    h1Line2: 'Let your memory do the work.', // RSP-239: second line, in the brand mark colour
+    lead: 'Forgetting is normal. Here rules turn into images and stories, and they’re easier to remember. A cosy place where it’s fine to get things wrong.',
     mapTitle: 'Zoo map',
     httpSign: 'Wild animals · open', // zone sign with its status (RSP-170)
     httpName: 'HTTP status codes',

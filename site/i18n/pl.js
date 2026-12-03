@@ -8,7 +8,7 @@ export default {
   // Interface. Functions build texts that contain numbers or names.
   ui: {
     tag: 'Oryginalne stworki do zapamiętywania kodów statusu HTTP. Każdy kod ma swojego Responstera, a każdy jego ruch wyjaśnia, co kod znaczy.',
-    appTitle: 'Responsters: zapamiętaj, zrozum i testuj kody statusu HTTP',
+    appTitle: 'Zapamiętaj, zrozum i testuj kody statusu HTTP · Mnemozoo',
     tabs: ['Kolekcja', 'Trening', 'Pułapki'],
     all: 'Wszystkie',
     mastered: (a, b) => `${a} z ${b} opanowanych`,
@@ -599,10 +599,11 @@ export default {
   home: {
     title: 'Mnemozoo: techniczne zoo dla twojej pamięci',
     description:
-      'Oryginalne stworki dla kodów statusu HTTP: karta każdego kodu, trening i pułapki z podobnymi kodami. We wszystkich językach strony.',
+      'Zapominanie jest czymś normalnym. Tutaj reguły zamieniają się w obrazy i historie, a te łatwiej zapamiętać. Przytulne miejsce, gdzie wolno się mylić.',
     kicker: 'IT memo zoo',
-    h1: 'Otrzymaj odpowiedź, zanim w ogóle zapytasz',
-    lead: 'Oryginalne stworki dla kodów statusu HTTP, które spotykasz codziennie w przeglądarce, logach i konsoli. Karta, trening, pułapki z podobnymi kodami. We wszystkich językach strony.',
+    h1: 'Nie pytaj czatbota po raz trzeci.',
+    h1Line2: 'Pozwól pamięci popracować.', // RSP-239: second line, in the mark colour
+    lead: 'Zapominanie jest czymś normalnym. Tutaj reguły zamieniają się w obrazy i historie, a te łatwiej zapamiętać. Przytulne miejsce, gdzie wolno się mylić.',
     mapTitle: 'Mapa zoo',
     httpSign: 'Dzikie zwierzęta · otwarte', // zone sign with its status (RSP-170)
     httpName: 'Kody statusu HTTP',

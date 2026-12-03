@@ -38,6 +38,10 @@ export class HomePage {
   get h1(): Locator {
     return this.root.getByRole('heading', { level: 1 });
   }
+  /** The h1's second sentence, on its own line in the mark colour (RSP-239). */
+  get h1Line2(): Locator {
+    return this.root.getByTestId(TID.homeH1Line2);
+  }
   get hero(): Locator {
     return this.root.getByTestId(TID.homeHero);
   }

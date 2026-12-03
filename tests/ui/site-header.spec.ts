@@ -1,6 +1,6 @@
 // Site header and footer on the app and the card pages (RSP-155; made for the home page in RSP-156).
 // testomat.io folder "Navigation", suite "Site header and footer (RSP-155)".
-import { test, expect, TAG, ORIGIN, textsFor, langName, type App, type CardPage, type Lang } from '../fixtures';
+import { test, expect, TAG, ORIGIN, LANGS, textsFor, langName, type App, type CardPage, type Lang } from '../fixtures';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The footer's years, as the page build writes them (scripts/build-pages.mjs, RSP-139). */
@@ -225,5 +225,25 @@ test(
       expect(mailParts(await site.foot('contact').getAttribute('href')).subject).toBe(`Mnemozoo: ${t.site.contact}`);
       await expect(site.foot('credits')).toHaveText(t.site.foot);
     });
+  },
+);
+
+// RSP-239 (found 2026-12-02): with Masik in the logo the one-row header had 3–21 px to spare at 600 px and wrapped on
+// CI, so it starts at 680 px (two rows below, like phones). From 680 px the logo, the menu and the language button
+// share one row, in every language.
+test(
+  'From 680 px the logo, the menu and the language button stand in one row, in every language @T086ace47',
+  { tag: [TAG.navigation] },
+  async ({ page, site }) => {
+    await page.setViewportSize({ width: 680, height: 800 });
+    for (const lang of LANGS)
+      await test.step(lang, async () => {
+        await page.goto(`/${lang}/http/502/`);
+        const parts = await site.headerParts();
+        const menu = parts.find((p) => p.part === 'menu')!;
+        expect(menu.bottom - menu.top, `${lang}: the menu wraps`).toBeLessThan(50);
+        for (const p of parts)
+          expect(Math.abs(p.top - menu.top), `${lang}: the ${p.part} is not in the menu's row`).toBeLessThan(26);
+      });
   },
 );
