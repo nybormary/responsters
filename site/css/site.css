@@ -165,10 +165,12 @@
 .crumbs {
   margin: 19px 0 12.5px; /* card pages and the app: header → caps 24, baseline → the sheet's edge 24 */
 }
-@media (max-width: 599.98px) {
+@media (max-width: 679.98px) {
   .crumbs {
-    margin-top: 2.5px; /* phones: the header's second row (nav) already ends 16.5 px lower */
+    margin-top: 2.5px; /* below 680 px: the header's second row (nav) already ends 16.5 px lower */
   }
+}
+@media (max-width: 599.98px) {
   .crumbs + .enclosure-header {
     padding-top: 2px; /* the app's smaller phone heading sits higher in its box */
   }
