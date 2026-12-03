@@ -2,7 +2,7 @@
 // the word in one colour; Masik's outline visible in both themes), and the home h1's second line in the mark colour:
 // grass, fir green in December by the visitor's date.
 // testomat.io cases: to be created after Maryna's words; the tests run without an id until then.
-import { test, expect, TAG, ORIGIN, resolveColor } from '../fixtures';
+import { test, expect, TAG, ORIGIN, LANGS, textsFor, resolveColor } from '../fixtures';
 
 const PAGE_TYPES = (lang: string) => [
   ['home', `/${lang}/`],
@@ -50,6 +50,15 @@ test(
           new RegExp(`^${ORIGIN}/img/brand/og\\.png\\?v=[0-9a-f]+$`),
         );
         await expect(head.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+        // the rest of the preview: a website called Mnemozoo, and the picture's size and text (Copilot on PR #79)
+        await expect(meta('og:type')).toHaveAttribute('content', 'website');
+        await expect(meta('og:site_name')).toHaveAttribute('content', 'Mnemozoo');
+        await expect(meta('og:image:width')).toHaveAttribute('content', '1200');
+        await expect(meta('og:image:height')).toHaveAttribute('content', '630');
+        await expect(meta('og:image:alt')).toHaveAttribute('content', 'Mnemozoo');
+        // the brand in the title is Mnemozoo; "Responsters" stays only the HTTP enclosure's name on the page
+        expect(await page.title(), 'the title ends with the site name').toMatch(/ · Mnemozoo$|^Mnemozoo/);
+        expect(await page.title(), 'no old brand in the title').not.toContain('Responsters');
       });
     }
     await test.step('the icon and preview files are served', async () => {
@@ -149,3 +158,21 @@ for (const [when, date, token] of [
       await expect(line2).toHaveCSS('color', want);
     },
   );
+
+test(
+  "The app's head follows a language change: title, description, address and link preview in the new language",
+  { tag: [TAG.language] },
+  async ({ app, langMenu, lang }) => {
+    await app.open();
+    const other = LANGS.find((l) => l !== lang)!;
+    await langMenu.pick(other);
+    const t = await textsFor(other);
+    const page = app.page;
+    const meta = (p: string) => page.locator(`head meta[property="${p}"]`);
+    await expect(page).toHaveTitle(t.ui.appTitle);
+    await expect(meta('og:title')).toHaveAttribute('content', t.ui.appTitle);
+    await expect(meta('og:description')).toHaveAttribute('content', t.ui.tag);
+    await expect(meta('og:url')).toHaveAttribute('content', `${ORIGIN}/${other}/http/`);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', `${ORIGIN}/${other}/http/`);
+  },
+);

@@ -8,7 +8,7 @@ export default {
   // Interface. Functions build texts that contain numbers or names.
   ui: {
     tag: 'Оригінальні істоти для запам’ятовування кодів стану HTTP. У кожного коду свій Responster, а кожен рух пояснює, що код означає.',
-    appTitle: 'Responsters: запам’ятай, зрозумій і тестуй коди стану HTTP',
+    appTitle: 'Запам’ятай, зрозумій і тестуй коди стану HTTP · Mnemozoo',
     tabs: ['Колекція', 'Тренування', 'Пастки'],
     all: 'Усі',
     mastered: (a, b) => `Засвоєно ${a} з ${b}`,
