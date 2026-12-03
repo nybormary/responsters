@@ -44,7 +44,10 @@ test(
         await expect(head.og('og:image:height')).toHaveAttribute('content', '630');
         await expect(head.og('og:image:alt')).toHaveAttribute('content', 'Mnemozoo');
         // the brand in the title is Mnemozoo; "Responsters" stays only the HTTP enclosure's name on the page
-        expect(await page.title(), 'the title ends with the site name').toMatch(/ · Mnemozoo$|^Mnemozoo/);
+        // the site name: first on the home page ("Mnemozoo: …"), last everywhere else ("… · Mnemozoo")
+        if (name === 'home')
+          expect(await page.title(), 'the home title starts with the site name').toMatch(/^Mnemozoo: \S/);
+        else expect(await page.title(), 'the title ends with the site name').toMatch(/\S · Mnemozoo$/);
         expect(await page.title(), 'no old brand in the title').not.toContain('Responsters');
       });
     }
