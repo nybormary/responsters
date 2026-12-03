@@ -913,7 +913,7 @@ export default {
         opts: [
           {
             cmd: 'git status -s',
-            text: '— viena eilutė vienam failui; kairysis stulpelis – indeksas, dešinysis – darbinis aplankas (`M` pakeistas, `A` pridėtas, `??` untracked).',
+            text: '— trumpas įrašas: tik failai su trumpomis būsenos žymomis (`M` pakeistas, `A` pridėtas, `??` nesekamas, `U` konfliktas – išspręsk jį, [ir t. t.](#output)).',
             meta: 'Ta pati apžvalga, viena eilutė vienam daiktui.',
           },
           {

@@ -914,7 +914,7 @@ export default {
         opts: [
           {
             cmd: 'git status -s',
-            text: '— üks rida faili kohta; vasak veerg on indeks, parem töökaust (`M` muudetud, `A` lisatud, `??` untracked).',
+            text: '— lühike kuju: ainult failid lühikeste olekumärkidega (`M` muudetud, `A` lisatud, `??` jälgimata, `U` konflikt — lahenda see, [jne](#output)).',
             meta: 'Sama ülevaade, üks rida asja kohta.',
           },
           {

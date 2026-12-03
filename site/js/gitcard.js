@@ -6,8 +6,19 @@ import { GROUPS } from '../data/git/groups.js';
 import { ABOUT, BY_ID, EGG } from '../data/git/cards.js';
 import { esc } from './util.js';
 
-/** Text with `code` spans: escaped, then `git add` → <code>git add</code>. */
-export const inline = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code>${keepGit(c)}</code>`);
+/**
+ * Text with `code` spans: escaped, then `git add` → <code>git add</code>. A card text may also link one word to a
+ * section of the command's manual, written [word](#output) (RSP-242: "etc." → the Output section with every status
+ * mark); `sections` maps such a section to its address, and a text without links needs none.
+ */
+export const inline = (s, sections = {}) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, (_, c) => `<code>${keepGit(c)}</code>`)
+    .replace(/\[([^\]]+)\]\(#([a-z]+)\)/g, (all, word, key) => {
+      const l = sections[key];
+      if (!l) return word; // no address for that section: the plain word, never a dead link
+      return `<a href="${l.href}" target="_blank" rel="noopener"${l.en ? ' hreflang="en"' : ''} data-testid="git-manual-section">${word} ↗</a>`;
+    });
 /** Code may wrap at its spaces on a phone, but never right after "git": `git pull` stays one piece (2026-11-21). */
 const keepGit = (c) => c.replace(/^git /, 'git&nbsp;');
 
@@ -72,9 +83,10 @@ export function gitCardBody(g, tx) {
  * Texts: does = { text, meta }, tip, opts = [{ cmd, text, meta }]; `meta` = the one sentence with the household metaphor after the technical explanation (RSP-200).
  * g.vigs[i] (optional) = the picture for option i, shown only where it's drawn.
  */
-export function gitMain(g, tx) {
+export function gitMain(g, tx, lang) {
   const t = tx.git.cards[g.id] || {};
   const ui = tx.git.ui;
+  const sections = { output: manualSection(g, lang, 'output') };
   const meta = (m) => (m ? `<p class="g-meta" data-testid="git-meta">${inline(m)}</p>` : '');
   const out = [];
   if (t.does)
@@ -100,7 +112,7 @@ export function gitMain(g, tx) {
               <ul class="g-opts">${t.opts
                 .map((o, i) => {
                   const vig = g.vigs?.[i] ? `<img src="${g.vigs[i]}" alt="${esc(o.vig || '')}" loading="lazy">` : '';
-                  return `<li data-testid="git-opt"><p>${termCmd(o.cmd)} ${inline(o.text)}</p>${meta(o.meta)}${vig}</li>`;
+                  return `<li data-testid="git-opt"><p>${termCmd(o.cmd)} ${inline(o.text, sections)}</p>${meta(o.meta)}${vig}</li>`;
                 })
                 .join('')}</ul>`,
     );
@@ -192,10 +204,19 @@ function termCmd(c) {
  * .gitignore is a file: its manual is /docs/gitignore, without "git-".
  */
 const MANUAL_LANGS = ['uk'];
-function manual(g, lang, label) {
+function manualHref(g, lang) {
   const page = g.id === 'gitignore' ? 'gitignore' : `git-${g.id}`;
   const own = MANUAL_LANGS.includes(lang);
-  const href = `https://git-scm.com/docs/${page}${own ? `/${lang}` : ''}`;
+  return { href: `https://git-scm.com/docs/${page}${own ? `/${lang}` : ''}`, own };
+}
+/** Section anchors in the manuals, by the manual's language (git-scm.com, checked 2026-12-03: uk «ВИВІД» = _вивід). */
+const SECTION_ANCHORS = { output: { en: '_output', uk: '_вивід' } };
+function manualSection(g, lang, key) {
+  const { href, own } = manualHref(g, lang);
+  return { href: `${href}#${SECTION_ANCHORS[key][own ? lang : 'en']}`, en: !own };
+}
+function manual(g, lang, label) {
+  const { href, own } = manualHref(g, lang);
   return `<a href="${href}" target="_blank" rel="noopener"${own ? '' : ' hreflang="en"'}>${GIT_MARK}${esc(label)} ↗</a>`;
 }
 

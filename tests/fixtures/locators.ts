@@ -40,6 +40,7 @@ export const TID = {
   gitDoes: 'git-does',
   gitMeta: 'git-meta',
   gitOpt: 'git-opt',
+  gitManualSection: 'git-manual-section', // a word in an option text linking to a section of the manual (RSP-242)
   gitFile: 'git-file', // .gitignore: a piece of the file, name on top (variant B, 2026-11-21)
   gitFileLine: 'git-file-line',
   gitTip: 'git-tip',

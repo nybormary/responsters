@@ -929,7 +929,7 @@ export default {
         opts: [
           {
             cmd: 'git status -s',
-            text: '— a short form: just the files with short status marks (`M`, `A`, `??`).',
+            text: '— a short form: just the files with short status marks (`M` modified, `A` added, `??` untracked, `U` conflict — resolve it, [etc.](#output)).',
             meta: 'The same overview, one line per thing.',
           },
           {
