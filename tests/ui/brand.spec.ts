@@ -44,7 +44,10 @@ test(
         await expect(head.og('og:image:height')).toHaveAttribute('content', '630');
         await expect(head.og('og:image:alt')).toHaveAttribute('content', 'Mnemozoo');
         // the brand in the title is Mnemozoo; "Responsters" stays only the HTTP enclosure's name on the page
-        expect(await page.title(), 'the title ends with the site name').toMatch(/ · Mnemozoo$|^Mnemozoo/);
+        // the site name: first on the home page ("Mnemozoo: …"), last everywhere else ("… · Mnemozoo")
+        if (name === 'home')
+          expect(await page.title(), 'the home title starts with the site name').toMatch(/^Mnemozoo: \S/);
+        else expect(await page.title(), 'the title ends with the site name').toMatch(/\S · Mnemozoo$/);
         expect(await page.title(), 'no old brand in the title').not.toContain('Responsters');
       });
     }
@@ -58,6 +61,13 @@ test(
         '/img/brand/og.png',
       ])
         expect((await page.request.get(f)).status(), f).toBe(200);
+      // iOS and some crawlers ask for /apple-touch-icon.png at the root without reading the <head>: same picture
+      const [root, brand] = await Promise.all(
+        ['/apple-touch-icon.png', '/img/brand/apple-touch-icon.png'].map(async (f) =>
+          (await page.request.get(f)).body(),
+        ),
+      );
+      expect(root.equals(brand), 'the root apple-touch-icon is the current one').toBe(true);
     });
   },
 );
