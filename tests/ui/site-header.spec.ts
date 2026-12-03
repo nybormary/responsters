@@ -232,7 +232,7 @@ test(
 // CI, so it starts at 680 px (two rows below, like phones). From 680 px the logo, the menu and the language button
 // share one row, in every language.
 test(
-  'From 680 px the logo, the menu and the language button stand in one row, in every language',
+  'From 680 px the logo, the menu and the language button stand in one row, in every language @T086ace47',
   { tag: [TAG.navigation] },
   async ({ page, site }) => {
     await page.setViewportSize({ width: 680, height: 800 });

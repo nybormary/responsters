@@ -1,7 +1,7 @@
 // Brand in the browser (RSP-239): site icons and link previews in every page's head, the logo (Masik the guinea pig and
 // the word in one colour; Masik's outline visible in both themes), and the home h1's second line in the mark colour:
 // grass, fir green in December by the visitor's date.
-// testomat.io cases: to be created after Maryna's words; the tests run without an id until then.
+// testomat.io: Home › Brand: logo, icons and link previews (RSP-239); the app's head in Language › Language URLs.
 import { test, expect, TAG, ORIGIN, LANGS, textsFor, resolveColor, cssColor, contrastRatio } from '../fixtures';
 
 const PAGE_TYPES = (lang: string) => [
@@ -15,7 +15,7 @@ const PAGE_TYPES = (lang: string) => [
 ];
 
 test(
-  'Every page type links the site icons and has link preview tags from its own head',
+  'Every page type links the site icons and has link preview tags from its own head @T07fb56c6',
   { tag: [TAG.home] },
   async ({ page, head, lang }) => {
     for (const [name, url] of PAGE_TYPES(lang)) {
@@ -63,7 +63,7 @@ test(
 );
 
 test(
-  'The logo is the word Mnemozoo in one colour, the site accent, with Masik the guinea pig as the "o" of "memo"',
+  'The logo is the word Mnemozoo in one colour, the site accent, with Masik the guinea pig as the "o" of "memo" @Ta081951e',
   { tag: [TAG.home] },
   async ({ homePage, site, page, lang }) => {
     await homePage.open(lang);
@@ -82,9 +82,12 @@ test(
   },
 );
 
-for (const scheme of ['light', 'dark'] as const)
+for (const [scheme, id] of [
+  ['light', 'Tb2cca716'],
+  ['dark', 'Tcde2561e'],
+] as const)
   test(
-    `Masik's outline stands out against the ${scheme} page`,
+    `Masik's outline stands out against the ${scheme} page @${id}`,
     { tag: [TAG.home] },
     async ({ homePage, site, page, lang }) => {
       await page.emulateMedia({ colorScheme: scheme });
@@ -96,12 +99,12 @@ for (const scheme of ['light', 'dark'] as const)
     },
   );
 
-for (const [when, date, token] of [
-  ['in November', '2026-11-20T12:00:00', '#247b49'],
-  ['in December', '2026-12-10T12:00:00', '#1f4a2c'],
+for (const [when, date, token, id] of [
+  ['in November', '2026-11-20T12:00:00', '#247b49', 'T791046cb'],
+  ['in December', '2026-12-10T12:00:00', '#1f4a2c', 'Tda3fcecb'],
 ] as const)
   test(
-    `Home h1: the second sentence on its own line in the mark colour (grass; fir in December), ${when}`,
+    `Home h1: the second sentence on its own line in the mark colour (grass; fir in December), ${when} @${id}`,
     { tag: [TAG.home] },
     async ({ homePage, page, lang, texts }) => {
       await page.emulateMedia({ colorScheme: 'light' });
@@ -115,7 +118,7 @@ for (const [when, date, token] of [
   );
 
 test(
-  "The app's head follows a language change: title, description, address and link preview in the new language",
+  "The app's head follows a language change: title, description, address and link preview in the new language @T9f58d294",
   { tag: [TAG.language] },
   async ({ app, langMenu, head, lang }) => {
     await app.open();
