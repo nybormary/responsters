@@ -28,6 +28,7 @@ import { fill } from '../site/i18n/fill.js';
 import {
   cardBody,
   cardLinks,
+  crumbs,
   esc,
   homeUrl,
   langMenu,
@@ -95,7 +96,8 @@ const FIRST_SCREEN_FONTS = {
     et: [...PAGE_FONTS, 'atkinson latin-ext 400'],
   },
   app: {
-    pl: [...APP_FONTS, 'atkinson latin-ext 400'],
+    // RSP-234: the breadcrumbs' «Strona główna» is bold, so Atkinson latin-ext 700 too
+    pl: [...APP_FONTS, ...ATKINSON_EXT],
     lt: [...APP_FONTS, ...ATKINSON_EXT],
   },
   creature: {
@@ -367,7 +369,7 @@ function creaturePage(lang, tx, d) {
     <div class="wrap" id="top">
       ${siteHeader(lang, tx.site, menu)}
       <main class="page" data-testid="card-page">
-        <a class="page-back" href="${appUrl(lang)}#collection">← ${esc(ui.back)}</a>
+        ${crumbs(lang, tx.site, [{ name: tx.home.httpName, href: `${appUrl(lang)}#collection` }, { name: `${c} ${d.s}` }])}
         <article class="sheet" style="--cls: ${CLS[cls(c)].c}">
           <div class="in page-grid">
             <h1 class="sr">${esc(title)}</h1>
@@ -463,7 +465,7 @@ function gitPage(lang, tx, g) {
     <div class="wrap" id="top">
       ${siteHeader(lang, tx.site, menu)}
       <main class="page git-page" data-testid="git-card-page">
-        <a class="page-back" href="${gitHome(lang)}">← ${esc(ui.back)}</a>
+        ${crumbs(lang, tx.site, [{ name: tx.site.git, href: gitHome(lang) }, { name: g.name }])}
         <article class="sheet" style="--cls: ${gitColourVar(g)}">
           <div class="in page-grid">
             <h1 class="sr">${esc(title)}</h1>
@@ -599,6 +601,7 @@ function gitWallPage(lang, tx) {
     <div class="wrap" id="top">
       ${siteHeader(lang, tx.site, menu)}
       <main class="advent-page" data-testid="advent-page">
+        ${crumbs(lang, tx.site, [{ name: tx.site.git }])}
         <h1>${esc(w.title)}</h1>
         <p class="advent-lead">${esc(lead)}</p>
         <p class="advent-intro" data-testid="advent-intro">${inline(w.intro)}</p>
@@ -828,6 +831,7 @@ function newsPage(lang, tx) {
     <div class="wrap">
     ${siteHeader(lang, tx.site, langMenu(lang, newsUrl, LANG_NAMES, tx.ui.lang))}
     <main class="news" data-testid="news-page">
+      ${crumbs(lang, tx.site, [{ name: n.h1 }])}
       <h1>${esc(n.h1)}</h1>
       <p class="news-lead">${esc(n.lead)}</p>
       <ol class="news-list" role="list">
@@ -874,19 +878,17 @@ function labPage(lang, tx, url, { title, description, testid, body }) {
 `;
 }
 
-/** Breadcrumbs of a Lab page: every level above it as a link, the page itself as text (aria-current). */
-function labCrumbs(lang, t, depth) {
+/** Breadcrumbs of a Lab page (RSP-234: the site-wide component, home first): Lab › Geometry › In circles. */
+function labCrumbs(lang, tx, depth) {
+  const t = tx.lab;
   const names = [t.name, t.geometry.name, t.circles.crumb];
-  const items = LAB_URLS.slice(0, depth + 1).map((url, i) =>
-    i === depth
-      ? `<li><span aria-current="page">${esc(names[i])}</span></li>`
-      : `<li><a href="${url(lang)}">${esc(names[i])}</a></li>`,
+  return crumbs(
+    lang,
+    tx.site,
+    LAB_URLS.slice(0, depth + 1).map((url, i) =>
+      i === depth ? { name: names[i] } : { name: names[i], href: url(lang) },
+    ),
   );
-  return `<nav class="lab-crumbs" aria-label="${esc(t.crumbs)}" data-testid="lab-crumbs">
-        <ol>
-          ${items.join('\n          ')}
-        </ol>
-      </nav>`;
 }
 
 /** The link card to "In circles", on the Lab page and the Geometry page. */
@@ -912,6 +914,7 @@ function labSectionPage(lang, tx) {
     testid: 'lab-page',
     body: `${circleDefs}
       <section class="lab-intro" aria-labelledby="lab-title">
+        ${labCrumbs(lang, tx, 0)}
         <p class="sign sign-open" data-testid="lab-sign">${esc(t.sign)}</p>
         <h1 id="lab-title">${esc(t.h1)}</h1>
       </section>
@@ -931,7 +934,7 @@ function labGeometryPage(lang, tx) {
     testid: 'lab-geometry-page',
     body: `${circleDefs}
       <section class="lab-intro" aria-labelledby="lab-title">
-        ${labCrumbs(lang, t, 1)}
+        ${labCrumbs(lang, tx, 1)}
         <h1 id="lab-title">${esc(t.geometry.name)}</h1>
       </section>
       ${circlesCard(lang, t)}`,
@@ -971,7 +974,7 @@ function labCirclesPage(lang, tx) {
     testid: 'lab-circles-page',
     body: `${circleDefs}
       <section class="lab-intro" aria-labelledby="lab-title">
-        ${labCrumbs(lang, t, 2)}
+        ${labCrumbs(lang, tx, 2)}
         <h1 id="lab-title">${esc(c.name)}</h1>
         <p class="lab-lead">${esc(c.lead)}</p>
       </section>
@@ -1050,6 +1053,7 @@ function appPage(lang, tx) {
     ['<!-- build: site footer -->', siteFooter(lang, tx.site, COPY, `${ORIGIN}${appUrl(lang)}`)],
     ['<!-- build: analytics -->', BEACON],
     ['<!-- build: icons -->', ICONS],
+    ['<!-- build: crumbs -->', crumbs(lang, tx.site, [{ name: tx.home.httpName }])],
   ];
   return fills.reduce((html, [from, to]) => {
     if (!html.match(from)) throw new Error(`build-pages: site/app.html has no ${from}`);

@@ -87,7 +87,7 @@
    Phones: one column, as in the card detail. Desktop: the whole width in three columns, card | text | links,
    so the text keeps a comfortable line length and nothing needs scrolling past a narrow column. */
 .page .sheet {
-  margin: 24px auto 0;
+  margin: 17.5px auto 0; /* RSP-234: breadcrumbs' baseline → the sheet's edge 24 */
 }
 @media (min-width: 900px) {
   .page .sheet {
@@ -111,23 +111,6 @@
 a.back {
   display: inline-block;
   text-decoration: none;
-}
-/* Way back at the top of the card page: on a phone the sheet looks like a modal, so the exit must be visible
-   without scrolling (the back link at the bottom stays for those who read to the end). */
-.page-back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 16px;
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
-.page-back:hover {
-  text-decoration: underline;
-}
-.page .page-back + .sheet {
-  margin-top: 8px;
 }
 /* The links at the bottom (back to the collection, back to top, RSP-154) are for phones, where the page is long;
    on desktop the page fits and the top link is enough. */

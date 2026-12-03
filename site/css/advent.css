@@ -5,7 +5,11 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 24px 0 48px;
+  padding: 0 0 48px; /* RSP-234: the breadcrumbs open the page and keep 24 px to the header */
+}
+.advent-page .crumbs {
+  /* with the flex gap: baseline → the h1's caps 24 at every width (the fluid h1's half-leading: 0.143 px per px) */
+  margin-bottom: calc(3.79px - 0.143 * clamp(30px, 6vw, 44px));
 }
 .advent-page h1 {
   margin: 0;

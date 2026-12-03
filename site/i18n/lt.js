@@ -429,6 +429,9 @@ export default {
   },
   // Svetainės antraštė ir poraštė (RSP-156): tokios pačios visuose zoologijos sodo puslapiuose.
   site: {
+    home: 'Pradžia', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Naršymo kelias', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Svetainės meniu',
     langHint: {
       label: 'Svetainės kalba',
@@ -520,7 +523,6 @@ export default {
     sign: 'Laboratorija · savi metodai',
     h1: 'Laboratorija',
     name: 'Laboratorija',
-    crumbs: 'Naršymo kelias',
     geometry: {
       title: 'Testavimo geometrija · Laboratorija · Mnemozoo',
       name: 'Testavimo geometrija',

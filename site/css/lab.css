@@ -6,8 +6,18 @@
   display: flex;
   flex-direction: column;
   gap: 48px;
-  margin-top: 40px;
+  margin-top: 0; /* RSP-234: the breadcrumbs open the page and keep 24 px to the header */
   font-size: var(--fs-body);
+}
+.lab-intro > .crumbs {
+  margin-bottom: -4px; /* with the intro's gap: baseline → the h1's caps 24 */
+}
+.lab-intro > .crumbs + h1 {
+  /* baseline → the h1's caps 24 at every width (the fluid h1's half-leading: 0.214 px per px) */
+  margin-top: calc(8.78px - 0.214 * clamp(34px, 6vw, 48px));
+}
+.lab-intro > .crumbs + .sign {
+  margin-top: 5.5px; /* baseline → the sign's edge 24 */
 }
 .lab h1 {
   margin: 0;
@@ -37,32 +47,13 @@
   margin: 0;
   max-width: 46em;
 }
-/* Links in Lab texts (breadcrumbs, the rubric heading) in ink, like the site's other in-text links. */
-.lab-crumbs a,
+/* Links in Lab texts (the rubric heading) in ink, like the site's other in-text links. */
 .lab-section h2 a {
   color: var(--ink);
   text-underline-offset: 4px;
 }
-.lab-crumbs a:hover,
 .lab-section h2 a:hover {
   color: var(--accent);
-}
-
-/* Breadcrumbs: Lab › Geometry › In circles. The current page is text, not a link. */
-.lab-crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-min);
-  font-weight: 700;
-}
-.lab-crumbs li + li::before {
-  content: '›';
-  margin-right: 8px;
-  color: var(--muted);
 }
 
 /* Link card to a subsection: the whole card is one link (its title), the teaser circles are decoration. */

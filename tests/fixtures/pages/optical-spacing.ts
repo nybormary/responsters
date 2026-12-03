@@ -4,13 +4,26 @@
 //   - to:   the cap height of the next block's first line, or the top edge of a box in it.
 // Inline pills inside running text count as text; the pill that starts an option line ("$ git add .") and the chips of
 // "Often confused with" are boxes. Font metrics come from the browser's own canvas, so a font change shows up here.
+//
+// The breadcrumbs (RSP-234) are measured the same way: from the header (the logo, the menu, the language pill, whichever
+// ends lowest) to the crumbs' caps, and from the crumbs' baseline to the next block.
 import type { Page } from '@playwright/test';
 
-export type Gap = { kind: 'heading → content' | 'section → section'; from: string; to: string; gap: number };
+type Kind = 'heading → content' | 'section → section' | 'header → breadcrumbs' | 'breadcrumbs → content';
+export type Gap = { kind: Kind; from: string; to: string; gap: number };
 
 /** Every heading → content and section → section gap on the open git card page, in CSS px (0.1 px). */
 export async function opticalGaps(page: Page): Promise<Gap[]> {
-  return page.evaluate(() => {
+  return measure(page, 'git');
+}
+
+/** The two gaps around the breadcrumbs on any open page: header → breadcrumbs, breadcrumbs → the next block. */
+export async function crumbsGaps(page: Page): Promise<Gap[]> {
+  return measure(page, 'crumbs');
+}
+
+async function measure(page: Page, what: 'git' | 'crumbs'): Promise<Gap[]> {
+  return page.evaluate((what) => {
     const cv = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
     const metric = (el: Element) => {
       cv.font = getComputedStyle(el).font;
@@ -67,9 +80,28 @@ export async function opticalGaps(page: Page): Promise<Gap[]> {
         ? `«${e.textContent?.trim()}»`
         : `${e.tagName.toLowerCase()}${e.className ? '.' + String(e.className).split(' ')[0] : ''}`;
     const shown = (e: Element | null): e is Element => !!e && e.getClientRects().length > 0;
-    const out: { kind: 'heading → content' | 'section → section'; from: string; to: string; gap: number }[] = [];
+    const out: {
+      kind: 'heading → content' | 'section → section' | 'header → breadcrumbs' | 'breadcrumbs → content';
+      from: string;
+      to: string;
+      gap: number;
+    }[] = [];
     const add = (kind: (typeof out)[number]['kind'], from: string, to: string, a: number, b: number) =>
       out.push({ kind, from, to, gap: Math.round((b - a) * 10) / 10 });
+
+    if (what === 'crumbs') {
+      const nav = document.querySelector('[data-testid="crumbs"]') as Element;
+      // the header's own parts: its box also holds the language list, hidden until opened
+      const header = [
+        ...document.querySelectorAll('.site-header .site-logo, .site-header .site-nav, .site-header .langbtn'),
+      ]
+        .filter(shown)
+        .map(bottom);
+      add('header → breadcrumbs', 'header', 'breadcrumbs', Math.max(...header), top(nav));
+      const next = nav.nextElementSibling as Element;
+      add('breadcrumbs → content', 'breadcrumbs', name(next), bottom(nav), top(next));
+      return out;
+    }
 
     const q = (s: string) => document.querySelector(s) as Element;
     const main = q('.git-page .page-main');
@@ -116,5 +148,5 @@ export async function opticalGaps(page: Page): Promise<Gap[]> {
       );
     }
     return out;
-  });
+  }, what);
 }

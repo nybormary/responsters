@@ -426,6 +426,9 @@ export default {
   },
   // Sidehoved og sidefod (RSP-156): de samme på alle sider i zooen.
   site: {
+    home: 'Forside', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Brødkrummer', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Sidemenu',
     langHint: {
       label: 'Sidens sprog',
@@ -517,7 +520,6 @@ export default {
     sign: 'Laboratoriet · egne metoder',
     h1: 'Laboratoriet',
     name: 'Laboratoriet',
-    crumbs: 'Brødkrummer',
     geometry: {
       title: 'Testgeometri · Laboratoriet · Mnemozoo',
       name: 'Testgeometri',

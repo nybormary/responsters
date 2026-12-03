@@ -429,6 +429,9 @@ export default {
   },
   // Nagłówek i stopka strony (RSP-156): takie same na każdej stronie zoo.
   site: {
+    home: 'Strona główna', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Okruszki', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Menu strony',
     langHint: {
       label: 'Język strony',
@@ -520,7 +523,6 @@ export default {
     sign: 'Laboratorium · własne metody',
     h1: 'Laboratorium',
     name: 'Laboratorium',
-    crumbs: 'Okruszki',
     geometry: {
       title: 'Geometria testowania · Laboratorium · Mnemozoo',
       name: 'Geometria testowania',

@@ -70,6 +70,24 @@ export function langMenu(lang, urlFor, names, label) {
 }
 
 /**
+ * Breadcrumbs (RSP-234): "Home › rubric › page" on every page below the home page, Lab style. path: the levels below
+ * home as { name, href }, the last one the page itself (text with aria-current, no link). On card pages they replace
+ * the old "← back" link at the top: the rubric crumb leads where it led. site: i18n `site` (home, crumbs).
+ */
+export function crumbs(lang, site, path) {
+  const items = [{ name: site.home, href: homeUrl(lang) }, ...path].map((c, i, all) =>
+    i === all.length - 1
+      ? `<li><span aria-current="page">${esc(c.name)}</span></li>`
+      : `<li><a href="${c.href}">${esc(c.name)}</a></li>`,
+  );
+  return `<nav class="crumbs" aria-label="${esc(site.crumbs)}" data-testid="crumbs">
+        <ol>
+          ${items.join('\n          ')}
+        </ol>
+      </nav>`;
+}
+
+/**
  * Site header: Mnemozoo (home) · zoo map · about · language menu. A real banner landmark: it must stay outside <main>.
  * The language menu sits after the nav, not in it: on phones it moves up next to the logo (site.css).
  * site: i18n `site` block; onHome: the logo is the current page there.

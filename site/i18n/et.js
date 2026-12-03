@@ -426,6 +426,9 @@ export default {
   },
   // Saidi päis ja jalus (RSP-156): samad loomaaia igal lehel.
   site: {
+    home: 'Avaleht', // breadcrumbs, first level (RSP-234)
+    crumbs: 'Leivapururada', // breadcrumbs landmark name
+    git: 'Git', // breadcrumbs, the git rubric
     nav: 'Saidi menüü',
     langHint: {
       label: 'Saidi keel',
@@ -517,7 +520,6 @@ export default {
     sign: 'Labor · omad meetodid',
     h1: 'Labor',
     name: 'Labor',
-    crumbs: 'Leivapururada',
     geometry: {
       title: 'Testimise geomeetria · Labor · Mnemozoo',
       name: 'Testimise geomeetria',
