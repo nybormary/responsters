@@ -24,7 +24,10 @@
   grid-area: menu;
   justify-self: end;
 }
-@media (min-width: 600px) {
+/* One row from 680 px, not the site's usual 600 (RSP-239, 2026-12-02): with Masik in the logo, the menu and the
+   language name had only 3–21 px to spare at 600 px (lt, uk) and wrapped on CI. Below 680 the header is the phone's
+   two rows; everything else keeps the 600 breakpoint. */
+@media (min-width: 680px) {
   .site-header {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'logo nav menu';
