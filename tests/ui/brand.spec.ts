@@ -58,6 +58,13 @@ test(
         '/img/brand/og.png',
       ])
         expect((await page.request.get(f)).status(), f).toBe(200);
+      // iOS and some crawlers ask for /apple-touch-icon.png at the root without reading the <head>: same picture
+      const [root, brand] = await Promise.all(
+        ['/apple-touch-icon.png', '/img/brand/apple-touch-icon.png'].map(async (f) =>
+          (await page.request.get(f)).body(),
+        ),
+      );
+      expect(root.equals(brand), 'the root apple-touch-icon is the current one').toBe(true);
     });
   },
 );
