@@ -40,6 +40,11 @@ function renderHead() {
   document.querySelector('meta[name="description"]')?.setAttribute('content', t().tag);
   const canon = document.querySelector('link[rel="canonical"]'); // always names production: swap only the language
   canon?.setAttribute('href', canon.href.replace(/\/[a-z]{2}\/http\//, `/${state.lang}/http/`));
+  // link previews (RSP-239) follow too, so the head never mixes two languages
+  const og = (p, v) => document.querySelector(`meta[property="${p}"]`)?.setAttribute('content', v);
+  og('og:title', document.title);
+  og('og:description', t().tag);
+  if (canon) og('og:url', canon.href);
 }
 
 // Site header and footer (RSP-155): the build writes them in the page language (render.js); after a language change

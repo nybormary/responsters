@@ -188,7 +188,8 @@ const STYLES = {
 };
 const styles = (type) => `<link rel="stylesheet" href="/css/page-${type}.css" />`;
 // WebSite structured data on every home page (RSP-156 AC17): Google shows the site name "Mnemozoo" above the URL
-// in search results, so rubric pages can keep their own name in the title ("Responsters: …").
+// in search results. Titles end in "· Mnemozoo"; the rubric name "Responsters" lives only in the app's enclosure
+// header (RSP-239, Maryna 2026-12-03).
 const WEBSITE = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
