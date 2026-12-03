@@ -16,6 +16,8 @@ export default defineConfig<Options>({
   testDir: './tests/ui',
   fullyParallel: true, // tests never depend on each other or on order
   forbidOnly: !!process.env.CI, // a forgotten test.only fails CI
+  // Tests that ask an outside site (@external, e.g. git-scm.com) run only when asked for: `npm run test:external`.
+  grepInvert: process.argv.some((a) => a.includes('@external')) ? undefined : /@external/,
   // A deployed site (BASE_URL) is reached over the network: fewer parallel browsers so we don't
   // flood it, more time for files that load on demand (locale files), one retry for network blips.
   // Production gets no retry (RSP-204): if mnemozoo.com doesn't answer, visitors can't reach it either, so the

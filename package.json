@@ -7,6 +7,7 @@
     "build": "node scripts/build-pages.mjs",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
+    "test:external": "playwright test --grep @external",
     "test:preview": "TARGET=preview playwright test",
     "test:prod": "TARGET=production playwright test",
     "test:prod:smoke": "TARGET=production playwright test --grep @smoke",

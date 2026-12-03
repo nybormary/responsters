@@ -364,12 +364,15 @@ test(
 );
 
 // RSP-242 (Maryna, 2026-12-02): the status card names the short marks it needs (M, A, ??, U — a conflict to resolve)
-// and links "etc." to the Output section of the git-status manual, where every mark is listed. The address is checked
-// against the manual itself: the anchor must exist on the page git-scm.com serves today.
+// and links "etc." to the Output section of the git-status manual, where every mark is listed. The default run checks
+// the address against anchors pinned here (read on git-scm.com 2026-12-03: uk «ВИВІД» = _вивід); that they still
+// exist on git-scm.com is the opt-in @external test below, so a slow or changed outside site never turns CI red.
+const OUTPUT_ANCHOR = { en: '_output', uk: '_вивід' } as const;
+
 test(
   '"etc." in the git status -s option links to the Output section of the manual, in the page language where git-scm.com has it @Te6e02546',
   { tag: [TAG.git] },
-  async ({ gitCardPage, adventWall, page, lang }) => {
+  async ({ gitCardPage, adventWall, lang }) => {
     await adventWall.openOnDay(lang, 2); // the status card's day: its page is open
     await gitCardPage.open(lang, 'status');
     const link = gitCardPage.manualSectionLinks;
@@ -380,10 +383,28 @@ test(
     const [base, anchor] = href.split('#');
     expect(base, 'the same manual as «Документація»').toBe(manual);
     await expect(link).toHaveAttribute('target', '_blank');
-    if (manual.endsWith(`/${lang}`)) await expect(link).not.toHaveAttribute('hreflang', /./);
+    const own = manual.endsWith(`/${lang}`);
+    if (own) await expect(link).not.toHaveAttribute('hreflang', /./);
     else await expect(link).toHaveAttribute('hreflang', 'en');
-    const target = await page.request.get(base);
-    expect(target.status(), base).toBe(200);
-    expect(await target.text(), `section #${anchor} on ${base}`).toContain(`id="${anchor}"`);
+    const expected = own ? OUTPUT_ANCHOR[lang as keyof typeof OUTPUT_ANCHOR] : OUTPUT_ANCHOR.en;
+    expect(decodeURIComponent(anchor), 'the Output section of this manual').toBe(expected);
+  },
+);
+
+// Opt-in (`npm run test:external`, never in the default run or CI): the pinned anchors still exist in the manuals
+// git-scm.com serves today. Run it when touching these links and before a release; a failure means git-scm.com
+// renamed the section: update OUTPUT_ANCHOR and SECTION_ANCHORS in site/js/gitcard.js.
+test(
+  'The Output sections the "etc." links point to still exist on git-scm.com, in English and in Ukrainian @T53b8352b',
+  { tag: [TAG.git, TAG.external] },
+  async ({ page }) => {
+    for (const [base, anchor] of [
+      ['https://git-scm.com/docs/git-status', OUTPUT_ANCHOR.en],
+      ['https://git-scm.com/docs/git-status/uk', OUTPUT_ANCHOR.uk],
+    ]) {
+      const target = await page.request.get(base);
+      expect(target.status(), base).toBe(200);
+      expect(await target.text(), `section #${anchor} on ${base}`).toContain(`id="${anchor}"`);
+    }
   },
 );

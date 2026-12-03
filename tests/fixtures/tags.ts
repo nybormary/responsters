@@ -15,4 +15,5 @@ export const TAG = {
   performance: '@performance', // what the HTML asks the browser to fetch early: preloads (RSP-188)
   git: '@git', // the git rubric: card pages, later the advent wall (RSP-115)
   smoke: '@smoke', // the short production check in the release flow
+  external: '@external', // asks a site outside ours (git-scm.com): opt-in, `npm run test:external`; never in the default run
 } as const;
