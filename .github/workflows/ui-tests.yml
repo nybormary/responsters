@@ -143,7 +143,8 @@ jobs:
       - name: Warm up the deploy preview
         # RSP-243: the first requests to a deploy preview can hang for 40 s and abort (net::ERR_ABORTED on the
         # first wave of tests, PR #79 and #80, 2026-12-03); with failOnFlakyTests one such retry turns the job red.
-        # Ask for the pages the tests open first, before Playwright does, all at once: each page up to 3 tries of 30 s
+        # Ask for the pages the tests open first (home, HTTP rubric and advent wall in every language, and the status card:
+        # gitUrl(lang, 'status') → /<lang>/git/status/), before Playwright does, all at once: each page up to 3 tries of 30 s
         # (at most ~100 s in all, Copilot review of PR #81: one after another they could outlast the job). A slow page
         # is fine (logged); the step fails only when a page never answers 200: then the preview itself is broken.
         if: steps.preview.outputs.ready == 'true'
@@ -163,7 +164,7 @@ jobs:
           }
           broken=""
           pids=()
-          paths=(/ /en/git/status/ $(for l in en uk pl da lt et; do echo "/$l/ /$l/http/"; done))
+          paths=(/ /en/git/status/ $(for l in en uk pl da lt et; do echo "/$l/ /$l/http/ /$l/git/"; done))
           for path in "${paths[@]}"; do warm "$path" & pids+=($!); done
           for i in "${!paths[@]}"; do wait "${pids[$i]}" || broken="$broken ${paths[$i]}"; done
           if [ -n "$broken" ]; then echo "::error::The deploy preview never answered 200 for:$broken"; exit 1; fi
