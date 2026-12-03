@@ -234,24 +234,16 @@ test(
 test(
   'From 680 px the logo, the menu and the language button stand in one row, in every language',
   { tag: [TAG.navigation] },
-  async ({ page }) => {
+  async ({ page, site }) => {
     await page.setViewportSize({ width: 680, height: 800 });
     for (const lang of LANGS)
       await test.step(lang, async () => {
         await page.goto(`/${lang}/http/502/`);
-        // measured with the site's fonts: before they arrive (a deploy preview over the network) the browser's
-        // fallback font is wider and the menu wraps for a moment (CI run on PR #79, 2026-12-02)
-        await page.evaluate(() => document.fonts.ready);
-        const rows = await page.evaluate(() =>
-          ['.site-logo', '.site-nav', '.site-header .langbtn'].map((s) => {
-            const r = document.querySelector(s)!.getBoundingClientRect();
-            return { s, top: r.top, bottom: r.bottom };
-          }),
-        );
-        const nav = rows[1];
-        expect(nav.bottom - nav.top, `${lang}: the menu wraps`).toBeLessThan(50);
-        for (const r of rows)
-          expect(Math.abs(r.top - nav.top), `${lang}: ${r.s} is not in the menu's row`).toBeLessThan(26);
+        const parts = await site.headerParts();
+        const menu = parts.find((p) => p.part === 'menu')!;
+        expect(menu.bottom - menu.top, `${lang}: the menu wraps`).toBeLessThan(50);
+        for (const p of parts)
+          expect(Math.abs(p.top - menu.top), `${lang}: the ${p.part} is not in the menu's row`).toBeLessThan(26);
       });
   },
 );
