@@ -37,6 +37,7 @@ import { GitCardPage } from './pages/git-card-page';
 import { HomePage } from './pages/home-page';
 import { AdventWall } from './pages/advent-wall';
 import { SiteChrome } from './pages/site-chrome';
+import { PageHead } from './pages/page-head';
 import { NotFoundPage } from './pages/not-found-page';
 import { Axe } from './pages/axe';
 import { Network } from './pages/network';
@@ -75,6 +76,7 @@ type Fixtures = {
   homePage: HomePage;
   adventWall: AdventWall;
   site: SiteChrome;
+  head: PageHead;
   notFoundPage: NotFoundPage;
   axe: Axe;
   network: Network;
@@ -211,6 +213,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   site: async ({ page }, use) => {
     await use(new SiteChrome(page));
   },
+  head: async ({ page }, use) => {
+    await use(new PageHead(page));
+  },
   notFoundPage: async ({ page }, use) => {
     await use(new NotFoundPage(page));
   },
@@ -260,6 +265,7 @@ export type { LanguageMenu } from './pages/language-menu';
 export type { CardPage } from './pages/card-page';
 export { ORIGIN, type HomePage } from './pages/home-page';
 export { AdventWall } from './pages/advent-wall';
+export type { PageHead } from './pages/page-head';
 export type { SiteChrome } from './pages/site-chrome';
 export type { NotFoundPage } from './pages/not-found-page';
 export { THEMES, type Axe, type Theme } from './pages/axe';
@@ -269,6 +275,8 @@ export type { PathSteps, MarkerLook } from './pages/path-steps';
 export {
   lookOf,
   resolveColor,
+  cssColor,
+  contrastRatio,
   textContrast,
   insideParent,
   uppercaseElements,
