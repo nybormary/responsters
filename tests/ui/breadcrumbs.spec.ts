@@ -2,7 +2,7 @@
 // below the home page, links on every level but the last, the last one marked as the current page. The app's crumbs
 // follow a language change without a reload. The eye sees 24px from the header to the crumbs and from the crumbs to
 // the page (AC5, measured as in RSP-220).
-// testomat.io cases: to be created after Maryna's words; the tests run without an id until then.
+// testomat.io: Navigation › Breadcrumbs (RSP-234).
 import { test, expect, TAG, textsFor, LANGS, type Lang, type Texts } from '../fixtures';
 
 type Level = { name: string | RegExp; href?: string };
@@ -40,7 +40,7 @@ const EYE = 24;
 const SLACK = 1.5;
 
 test(
-  'Every page below the home page shows its path from Home, links on every level but the current page',
+  'Every page below the home page shows its path from Home, links on every level but the current page @T711e881d',
   { tag: [TAG.navigation] },
   async ({ page, crumbs, lang, texts: t }) => {
     for (const [name, url, path] of PATHS(lang, t)) {
@@ -73,7 +73,7 @@ test(
 );
 
 test(
-  "The app's breadcrumbs switch language with the rest of the page",
+  "The app's breadcrumbs switch language with the rest of the page @T740ea76d",
   { tag: [TAG.navigation] },
   async ({ app, langMenu, crumbs, lang }) => {
     await app.open();
@@ -87,7 +87,7 @@ test(
 );
 
 test(
-  'The eye sees 24px from the header to the breadcrumbs and from the breadcrumbs to the page',
+  'The eye sees 24px from the header to the breadcrumbs and from the breadcrumbs to the page @Tfebda40a',
   { tag: [TAG.navigation] },
   async ({ page, crumbs, lang, texts: t }) => {
     const off: string[] = [];
