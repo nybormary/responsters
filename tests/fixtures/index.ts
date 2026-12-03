@@ -38,6 +38,7 @@ import { HomePage } from './pages/home-page';
 import { AdventWall } from './pages/advent-wall';
 import { SiteChrome } from './pages/site-chrome';
 import { PageHead } from './pages/page-head';
+import { Breadcrumbs } from './pages/breadcrumbs';
 import { NotFoundPage } from './pages/not-found-page';
 import { Axe } from './pages/axe';
 import { Network } from './pages/network';
@@ -77,6 +78,7 @@ type Fixtures = {
   adventWall: AdventWall;
   site: SiteChrome;
   head: PageHead;
+  crumbs: Breadcrumbs;
   notFoundPage: NotFoundPage;
   axe: Axe;
   network: Network;
@@ -216,6 +218,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   head: async ({ page }, use) => {
     await use(new PageHead(page));
   },
+  crumbs: async ({ page }, use) => {
+    await use(new Breadcrumbs(page));
+  },
   notFoundPage: async ({ page }, use) => {
     await use(new NotFoundPage(page));
   },
@@ -266,6 +271,7 @@ export type { CardPage } from './pages/card-page';
 export { ORIGIN, type HomePage } from './pages/home-page';
 export { AdventWall } from './pages/advent-wall';
 export type { PageHead } from './pages/page-head';
+export type { Breadcrumbs } from './pages/breadcrumbs';
 export type { SiteChrome } from './pages/site-chrome';
 export type { NotFoundPage } from './pages/not-found-page';
 export { THEMES, type Axe, type Theme } from './pages/axe';

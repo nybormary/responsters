@@ -3,7 +3,7 @@
 // follow a language change without a reload. The eye sees 24px from the header to the crumbs and from the crumbs to
 // the page (AC5, measured as in RSP-220).
 // testomat.io cases: to be created after Maryna's words; the tests run without an id until then.
-import { test, expect, TAG, crumbsGaps, textsFor, LANGS, type Lang, type Texts } from '../fixtures';
+import { test, expect, TAG, textsFor, LANGS, type Lang, type Texts } from '../fixtures';
 
 type Level = { name: string | RegExp; href?: string };
 
@@ -42,60 +42,59 @@ const SLACK = 1.5;
 test(
   'Every page below the home page shows its path from Home, links on every level but the current page',
   { tag: [TAG.navigation] },
-  async ({ page, lang, texts: t }) => {
+  async ({ page, crumbs, lang, texts: t }) => {
     for (const [name, url, path] of PATHS(lang, t)) {
       await test.step(`${name} ${url}`, async () => {
         await page.goto(url);
-        const nav = page.getByRole('navigation', { name: t.site.crumbs });
+        const nav = crumbs.nav(t.site.crumbs);
         await expect(nav).toHaveCount(1);
-        const items = nav.getByRole('listitem');
+        const items = crumbs.items(nav);
         const levels: Level[] = [{ name: t.site.home, href: `/${lang}/` }, ...path];
         await expect(items).toHaveCount(levels.length);
         for (const [i, level] of levels.entries()) {
           const item = items.nth(i);
           await expect(item).toHaveText(level.name);
           if (level.href) {
-            await expect(item.getByRole('link')).toHaveAttribute('href', level.href);
-            await expect(item.locator('[aria-current]')).toHaveCount(0);
+            await expect(crumbs.link(item)).toHaveAttribute('href', level.href);
+            await expect(crumbs.anyCurrent(item)).toHaveCount(0);
           } else {
             // the current page: plain text, not a link to itself
-            await expect(item.getByRole('link')).toHaveCount(0);
-            await expect(item.locator('[aria-current="page"]')).toHaveCount(1);
+            await expect(crumbs.link(item)).toHaveCount(0);
+            await expect(crumbs.current(item)).toHaveCount(1);
           }
         }
       });
     }
     await test.step('the home page has no breadcrumbs', async () => {
       await page.goto(`/${lang}/`);
-      await expect(page.getByTestId('crumbs')).toHaveCount(0);
+      await expect(crumbs.any).toHaveCount(0);
     });
   },
 );
 
 test(
   "The app's breadcrumbs switch language with the rest of the page",
-  { tag: [TAG.navigation, TAG.language] },
-  async ({ app, langMenu, lang }) => {
+  { tag: [TAG.navigation] },
+  async ({ app, langMenu, crumbs, lang }) => {
     await app.open();
     const other = LANGS.find((l) => l !== lang)!;
     await langMenu.pick(other);
     const t = await textsFor(other);
-    const nav = app.page.getByRole('navigation', { name: t.site.crumbs });
-    await expect(nav.getByRole('listitem')).toHaveText([t.site.home, t.home.httpName]);
-    await expect(nav.getByRole('link', { name: t.site.home })).toHaveAttribute('href', `/${other}/`);
+    const nav = crumbs.nav(t.site.crumbs);
+    await expect(crumbs.items(nav)).toHaveText([t.site.home, t.home.httpName]);
+    await expect(crumbs.link(crumbs.items(nav).first())).toHaveAttribute('href', `/${other}/`);
   },
 );
 
 test(
   'The eye sees 24px from the header to the breadcrumbs and from the breadcrumbs to the page',
   { tag: [TAG.navigation] },
-  async ({ page, lang, texts: t }) => {
+  async ({ page, crumbs, lang, texts: t }) => {
     const off: string[] = [];
     for (const [name, url] of PATHS(lang, t)) {
       await test.step(`${name} ${url}`, async () => {
         await page.goto(url);
-        await page.evaluate(() => document.fonts.ready);
-        for (const x of await crumbsGaps(page))
+        for (const x of await crumbs.gaps())
           if (Math.abs(x.gap - EYE) > SLACK) off.push(`${url}: ${x.from} → ${x.to}: ${x.gap}px`);
       });
     }
