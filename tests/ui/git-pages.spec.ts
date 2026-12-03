@@ -183,7 +183,8 @@ test(
 // ── 2b281d82 ────────────────────────────────────────────────────────────────────────────────────
 
 /** Texts mark commands with backticks; the page shows them as <code>, so the visible text has no backticks. */
-const visible = (s: string) => s.replace(/`/g, '');
+// what the visitor sees: no backticks; a manual-section link [word](#key) shows as "word ↗" (RSP-242)
+const visible = (s: string) => s.replace(/`/g, '').replace(/\[([^\]]+)\]\(#[\w-]+\)/g, '$1 ↗');
 
 type CardTexts = {
   title: string;
@@ -366,7 +367,7 @@ test(
 // and links "etc." to the Output section of the git-status manual, where every mark is listed. The address is checked
 // against the manual itself: the anchor must exist on the page git-scm.com serves today.
 test(
-  '"etc." in the git status -s option links to the Output section of the manual, in the page language where git-scm.com has it',
+  '"etc." in the git status -s option links to the Output section of the manual, in the page language where git-scm.com has it @Te6e02546',
   { tag: [TAG.git] },
   async ({ gitCardPage, adventWall, page, lang }) => {
     await adventWall.openOnDay(lang, 2); // the status card's day: its page is open
