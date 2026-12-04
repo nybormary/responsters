@@ -5,7 +5,10 @@
 // entry has 6, Maryna 2026-11-29, a launch is the exception) in i18n/<lang>.js under
 // news.entries.<id>: what the change brings the visitor, in everyday words — not how it works ("the Collection page
 // is now much faster", not "modulepreloads"); no ticket numbers. Tone set by Maryna, 2026-11-13.
+// reported (RSP-238): indexes of the items a visitor reported (counted from 0); they get the label news.reported.
 export const NEWS = [
+  { id: 'breadcrumbs', date: '2026-12-04', kinds: ['new', 'improved'] },
+  { id: 'git-fixes', date: '2026-12-01', kinds: ['fixed', 'fixed'], reported: [0, 1] },
   { id: 'lab', date: '2026-11-30', kinds: ['new', 'fixed', 'improved'] },
   { id: 'git-launch', date: '2026-11-29', kinds: ['new', 'new', 'new', 'new', 'new', 'new'] },
   { id: 'site-look', date: '2026-11-29', kinds: ['improved', 'new'] },

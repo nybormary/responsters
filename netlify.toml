@@ -22,4 +22,4 @@
 # publish a week covers the week. Each weekly publish moves it to the day before the next planned publish (release
 # flow, RSP-122). Older than the build date = ignored. Doors and the home enclosure still follow the build date.
 [context.production.environment]
-  INDEX_UNTIL = "2026-12-06"
+  INDEX_UNTIL = "2026-12-10"

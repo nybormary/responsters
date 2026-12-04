@@ -106,12 +106,12 @@ const FIRST_SCREEN_FONTS = {
     lt: [...PAGE_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
   // "What's new" (RSP-145): no codes (no JetBrains Mono); headings in Bitter 800 (h1) and 700 (entries). The newest
-  // entry's title decides latin-ext: «Laboratorium» / «Laboratorija» (RSP-209) have none, so pl and lt preload
-  // Atkinson latin-ext only. Re-check with the preload test in every language when a new entry goes on top.
+  // entry's title decides latin-ext: «Okruszki» has none, lt «Naršymo kelias» (RSP-238) has š, so lt also preloads
+  // Bitter latin-ext 700. Re-check with the preload test in every language when a new entry goes on top.
   news: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
     pl: [...NEWS_FONTS, ...ATKINSON_EXT],
-    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
   },
   // Lab pages (RSP-209, RSP-211): like "What's new", no codes; headings in Bitter 800 (h1, h2) and 700 (signs).
   lab: {
@@ -797,7 +797,11 @@ function newsPage(lang, tx) {
     const items = t.items
       .map(
         (text, i) =>
-          `<li><span class="news-kind news-kind-${e.kinds[i]}">${esc(n.kinds[e.kinds[i]])}</span>${esc(text)}</li>`,
+          `<li data-testid="news-item"><span class="news-kind news-kind-${e.kinds[i]}" data-testid="news-kind">${esc(n.kinds[e.kinds[i]])}</span><span>${esc(text)}${
+            e.reported?.includes(i)
+              ? ` <span class="news-reported" data-testid="news-reported">${esc(n.reported)}</span>`
+              : ''
+          }</span></li>`,
       )
       .join('\n              ');
     return `<li class="news-entry" data-testid="news-entry-${e.id}">

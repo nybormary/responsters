@@ -458,7 +458,24 @@ export default {
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
     bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
+    reported: 'Reported by a visitor', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Breadcrumbs',
+        line: 'You always see where you are on the site, and can go one step back.',
+        items: [
+          'Breadcrumbs on every page: Home › Git › git status.',
+          'The git status card explains the short marks M, A, ?? and U; "etc." leads to the full list in the docs.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Git card fixes',
+        line: 'Two small things that got in the way of reading the git cards.',
+        items: [
+          'On wide screens, "Documentation" no longer slides over the git card as you scroll.',
+          '"Often confused with" no longer opens commands whose advent day hasn\'t come yet.',
+        ],
+      },
       lab: {
         title: 'The Lab',
         line: 'Hand-made mnemonics.',
@@ -536,7 +553,7 @@ export default {
       description: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       name: 'Testing in circles',
       crumb: 'In circles',
-      card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle. The fill shows the depth, the inner circle the critical functionality.',
+      card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       go: 'See the circle →',
       lead: "Let's try to show the difference between test types on circles. The diagram is very simplified and doesn't claim to cover every type. But check whether it matches your own experience.",
       howTitle: 'How to read the circle',
