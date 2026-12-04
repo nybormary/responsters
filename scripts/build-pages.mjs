@@ -797,7 +797,7 @@ function newsPage(lang, tx) {
     const items = t.items
       .map(
         (text, i) =>
-          `<li><span class="news-kind news-kind-${e.kinds[i]}">${esc(n.kinds[e.kinds[i]])}</span><span>${esc(text)}${
+          `<li data-testid="news-item"><span class="news-kind news-kind-${e.kinds[i]}" data-testid="news-kind">${esc(n.kinds[e.kinds[i]])}</span><span>${esc(text)}${
             e.reported?.includes(i)
               ? ` <span class="news-reported" data-testid="news-reported">${esc(n.reported)}</span>`
               : ''

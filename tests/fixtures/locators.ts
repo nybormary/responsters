@@ -63,6 +63,14 @@ export const TID = {
   siteHeader: 'site-header',
   siteLogo: 'site-logo',
   crumbs: 'crumbs', // breadcrumbs under the site header (RSP-234)
+  // "What's new" page (RSP-145): an entry per release, its items (kind chip + text), the "Spotted a bug?" line (RSP-230)
+  // and the "reported by a visitor" label after an item's text (RSP-238)
+  newsPage: 'news-page',
+  newsEntry: (id: string) => `news-entry-${id}`,
+  newsItem: 'news-item',
+  newsKind: 'news-kind',
+  newsReported: 'news-reported',
+  newsBug: (id: string) => `news-bug-${id}`,
   logoMark: 'logo-mark', // Masik inside the logo word (RSP-239)
   homeH1Line2: 'home-h1-2', // the home h1's second sentence, in the mark colour (RSP-239)
   enclosureHeader: 'enclosure-header', // the app's own header inside <main> (RSP-155)

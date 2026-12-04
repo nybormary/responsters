@@ -40,6 +40,7 @@ import { SiteChrome } from './pages/site-chrome';
 import { PageHead } from './pages/page-head';
 import { Breadcrumbs } from './pages/breadcrumbs';
 import { NotFoundPage } from './pages/not-found-page';
+import { NewsPage } from './pages/news-page';
 import { Axe } from './pages/axe';
 import { Network } from './pages/network';
 import { Preloads } from './pages/preloads';
@@ -80,6 +81,7 @@ type Fixtures = {
   head: PageHead;
   crumbs: Breadcrumbs;
   notFoundPage: NotFoundPage;
+  newsPage: NewsPage;
   axe: Axe;
   network: Network;
   preloads: Preloads;
@@ -223,6 +225,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   },
   notFoundPage: async ({ page }, use) => {
     await use(new NotFoundPage(page));
+  },
+  newsPage: async ({ page }, use) => {
+    await use(new NewsPage(page));
   },
   axe: async ({ page }, use, testInfo) => {
     await use(new Axe(page, testInfo));
