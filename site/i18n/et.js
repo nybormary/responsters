@@ -547,7 +547,7 @@ export default {
       description: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil.',
       name: 'Testimine ringiratast',
       crumb: 'Ringiratast',
-      card: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil. Täide näitab sügavust, sisemine ring kriitilist funktsionaalsust.',
+      card: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil.',
       go: 'Vaata ringi →',
       lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on väga lihtsustatud ega püüa näidata kõiki liike. Aga kontrolli, kas see klapib sinu kogemusega.',
       howTitle: 'Kuidas ringi lugeda',

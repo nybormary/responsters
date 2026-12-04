@@ -547,7 +547,7 @@ export default {
       description: 'BVT, smoke, sanity, regression, retest og en helt almindelig tirsdag på én produktcirkel.',
       name: 'Test i ring',
       crumb: 'I ring',
-      card: 'BVT, smoke, sanity, regression, retest og en helt almindelig tirsdag på én produktcirkel. Fyldet viser dybden, den indre cirkel den kritiske funktionalitet.',
+      card: 'BVT, smoke, sanity, regression, retest og en helt almindelig tirsdag på én produktcirkel.',
       go: 'Se cirklen →',
       lead: 'Lad os prøve at vise forskellen mellem testtyper på cirkler. Diagrammet er meget forenklet og prøver ikke at vise alle typer. Men tjek selv, om det passer med din erfaring.',
       howTitle: 'Sådan læser du cirklen',

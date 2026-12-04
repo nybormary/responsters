@@ -551,7 +551,7 @@ export default {
         'BVT, smoke, sanity, regresija, pakartotinis testas ir įprastas antradienis viename produkto apskritime.',
       name: 'Testavimas ratu',
       crumb: 'Ratu',
-      card: 'BVT, smoke, sanity, regresija, pakartotinis testas ir įprastas antradienis viename produkto apskritime. Užpildas rodo gylį, vidinis apskritimas — kritinį funkcionalumą.',
+      card: 'BVT, smoke, sanity, regresija, pakartotinis testas ir įprastas antradienis viename produkto apskritime.',
       go: 'Žiūrėti apskritimą →',
       lead: 'Pabandykime apskritimais parodyti skirtumą tarp testavimo rūšių. Diagrama labai supaprastinta ir nesiekia parodyti visų rūšių. Bet patikrink, ar ji sutampa su tavo patirtimi.',
       howTitle: 'Kaip skaityti apskritimą',

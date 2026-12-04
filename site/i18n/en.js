@@ -553,7 +553,7 @@ export default {
       description: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       name: 'Testing in circles',
       crumb: 'In circles',
-      card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle. The fill shows the depth, the inner circle the critical functionality.',
+      card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       go: 'See the circle →',
       lead: "Let's try to show the difference between test types on circles. The diagram is very simplified and doesn't claim to cover every type. But check whether it matches your own experience.",
       howTitle: 'How to read the circle',

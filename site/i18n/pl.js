@@ -550,7 +550,7 @@ export default {
       description: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu.',
       name: 'Testowanie w kółko',
       crumb: 'W kółko',
-      card: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu. Wypełnienie pokazuje głębokość, wewnętrzne koło — funkcjonalność krytyczną.',
+      card: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu.',
       go: 'Zobacz koło →',
       lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest bardzo uproszczony i nie próbuje zilustrować wszystkich rodzajów. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
       howTitle: 'Jak czytać koło',
