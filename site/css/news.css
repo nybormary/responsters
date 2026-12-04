@@ -94,3 +94,11 @@
 .news-bug a {
   color: var(--accent);
 }
+/* "Reported by a visitor" (RSP-238): a quiet label after the item's text, a word in the muted colour, not a chip, so
+   the kind stays the one chip of the item. */
+.news-reported {
+  color: var(--muted);
+  font-size: var(--fs-2);
+  font-style: italic;
+  white-space: nowrap;
+}

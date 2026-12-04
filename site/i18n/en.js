@@ -458,7 +458,24 @@ export default {
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
     bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
+    reported: 'Reported by a visitor', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Breadcrumbs',
+        line: 'You always see where you are on the site, and can go one step back.',
+        items: [
+          'Breadcrumbs on every page: Home › Git › git status.',
+          'The git status card explains the short marks M, A, ?? and U; "etc." leads to the full list in the docs.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Git card fixes',
+        line: 'Two small things that got in the way of reading the git cards.',
+        items: [
+          'On wide screens, "Documentation" no longer slides over the git card as you scroll.',
+          '"Often confused with" no longer opens commands whose advent day hasn\'t come yet.',
+        ],
+      },
       lab: {
         title: 'The Lab',
         line: 'Hand-made mnemonics.',

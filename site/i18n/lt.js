@@ -457,7 +457,24 @@ export default {
     kinds: { new: 'Nauja', improved: 'Patobulinta', fixed: 'Ištaisyta' },
     bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
+    reported: 'Pranešė lankytojas', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Naršymo kelias',
+        line: 'Visada matai, kur esi svetainėje, ir gali grįžti žingsniu atgal.',
+        items: [
+          'Naršymo kelias kiekviename puslapyje: Pradžia › Git › git status.',
+          'Kortelė git status paaiškina trumpus ženklus M, A, ?? ir U, o „ir t. t.“ veda į visą sąrašą dokumentacijoje.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Git kortelių pataisymai',
+        line: 'Dvi smulkmenos, trukdžiusios skaityti git korteles.',
+        items: [
+          'Plačiuose ekranuose „Dokumentacija“ nebeužslenka ant git kortelės slenkant.',
+          '„Dažnai painiojama su“ nebeatveria komandų, kurių advento diena dar neatėjo.',
+        ],
+      },
       lab: {
         title: 'Laboratorija',
         line: 'Mnemonikos, sukurtos sau.',

@@ -40,3 +40,28 @@ test(
     }
   },
 );
+
+// RSP-238: an item a visitor reported carries the label news.reported after its text; the other items carry none.
+// Which items: `reported` (item indexes) in site/data/news.js.
+test(
+  'Items a visitor reported carry the "Reported by a visitor" label in the page language, the other items none @Teb8d8f1f',
+  { tag: [TAG.navigation] },
+  async ({ page, lang }) => {
+    const t = await textsFor(lang);
+    await page.goto(`/${lang}/news/`);
+    const marked = NEWS.flatMap((e) => (e as { reported?: number[] }).reported ?? []);
+    expect(marked.length, 'at least one reported item in site/data/news.js').toBeGreaterThan(0);
+    await expect(page.getByTestId('news-reported'), 'one label per reported item').toHaveCount(marked.length);
+    for (const e of NEWS) {
+      const reported = (e as { reported?: number[] }).reported ?? [];
+      const items = page.getByTestId(`news-entry-${e.id}`).locator('.news-items > li');
+      for (const [i] of e.kinds.entries()) {
+        const label = items.nth(i).getByTestId('news-reported');
+        if (reported.includes(i)) {
+          await expect(label, `${e.id} item ${i}: the label`).toHaveText(t.news.reported);
+          await expect(label, 'muted, not a chip').toBeVisible();
+        } else await expect(label, `${e.id} item ${i}: no label`).toHaveCount(0);
+      }
+    }
+  },
+);

@@ -457,7 +457,24 @@ export default {
     kinds: { new: 'Nowe', improved: 'Ulepszone', fixed: 'Naprawione' },
     bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
+    reported: 'Zgłoszone przez odwiedzającego', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Okruszki',
+        line: 'Zawsze widać, gdzie jesteś na stronie, i można cofnąć się o krok.',
+        items: [
+          'Okruszki na każdej stronie: Strona główna › Git › git status.',
+          'Karta git status wyjaśnia krótkie oznaczenia M, A, ?? i U, a „itd.” prowadzi do pełnej listy w dokumentacji.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Poprawki na kartach git',
+        line: 'Dwa drobiazgi, które przeszkadzały w czytaniu kart git.',
+        items: [
+          'Na szerokich ekranach „Dokumentacja” nie najeżdża już na kartę git podczas przewijania.',
+          '„Często mylone z” nie otwiera już komend, których dzień w kalendarzu adwentowym jeszcze nie nadszedł.',
+        ],
+      },
       lab: {
         title: 'Laboratorium',
         line: 'Mnemoniki stworzone dla siebie.',

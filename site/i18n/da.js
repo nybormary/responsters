@@ -454,7 +454,24 @@ export default {
     kinds: { new: 'Nyt', improved: 'Forbedret', fixed: 'Rettet' },
     bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
+    reported: 'Fundet af en besøgende', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Brødkrummer',
+        line: 'Du kan altid se, hvor du er på sitet, og gå et skridt tilbage.',
+        items: [
+          'Brødkrummer på hver side: Forside › Git › git status.',
+          'Kortet git status forklarer de korte mærker M, A, ?? og U, og »osv.« fører til hele listen i dokumentationen.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Rettelser på git-kortene',
+        line: 'To små ting, der var i vejen, når man læste git-kortene.',
+        items: [
+          'På brede skærme glider »Dokumentation« ikke længere ind over git-kortet, når du scroller.',
+          '»Forveksles ofte med« åbner ikke længere kommandoer, hvis dag i julekalenderen ikke er kommet endnu.',
+        ],
+      },
       lab: {
         title: 'Laboratoriet',
         line: 'Huskeregler lavet til eget brug.',

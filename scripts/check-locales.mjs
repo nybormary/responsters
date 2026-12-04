@@ -103,6 +103,10 @@ for (const e of NEWS) {
       `en: news.entries.${e.id}.items has ${t.items.length} items, data/news.js has ${e.kinds.length} kinds`,
     );
   for (const k of e.kinds) if (!KINDS.includes(k)) problems.push(`data/news.js: ${e.id} has unknown kind ${k}`);
+  // "reported by a visitor" (RSP-238): item indexes, each pointing at an item of the entry
+  for (const i of e.reported ?? [])
+    if (!Number.isInteger(i) || i < 0 || i >= e.kinds.length)
+      problems.push(`data/news.js: ${e.id} reported ${i} is not an item (0–${e.kinds.length - 1})`);
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(e.date))
     problems.push(`data/news.js: ${e.id} date ${e.date} is not YYYY-MM or YYYY-MM-DD`);
 }

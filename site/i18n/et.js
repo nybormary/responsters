@@ -454,7 +454,24 @@ export default {
     kinds: { new: 'Uus', improved: 'Täiustatud', fixed: 'Parandatud' },
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
+    reported: 'Leidis külastaja', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      breadcrumbs: {
+        title: 'Leivapururada',
+        line: 'Alati on näha, kus sa saidil oled, ja saad astuda sammu tagasi.',
+        items: [
+          'Leivapururada igal lehel: Avaleht › Git › git status.',
+          'Kaart git status selgitab lühimärke M, A, ?? ja U, ning „jne“ viib dokumentatsioonis täieliku loendini.',
+        ],
+      },
+      'git-fixes': {
+        title: 'Git-kaartide parandused',
+        line: 'Kaks pisiasja, mis segasid git-kaartide lugemist.',
+        items: [
+          'Laial ekraanil ei libise „Dokumentatsioon“ kerimisel enam git-kaardi peale.',
+          '„Sageli aetakse segi“ ei ava enam käske, mille advendipäev pole veel kätte jõudnud.',
+        ],
+      },
       lab: {
         title: 'Labor',
         line: 'Enda jaoks loodud mnemoonikad.',
