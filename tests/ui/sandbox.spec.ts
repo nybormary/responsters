@@ -341,7 +341,8 @@ test(
   },
 );
 
-// ── review 2026-12-13 (Maryna): presets as a carousel with a counter, the creature card, the art, browser tabs ──
+// ── review 2026-12-13 (Maryna): presets as a carousel with a counter, the creature card, the art, browser tabs,
+// spacing (7: seats in a ring, the head as one rectangle, lead → note 24) ──
 
 test(
   'curl carousel presets ride round: ‹ › lead to the previous and next preset, the counter says where you are',
@@ -378,6 +379,62 @@ test(
       await page.keyboard.press('ArrowLeft');
       await page.keyboard.press('ArrowLeft');
       await expect(c.preset(CODES[n - 1])).toBeFocused();
+    });
+  },
+);
+
+test(
+  'curl carousel seats stand in a ring: the current one in the middle, seats on both sides, also on the first and last preset',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang }) => {
+    for (const code of [CODES[0], '400', CODES[CODES.length - 1]]) {
+      await test.step(`/${lang}/sandbox/curl/?code=${code}: centred, no empty end on either side`, async () => {
+        await c.open(lang, code);
+        const at = await c.preset(code).evaluate((a) => {
+          const row = a.closest('ul')!;
+          const r = row.getBoundingClientRect();
+          const seat = a.getBoundingClientRect();
+          const seats = [...row.querySelectorAll('a')].map((s) => s.getBoundingClientRect());
+          return {
+            offCentre: Math.abs(seat.left + seat.width / 2 - (r.left + r.width / 2)),
+            // seats reach past both visible edges of the row (the edge itself may fall in a gap between two seats)
+            leftEdge: Math.min(...seats.map((s) => s.left)) <= r.left,
+            rightEdge: Math.max(...seats.map((s) => s.right)) >= r.right,
+          };
+        });
+        expect(at.offCentre, 'the current seat in the middle of the row').toBeLessThanOrEqual(2);
+        expect(at.leftEdge, 'a seat at the left edge of the row').toBe(true);
+        expect(at.rightEdge, 'a seat at the right edge of the row').toBe(true);
+      });
+    }
+  },
+);
+
+test(
+  'curl carousel head: text over the free width, the picture at the right edge (wide) or centred (phone); lead → note 24 px',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, page }) => {
+    await c.open(lang, '400');
+    await test.step('wide screen (1280): the picture right-aligned with the › arrow, beside the text', async () => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const hero = (await c.hero.boundingBox())!;
+      const next = (await c.nextPreset.boundingBox())!;
+      const lead = (await c.lead.boundingBox())!;
+      expect(Math.abs(hero.x + hero.width - (next.x + next.width)), 'right edges').toBeLessThanOrEqual(1);
+      expect(lead.x + lead.width, 'the text ends before the picture').toBeLessThan(hero.x);
+      expect(hero.x - (lead.x + lead.width), 'no hole between text and picture').toBeLessThanOrEqual(40);
+    });
+    await test.step('phone (390): the picture under the text, centred', async () => {
+      await page.setViewportSize({ width: 390, height: 800 });
+      const hero = (await c.hero.boundingBox())!;
+      const note = (await c.note.boundingBox())!;
+      expect(hero.y, 'under the note').toBeGreaterThan(note.y + note.height);
+      expect(Math.abs(hero.x + hero.width / 2 - 195), 'centred').toBeLessThanOrEqual(2);
+    });
+    await test.step('the note keeps 24 px from the lead', async () => {
+      const lead = (await c.lead.boundingBox())!;
+      const note = (await c.note.boundingBox())!;
+      expect(Math.round(note.y - (lead.y + lead.height))).toBe(24);
     });
   },
 );

@@ -73,6 +73,12 @@ export class SandboxCurlPage {
   get hero(): Locator {
     return this.page.getByTestId('sbx-hero');
   }
+  get lead(): Locator {
+    return this.page.getByTestId('sbx-lead');
+  }
+  get note(): Locator {
+    return this.page.getByTestId('sbx-note');
+  }
   browserTab(id: 'chrome' | 'firefox' | 'safari'): Locator {
     return this.page.getByTestId(`sbx-browser-tab-${id}`);
   }

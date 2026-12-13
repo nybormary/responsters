@@ -1257,7 +1257,7 @@ function sandboxCurlPage(lang, tx) {
         <div class="sbx-head">
           <div class="sbx-head-text">
             <h1 id="sbx-title">${esc(c.name)}</h1>
-            <p class="lab-lead">${esc(c.lead)}</p>
+            <p class="lab-lead" data-testid="sbx-lead">${esc(c.lead)}</p>
             <p class="sbx-note" data-testid="sbx-note">${esc(c.note)}</p>
           </div>
           <img class="sbx-hero" src="${CAROUSEL_IMG}" width="300" height="334" alt="${esc(c.art)}" data-testid="sbx-hero" />

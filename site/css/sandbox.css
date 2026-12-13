@@ -855,19 +855,34 @@ a.sbx-go {
 .sbx-teaser {
   padding: 6px;
 }
+/* The head is one rectangle (review 7b): the text takes all the free width, the picture stands at the content's right
+   edge, on one line with the › arrow and the language button. Steps (7c): h1 → lead 16, lead → note 24. */
+.sbx .lab-intro {
+  max-width: none;
+}
 .sbx-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   align-items: center;
-  gap: 16px 32px;
+  gap: 24px 32px;
+}
+@media (min-width: 52em) {
+  .sbx-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sbx-head .sbx-hero {
+    justify-self: end;
+  }
 }
 .sbx-head-text {
-  display: grid;
-  flex: 1 1 26em;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sbx-head-text .sbx-note {
+  margin-top: 8px;
 }
 .sbx-hero {
-  flex: none;
+  justify-self: center; /* on a phone, under the text */
   width: min(300px, 55vw);
   height: auto;
   padding: 10px;
@@ -875,6 +890,7 @@ a.sbx-go {
 
 /* The presets as a carousel (review 1): ‹ row of seats › and a counter under it */
 .sbx-carousel {
+  margin-top: -10px; /* the row's room for the scaled seat doesn't add to the page's 48 px step (review 7c) */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -884,7 +900,7 @@ a.sbx-go {
   flex-wrap: nowrap;
   gap: 12px;
   overflow-x: auto;
-  padding: 10px 40%;
+  padding: 10px 0; /* the ring fills both sides (review 7a); 10 px room for the scaled current seat */
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);

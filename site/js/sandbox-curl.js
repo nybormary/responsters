@@ -31,7 +31,7 @@ creature.textContent = fmt(T.creature, CARDS[code].name);
 for (const a of document.querySelectorAll('.sbx-chip'))
   if (a.dataset.code === code) a.setAttribute('aria-current', 'page');
 
-// The presets as a carousel (review 1): seats in a row, the current one in the middle, ‹ › go round to the previous and
+// The presets as a carousel (review 1, 7a): seats in a ring, the current one in the middle, ‹ › go round to the previous and
 // next preset (real links, so every preset keeps its address), a counter "4 / 11". Swipe scrolls the row.
 // Without the script the presets stay a wrapped list of links.
 {
@@ -47,6 +47,11 @@ for (const a of document.querySelectorAll('.sbx-chip'))
   prev.hidden = next.hidden = count.hidden = false;
   nav.classList.add('sbx-carousel');
   const row = nav.querySelector('ul');
+  // the row is a ring (review 7a): seats are put in round order with the current one in the middle, so 429 stands
+  // left of 400 and 400 right of 429, and the row has no empty ends whatever the preset
+  const lis = [...row.children];
+  const from = (i - Math.floor(n / 2) + n) % n;
+  row.append(...lis.slice(from), ...lis.slice(0, from));
   const seat = row.querySelector('[aria-current=page]').parentElement;
   // centre the current seat at once (no smooth scroll on load); measured on screen, so the row's own offset doesn't matter
   const r = row.getBoundingClientRect();
