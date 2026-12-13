@@ -1174,16 +1174,18 @@ function sandboxCrumbs(lang, tx, depth) {
   );
 }
 
-// The carousel on its card (decoration): a striped canopy, the pole, two seats on chains and the round platform.
-const CAROUSEL = `<svg class="lab-teaser sbx-teaser" aria-hidden="true" width="150" height="120" viewBox="0 0 150 120">
-            <path class="sbx-canopy" d="M75 8 L135 40 H15 Z" />
-            <path class="sbx-stripe" d="M75 8 L55 40 H75 Z M75 8 L95 40 H115 Z" />
-            <path class="sbx-line" d="M75 8 L135 40 H15 Z M75 40 V100 M35 40 V68 M115 40 V68" />
-            <rect class="sbx-seat" x="25" y="68" width="20" height="10" rx="3" />
-            <rect class="sbx-seat" x="105" y="68" width="20" height="10" rx="3" />
-            <ellipse class="sbx-base" cx="75" cy="104" rx="62" ry="10" />
-            <circle class="sbx-flag" cx="75" cy="6" r="4" />
-          </svg>`;
+// The carousel picture (RSP-26 review 4, made by Maryna with Gemini 2026-12-13): riders are curl flags -i, -L, -v and
+// { }, each with a little flag. 640×712, transparent; it sits on card paper so the dark lines show in the dark theme.
+const CAROUSEL_IMG = '/img/sandbox/carousel.webp';
+const CAROUSEL = `<img class="lab-teaser sbx-teaser" src="${CAROUSEL_IMG}" width="150" height="167" alt="" loading="lazy" decoding="async" />`;
+
+// "Now on a real site" (RSP-26 review 2): one tab per browser, each with its own documentation.
+const REAL_BROWSERS = ['chrome', 'firefox', 'safari'];
+const REAL_DOCS = {
+  chrome: 'https://developer.chrome.com/docs/devtools/network/reference#copy',
+  firefox: 'https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_list/index.html#context-menu',
+  safari: 'https://support.apple.com/guide/safari-developer/devcb5007d06/mac',
+};
 
 /** The card of the curl carousel on the Playground page. */
 const curlCard = (lang, t) => `<div class="lab-card" data-testid="sandbox-card-curl">
@@ -1237,7 +1239,7 @@ function sandboxCurlPage(lang, tx) {
   const c = tx.sandbox.curl;
   const chips = CURL_CODES.map(
     (code) =>
-      `<li><a class="sbx-chip" href="?code=${code}" data-code="${code}" data-testid="sbx-preset-${code}">${esc(c.presets[code].chip)}</a></li>`,
+      `<li><a class="sbx-chip" href="?code=${code}" data-code="${code}" data-testid="sbx-preset-${code}"><b>${code}</b> <span>${esc(c.presets[code].chip.replace(/^\d{3}\s*/, ''))}</span></a></li>`,
   ).join('\n          ');
   const steps = c.steps
     .map((s, i) => `<li data-testid="sbx-step-${i + 1}">${i + 1}. ${esc(s)}</li>`)
@@ -1252,14 +1254,22 @@ function sandboxCurlPage(lang, tx) {
     script: '/js/sandbox-curl.js',
     body: `<section class="lab-intro" aria-labelledby="sbx-title">
         ${sandboxCrumbs(lang, tx, 1)}
-        <h1 id="sbx-title">${esc(c.name)}</h1>
-        <p class="lab-lead">${esc(c.lead)}</p>
-        <p class="sbx-note" data-testid="sbx-note">${esc(c.note)}</p>
+        <div class="sbx-head">
+          <div class="sbx-head-text">
+            <h1 id="sbx-title">${esc(c.name)}</h1>
+            <p class="lab-lead">${esc(c.lead)}</p>
+            <p class="sbx-note" data-testid="sbx-note">${esc(c.note)}</p>
+          </div>
+          <img class="sbx-hero" src="${CAROUSEL_IMG}" width="300" height="334" alt="${esc(c.art)}" data-testid="sbx-hero" />
+        </div>
       </section>
       <nav class="sbx-presets" aria-label="${esc(c.presetsLabel)}" data-testid="sbx-presets">
+        <a class="sbx-arrow" data-testid="sbx-prev" aria-label="${esc(c.prevPreset)}" hidden>‹</a>
         <ul role="list">
           ${chips}
         </ul>
+        <a class="sbx-arrow" data-testid="sbx-next" aria-label="${esc(c.nextPreset)}" hidden>›</a>
+        <p class="sbx-count" data-testid="sbx-count" hidden></p>
       </nav>
       <div class="sbx-run" data-testid="sbx-app" hidden>
         <ol class="sbx-steps" role="list" data-testid="sbx-steps">
@@ -1268,6 +1278,7 @@ function sandboxCurlPage(lang, tx) {
         <div class="sbx-task" data-testid="sbx-task" aria-live="polite">
           <h2 class="sbx-task-title" data-testid="sbx-task-title"></h2>
           <p data-testid="sbx-task-text"></p>
+          <p class="sbx-creature"><a data-testid="sbx-creature-link" href="${creatureUrl(lang, 400)}"></a></p>
         </div>
         <button type="button" class="sbx-fold" data-testid="sbx-fold" aria-expanded="true" aria-controls="sbx-window" hidden>
           <span data-testid="sbx-fold-text"></span><b></b>
@@ -1295,11 +1306,30 @@ function sandboxCurlPage(lang, tx) {
         </dl>
       </section>
       <section class="lab-section sbx-real" aria-labelledby="sbx-real-title" data-testid="sbx-real">
-        <h2 id="sbx-real-title">${esc(c.realTitle)}</h2>
-        <p>${esc(c.real)} <a href="https://developer.chrome.com/docs/devtools/network/reference#copy" target="_blank" rel="noopener">${esc(c.docs)} ↗</a></p>
-        <p>${esc(c.windows)}</p>
+        <h2 id="sbx-real-title">${esc(c.real.title)}</h2>
+        <p>${esc(c.real.lead)}</p>
+        <div class="sbx-tabs" role="tablist" aria-label="${esc(c.real.tabs)}" data-testid="sbx-browser-tabs" hidden>
+          ${REAL_BROWSERS.map(
+            (b) =>
+              `<button type="button" role="tab" id="sbx-tab-${b}" aria-controls="sbx-panel-${b}" aria-selected="false" tabindex="-1" data-testid="sbx-browser-tab-${b}">${esc(c.real.browsers[b].name)}</button>`,
+          ).join('\n          ')}
+        </div>
+        ${REAL_BROWSERS.map(
+          (
+            b,
+          ) => `<div class="sbx-panel" id="sbx-panel-${b}" role="tabpanel" aria-labelledby="sbx-tab-${b}" data-testid="sbx-browser-panel-${b}">
+          <h3 class="sbx-panel-title">${esc(c.real.browsers[b].name)}</h3>
+          <ol>${c.real.browsers[b].steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+          <p><a href="${REAL_DOCS[b]}" target="_blank" rel="noopener">${esc(c.real.docs)}: ${esc(c.real.browsers[b].name)} ↗</a></p>
+        </div>`,
+        ).join('\n        ')}
+        <h3>${esc(c.real.pasteTitle)}</h3>
+        <ul class="sbx-terminals" data-testid="sbx-terminals">${c.real.terminals.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       </section>
-      <script type="application/json" id="sbx-texts">${curlTexts(c)}</script>`,
+      <script type="application/json" id="sbx-texts">${curlTexts(c)}</script>
+      <script type="application/json" id="sbx-cards">${JSON.stringify(
+        Object.fromEntries(CURL_CODES.map((k) => [k, { name: `${k} ${BY[k].s}`, url: creatureUrl(lang, k) }])),
+      )}</script>`,
   });
 }
 

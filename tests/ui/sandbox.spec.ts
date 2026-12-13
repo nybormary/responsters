@@ -3,7 +3,7 @@
 // server. Every preset is played through to its goal; the server is pretend, so no request may leave the page.
 // testomat.io: Playground › curl carousel (RSP-26). The cases are not in testomat.io yet: the @T ids get added to the
 // titles once they are (docs/testing.md, "No Tests Not Matched").
-import { test, expect, TAG, LANGS, type Texts } from '../fixtures';
+import { test, expect, TAG, LANGS, resolveColor, type Texts } from '../fixtures';
 
 /** How each preset's task changes the copied command (what the task text asks the learner to do). */
 const iAfterCurl = (c: string) => c.replace(/^curl /, 'curl -i ');
@@ -112,7 +112,7 @@ for (const code of CODES) {
       await test.step(`the terminal shows ${code} and the result says the goal is reached`, async () => {
         const lines = GOAL_LINES[code] ?? [new RegExp(`^HTTP/1\\.1 ${code} `)];
         await expect(c.statusLines).toHaveText(lines);
-        await expect(c.result).toHaveText(cc.done(code === '301' ? '301 → 200' : code));
+        await expect(c.result).toContainText(cc.done(code === '301' ? '301 → 200' : code));
         await expect(c.result).toHaveClass(/good/);
       });
       if (code === '429') {
@@ -338,5 +338,125 @@ test(
       await expect(c.output).not.toContainText('No such creature');
       await expect(c.result).toHaveClass(/good/);
     });
+  },
+);
+
+// ── review 2026-12-13 (Maryna): presets as a carousel with a counter, the creature card, the art, browser tabs ──
+
+test(
+  'curl carousel presets ride round: ‹ › lead to the previous and next preset, the counter says where you are',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, texts: t, page }) => {
+    const n = CODES.length;
+    await test.step(`/${lang}/sandbox/curl/?code=409: counter ${CODES.indexOf('409') + 1} / ${n}`, async () => {
+      await c.open(lang, '409');
+      await expect(c.presetCount).toHaveText(t.sandbox.curl.count(CODES.indexOf('409') + 1, n));
+      await expect(c.prevPreset).toHaveAttribute('href', '?code=405');
+      await expect(c.nextPreset).toHaveAttribute('href', '?code=415');
+      await expect(c.prevPreset).toHaveAccessibleName(t.sandbox.curl.prevPreset);
+    });
+    await test.step('the current seat is in view, in the middle of the row', async () => {
+      // inside the row's visible part, not cut off at its edges (the page may need scrolling on a phone)
+      const inside = await c.preset('409').evaluate((a) => {
+        const seat = a.getBoundingClientRect();
+        const row = a.closest('ul')!.getBoundingClientRect();
+        return seat.left >= row.left && seat.right <= row.right;
+      });
+      expect(inside).toBe(true);
+    });
+    await test.step('it goes round: after the last preset comes the first, before the first the last', async () => {
+      await c.open(lang, CODES[n - 1]);
+      await expect(c.nextPreset).toHaveAttribute('href', `?code=${CODES[0]}`);
+      await c.nextPreset.click();
+      await expect(c.preset(CODES[0])).toHaveAttribute('aria-current', 'page');
+      await expect(c.prevPreset).toHaveAttribute('href', `?code=${CODES[n - 1]}`);
+    });
+    await test.step('← → move the focus along the seats', async () => {
+      await c.preset(CODES[0]).focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(c.preset(CODES[1])).toBeFocused();
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('ArrowLeft');
+      await expect(c.preset(CODES[n - 1])).toBeFocused();
+    });
+  },
+);
+
+test(
+  'curl carousel links to the creature card of its code, under the task and again when the goal is reached',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang }) => {
+    await test.step(`/${lang}/sandbox/curl/?code=404: the link under the task`, async () => {
+      await c.open(lang, '404');
+      await expect(c.creatureLink).toHaveAttribute('href', `/${lang}/http/404/`);
+      await expect(c.creatureLink).toContainText('404');
+    });
+    await test.step('the same link in the Done message', async () => {
+      await c.send.click();
+      await c.copyAsCurl();
+      await c.pasteButton.click();
+      await c.runCommand(EDITS[404](await c.clipboard()));
+      await expect(c.result).toHaveClass(/good/);
+      await expect(c.doneCreatureLink).toHaveAttribute('href', `/${lang}/http/404/`);
+    });
+    await test.step('the link opens the card', async () => {
+      await c.doneCreatureLink.click();
+      await expect(c.page).toHaveURL(new RegExp(`/${lang}/http/404/$`));
+    });
+  },
+);
+
+test(
+  'curl carousel picture: loaded, described in words, on light paper in both themes',
+  { tag: [TAG.sandbox, TAG.a11y] },
+  async ({ curlCarousel: c, lang, texts: t, page }) => {
+    await c.open(lang, '400');
+    await expect(c.hero).toHaveAttribute('alt', t.sandbox.curl.art);
+    expect(
+      await c.hero.evaluate((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0),
+    ).toBe(true);
+    for (const theme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      const paper = await resolveColor(page, '--card-paper');
+      expect(await c.hero.evaluate((i) => getComputedStyle(i).backgroundColor), `${theme}: card paper`).toBe(paper);
+    }
+  },
+);
+
+test(
+  '"Now on a real site": a tab per browser (Chrome and Edge, Firefox, Safari), arrow keys switch, one panel at a time',
+  { tag: [TAG.sandbox, TAG.a11y] },
+  async ({ curlCarousel: c, lang, texts: t, page }) => {
+    const r = t.sandbox.curl.real;
+    await c.open(lang, '400');
+    await test.step('Chromium visitors start on Chrome and Edge', async () => {
+      await expect(c.browserTab('chrome')).toHaveAttribute('aria-selected', 'true');
+      await expect(c.browserPanel('chrome')).toBeVisible();
+      await expect(c.browserPanel('firefox')).toBeHidden();
+      await expect(c.browserPanel('chrome').locator('li')).toHaveText(r.browsers.chrome.steps);
+    });
+    await test.step('→ and End switch tabs and panels; a click too', async () => {
+      await c.browserTab('chrome').focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(c.browserTab('firefox')).toBeFocused();
+      await expect(c.browserPanel('firefox')).toBeVisible();
+      await expect(c.browserPanel('chrome')).toBeHidden();
+      await page.keyboard.press('End');
+      await expect(c.browserPanel('safari').locator('li')).toHaveText(r.browsers.safari.steps);
+      await c.browserTab('chrome').click();
+      await expect(c.browserPanel('chrome')).toBeVisible();
+    });
+  },
+);
+
+test(
+  'Playground card shows the carousel picture; the plate is "fun experiments"',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, texts: t, page }) => {
+    await c.openPlayground(lang);
+    await expect(c.playgroundSign).toHaveText(t.sandbox.sign);
+    const teaser = page.getByTestId('sandbox-card-curl').locator('img');
+    await teaser.scrollIntoViewIfNeeded();
+    await expect.poll(() => teaser.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   },
 );

@@ -786,3 +786,166 @@ a.sbx-go {
   color: var(--accent);
   text-underline-offset: 4px;
 }
+
+/* review 6: the creature card of the preset's code */
+.sbx-creature {
+  font-size: var(--fs-2);
+}
+.sbx-creature a,
+.sbx-result a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* "Now on a real site": a tab per browser (review 2); without the script every browser shows with its own title */
+.sbx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sbx-tabs[hidden],
+.sbx-panel[hidden] {
+  display: none;
+}
+.sbx-tabs button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: var(--outline);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 var(--fs-2) var(--body);
+  cursor: pointer;
+}
+.sbx-tabs [aria-selected='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.sbx-panel {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-tabbed .sbx-panel-title {
+  display: none;
+}
+.sbx-real h3 {
+  margin: 0;
+  font: 800 var(--fs-h4) / 1.25 var(--display);
+}
+.sbx-panel ol,
+.sbx-terminals {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 22px;
+  max-width: 46em;
+}
+
+/* The carousel picture (review 4): on card paper, so its dark lines show in the dark theme too */
+.sbx-teaser,
+.sbx-hero {
+  background: var(--card-paper);
+  border-radius: var(--r-l);
+}
+.sbx-teaser {
+  padding: 6px;
+}
+.sbx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.sbx-head-text {
+  display: grid;
+  flex: 1 1 26em;
+  gap: 12px;
+}
+.sbx-hero {
+  flex: none;
+  width: min(300px, 55vw);
+  height: auto;
+  padding: 10px;
+}
+
+/* The presets as a carousel (review 1): ‹ row of seats › and a counter under it */
+.sbx-carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.sbx-carousel ul {
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 40%;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+.sbx-carousel ul::-webkit-scrollbar {
+  display: none;
+}
+.sbx-carousel li {
+  flex: none;
+  scroll-snap-align: center;
+}
+.sbx-carousel .sbx-chip {
+  flex-direction: column;
+  justify-content: center;
+  width: 136px;
+  min-height: 84px;
+  padding: 8px 10px;
+  border-radius: var(--r-l);
+  text-align: center;
+  line-height: 1.2;
+}
+.sbx-carousel .sbx-chip b {
+  font: 800 var(--fs-h3) / 1.1 var(--display);
+}
+.sbx-carousel .sbx-chip span {
+  font-weight: 400;
+  font-size: var(--fs-min);
+}
+.sbx-carousel .sbx-chip[aria-current='page'] {
+  transform: scale(1.1);
+}
+.sbx-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 800 var(--fs-h3) / 1 var(--display);
+  text-decoration: none;
+}
+.sbx-arrow:hover {
+  background: var(--soft);
+}
+.sbx-arrow[hidden],
+.sbx-count[hidden] {
+  display: none;
+}
+.sbx-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  justify-self: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sbx-carousel ul {
+    scroll-behavior: smooth;
+  }
+}

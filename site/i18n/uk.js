@@ -613,8 +613,8 @@ export default {
   // Ігровий майданчик /<lang>/sandbox/ (RSP-26). Назви в Chrome DevTools на каруселі лишаються англійською, як у Chrome.
   sandbox: {
     title: 'Ігровий майданчик · Mnemozoo',
-    description: 'Практика для тестувальників: пробуй руками, тут нічого не зламаєш. Перший атракціон: карусель curl.',
-    sign: 'Ігровий майданчик · пробуй руками',
+    description: 'Практика для тестувальників: безпечний майданчик для навчання.',
+    sign: 'Ігровий майданчик · цікаві досліди',
     h1: 'Ігровий майданчик',
     name: 'Ігровий майданчик',
     curl: {
@@ -625,9 +625,13 @@ export default {
       crumb: 'Карусель curl',
       card: 'Скопіюй запит із браузера, зміни його в терміналі й подивись, що відповість сервер: від 301 до 429.',
       go: 'Покататися →',
+      art: 'Кругла карусель. Пасажири — прапорці curl: i, L, v і пара фігурних дужок, кожен махає маленьким прапорцем.',
       lead: 'Перевірки в браузері — це фронтенд. Тут ми перевіряємо бекенд: скопіюй запит із DevTools, зміни його в терміналі й подивись, що відповість сервер.',
       note: 'Це тренажер. Копіювання справжнє: команда потрапляє у твій буфер обміну, її можна вставити й у справжній термінал. А браузер, DevTools, термінал і сервер тут лише імітація: запити нікуди не йдуть.',
       presetsLabel: 'Що перевіряємо',
+      prevPreset: 'Попередній пресет',
+      nextPreset: 'Наступний пресет',
+      count: (n, total) => `${n} / ${total}`,
       steps: ['Надішли форму', 'Copy as cURL', 'Зміни й запусти'],
       browser: 'Вікно браузера з DevTools',
       folded: 'Браузер і DevTools згорнуто. Запит уже в буфері обміну.',
@@ -666,15 +670,52 @@ export default {
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
       },
+      creature: (name) => `Картка істоти ${name} →`,
       done: (code) => `Вийшло: сервер відповів ${code}, а не 500. Так і має бути.`,
       still: (code) => `Сервер відповів ${code}: запит ще правильний. Зміни його так, як просить завдання.`,
       other: (code) => `Сервер відповів ${code}. Не 500, і це добре, але завдання було про інше. Спробуй ще раз.`,
       blind: 'Відповідь прийшла, але без -i статусу не видно. Допиши -i одразу після curl.',
-      realTitle: 'А тепер на справжньому сайті',
-      real: 'Chrome: F12 → Network → Fetch/XHR → права кнопка на запиті → Copy → Copy as cURL (bash). Встав у Термінал на macOS чи Linux.',
-      docs: 'Документація Chrome DevTools',
-      windows:
-        'Windows: обери Copy as cURL (cmd) і встав у Командний рядок. У PowerShell слово curl означає іншу команду.',
+      // «А тепер на справжньому сайті» (огляд, пункт 2, 2026-12-13): де скопіювати (вкладка на браузер) і куди вставити.
+      real: {
+        title: 'А тепер на справжньому сайті',
+        lead: 'Де копіювати, залежить від браузера, куди вставляти — від термінала.',
+        tabs: 'Браузер',
+        steps: 'Кроки',
+        docs: 'Документація',
+        browsers: {
+          chrome: {
+            name: 'Chrome і Edge',
+            steps: [
+              'Відкрий DevTools: F12 або Ctrl+Shift+I (на Mac Cmd+Option+I), далі вкладка Network.',
+              'Зроби дію на сторінці. Запит з’явиться у списку; фільтр Fetch/XHR лишає тільки виклики API.',
+              'Права кнопка на запиті → Copy → Copy as cURL. На Windows їх два: Copy as cURL (bash) і Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Відкрий Network Monitor: Ctrl+Shift+E (на Mac Cmd+Option+E) або F12, а далі Network.',
+              'Зроби дію на сторінці. Запит з’явиться у списку; фільтр XHR лишає тільки виклики API.',
+              'Права кнопка на запиті → Copy Value → Copy as cURL. На Windows їх два: Copy as cURL (POSIX) і Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Один раз: Safari → Settings → Advanced → постав позначку «Show features for web developers».',
+              'Відкрий Web Inspector: Cmd+Option+I, далі вкладка Network, і зроби дію на сторінці.',
+              'Права кнопка на запиті → Copy as cURL. Підменю Copy у Safari немає.',
+            ],
+          },
+        },
+        pasteTitle: 'Куди вставляти',
+        terminals: [
+          'macOS і Linux: Термінал. На Mac браузер дає один варіант, на Linux бери bash (Chrome, Edge) або POSIX (Firefox).',
+          'Windows, Командний рядок: бери cmd (Chrome, Edge) або Windows (Firefox).',
+          'Windows, Git Bash або WSL: бери bash (Chrome, Edge) або POSIX (Firefox).',
+          'Windows PowerShell: скопійована команда не вставляється як є, а слово curl там може означати іншу команду (Invoke-WebRequest). Скористайся Командним рядком або Git Bash.',
+        ],
+      },
       // Прапорці каруселі (Maryna 2026-12-12): що робить кожен прапорець із js/curl-emu.js FLAGS, той самий порядок.
       flags: {
         title: 'Прапорці каруселі',
@@ -833,7 +874,7 @@ export default {
     guestText: 'Найкращі мнемоніки і евристики інших авторів',
     // Ігровий майданчик на мапі (RSP-26)
     sandboxSign: 'Ігровий майданчик · відкрито',
-    sandboxName: 'Пробуй руками',
+    sandboxName: 'Цікаві досліди',
     sandboxText: 'Безпечна практика: зміни запит і подивись, як відповість сервер.',
     sandboxEnter: 'На майданчик →',
     howTitle: 'Як це працює',
@@ -852,11 +893,7 @@ export default {
     gitLogo: 'Логотип Git:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: [
-    'Chrome DevTools: вкладка Network',
-    'Firefox: Edit and Resend',
-    'curl: запустити запит, скопійований як cURL',
-  ],
+  tools: ['Chrome DevTools: вкладка Network', 'Firefox: Edit and Resend', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

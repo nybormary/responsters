@@ -617,8 +617,8 @@ export default {
   // carousel /<lang>/sandbox/curl/. The Chrome DevTools labels on the carousel stay in English, as Chrome shows them.
   sandbox: {
     title: 'Playground · Mnemozoo',
-    description: 'Hands-on practice for testers: try it yourself, nothing breaks. First ride: the curl carousel.',
-    sign: 'Playground · try it yourself',
+    description: 'Practice for testers: a safe playground for learning.',
+    sign: 'Playground · fun experiments',
     h1: 'Playground',
     name: 'Playground',
     curl: {
@@ -629,9 +629,14 @@ export default {
       crumb: 'curl carousel',
       card: 'Copy a request from the browser, change it in the terminal and see how the server answers: from 301 to 429.',
       go: 'Ride the carousel →',
+      art: 'A round carousel. Its riders are curl flags: i, L, v and a pair of curly braces, each waving a little flag.',
       lead: 'A check in the browser tests the front end. Here we test the back end: copy a request from DevTools, change it in the terminal and see what the server answers.',
       note: 'A practice ride. Copying is real: the command lands on your clipboard and works in a real terminal too. The browser, DevTools, the terminal and the server here are pretend: no request leaves the page.',
       presetsLabel: 'What we check',
+      // review 1: the presets as a carousel, with ‹ › and a counter
+      prevPreset: 'Previous preset',
+      nextPreset: 'Next preset',
+      count: (n, total) => `${n} / ${total}`,
       steps: ['Send the form', 'Copy as cURL', 'Change and run'],
       browser: 'Browser window with DevTools',
       folded: 'Browser and DevTools folded. The request is on your clipboard.',
@@ -671,16 +676,54 @@ export default {
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
       },
+      // RSP-26 review 6: the creature card of the preset's code, under the task and in the Done message
+      creature: (name) => `Creature card: ${name} →`,
       done: (code) => `Done: the server answered ${code}, not 500. That’s how it should be.`,
       still: (code) => `The server answered ${code}: the request is still correct. Change it the way the task asks.`,
       other: (code) =>
         `The server answered ${code}. Not a 500, good, but the task was about something else. Try again.`,
       blind: 'The answer came, but without -i you can’t see the status. Add -i right after curl.',
-      realTitle: 'Now on a real site',
-      real: 'Chrome: F12 → Network → Fetch/XHR → right-click the request → Copy → Copy as cURL (bash). Paste it into Terminal on macOS or Linux.',
-      docs: 'Chrome DevTools documentation',
-      windows:
-        'Windows: choose Copy as cURL (cmd) and paste it into the Command Prompt. In PowerShell the word curl means a different command.',
+      // "Now on a real site" (review 2, 2026-12-13): where to copy (a tab per browser) and where to paste (terminals).
+      real: {
+        title: 'Now on a real site',
+        lead: 'Where you copy depends on the browser, where you paste depends on the terminal.',
+        tabs: 'Browser',
+        steps: 'Steps',
+        docs: 'Documentation',
+        browsers: {
+          chrome: {
+            name: 'Chrome and Edge',
+            steps: [
+              'Open DevTools: F12 or Ctrl+Shift+I (on a Mac Cmd+Option+I), then the Network tab.',
+              'Do the action on the page. The request appears in the list; the Fetch/XHR filter leaves only API calls.',
+              'Right-click the request → Copy → Copy as cURL. On Windows there are two: Copy as cURL (bash) and Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Open the Network Monitor: Ctrl+Shift+E (on a Mac Cmd+Option+E), or F12 and then Network.',
+              'Do the action on the page. The request appears in the list; the XHR filter leaves only API calls.',
+              'Right-click the request → Copy Value → Copy as cURL. On Windows there are two: Copy as cURL (POSIX) and Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Once: Safari → Settings → Advanced → tick “Show features for web developers”.',
+              'Open Web Inspector: Cmd+Option+I, then the Network tab, and do the action on the page.',
+              'Right-click the request → Copy as cURL. Safari has no Copy submenu.',
+            ],
+          },
+        },
+        pasteTitle: 'Where to paste',
+        terminals: [
+          'macOS and Linux: Terminal. On a Mac the browser gives one variant, on Linux take bash (Chrome, Edge) or POSIX (Firefox).',
+          'Windows, Command Prompt: take cmd (Chrome, Edge) or Windows (Firefox).',
+          'Windows, Git Bash or WSL: take bash (Chrome, Edge) or POSIX (Firefox).',
+          'Windows PowerShell: the copied command doesn’t paste as it is, and the word curl may be a different command there (Invoke-WebRequest). Use Command Prompt or Git Bash.',
+        ],
+      },
       // The carousel's flags (Maryna 2026-12-12): what each flag in js/curl-emu.js FLAGS does, same order.
       flags: {
         title: 'The carousel’s flags',
@@ -845,7 +888,7 @@ export default {
     guestText: 'The best mnemonics and heuristics by other authors',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Playground · open',
-    sandboxName: 'Try it with your hands',
+    sandboxName: 'Fun experiments',
     sandboxText: 'Safe practice: change a request and see how the server answers.',
     sandboxEnter: 'To the playground →',
     howTitle: 'How it works',
@@ -865,7 +908,7 @@ export default {
     gitLogo: 'Git logo:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: the Network panel', 'Firefox: Edit and Resend', 'curl: run a request copied as cURL'],
+  tools: ['Chrome DevTools: the Network panel', 'Firefox: Edit and Resend', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

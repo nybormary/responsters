@@ -54,6 +54,32 @@ export class SandboxCurlPage {
     return this.page.getByTestId(TID.sbxWindow);
   }
 
+  // ── review 2026-12-13: the presets as a carousel, the creature card link, the art, the browser tabs ──
+  get prevPreset(): Locator {
+    return this.page.getByTestId('sbx-prev');
+  }
+  get nextPreset(): Locator {
+    return this.page.getByTestId('sbx-next');
+  }
+  get presetCount(): Locator {
+    return this.page.getByTestId('sbx-count');
+  }
+  get creatureLink(): Locator {
+    return this.page.getByTestId('sbx-creature-link');
+  }
+  get doneCreatureLink(): Locator {
+    return this.page.getByTestId('sbx-done-creature-link');
+  }
+  get hero(): Locator {
+    return this.page.getByTestId('sbx-hero');
+  }
+  browserTab(id: 'chrome' | 'firefox' | 'safari'): Locator {
+    return this.page.getByTestId(`sbx-browser-tab-${id}`);
+  }
+  browserPanel(id: 'chrome' | 'firefox' | 'safari'): Locator {
+    return this.page.getByTestId(`sbx-browser-panel-${id}`);
+  }
+
   // ── step 1: the pretend page ──
   get send(): Locator {
     return this.page.getByTestId(TID.sbxSend);

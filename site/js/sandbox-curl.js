@@ -8,6 +8,7 @@ import { PRESETS, CODES, HOST, copyAsCurl, run, printed, answer, parseCurl, WIND
 import { esc } from './util.js';
 
 const T = JSON.parse(document.getElementById('sbx-texts').textContent);
+const CARDS = JSON.parse(document.getElementById('sbx-cards').textContent); // code → { name, url } (review 6)
 const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]);
 const q = (id) => document.querySelector(`[data-testid="${id}"]`);
 const app = q('sbx-app');
@@ -23,8 +24,44 @@ let history = []; // commands run, for ↑
 let paneTab = 'Headers';
 let opener = null; // the element that opened the menu, to give focus back
 
+// The creature card of this code, under the task (and again in the Done message)
+const creature = q('sbx-creature-link');
+creature.href = CARDS[code].url;
+creature.textContent = fmt(T.creature, CARDS[code].name);
 for (const a of document.querySelectorAll('.sbx-chip'))
   if (a.dataset.code === code) a.setAttribute('aria-current', 'page');
+
+// The presets as a carousel (review 1): seats in a row, the current one in the middle, ‹ › go round to the previous and
+// next preset (real links, so every preset keeps its address), a counter "4 / 11". Swipe scrolls the row.
+// Without the script the presets stay a wrapped list of links.
+{
+  const nav = q('sbx-presets');
+  const i = CODES.indexOf(code);
+  const n = CODES.length;
+  const prev = q('sbx-prev');
+  const next = q('sbx-next');
+  prev.href = `?code=${CODES[(i - 1 + n) % n]}`;
+  next.href = `?code=${CODES[(i + 1) % n]}`;
+  const count = q('sbx-count');
+  count.textContent = fmt(T.count, i + 1, n);
+  prev.hidden = next.hidden = count.hidden = false;
+  nav.classList.add('sbx-carousel');
+  const row = nav.querySelector('ul');
+  const seat = row.querySelector('[aria-current=page]').parentElement;
+  // centre the current seat at once (no smooth scroll on load); measured on screen, so the row's own offset doesn't matter
+  const r = row.getBoundingClientRect();
+  const st = seat.getBoundingClientRect();
+  row.scrollTo({ left: row.scrollLeft + st.left - r.left - (r.width - st.width) / 2, behavior: 'instant' });
+  // ← → move along the seats (Enter rides the focused one)
+  const seats = [...row.querySelectorAll('a')];
+  row.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const at = seats.indexOf(document.activeElement);
+    seats[(at + step + n) % n].focus();
+  });
+}
 app.hidden = false;
 
 // ── steps and task ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -503,7 +540,10 @@ function runCommand() {
   if (!r.shown) result.textContent = T.blind;
   else if (P.goal(last, r.responses)) {
     result.className = 'sbx-result good';
-    result.textContent = fmt(T.done, code === '301' ? '301 → 200' : last.status);
+    result.textContent = `${fmt(T.done, code === '301' ? '301 → 200' : last.status)} `;
+    const again = creature.cloneNode(true);
+    again.dataset.testid = 'sbx-done-creature-link';
+    result.append(again);
     for (let i = 1; i <= 3; i++) q(`sbx-step-${i}`).className = 'done';
   } else if (last.status < 300) result.textContent = fmt(T.still, last.status);
   else result.textContent = fmt(T.other, last.status);
@@ -518,6 +558,39 @@ cmd.addEventListener('keydown', (e) => {
     cmd.value = history[history.length - 1];
   }
 });
+
+// ── "Now on a real site": a tab per browser (review 2). Without the script every browser shows, one after another. ──
+const tabs = [...document.querySelectorAll('.sbx-tabs [role=tab]')];
+function pickTab(tab, focus) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  if (focus) tab.focus();
+}
+if (tabs.length) {
+  q('sbx-browser-tabs').hidden = false;
+  document.querySelector('.sbx-real').classList.add('sbx-tabbed');
+  // the visitor's own browser first: Firefox, Safari (not Chrome on a Mac), else Chrome and Edge
+  const ua = navigator.userAgent;
+  const mine = /Firefox\//.test(ua)
+    ? 'firefox'
+    : /Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\//.test(ua)
+      ? 'safari'
+      : 'chrome';
+  pickTab(tabs.find((t) => t.id === `sbx-tab-${mine}`) || tabs[0], false);
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickTab(t, false));
+    t.addEventListener('keydown', (e) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      pickTab(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  });
+}
 
 // ── start ───────────────────────────────────────────────────────────────────────────────────────────────────────
 drawWindow();
