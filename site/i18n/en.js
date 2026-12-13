@@ -611,6 +611,181 @@ export default {
         'In the ISTQB glossary, sanity test is a synonym of smoke test. In practice the two are often told apart: smoke is wide and shallow, sanity narrow and deep. This page shows the practical meaning. ISTQB calls a retest confirmation testing.',
     },
   },
+  // The Playground /<lang>/sandbox/ (RSP-26): hands-on practice, safe to break; its first attraction is the curl
+  // carousel /<lang>/sandbox/curl/. The Chrome DevTools labels on the carousel stay in English, as Chrome shows them.
+  sandbox: {
+    title: 'Playground · Mnemozoo',
+    description: 'Hands-on practice for testers: try it yourself, nothing breaks. First ride: the curl carousel.',
+    sign: 'Playground · try it yourself',
+    h1: 'Playground',
+    name: 'Playground',
+    curl: {
+      title: 'The curl carousel · Playground · Mnemozoo',
+      description:
+        'Copy a request from Chrome DevTools as cURL, change it in the terminal and see how the server answers: 301 to 429.',
+      name: 'The curl carousel',
+      crumb: 'curl carousel',
+      card: 'Copy a request from the browser, change it in the terminal and see how the server answers: from 301 to 429.',
+      go: 'Ride the carousel →',
+      lead: 'A check in the browser tests the front end. Here we test the back end: copy a request from DevTools, change it in the terminal and see what the server answers.',
+      note: 'A practice ride. Copying is real: the command lands on your clipboard and works in a real terminal too. The browser, DevTools, the terminal and the server here are pretend: no request leaves the page.',
+      presetsLabel: 'What we check',
+      steps: ['Send the form', 'Copy as cURL', 'Change and run'],
+      browser: 'Browser window with DevTools',
+      folded: 'Browser and DevTools folded. The request is on your clipboard.',
+      unfolded: 'Browser and DevTools',
+      show: 'Show the browser',
+      hide: 'Fold the browser',
+      empty: 'No requests yet. Use the page above and the request appears here.',
+      row: (name, status) =>
+        `Request ${name}, status ${status}. Right-click, Shift+F10 or the ⋮ button opens its menu.`,
+      more: 'Request menu',
+      next: 'Next: right-click the request → Copy → Copy as cURL (bash)',
+      closePane: 'Close the request pane',
+      step2Title: 'Step 2: find the request in Network',
+      step2:
+        'Click the request to see Headers and Payload. Then right-click it (or ⋮, or Shift+F10) → Copy → Copy as cURL (bash). On a Mac the item is called just Copy as cURL.',
+      step3Title: 'Step 3: paste the command into the terminal',
+      pasteOk:
+        'The command is on your clipboard. Click into the terminal and paste it: Cmd+V on a Mac, Ctrl+V on Windows and Linux. Or press Paste.',
+      pasteFail:
+        'The browser didn’t let the page use the clipboard. Press Paste and the command appears in the terminal.',
+      changeTitle: 'Step 3: change the command and run it',
+      noClip: 'Nothing copied yet: first copy the request in Network (Copy → Copy as cURL (bash)).',
+      urlOnly: 'That copied only the address. The terminal needs the whole request: Copy → Copy as cURL (bash).',
+      cmd: 'Copy as cURL (cmd) is for the Windows Command Prompt. This terminal works like the one on a Mac: choose Copy as cURL (bash).',
+      terminal: 'Terminal',
+      command: 'curl command',
+      placeholder: 'Paste the copied command here: Cmd+V or Ctrl+V',
+      run: 'Run (Enter)',
+      newline: 'Shift+Enter: new line, ↑: the last command',
+      paste: 'Paste',
+      wait: '60 seconds passed',
+      waited: 'The pretend clock moved 60 seconds on.',
+      noStatus: '# No status shown. Add -i right after curl.',
+      errors: {
+        empty: 'Type or paste a command first.',
+        quote: 'The command has a quote that never closes. Check the end of --data-raw.',
+        command: (w) => `zsh: command not found: ${w}`,
+        url: 'curl: no URL specified',
+      },
+      done: (code) => `Done: the server answered ${code}, not 500. That’s how it should be.`,
+      still: (code) => `The server answered ${code}: the request is still correct. Change it the way the task asks.`,
+      other: (code) =>
+        `The server answered ${code}. Not a 500, good, but the task was about something else. Try again.`,
+      blind: 'The answer came, but without -i you can’t see the status. Add -i right after curl.',
+      realTitle: 'Now on a real site',
+      real: 'Chrome: F12 → Network → Fetch/XHR → right-click the request → Copy → Copy as cURL (bash). Paste it into Terminal on macOS or Linux.',
+      docs: 'Chrome DevTools documentation',
+      windows:
+        'Windows: choose Copy as cURL (cmd) and paste it into the Command Prompt. In PowerShell the word curl means a different command.',
+      // The pretend pages the learner uses in step 1. Names of creatures and people stay as they are.
+      pages: {
+        add: {
+          h: 'New creature',
+          name: 'Name',
+          code: 'HTTP code',
+          send: 'Add the creature',
+          sent: 'Creature added. Now look down, at Network.',
+          check: 'The form: the code must be from 100 to 599. (This is a JavaScript check in the browser.)',
+        },
+        list: {
+          h: 'Creatures in the enclosures',
+          send: 'Refresh the list',
+          sent: 'List refreshed. Look down, at Network.',
+        },
+        one: { h: 'Creature card', send: 'Open Teapot', sent: 'Card opened. Look down, at Network.' },
+        me: {
+          h: 'My profile',
+          send: 'Open my profile',
+          sent: 'Profile opened (you are signed in as Anna). Look down, at Network.',
+        },
+        admin: {
+          h: 'Admin page',
+          token: 'Anna, a normal user, has the token anna-7f3c.',
+          send: 'Delete Owl',
+          sent: 'Owl deleted (you are the admin). Look down, at Network.',
+        },
+        register: {
+          h: 'Sign up',
+          email: 'Email',
+          password: 'Password',
+          send: 'Create an account',
+          sent: 'Account created. Look down, at Network.',
+          taken: 'anna@zoo.example already has an account.',
+        },
+        login: {
+          h: 'Sign in',
+          user: 'User name',
+          password: 'Password',
+          send: 'Sign in',
+          sent: 'Signed in. Look down, at Network.',
+        },
+        old: {
+          h: 'An old link',
+          link: 'Teapot (an old bookmark)',
+          sent: 'The old address took you to the new page. Look down, at Network: filter Doc.',
+        },
+      },
+      presets: {
+        301: {
+          chip: '301 old link',
+          title: 'Old address: 301, and -L follows it',
+          now: 'Add -i right after curl and run it: you see 301 and Location. Then add -L too and run again: curl follows to the new page.',
+        },
+        304: {
+          chip: '304 not modified',
+          title: 'Nothing changed: 304 instead of the whole list',
+          now: 'Look up the ETag in the request’s Headers. Add -i and -H \'if-none-match: "v7"\' and run: 304 and an empty body.',
+        },
+        400: {
+          chip: '400 broken JSON',
+          title: 'Broken JSON: 400, not 500',
+          now: 'In --data-raw delete the closing } (or remove "name"), add -i right after curl and press Enter.',
+        },
+        401: {
+          chip: '401 not signed in',
+          title: 'No sign-in: 401 and no data',
+          now: 'Delete the line with authorization (the -H and its quotes), add -i after curl and press Enter.',
+        },
+        403: {
+          chip: '403 not allowed',
+          title: 'An admin action as a normal user: 403',
+          now: 'The command carries the admin token. Swap admin-91d2 for Anna’s token anna-7f3c, add -i after curl and press Enter.',
+        },
+        404: {
+          chip: '404 no such id',
+          title: 'An id that doesn’t exist: 404, not 500',
+          now: 'In the address change 42 to 999999, add -i after curl and press Enter.',
+        },
+        405: {
+          chip: '405 wrong method',
+          title: 'A read-only list: 405 for DELETE',
+          now: 'Add -i -X DELETE right after curl and press Enter.',
+        },
+        409: {
+          chip: '409 already exists',
+          title: 'An email that already has an account: 409',
+          now: 'In --data-raw change the email to anna@zoo.example, add -i after curl and press Enter.',
+        },
+        415: {
+          chip: '415 wrong type',
+          title: 'Wrong content type: 415, not 500',
+          now: 'Change application/json to text/plain (or delete that -H line), add -i after curl and press Enter.',
+        },
+        422: {
+          chip: '422 past the form',
+          title: 'Go around the form’s check: 422, never 500',
+          now: 'The form doesn’t let 999 through, curl does. In --data-raw change 418 to 999, add -i after curl and press Enter.',
+        },
+        429: {
+          chip: '429 too many',
+          title: 'Too many attempts: 429 and Retry-After',
+          now: 'Add -i after curl and run the command 6 times (↑ brings it back). The sixth gets 429. Press "60 seconds passed" and it works again; "user":"bob" has his own limit.',
+        },
+      },
+    },
+  },
   // Home page /<lang>/ (RSP-156). Numbers come from site/data, so they stay true when cards or pairs are added.
   // Page for a missing address (RSP-148): /<lang>/404.html, served by Netlify with status 404.
   notFound: {
@@ -651,6 +826,11 @@ export default {
     guestSign: 'Guest exhibition · soon',
     guestName: 'A collection of favourite finds',
     guestText: 'The best mnemonics and heuristics by other authors',
+    // the Playground on the zoo map (RSP-26)
+    sandboxSign: 'Playground · open',
+    sandboxName: 'Try it with your hands',
+    sandboxText: 'Safe practice: change a request and see how the server answers.',
+    sandboxEnter: 'To the playground →',
     howTitle: 'How it works',
     steps: [
       ['Meet it', 'The creature’s card: what the code means, where you meet it and what to test.'],

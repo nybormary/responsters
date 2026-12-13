@@ -71,6 +71,39 @@ export const TID = {
   newsKind: 'news-kind',
   newsReported: 'news-reported',
   newsBug: (id: string) => `news-bug-${id}`,
+  // Playground /<lang>/sandbox/ and its curl carousel /<lang>/sandbox/curl/ (RSP-26): presets, the three steps, the
+  // pretend page, pretend DevTools (request rows, the request pane, the right-click menu), the terminal and the result
+  sandboxPage: 'sandbox-page',
+  sandboxSign: 'sandbox-sign',
+  sandboxCurlLink: 'sandbox-link-curl',
+  sbxPage: 'sbx-page',
+  sbxPreset: (code: string) => `sbx-preset-${code}`,
+  sbxApp: 'sbx-app',
+  sbxStep: (n: 1 | 2 | 3) => `sbx-step-${n}`,
+  sbxTaskTitle: 'sbx-task-title',
+  sbxTaskText: 'sbx-task-text',
+  sbxFold: 'sbx-fold',
+  sbxWindow: 'sbx-window',
+  sbxSend: 'sbx-send',
+  sbxDemoMsg: 'sbx-demo-msg',
+  sbxRequest: 'sbx-request',
+  sbxRequestStatus: 'sbx-request-status',
+  sbxRequestMore: 'sbx-request-more',
+  sbxPane: 'sbx-pane',
+  sbxPaneTab: 'sbx-pane-tab',
+  sbxPaneBody: 'sbx-pane-body',
+  sbxMenu: 'sbx-menu',
+  sbxSubmenu: 'sbx-submenu',
+  sbxMenuItem: (act: 'copy' | 'url' | 'cmd' | 'bash') => `sbx-menu-${act}`,
+  sbxTerminal: 'sbx-terminal',
+  sbxCommand: 'sbx-command',
+  sbxRun: 'sbx-run',
+  sbxPaste: 'sbx-paste',
+  sbxWait: 'sbx-wait',
+  sbxOutput: 'sbx-output',
+  sbxStatusLine: 'sbx-status-line',
+  sbxError: 'sbx-error',
+  sbxResult: 'sbx-result',
   logoMark: 'logo-mark', // Masik inside the logo word (RSP-239)
   homeH1Line2: 'home-h1-2', // the home h1's second sentence, in the mark colour (RSP-239)
   enclosureHeader: 'enclosure-header', // the app's own header inside <main> (RSP-155)
@@ -99,15 +132,16 @@ export const TID = {
   homePage: 'home-page',
   homeHero: 'home-hero',
   zooMap: 'zoo-map',
-  enclosure: (rubric: 'http' | 'git' | 'lab' | 'guest') => `enclosure-${rubric}`,
+  enclosure: (rubric: 'http' | 'git' | 'lab' | 'sandbox' | 'guest') => `enclosure-${rubric}`,
   enclosureGitLink: 'enclosure-git-link', // the open Git enclosure's link to the advent wall (RSP-195)
   enclosureLabLink: 'enclosure-lab-link', // the Lab's tile on the zoo map leads to /<lang>/lab/ (RSP-233)
+  enclosureSandboxLink: 'enclosure-sandbox-link', // the Playground's tile leads to /<lang>/sandbox/ (RSP-26)
   pavilionTraps: 'pavilion-traps',
   homeAbout: 'home-about',
   heroCard: (code: number) => `hero-card-${code}`, // one creature in the hero (RSP-172)
   // Signs (RSP-170; glossary sign): the kicker and the zone / pavilion signs on the home page
   homeKicker: 'home-kicker',
-  sign: (name: 'http' | 'git' | 'lab' | 'guest' | 'pavilion') => `sign-${name}`,
+  sign: (name: 'http' | 'git' | 'lab' | 'sandbox' | 'guest' | 'pavilion') => `sign-${name}`,
 
   // Path steps (RSP-172; glossary path steps, step marker, step art): the same component on the home page and in the app
   homeSteps: 'home-steps', // "How it works" on the home page

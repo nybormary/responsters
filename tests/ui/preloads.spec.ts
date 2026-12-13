@@ -4,7 +4,8 @@
 // itself, so a CSS, text or import change that the build's lists don't follow fails here, naming the files.
 import { test, expect, TAG, CARD_CODES, SCREENS, type Lang } from '../fixtures';
 
-/** The page types in one language: home, the HTTP rubric, a random card page, "What's new" (RSP-145), the 404 page. */
+/** The page types in one language: home, the HTTP rubric, a random card page, "What's new" (RSP-145), the Playground and
+ * the curl carousel (RSP-26), the 404 page. */
 const pagesOf = (lang: Lang) => {
   const code = CARD_CODES[Math.floor(Math.random() * CARD_CODES.length)];
   return [
@@ -12,6 +13,9 @@ const pagesOf = (lang: Lang) => {
     { name: 'HTTP rubric', path: `/${lang}/http/` },
     { name: `card page ${code}`, path: `/${lang}/http/${code}/` },
     { name: "What's new", path: `/${lang}/news/` },
+    // RSP-26: the curl carousel loads its own script (js/sandbox-curl.js) and its modules
+    { name: 'Playground', path: `/${lang}/sandbox/` },
+    { name: 'curl carousel', path: `/${lang}/sandbox/curl/` },
     // A missing address shows this file (with status 404 on Netlify; a local run shows the English one, dist/404.html).
     { name: '404 page', path: `/${lang}/no-such-page/` },
   ];
@@ -71,8 +75,12 @@ test(
   "Each page type (home, rubric, a random card page, What's new, 404) modulepreloads exactly the scripts it loads @Tfd60d2a5",
   { tag: [TAG.performance] },
   async ({ page, preloads, lang }) => {
+    // Each page starts with an empty browser cache (RSP-26): a module that the page before loaded as its entry script
+    // (site.js) comes back from the memory cache marked 'script', even when this page modulepreloads it.
+    const cdp = await page.context().newCDPSession(page);
     for (const p of pagesOf(lang)) {
       await test.step(`${p.name} ${p.path}`, async () => {
+        await cdp.send('Network.clearBrowserCache');
         await page.goto(p.path);
         await page.waitForLoadState('networkidle');
         const entry = await preloads.entryScript();

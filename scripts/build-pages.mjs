@@ -1,7 +1,8 @@
 // Page build (RSP-90, URL scheme RSP-138, home page RSP-156): copies site/ to dist/ and writes, per language,
 // the home page at /<lang>/, the app at /<lang>/http/, one static page per creature at /<lang>/http/<code>/ and one per
 // git card at /<lang>/git/<id>/ (RSP-199), and the Lab at /<lang>/lab/, /<lang>/lab/geometry/,
-// /<lang>/lab/geometry/circles/ (RSP-209, RSP-211). Language-less URLs (/, /http/, /http/<code>/, /git/<id>/) show the English
+// /<lang>/lab/geometry/circles/ (RSP-209, RSP-211), and the Playground at /<lang>/sandbox/ with the curl carousel at
+// /<lang>/sandbox/curl/ (RSP-26). Language-less URLs (/, /http/, /http/<code>/, /git/<id>/) show the English
 // page itself, with a hint to open the visitor's language (RSP-216): no redirect at all, so nothing flashes. The same
 // file on Netlify and in a local run; no server-side language redirect (RSP-183).
 // Netlify runs the build before every deploy (netlify.toml) and publishes dist/.
@@ -38,6 +39,7 @@ import {
 } from '../site/js/render.js';
 import { cls, art, addDays, dayMonth, contactHref } from '../site/js/util.js';
 import { PANELS, circleSvg, circleDefs, SWATCH, LEGEND, TEASER } from './lab-circle.mjs';
+import { CODES as CURL_CODES } from '../site/js/curl-emu.js';
 
 // The Git trademark line (git-scm.com/about/trademark, checked 2026-11-21): as the policy words it, in English on every
 // page, under the logo credit in "About"; the intro above the advent wall marks the first prominent "Git™".
@@ -87,6 +89,7 @@ const PAGE_FONTS = [
 // The app before its script: the site header and footer, and the rubric name "Responsters".
 const APP_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800'];
 const NEWS_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 700', 'bitter latin 800'];
+const CURL_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800']; // RSP-26
 const ATKINSON_EXT = ['atkinson latin-ext 400', 'atkinson latin-ext 700']; // ą ę ł ś ž ė ų … in body text (pl, lt)
 const FIRST_SCREEN_FONTS = {
   home: {
@@ -119,6 +122,20 @@ const FIRST_SCREEN_FONTS = {
     pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
+  // The Playground (RSP-26): the Lab's look; the carousel's terminal and DevTools come with the script. pl and lt show
+  // the Playground's texts in English until they are translated (only the header and footer need latin-ext); add
+  // 'bitter latin-ext 800' back with the translation (tests/ui/preloads.spec.ts says so if it's missing).
+  sandbox: {
+    uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
+  },
+  // The curl carousel: no sign, so no Bitter 700 (its headings are 800).
+  'sandbox-curl': {
+    uk: [...CURL_FONTS, 'bitter cyrillic 800'],
+    pl: [...CURL_FONTS, ...ATKINSON_EXT],
+    lt: [...CURL_FONTS, ...ATKINSON_EXT],
+  },
   'not-found': {
     uk: [...PAGE_FONTS, 'bitter cyrillic 800'],
     pl: [...PAGE_FONTS, ...ATKINSON_EXT],
@@ -131,7 +148,9 @@ const CARD_FONTS = { et: { 503: ['atkinson latin-ext 400'] } };
 // Every page type × language not listed above uses its type's common set.
 const firstScreenFonts = (type, lang, code) =>
   [
-    ...(FIRST_SCREEN_FONTS[type][lang] || { app: APP_FONTS, news: NEWS_FONTS, lab: NEWS_FONTS }[type] || PAGE_FONTS),
+    ...(FIRST_SCREEN_FONTS[type][lang] ||
+      { app: APP_FONTS, news: NEWS_FONTS, lab: NEWS_FONTS, sandbox: NEWS_FONTS, 'sandbox-curl': CURL_FONTS }[type] ||
+      PAGE_FONTS),
     ...((type === 'creature' && CARD_FONTS[lang]?.[code]) || []),
   ].map(fontFile);
 
@@ -157,14 +176,18 @@ async function moduleGraph(entry) {
   }
   return [...found].sort();
 }
-const MODULES = { app: await moduleGraph('/js/app.js'), site: await moduleGraph('/js/site.js') };
+const MODULES = {
+  app: await moduleGraph('/js/app.js'),
+  site: await moduleGraph('/js/site.js'),
+  '/js/sandbox-curl.js': await moduleGraph('/js/sandbox-curl.js'), // the curl carousel (RSP-26)
+};
 
 /**
  * The preload links of one page. The app also loads its language file (state.js imports it on start, after
  * all the modules above have run), so that one is preloaded too; the other pages load no language file.
  */
-function preloads(type, lang, code) {
-  const modules = type === 'app' ? [...new Set([...MODULES.app, `/i18n/${lang}.js`])] : MODULES.site;
+function preloads(type, lang, code, script = '/js/site.js') {
+  const modules = type === 'app' ? [...new Set([...MODULES.app, `/i18n/${lang}.js`])] : MODULES[script] || MODULES.site;
   return firstScreenFonts(type, lang, code)
     .map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`)
     .concat(modules.map((m) => `<link rel="modulepreload" href="${m}" />`))
@@ -183,6 +206,7 @@ const STYLES = {
   'not-found': ['fonts', 'base', 'site', 'card'],
   news: ['fonts', 'base', 'site', 'news'],
   lab: ['fonts', 'base', 'site', 'lab'],
+  sandbox: ['fonts', 'base', 'site', 'lab', 'sandbox'],
   git: ['fonts', 'base', 'site', 'card', 'detail', 'git'],
   wall: ['fonts', 'base', 'site', 'advent'],
 };
@@ -277,6 +301,10 @@ const labGeometryUrl = (lang) => `${labUrl(lang)}geometry/`;
 const labCirclesUrl = (lang) => `${labGeometryUrl(lang)}circles/`;
 /** The Lab pages, in the order of the breadcrumbs. */
 const LAB_URLS = [labUrl, labGeometryUrl, labCirclesUrl];
+/** The Playground (RSP-26): sandboxUrl('uk') → '/uk/sandbox/'; the curl carousel → '/uk/sandbox/curl/'. */
+const sandboxUrl = (lang) => (lang ? `/${lang}` : '') + '/sandbox/';
+const sandboxCurlUrl = (lang) => `${sandboxUrl(lang)}curl/`;
+const SANDBOX_URLS = [sandboxUrl, sandboxCurlUrl];
 /** Path of a creature page, e.g. creatureUrl('uk', 401) → '/uk/http/401/'. */
 const creatureUrl = (lang, c) => `${appUrl(lang)}${c}/`;
 /** Path of the git rubric (the advent wall, RSP-195), e.g. gitHome('uk') → '/uk/git/'. */
@@ -732,6 +760,14 @@ function homePage(lang, tx) {
               <span class="enclosure-go">${esc(h.labEnter)}</span>
             </a>
           </li>
+          <li class="enclosure" style="--stripe: var(--c4)" data-testid="enclosure-sandbox">
+            <a href="${sandboxUrl(lang)}" data-testid="enclosure-sandbox-link">
+              <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-sandbox">${esc(h.sandboxSign)}</span></span>
+              <span class="enclosure-name">${esc(h.sandboxName)}</span>
+              <span>${esc(h.sandboxText)}</span>
+              <span class="enclosure-go">${esc(h.sandboxEnter)}</span>
+            </a>
+          </li>
           <li class="enclosure enclosure-soon" style="--stripe: var(--guest)" data-testid="enclosure-guest">
             <span class="enclosure-top"><span class="sign sign-notice" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
             <span class="enclosure-name">${esc(h.guestName)}</span>
@@ -853,7 +889,12 @@ function newsPage(lang, tx) {
  * The head and frame of one Lab page (RSP-209): title, description, canonical, hreflang, the site header with the
  * language menu to the same Lab page, and the footer. `url` is one of LAB_URLS.
  */
-function labPage(lang, tx, url, { title, description, testid, body }) {
+function labPage(
+  lang,
+  tx,
+  url,
+  { title, description, testid, body, type = 'lab', fonts = type, main = 'lab', script = '/js/site.js' },
+) {
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -865,14 +906,14 @@ function labPage(lang, tx, url, { title, description, testid, body }) {
     <link rel="canonical" href="${ORIGIN}${url(lang)}" />
     ${alternates(url)}
     ${ICONS}
-    ${styles('lab')}
-    ${preloads('lab', lang)}
-    <script type="module" src="/js/site.js"></script>
+    ${styles(type)}
+    ${preloads(fonts, lang, undefined, script)}
+    <script type="module" src="${script}"></script>
   </head>
   <body>
     <div class="wrap">
     ${siteHeader(lang, tx.site, langMenu(lang, url, LANG_NAMES, tx.ui.lang))}
-    <main class="lab" data-testid="${testid}">
+    <main class="${main}" data-testid="${testid}">
       ${body}
     </main>
     ${siteFooter(lang, tx.site, COPY, `${ORIGIN}${url(lang)}`)}
@@ -1106,12 +1147,151 @@ function redirects() {
   return `# Generated by scripts/build-pages.mjs (RSP-138, RSP-148, RSP-183): never edit dist/, change the build.\n${rules.join('\n')}\n`;
 }
 
+// ── The Playground (RSP-26) ─────────────────────────────────────────────────────────────────────────────────────
+// A rubric of its own on the zoo map: hands-on practice, safe to break. /<lang>/sandbox/ lists the attractions as
+// cards (room for more); the first one is the curl carousel /<lang>/sandbox/curl/ ("curl", so a round ride).
+
+/** Breadcrumbs of a Playground page: Playground › curl carousel. */
+function sandboxCrumbs(lang, tx, depth) {
+  const t = tx.sandbox;
+  const names = [t.name, t.curl.crumb];
+  return crumbs(
+    lang,
+    tx.site,
+    SANDBOX_URLS.slice(0, depth + 1).map((url, i) =>
+      i === depth ? { name: names[i] } : { name: names[i], href: url(lang) },
+    ),
+  );
+}
+
+// The carousel on its card (decoration): a striped canopy, the pole, two seats on chains and the round platform.
+const CAROUSEL = `<svg class="lab-teaser sbx-teaser" aria-hidden="true" width="150" height="120" viewBox="0 0 150 120">
+            <path class="sbx-canopy" d="M75 8 L135 40 H15 Z" />
+            <path class="sbx-stripe" d="M75 8 L55 40 H75 Z M75 8 L95 40 H115 Z" />
+            <path class="sbx-line" d="M75 8 L135 40 H15 Z M75 40 V100 M35 40 V68 M115 40 V68" />
+            <rect class="sbx-seat" x="25" y="68" width="20" height="10" rx="3" />
+            <rect class="sbx-seat" x="105" y="68" width="20" height="10" rx="3" />
+            <ellipse class="sbx-base" cx="75" cy="104" rx="62" ry="10" />
+            <circle class="sbx-flag" cx="75" cy="6" r="4" />
+          </svg>`;
+
+/** The card of the curl carousel on the Playground page. */
+const curlCard = (lang, t) => `<div class="lab-card" data-testid="sandbox-card-curl">
+          <div class="lab-card-text">
+            <h2 class="sbx-card-title"><a href="${sandboxCurlUrl(lang)}" data-testid="sandbox-link-curl">${esc(t.curl.name)}</a></h2>
+            <p>${esc(t.curl.card)}</p>
+            <span class="lab-go" aria-hidden="true">${esc(t.curl.go)}</span>
+          </div>
+          ${CAROUSEL}
+        </div>`;
+
+/** The Playground /<lang>/sandbox/ (RSP-26): its sign, title and the attraction cards. */
+function sandboxPage(lang, tx) {
+  const t = tx.sandbox;
+  return labPage(lang, tx, sandboxUrl, {
+    title: t.title,
+    description: t.description,
+    testid: 'sandbox-page',
+    type: 'sandbox',
+    body: `<section class="lab-intro" aria-labelledby="sandbox-title">
+        ${sandboxCrumbs(lang, tx, 0)}
+        <p class="sign sign-open" data-testid="sandbox-sign">${esc(t.sign)}</p>
+        <h1 id="sandbox-title">${esc(t.h1)}</h1>
+        <p class="lab-lead">${esc(t.description)}</p>
+      </section>
+      <section class="lab-section sbx-rides" aria-labelledby="sandbox-title" data-testid="sandbox-rides">
+        ${curlCard(lang, t)}
+      </section>`,
+  });
+}
+
 /**
- * sitemap.xml: the home page, the app, "What's new", the Lab pages (RSP-209), every creature page and every git card page whose advent day
+ * The texts the carousel's script needs, as JSON in the page (the built pages load no language file). A function
+ * text becomes a template: row(name, status) → "Request {0}, status {1}…"; the script fills {0} and {1}.
+ */
+function curlTexts(c) {
+  const tmpl = (v) => (typeof v === 'function' ? v('{0}', '{1}') : v);
+  const walk = (o) =>
+    Object.fromEntries(
+      Object.entries(o).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? walk(v) : tmpl(v)]),
+    );
+  return JSON.stringify(walk(c)).replace(/</g, '\\u003c');
+}
+
+/**
+ * The curl carousel /<lang>/sandbox/curl/ (RSP-26): the page shell; js/sandbox-curl.js draws the pretend page, Chrome
+ * DevTools and the terminal for the preset in ?code= (default 400) and answers with the pretend API (js/curl-emu.js).
+ * Without the script the page still reads: the intro, the presets, how to do it on a real site.
+ */
+function sandboxCurlPage(lang, tx) {
+  const c = tx.sandbox.curl;
+  const chips = CURL_CODES.map(
+    (code) =>
+      `<li><a class="sbx-chip" href="?code=${code}" data-code="${code}" data-testid="sbx-preset-${code}">${esc(c.presets[code].chip)}</a></li>`,
+  ).join('\n          ');
+  const steps = c.steps
+    .map((s, i) => `<li data-testid="sbx-step-${i + 1}">${i + 1}. ${esc(s)}</li>`)
+    .join('\n          ');
+  return labPage(lang, tx, sandboxCurlUrl, {
+    title: c.title,
+    description: c.description,
+    testid: 'sbx-page',
+    type: 'sandbox',
+    fonts: 'sandbox-curl',
+    main: 'lab sbx',
+    script: '/js/sandbox-curl.js',
+    body: `<section class="lab-intro" aria-labelledby="sbx-title">
+        ${sandboxCrumbs(lang, tx, 1)}
+        <h1 id="sbx-title">${esc(c.name)}</h1>
+        <p class="lab-lead">${esc(c.lead)}</p>
+        <p class="sbx-note" data-testid="sbx-note">${esc(c.note)}</p>
+      </section>
+      <nav class="sbx-presets" aria-label="${esc(c.presetsLabel)}" data-testid="sbx-presets">
+        <ul role="list">
+          ${chips}
+        </ul>
+      </nav>
+      <div class="sbx-run" data-testid="sbx-app" hidden>
+        <ol class="sbx-steps" role="list" data-testid="sbx-steps">
+          ${steps}
+        </ol>
+        <div class="sbx-task" data-testid="sbx-task" aria-live="polite">
+          <h2 class="sbx-task-title" data-testid="sbx-task-title"></h2>
+          <p data-testid="sbx-task-text"></p>
+        </div>
+        <button type="button" class="sbx-fold" data-testid="sbx-fold" aria-expanded="true" aria-controls="sbx-window" hidden>
+          <span data-testid="sbx-fold-text"></span><b></b>
+        </button>
+        <section class="sbx-window" id="sbx-window" aria-label="${esc(c.browser)}" data-testid="sbx-window"></section>
+        <section class="sbx-term" aria-label="${esc(c.terminal)}" data-testid="sbx-terminal">
+          <div class="sbx-bar"><span class="sbx-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(c.terminal)}</span></div>
+          <label class="sr-only" for="sbx-cmd">${esc(c.command)}</label>
+          <textarea class="sbx-cmd" id="sbx-cmd" data-testid="sbx-command" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(c.placeholder)}"></textarea>
+          <div class="sbx-keys">
+            <button type="button" data-testid="sbx-run">${esc(c.run)}</button>
+            <button type="button" data-testid="sbx-paste">${esc(c.paste)}</button>
+            <button type="button" data-testid="sbx-wait" hidden>${esc(c.wait)}</button>
+            <span>${esc(c.newline)}</span>
+          </div>
+          <pre class="sbx-out" data-testid="sbx-output" aria-live="polite"></pre>
+        </section>
+        <p class="sbx-result" data-testid="sbx-result" aria-live="polite" hidden></p>
+      </div>
+      <section class="lab-section sbx-real" aria-labelledby="sbx-real-title" data-testid="sbx-real">
+        <h2 id="sbx-real-title">${esc(c.realTitle)}</h2>
+        <p>${esc(c.real)} <a href="https://developer.chrome.com/docs/devtools/network/reference#copy" target="_blank" rel="noopener">${esc(c.docs)} ↗</a></p>
+        <p>${esc(c.windows)}</p>
+      </section>
+      <script type="application/json" id="sbx-texts">${curlTexts(c)}</script>`,
+  });
+}
+
+/**
+ * sitemap.xml: the home page, the app, "What's new", the Lab pages (RSP-209), the Playground (RSP-26), every creature page and every git card page whose advent day
  * has come (gitIndexed: by INDEX_UNTIL, RSP-199, RSP-232) in every language, each with its hreflang alternates.
  */
 function sitemap(today) {
-  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS]
+  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS, ...SANDBOX_URLS]
     .concat(D.map((d) => (l) => creatureUrl(l, d.c)))
     .concat(wallIndexed ? [gitHome] : [])
     .concat(GIT.filter(gitIndexed).map((g) => (l) => gitUrl(l, g.id)));
@@ -1284,6 +1464,8 @@ async function build() {
     await page(labUrl(lang), labSectionPage(lang, tx));
     await page(labGeometryUrl(lang), labGeometryPage(lang, tx));
     await page(labCirclesUrl(lang), labCirclesPage(lang, tx));
+    await page(sandboxUrl(lang), sandboxPage(lang, tx));
+    await page(sandboxCurlUrl(lang), sandboxCurlPage(lang, tx));
     for (const d of D) {
       await page(creatureUrl(lang, d.c), creaturePage(lang, tx, d));
       pages++;
@@ -1294,7 +1476,14 @@ async function build() {
       gitPages++;
     }
   }
-  for (const rest of ['/', appUrl(null), newsUrl(null), gitHome(null), ...LAB_URLS.map((url) => url(null))]
+  for (const rest of [
+    '/',
+    appUrl(null),
+    newsUrl(null),
+    gitHome(null),
+    ...LAB_URLS.map((url) => url(null)),
+    ...SANDBOX_URLS.map((url) => url(null)),
+  ]
     .concat(D.map((d) => creatureUrl(null, d.c)))
     .concat(GIT.map((g) => gitUrl(null, g.id))))
     await page(rest, barePage(await readFile(path.join(DIST, 'en', rest, 'index.html'), 'utf8'), hints));
@@ -1303,7 +1492,7 @@ async function build() {
   await checkBeacons();
   const pictures = await stampPictures();
   console.log(
-    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
+    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${LANGS.length * SANDBOX_URLS.length} Playground pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
   );
 }
 
