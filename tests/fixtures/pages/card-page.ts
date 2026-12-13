@@ -27,6 +27,15 @@ export class CardPage {
     return this.page.locator('html');
   }
 
+  /** "Try it" links after the "What to test" items the curl carousel practises (RSP-176). */
+  get tryLinks(): Locator {
+    return this.root.getByTestId(TID.qaTry);
+  }
+  /** The tool and reference links under "Tools and Read more". */
+  get toolLinks(): Locator {
+    return this.root.locator('ul.links a');
+  }
+
   /** The creature picture on the card page. */
   get art(): Locator {
     return this.root.getByTestId(TID.cardArt);

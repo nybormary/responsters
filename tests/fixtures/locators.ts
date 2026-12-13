@@ -73,6 +73,7 @@ export const TID = {
   newsBug: (id: string) => `news-bug-${id}`,
   // Playground /<lang>/sandbox/ and its curl carousel /<lang>/sandbox/curl/ (RSP-26): presets, the three steps, the
   // pretend page, pretend DevTools (request rows, the request pane, the right-click menu), the terminal and the result
+  qaTry: 'qa-try', // "Try it" after a card's "What to test" item → the curl carousel preset (RSP-176)
   sandboxPage: 'sandbox-page',
   sandboxSign: 'sandbox-sign',
   sandboxCurlLink: 'sandbox-link-curl',

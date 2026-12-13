@@ -47,6 +47,16 @@
 .qa li::marker {
   color: var(--accent);
 }
+/* RSP-176: "Try it" after an item the curl carousel practises (RSP-26) */
+.qa-try {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+.qa-try::after {
+  content: ' →';
+}
 .links {
   margin: 4px 0 0;
   padding: 0;

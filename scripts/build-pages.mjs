@@ -19,6 +19,7 @@ import path from 'node:path';
 import { D, BY } from '../site/data/http/cards.js';
 import { CLS } from '../site/data/http/classes.js';
 import { CONF, PAIRS } from '../site/data/http/traps.js';
+import { TRY } from '../site/data/http/links.js';
 import { NEWS } from '../site/data/news.js';
 import { GIT, EGG, WALL, TILT } from '../site/data/git/cards.js';
 import { GROUPS } from '../site/data/git/groups.js';
@@ -372,7 +373,16 @@ function creaturePage(lang, tx, d) {
   const title = `${c} ${d.s}: ${d.n}`;
   // Language menu: the same pill and list as in the app (RSP-109), built on <details> so it works without JS.
   const menu = langMenu(lang, (l) => creatureUrl(l, c), LANG_NAMES, ui.lang);
-  const qa = (tx.qa[c] || []).map((x) => `<li>${esc(x)}</li>`).join('');
+  // RSP-176: an item the curl carousel practises ends with a "Try it" link to its preset.
+  const qa = (tx.qa[c] || [])
+    .map((x, i) => {
+      const t = TRY[c]?.[0] === i ? TRY[c][1] : null;
+      const go = t
+        ? ` <a class="qa-try" href="${sandboxCurlUrl(lang)}?code=${t}" aria-label="${esc(ui.tryItLabel(t))}" data-testid="qa-try">${esc(ui.tryIt)}</a>`
+        : '';
+      return `<li>${esc(x)}${go}</li>`;
+    })
+    .join('');
   const links = cardLinks(c, lang, tx.tools)
     .map((x) => `<li><a href="${x.u}" target="_blank" rel="noopener">${esc(x.label)} ↗</a></li>`)
     .join('');

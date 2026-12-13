@@ -261,3 +261,44 @@ test(
     }
   },
 );
+
+// RSP-176: four "What to test" items on card pages lead to their preset; the tool link is curl, not Postman.
+// The same languages as POSTMAN_PENDING in scripts/check-locales.mjs: their texts still name Postman until Maryna
+// approves uk/en and they are translated. Empty it together with POSTMAN_PENDING, before the release.
+const POSTMAN_WAITS: string[] = ['pl', 'da', 'lt', 'et'];
+const TRY_ON_CARDS: [number, string][] = [
+  [400, '400'],
+  [405, '405'],
+  [415, '415'],
+  [500, '422'],
+];
+
+test(
+  'Card pages: the "What to test" items the carousel practises end with "Try it" to their preset; the tools name curl, not Postman',
+  { tag: [TAG.sandbox] },
+  async ({ cardPage, curlCarousel, lang, texts: t }) => {
+    for (const [code, preset] of TRY_ON_CARDS) {
+      await test.step(`/${lang}/http/${code}/: one "Try it" → ?code=${preset}`, async () => {
+        await cardPage.open(lang, code);
+        await expect(cardPage.tryLinks).toHaveCount(1);
+        await expect(cardPage.tryLinks).toHaveText(t.ui.tryIt);
+        await expect(cardPage.tryLinks).toHaveAttribute('href', `/${lang}/sandbox/curl/?code=${preset}`);
+        if (POSTMAN_WAITS.includes(lang)) return; // the tool label waits for translation (RSP-176)
+        await expect(cardPage.toolLinks.filter({ hasText: /postman/i })).toHaveCount(0);
+        await expect(cardPage.toolLinks.filter({ hasText: t.tools[2] })).toHaveAttribute(
+          'href',
+          'https://curl.se/docs/tutorial.html',
+        );
+      });
+    }
+    await test.step('a card without such an item has no "Try it"', async () => {
+      await cardPage.open(lang, 418);
+      await expect(cardPage.tryLinks).toHaveCount(0);
+    });
+    await test.step('"Try it" opens the carousel with that preset', async () => {
+      await cardPage.open(lang, 500);
+      await cardPage.tryLinks.click();
+      await expect(curlCarousel.preset('422')).toHaveAttribute('aria-current', 'page');
+    });
+  },
+);

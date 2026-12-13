@@ -34,6 +34,8 @@ export default {
     when: 'Where you meet it',
     conf: 'Often confused with',
     qa: 'What to test',
+    tryIt: 'Try it', // RSP-176: after a "What to test" item that the curl carousel practises
+    tryItLabel: (code) => `Try it in the curl carousel: ${code}`,
     links: 'Tools and Read more',
     traps: 'Pairs of codes people mix up most. Read the rule, then sort the situations.',
     lang: 'Language',
@@ -237,7 +239,7 @@ export default {
       'After a deploy, open the site in a browser that visited it before, without clearing the cache → the site works with no errors (no mix of old and new files), and the new version shows right away or within the stated cache time.',
     ],
     400: [
-      'In Postman (or DevTools), send a request with broken JSON or without a required field → status 400, not 500.',
+      'Send broken JSON or leave out a required field → status 400, not 500.',
       'Send the same broken request and read the error message → it names what exactly is wrong (which field, what format).',
       'Look at the full error response → no stack trace, file paths or SQL inside.',
     ],
@@ -257,7 +259,7 @@ export default {
       'Open a missing page with the Network tab open → the status is really 404, not 200 (a "soft 404").',
     ],
     405: [
-      'In Postman, send DELETE (or PUT) to an endpoint that only reads data (e.g., a public list) → status 405, nothing is deleted.',
+      'Send DELETE to an endpoint that only reads data (e.g., a public list) → status 405, nothing is deleted.',
       'Look at the headers of that 405 response → there is an Allow header listing the methods you can use.',
       'Try each unsupported method on the endpoint → always 405, never 404 or 500.',
     ],
@@ -276,7 +278,7 @@ export default {
       "Upload a file that's clearly too big → a clear message with the allowed size, not a dropped connection or an endless upload.",
     ],
     415: [
-      'In Postman, send a valid JSON body with Content-Type: text/plain (or with no Content-Type) → status 415, not 500.',
+      'Send valid JSON with Content-Type: text/plain → status 415, not 500.',
       'Send the same data as XML or form-data to an endpoint that only takes JSON → status 415 with a message saying which format is expected.',
     ],
     418: [
@@ -295,7 +297,7 @@ export default {
     ],
     500: [
       "In DevTools (Elements tab), remove maxlength, required or pattern from the field and submit the form with unexpected data: emoji, a string one character over the backend or database limit, <script>, ' OR 1=1 → no 500: either a normal result or a validation error.",
-      'If the form validates with JavaScript, copy the request in Network (Copy as fetch) or open it in Postman, put in the same data and send it → again no 500.',
+      'If the form checks the data with JavaScript, send the same data past the form, straight to the server → again no 500.',
       'If a 500 does happen, look at the page → a message for the user with no technical information (e.g., "Something went wrong, please try again").',
       'After a 500, check the logs or monitoring → the error is there with the time, URL and request details.',
     ],
@@ -848,7 +850,7 @@ export default {
     gitLogo: 'Git logo:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: the Network panel', 'Firefox: Edit and Resend', 'Postman: send a request'],
+  tools: ['Chrome DevTools: the Network panel', 'Firefox: Edit and Resend', 'curl: run a request copied as cURL'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

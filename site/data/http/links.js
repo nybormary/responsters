@@ -2,8 +2,10 @@
 export const TOOLS = [
   { u: 'https://developer.chrome.com/docs/devtools/network/reference' },
   { u: 'https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_list/index.html#context-menu' },
-  { u: 'https://learning.postman.com/docs/sending-requests/create-requests/request-basics/' },
+  { u: 'https://curl.se/docs/tutorial.html' }, // RSP-176: curl (open source, from Sweden) with DevTools Copy as cURL
 ]; // labels: i18n/<lang>.js tools, same order
+// RSP-176: "What to test" items the curl carousel practises (RSP-26): code → [item index, preset of /<lang>/sandbox/curl/].
+export const TRY = { 400: [0, '400'], 405: [0, '405'], 415: [0, '415'], 500: [1, '422'] };
 // RSP-105: per-code official sources. [RFC number, section]; MDN uses the code itself.
 export const REF = {
   102: ['2518', '10.1'],
