@@ -132,6 +132,13 @@ for (const f of files) {
 for (const l of Object.keys(LOCALES))
   if (!files.includes(l + '.js')) problems.push(`index.js lists ${l}, but i18n/${l}.js doesn't exist`);
 
+// RSP-26: the carousel's cheat sheet has one text per flag the emulator knows (js/curl-emu.js FLAGS)
+const { FLAGS } = await load('js/curl-emu.js');
+if (en.sandbox.curl.flags.items.length !== FLAGS.length)
+  problems.push(
+    `en: sandbox.curl.flags.items has ${en.sandbox.curl.flags.items.length} texts, js/curl-emu.js FLAGS has ${FLAGS.length}`,
+  );
+
 // RSP-176: no Postman on the site (its desktop app installed agent instructions without asking, 2026-11). Every file in
 // site/ is searched. Locale files whose four rewritten "What to test" items and tool label wait for Maryna's approval of
 // uk/en are a warning until translated; then take the language out of POSTMAN_PENDING (empty before the release).

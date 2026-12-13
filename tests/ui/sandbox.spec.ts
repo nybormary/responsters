@@ -302,3 +302,41 @@ test(
     });
   },
 );
+
+test(
+  'curl carousel flags: the cheat sheet names each flag the carousel knows; -I, -v and -s -o /dev/null -w work in the terminal',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, texts: t }) => {
+    const f = t.sandbox.curl.flags;
+    await test.step(`open /${lang}/sandbox/curl/?code=404: the cheat sheet lists ${f.items.length} flags with their texts`, async () => {
+      await c.open(lang, '404');
+      await expect(c.flags).toHaveCount(f.items.length);
+      for (const [i, text] of f.items.entries()) await expect(c.flagText(i)).toHaveText(text);
+      await expect(c.flags.first()).toHaveText('curl -i');
+    });
+    await test.step('copy the request to the terminal', async () => {
+      await c.send.click();
+      await c.copyAsCurl();
+      await c.pasteButton.click();
+    });
+    const url = 'https://zoo.example/api/creatures/999999';
+    await test.step('-I: the status and headers, no body', async () => {
+      await c.runCommand(`curl -I ${url}`);
+      await expect(c.statusLines).toHaveText([/^HTTP\/1\.1 404 /]);
+      await expect(c.output).not.toContainText('No such creature');
+    });
+    await test.step('-v: the request that went out (> GET …) and the answer (< HTTP/1.1 404)', async () => {
+      await c.runCommand(`curl -v ${url}`);
+      await expect(c.output).toContainText('> GET /api/creatures/999999 HTTP/1.1');
+      await expect(c.statusLines).toHaveText([/^< HTTP\/1\.1 404 /]);
+      await expect(c.result).toHaveClass(/good/);
+    });
+    await test.step(`-s -o /dev/null -w '%{http_code}\\n': only the code`, async () => {
+      await c.runCommand(`curl -s -o /dev/null -w '%{http_code}\\n' ${url}`);
+      await expect(c.writeOut).toHaveText('404');
+      await expect(c.statusLines).toHaveCount(0);
+      await expect(c.output).not.toContainText('No such creature');
+      await expect(c.result).toHaveClass(/good/);
+    });
+  },
+);

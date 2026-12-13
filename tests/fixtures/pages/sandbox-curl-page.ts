@@ -133,6 +133,17 @@ export class SandboxCurlPage {
   get error(): Locator {
     return this.page.getByTestId(TID.sbxError);
   }
+  /** -w output (e.g. the bare status code of -w '%{http_code}') */
+  get writeOut(): Locator {
+    return this.page.getByTestId('sbx-write-out');
+  }
+  /** The carousel's flags: the short cheat sheet under the terminal (flag → what it does). */
+  get flags(): Locator {
+    return this.page.getByTestId('sbx-flag');
+  }
+  flagText(i: number): Locator {
+    return this.flags.nth(i).locator('xpath=following-sibling::dd[1]');
+  }
   get result(): Locator {
     return this.page.getByTestId(TID.sbxResult);
   }

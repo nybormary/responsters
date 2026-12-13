@@ -67,7 +67,23 @@ export function copyAsCurl(req, body) {
 }
 
 /**
- * Read a curl command: quotes, backslash line ends, -i, -L, -X, -H, --data-raw / -d. Returns { error } for what a
+ * The flags the carousel knows, in the order of its cheat sheet (RSP-26, Maryna 2026-12-12: "flags" suit a carousel).
+ * Their meanings are in the locale files, sandbox.curl.flags.items, same order.
+ */
+export const FLAGS = [
+  '-i',
+  '-L',
+  '-X DELETE',
+  "-H 'name: value'",
+  "-d '{…}'",
+  '-I',
+  '-v',
+  "-s -o /dev/null -w '%{http_code}\\n'",
+];
+
+/**
+ * Read a curl command: quotes, backslash line ends, -i, -L, -X, -H, --data-raw / -d, -I, -v, -s, -S, -o, -w, and
+ * short flags together (-iL, -sS). Returns { error } for what a
  * shell or curl would refuse (an open quote, a command that isn't curl, no URL).
  */
 export function parseCurl(src) {
@@ -100,12 +116,35 @@ export function parseCurl(src) {
     words.push(w);
   }
   if (words[0] !== 'curl') return { error: 'command', word: words[0] };
-  const q = { method: null, headers: {}, data: null, url: null, include: false, follow: false };
+  const q = {
+    method: null,
+    headers: {},
+    data: null,
+    url: null,
+    include: false,
+    follow: false,
+    head: false,
+    verbose: false,
+    silent: false,
+    showError: false,
+    output: null,
+    writeOut: null,
+  };
+  const SHORT = { i: 'include', L: 'follow', I: 'head', v: 'verbose', s: 'silent', S: 'showError' };
+  const LONG = {
+    '--include': 'include',
+    '--location': 'follow',
+    '--head': 'head',
+    '--verbose': 'verbose',
+    '--silent': 'silent',
+    '--show-error': 'showError',
+  };
   for (let k = 1; k < words.length; k++) {
     const a = words[k];
-    if (a === '-i' || a === '--include') q.include = true;
-    else if (a === '-L' || a === '--location') q.follow = true;
-    else if (/^-[iL]{2}$/.test(a)) q.include = q.follow = true;
+    if (LONG[a]) q[LONG[a]] = true;
+    else if (/^-[iLIvsS]+$/.test(a)) for (const f of a.slice(1)) q[SHORT[f]] = true;
+    else if (a === '-o' || a === '--output') q.output = words[++k] ?? '';
+    else if (a === '-w' || a === '--write-out') q.writeOut = words[++k] ?? '';
     else if (a === '-X' || a === '--request') q.method = (words[++k] || '').toUpperCase();
     else if (a === '-H' || a === '--header') {
       const h = words[++k] || '';
@@ -115,7 +154,7 @@ export function parseCurl(src) {
     else if (!a.startsWith('-') && !q.url) q.url = a;
   }
   if (!q.url) return { error: 'url' };
-  q.method ||= q.data != null ? 'POST' : 'GET';
+  q.method ||= q.head ? 'HEAD' : q.data != null ? 'POST' : 'GET';
   return q;
 }
 
@@ -181,7 +220,7 @@ export function answer(q, state) {
   }
   if (u.origin !== HOST) return { error: `curl: (6) Could not resolve host: ${u.host}` };
   const p = u.pathname.replace(/\/+$/, '') || '/';
-  const m = q.method;
+  const m = q.method === 'HEAD' ? 'GET' : q.method; // HEAD: the GET answer without its body (run() drops it)
   const h = q.headers;
 
   if (p === '/zoo/teapot.html') {
@@ -286,35 +325,71 @@ export function answer(q, state) {
 }
 
 /**
- * Run a pasted command: parse, answer, follow redirects with -L (at most 5). Returns { error } or { responses, include }:
- * every response with -L, else one. After a redirect curl sends a GET without the body and keeps the headers.
+ * Run a pasted command: parse, answer, follow redirects with -L (at most 5). Returns { error } or { responses,
+ * requests, … }: every response with -L, else one, with the request that got it. After a redirect curl sends a GET
+ * (a HEAD with -I) without the body and keeps the headers. `shown`: the terminal shows a status (-i, -I, -v or
+ * -w '%{http_code}'), so the learner can see the answer.
  */
 export function run(src, state) {
   const q = parseCurl(src);
   if (q.error) return q;
   const responses = [];
+  const requests = [];
   let cur = q;
   for (let hop = 0; hop < 6; hop++) {
     const r = answer(cur, state);
-    if (r.error) return { error: 'curl', message: r.error, responses };
-    responses.push(r);
+    if (r.error) return { error: 'curl', message: q.silent && !q.showError ? '' : r.error, responses };
+    requests.push(cur);
+    responses.push(q.head ? { ...r, body: '' } : r);
     if (!(q.follow && r.status >= 300 && r.status < 400 && r.headers.location)) break;
-    cur = { ...cur, url: new URL(r.headers.location, cur.url).href, method: 'GET', data: null };
+    cur = { ...cur, url: new URL(r.headers.location, cur.url).href, method: q.head ? 'HEAD' : 'GET', data: null };
   }
-  return { responses, include: q.include };
+  const shown = q.include || q.head || q.verbose || /%\{http_code\}/.test(q.writeOut ?? '');
+  return {
+    responses,
+    requests,
+    include: q.include || q.head,
+    verbose: q.verbose,
+    output: q.output,
+    writeOut: q.writeOut,
+    shown,
+  };
 }
 
-/** What a terminal shows for one run: with -i the status line and headers of each response, then the last body. */
+/**
+ * What a terminal shows for one run: with -i or -I the status line and headers of each response; with -v also what was
+ * sent (> lines) and the answer as < lines; then the last body (not with -I, or -o); then the -w text.
+ */
 export function printed(result) {
   if (result.error) return [];
   const out = [];
+  const last = result.responses.length - 1;
   result.responses.forEach((r, i) => {
-    if (result.include) {
+    if (result.verbose) {
+      const q = result.requests[i];
+      const u = new URL(q.url);
+      out.push({ kind: 'sent', text: `> ${q.method} ${u.pathname}${u.search} HTTP/1.1` });
+      out.push({ kind: 'sent', text: `> host: ${u.host}` });
+      out.push({ kind: 'sent', text: '> user-agent: curl/8.7.1' });
+      if (!q.headers.accept) out.push({ kind: 'sent', text: '> accept: */*' });
+      for (const [k, v] of Object.entries(q.headers)) out.push({ kind: 'sent', text: `> ${k}: ${v}` });
+      if (q.data != null)
+        out.push({ kind: 'sent', text: `> content-length: ${new TextEncoder().encode(q.data).length}` });
+      out.push({ kind: 'sent', text: '>' });
+      out.push({ kind: 'status', text: `< HTTP/1.1 ${r.status} ${r.text}` });
+      for (const [k, v] of Object.entries(r.headers)) out.push({ kind: 'header', text: `< ${k}: ${v}` });
+      out.push({ kind: 'header', text: '<' });
+    } else if (result.include) {
       out.push({ kind: 'status', text: `HTTP/1.1 ${r.status} ${r.text}` });
       for (const [k, v] of Object.entries(r.headers)) out.push({ kind: 'header', text: `${k}: ${v}` });
       out.push({ kind: 'blank', text: '' });
     }
-    if (i === result.responses.length - 1 && r.body) out.push({ kind: 'body', text: r.body });
+    if (i === last && r.body && result.output == null) out.push({ kind: 'body', text: r.body });
   });
+  if (result.writeOut != null) {
+    const r = result.responses[last];
+    const text = result.writeOut.replace(/%\{http_code\}/g, String(r.status)).replace(/\\n/g, '\n');
+    out.push({ kind: 'write', text: text.replace(/\n$/, '') });
+  }
   return out;
 }

@@ -40,7 +40,7 @@ import {
 } from '../site/js/render.js';
 import { cls, art, addDays, dayMonth, contactHref } from '../site/js/util.js';
 import { PANELS, circleSvg, circleDefs, SWATCH, LEGEND, TEASER } from './lab-circle.mjs';
-import { CODES as CURL_CODES } from '../site/js/curl-emu.js';
+import { CODES as CURL_CODES, FLAGS as CURL_FLAGS } from '../site/js/curl-emu.js';
 
 // The Git trademark line (git-scm.com/about/trademark, checked 2026-11-21): as the policy words it, in English on every
 // page, under the logo credit in "About"; the intro above the advent wall marks the first prominent "Git™".
@@ -1287,6 +1287,13 @@ function sandboxCurlPage(lang, tx) {
         </section>
         <p class="sbx-result" data-testid="sbx-result" aria-live="polite" hidden></p>
       </div>
+      <section class="lab-section sbx-flags" aria-labelledby="sbx-flags-title" data-testid="sbx-flags">
+        <h2 id="sbx-flags-title">${esc(c.flags.title)}</h2>
+        <p>${esc(c.flags.lead)}</p>
+        <dl class="sbx-flag-list">
+          ${CURL_FLAGS.map((f, i) => `<dt data-testid="sbx-flag"><code>curl ${esc(f)}</code></dt><dd>${esc(c.flags.items[i])}</dd>`).join('\n          ')}
+        </dl>
+      </section>
       <section class="lab-section sbx-real" aria-labelledby="sbx-real-title" data-testid="sbx-real">
         <h2 id="sbx-real-title">${esc(c.realTitle)}</h2>
         <p>${esc(c.real)} <a href="https://developer.chrome.com/docs/devtools/network/reference#copy" target="_blank" rel="noopener">${esc(c.docs)} ↗</a></p>

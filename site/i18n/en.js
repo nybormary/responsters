@@ -681,6 +681,21 @@ export default {
       docs: 'Chrome DevTools documentation',
       windows:
         'Windows: choose Copy as cURL (cmd) and paste it into the Command Prompt. In PowerShell the word curl means a different command.',
+      // The carousel's flags (Maryna 2026-12-12): what each flag in js/curl-emu.js FLAGS does, same order.
+      flags: {
+        title: 'The carousel’s flags',
+        lead: 'curl’s options are called flags. The carousel knows these: try them with any preset.',
+        items: [
+          'show the status and the response headers',
+          'follow a redirect (301, 302) to the new address',
+          'send another method',
+          'add or change a header',
+          'send a body (the method becomes POST)',
+          'only the headers: the HEAD method, no body',
+          'the whole exchange: what went out (>) and what came back (<)',
+          'only the status code: handy in scripts and quick checks',
+        ],
+      },
       // The pretend pages the learner uses in step 1. Names of creatures and people stay as they are.
       pages: {
         add: {

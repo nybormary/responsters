@@ -738,3 +738,51 @@ a.sbx-go {
     display: none;
   }
 }
+
+/* -v: what curl sent (> lines), quieter than the answer */
+.sbx-sent {
+  color: var(--term-soft);
+}
+
+/* The carousel's flags (RSP-26, Maryna 2026-12-12): the short cheat sheet under the terminal */
+.sbx-flags {
+  display: grid;
+  gap: 10px;
+}
+.sbx-flags p {
+  margin: 0;
+  max-width: 46em;
+}
+.sbx-flag-list {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  padding: 16px 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-flag-list dt {
+  font: var(--fs-code) / 1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.sbx-flag-list code {
+  font-size: inherit;
+}
+.sbx-flag-list dd {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .sbx-flag-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .sbx-flag-list dd {
+    margin-bottom: 10px;
+  }
+}
+.sbx-real a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}

@@ -487,15 +487,20 @@ function runCommand() {
     return;
   }
   for (const line of printed(r)) {
-    const cls = line.kind === 'status' ? ' class="sbx-sl" data-testid="sbx-status-line"' : '';
+    const cls =
+      {
+        status: ' class="sbx-sl" data-testid="sbx-status-line"',
+        write: ' class="sbx-sl" data-testid="sbx-write-out"',
+        sent: ' class="sbx-sent"',
+      }[line.kind] ?? '';
     html += `<span${cls}>${esc(line.text)}</span>\n`;
   }
-  if (!r.include) html += `\n<span class="sbx-err">${esc(T.noStatus)}</span>`;
+  if (!r.shown) html += `\n<span class="sbx-err">${esc(T.noStatus)}</span>`;
   out.innerHTML = html;
   const last = r.responses[r.responses.length - 1];
   result.hidden = false;
   result.className = 'sbx-result';
-  if (!r.include) result.textContent = T.blind;
+  if (!r.shown) result.textContent = T.blind;
   else if (P.goal(last, r.responses)) {
     result.className = 'sbx-result good';
     result.textContent = fmt(T.done, code === '301' ? '301 → 200' : last.status);
