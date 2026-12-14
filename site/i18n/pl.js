@@ -664,7 +664,7 @@ export default {
     gitLogo: 'Logo Git:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: panel Network', 'Firefox: Edit and Resend', 'curl Tutorial'],
+  tools: ['Chrome DevTools: panel Network', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

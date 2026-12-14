@@ -5,7 +5,7 @@
 // the page. Texts come from the page (#sbx-texts, written by the build from the locale file), so no language file loads.
 import './site.js';
 import { PRESETS, CODES, HOST, copyAsCurl, run, printed, answer, parseCurl, WINDOW } from './curl-emu.js';
-import { esc } from './util.js';
+import { esc, myBrowser } from './util.js';
 
 const T = JSON.parse(document.getElementById('sbx-texts').textContent);
 const CARDS = JSON.parse(document.getElementById('sbx-cards').textContent); // code → { name, url } (review 6)
@@ -607,14 +607,7 @@ function pickTab(tab, focus) {
 if (tabs.length) {
   q('sbx-browser-tabs').hidden = false;
   document.querySelector('.sbx-real').classList.add('sbx-tabbed');
-  // the visitor's own browser first: Firefox, Safari (not Chrome on a Mac), else Chrome and Edge
-  const ua = navigator.userAgent;
-  // iOS browsers say "Safari" too: CriOS / EdgiOS are Chrome and Edge, FxiOS is Firefox (Copilot C6)
-  const mine = /Firefox\/|FxiOS\//.test(ua)
-    ? 'firefox'
-    : /Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\/|CriOS\/|EdgiOS\//.test(ua)
-      ? 'safari'
-      : 'chrome';
+  const mine = myBrowser(); // the visitor's own browser first (iOS browsers recognised too, Copilot C6)
   pickTab(tabs.find((t) => t.id === `sbx-tab-${mine}`) || tabs[0], false);
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => pickTab(t, false));

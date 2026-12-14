@@ -2,7 +2,7 @@
 // and the page build (scripts/build-pages.mjs) make the same HTML from the same data.
 import { CLS, clsSym } from '../data/http/classes.js';
 import { BY } from '../data/http/cards.js';
-import { TOOLS, REF, MORE } from '../data/http/links.js';
+import { TOOLS, REF, MORE, DEVTOOLS } from '../data/http/links.js';
 import { cls, art, contactHref, esc } from './util.js';
 import { GLOBE, CHEVRON, CHECK, EXTERNAL } from './icons.js';
 
@@ -29,7 +29,21 @@ export function cardLinks(c, lang, toolLabels) {
   const more = (MORE[c] || []).map((x) => ({ label: x.label[lang] || x.label.en, u: x.u }));
   return out.concat(
     more,
-    TOOLS.map((x, i) => ({ label: toolLabels[i], u: x.u })),
+    TOOLS.map((x, i) => ({
+      label: toolLabels[i],
+      u: x.u,
+      ...(x.devtools && { devtools: devtoolsFor(toolLabels[i]) }),
+    })),
+  );
+}
+
+/** The DevTools link's other browsers: { firefox: { u, label }, safari: { u, label } }, the label's browser swapped. */
+function devtoolsFor(label) {
+  const rest = label.slice(DEVTOOLS.chrome.name.length);
+  return Object.fromEntries(
+    Object.entries(DEVTOOLS)
+      .filter(([b]) => b !== 'chrome')
+      .map(([b, d]) => [b, { u: d.u, label: d.name + rest }]),
   );
 }
 

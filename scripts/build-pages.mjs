@@ -386,7 +386,15 @@ function creaturePage(lang, tx, d) {
     })
     .join('');
   const links = cardLinks(c, lang, tx.tools)
-    .map((x) => `<li><a href="${x.u}" target="_blank" rel="noopener">${esc(x.label)} ↗</a></li>`)
+    .map((x) => {
+      // the DevTools link carries the other browsers' docs; js/site.js shows the visitor's (review 12)
+      const dt = x.devtools
+        ? ` data-testid="devtools-link"${Object.entries(x.devtools)
+            .map(([b, d]) => ` data-${b}-href="${d.u}" data-${b}-label="${esc(d.label)}"`)
+            .join('')}`
+        : '';
+      return `<li><a href="${x.u}" target="_blank" rel="noopener"${dt}>${esc(x.label)} ↗</a></li>`;
+    })
     .join('');
   const conf = (CONF[c] || []).map((x) => `<a href="${creatureUrl(lang, x)}">${x} ${BY[x].n}</a>`).join('');
 

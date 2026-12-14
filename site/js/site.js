@@ -3,7 +3,7 @@
 // The language menu there is a <details> with plain links (works without JS); a click on a
 // language also saves it, like the switcher in the app, so the next language-less visit uses it (RSP-138).
 import { saveLang, followSavedLanguage, langFromPath, syncCookie } from './lang.js';
-import { contactOnClick } from './util.js';
+import { contactOnClick, myBrowser } from './util.js';
 import { showLangHint } from './lang-hint.js';
 import './advent.js'; // the advent wall and the home page's Git enclosure, by the visitor's date (RSP-195)
 
@@ -59,3 +59,13 @@ document.addEventListener('keydown', (e) => {
 
 // The footer mail link carries the address actually open (RSP-139), e.g. the missing path on the 404 page.
 document.addEventListener('click', contactOnClick);
+
+// Card pages (RSP-26 review 12): one DevTools link, for the visitor's browser; the page is built with Chrome's.
+{
+  const b = myBrowser();
+  for (const a of document.querySelectorAll('[data-testid="devtools-link"]'))
+    if (a.dataset[`${b}Href`]) {
+      a.href = a.dataset[`${b}Href`];
+      a.textContent = `${a.dataset[`${b}Label`]} ↗`;
+    }
+}

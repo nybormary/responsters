@@ -285,7 +285,7 @@ test(
         await expect(cardPage.tryLinks).toHaveAttribute('href', `/${lang}/sandbox/curl/?code=${preset}`);
         if (POSTMAN_WAITS.includes(lang)) return; // the tool label waits for translation (RSP-176)
         await expect(cardPage.toolLinks.filter({ hasText: /postman/i })).toHaveCount(0);
-        await expect(cardPage.toolLinks.filter({ hasText: t.tools[2] })).toHaveAttribute(
+        await expect(cardPage.toolLinks.filter({ hasText: t.tools[1] })).toHaveAttribute(
           'href',
           'https://curl.se/docs/tutorial.html',
         );
