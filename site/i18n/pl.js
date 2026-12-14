@@ -36,6 +36,8 @@ export default {
     when: 'Gdzie go spotkasz',
     conf: 'Często mylony z',
     qa: 'Co testować',
+    tryIt: 'Wypróbuj', // RSP-176
+    tryItLabel: (code) => `Wypróbuj na karuzeli curl: ${code}`,
     links: 'Narzędzia i więcej',
     traps: 'Pary kodów, które najczęściej się mylą. Przeczytaj regułę, potem przyporządkuj sytuacje.',
     lang: 'Język',
@@ -237,7 +239,7 @@ export default {
       'Po wdrożeniu otwórz stronę w przeglądarce, która już ją odwiedzała, bez czyszczenia cache → strona działa bez błędów (bez mieszanki starych i nowych plików), a nowa wersja pokazuje się od razu albo w zadeklarowanym czasie cache.',
     ],
     400: [
-      'W Postmanie (lub DevTools) wyślij request z zepsutym JSON-em albo bez wymaganego pola → status 400, a nie 500.',
+      'Wyślij zepsuty JSON albo pomiń wymagane pole → status 400, a nie 500.',
       'Wyślij ten sam zepsuty request i przeczytaj komunikat o błędzie → mówi, co dokładnie jest nie tak (które pole, jaki format).',
       "Obejrzyj całą odpowiedź z błędem → w środku nie ma stack trace'a, ścieżek plików ani SQL.",
     ],
@@ -257,7 +259,7 @@ export default {
       'Otwórz nieistniejącą stronę z otwartą zakładką Network → status to naprawdę 404, a nie 200 („soft 404”).',
     ],
     405: [
-      'W Postmanie wyślij DELETE (albo PUT) do endpointu, który tylko odczytuje dane (np. publiczna lista) → status 405, nic nie zostaje usunięte.',
+      'Wyślij DELETE do endpointu, który tylko odczytuje dane (np. publiczna lista) → status 405, nic nie zostaje usunięte.',
       'Obejrzyj nagłówki tej odpowiedzi 405 → jest nagłówek Allow z listą dozwolonych metod.',
       'Wypróbuj na endpoincie każdą nieobsługiwaną metodę → zawsze 405, nigdy 404 ani 500.',
     ],
@@ -276,7 +278,7 @@ export default {
       'Wyślij plik wyraźnie za duży → jasny komunikat z dozwolonym rozmiarem, a nie zerwane połączenie czy niekończący się upload.',
     ],
     415: [
-      'W Postmanie wyślij poprawne ciało JSON z Content-Type: text/plain (albo bez Content-Type) → status 415, a nie 500.',
+      'Wyślij poprawny JSON z Content-Type: text/plain → status 415, a nie 500.',
       'Wyślij te same dane jako XML albo form-data do endpointu, który przyjmuje tylko JSON → status 415 z komunikatem, jakiego formatu oczekuje.',
     ],
     418: [
@@ -295,7 +297,7 @@ export default {
     ],
     500: [
       "W DevTools (zakładka Elements) usuń z pola maxlength, required lub pattern i wyślij formularz z nieoczekiwanymi danymi: emoji, tekst o jeden znak dłuższy niż limit backendu lub bazy, <script>, ' OR 1=1 → brak 500: albo normalny wynik, albo błąd walidacji.",
-      'Jeśli formularz waliduje JavaScriptem, skopiuj request w Network (Copy as fetch) albo otwórz go w Postmanie, wstaw te same dane i wyślij → znów brak 500.',
+      'Jeśli formularz sprawdza dane JavaScriptem, wyślij te same dane z pominięciem formularza, prosto do serwera → znów brak 500.',
       'Jeśli 500 jednak wystąpi, spójrz na stronę → komunikat dla użytkownika bez informacji technicznych (np. „Coś poszło nie tak, spróbuj ponownie”).',
       'Po 500 sprawdź logi lub monitoring → błąd tam jest, z czasem, URL i szczegółami requesta.',
     ],
@@ -609,6 +611,235 @@ export default {
         'W glosariuszu ISTQB sanity test to synonim smoke test. W praktyce często się je rozróżnia: smoke — szeroko i płytko, sanity — wąsko i głęboko. Ta strona pokazuje znaczenie praktyczne. Retest w ISTQB to confirmation testing.',
     },
   },
+  // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
+  sandbox: {
+    title: 'Plac zabaw · Mnemozoo',
+    description: 'Praktyka dla testerów: tu można bezpiecznie się mylić i uczyć.',
+    sign: 'Zabawne eksperymenty',
+    h1: 'Plac zabaw',
+    name: 'Plac zabaw',
+    curl: {
+      title: 'Karuzela curl · Plac zabaw · Mnemozoo',
+      description:
+        'Skopiuj request z Chrome DevTools jako cURL, zmień go w terminalu i zobacz, co odpowie serwer: od 301 do 429.',
+      name: 'Karuzela curl',
+      crumb: 'karuzela curl',
+      card: 'Skopiuj request z przeglądarki, zmień go w terminalu i zobacz, co odpowie serwer: od 301 do 429.',
+      go: 'Wsiądź na karuzelę →',
+      art: 'Okrągła karuzela. Jadą na niej flagi curl: i, L, v i para nawiasów klamrowych, każda macha chorągiewką.',
+      lead: 'Sprawdzenie w przeglądarce testuje frontend. Tu testujemy backend: skopiuj request z DevTools, zmień go w terminalu i zobacz, co odpowie serwer.',
+      note: 'To przejażdżka treningowa. Kopiowanie jest prawdziwe: polecenie trafia do schowka i działa też w prawdziwym terminalu. Przeglądarka, DevTools, terminal i serwer są tu na niby: żaden request nie opuszcza strony.',
+      presetsLabel: 'Co sprawdzamy',
+      prevPreset: 'Poprzedni przykład',
+      nextPreset: 'Następny przykład',
+      count: (n, total) => `${n} / ${total}`,
+      steps: ['Wyślij formularz', 'Copy as cURL', 'Zmień i uruchom'],
+      browser: 'Okno przeglądarki z DevTools',
+      folded: 'Przeglądarka i DevTools zwinięte. Request jest w schowku.',
+      unfolded: 'Przeglądarka i DevTools',
+      show: 'Pokaż przeglądarkę',
+      hide: 'Zwiń przeglądarkę',
+      empty: 'Na razie brak requestów. Użyj strony powyżej, a request pojawi się tutaj.',
+      row: (name, status) =>
+        `Request ${name}, status ${status}. Prawy przycisk, Shift+F10 albo przycisk ⋮ otwiera jego menu.`,
+      more: 'Menu requesta',
+      next: 'Dalej: prawy przycisk na requeście → Copy → Copy as cURL (bash)',
+      closePane: 'Zamknij panel requesta',
+      step2Title: 'Krok 2: znajdź request w Network',
+      step2:
+        'Kliknij request, żeby zobaczyć Headers i Payload. Potem prawy przycisk na nim (albo ⋮, albo Shift+F10) → Copy → Copy as cURL (bash). Na Macu ten punkt nazywa się po prostu Copy as cURL.',
+      step3Title: 'Krok 3: wklej polecenie do terminala',
+      pasteOk:
+        'Polecenie jest w schowku. Kliknij w terminal i wklej je: Cmd+V na Macu, Ctrl+V w Windows i Linuksie. Albo naciśnij Wklej.',
+      pasteFail:
+        'Przeglądarka nie dała stronie dostępu do schowka. Naciśnij Wklej, a polecenie pojawi się w terminalu.',
+      changeTitle: 'Krok 3: zmień polecenie i uruchom je',
+      noClip: 'Jeszcze nic nie skopiowano: najpierw skopiuj request w Network (Copy → Copy as cURL (bash)).',
+      urlOnly: 'Skopiowano tylko adres. Terminal potrzebuje całego requesta: Copy → Copy as cURL (bash).',
+      urlFail:
+        'Przeglądarka nie dała stronie dostępu do schowka, więc nic nie skopiowano. Terminal i tak potrzebuje całego requesta: Copy → Copy as cURL (bash).',
+      cmd: 'Copy as cURL (cmd) jest dla Wiersza polecenia Windows. Ten terminal działa jak na Macu: wybierz Copy as cURL (bash).',
+      terminal: 'Terminal',
+      command: 'polecenie curl',
+      placeholder: 'Wklej tu skopiowane polecenie: Cmd+V albo Ctrl+V',
+      run: 'Uruchom (Enter)',
+      newline: 'Shift+Enter: nowa linia, ↑: ostatnie polecenie',
+      paste: 'Wklej',
+      wait: 'Minęło 60 sekund',
+      waited: 'Udawany zegar przesunął się o 60 sekund.',
+      noStatus: '# Status nie jest pokazany. Dodaj -i zaraz po curl.',
+      errors: {
+        empty: 'Najpierw wpisz albo wklej polecenie.',
+        quote: 'W poleceniu jest cudzysłów, który się nie zamyka. Sprawdź koniec --data-raw.',
+        command: (w) => `zsh: command not found: ${w}`,
+        url: 'curl: no URL specified',
+      },
+      creature: (name) => `Karta stworka: ${name} →`,
+      done: (code) => `Gotowe: serwer odpowiedział ${code}, a nie 500. Tak właśnie powinno być.`,
+      still: (code) => `Serwer odpowiedział ${code}: request jest wciąż poprawny. Zmień go tak, jak mówi zadanie.`,
+      other: (code) =>
+        `Serwer odpowiedział ${code}. To nie 500, dobrze, ale zadanie dotyczyło czegoś innego. Spróbuj jeszcze raz.`,
+      blind: 'Odpowiedź przyszła, ale bez -i nie widać statusu. Dodaj -i zaraz po curl.',
+      real: {
+        title: 'Teraz na prawdziwej stronie',
+        lead: 'Gdzie kopiować, zależy od przeglądarki, a gdzie wklejać, zależy od terminala.',
+        tabs: 'Przeglądarka',
+        steps: 'Kroki',
+        docs: 'Dokumentacja',
+        browsers: {
+          chrome: {
+            name: 'Chrome i Edge',
+            steps: [
+              'Otwórz DevTools: F12 albo Ctrl+Shift+I (na Macu Cmd+Option+I), potem zakładkę Network.',
+              'Wykonaj akcję na stronie. Request pojawi się na liście; filtr Fetch/XHR zostawia tylko wywołania API.',
+              'Prawy przycisk na requeście → Copy → Copy as cURL. W Windows są dwa: Copy as cURL (bash) i Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Otwórz Network Monitor: Ctrl+Shift+E (na Macu Cmd+Option+E) albo F12, a potem Network.',
+              'Wykonaj akcję na stronie. Request pojawi się na liście; filtr XHR zostawia tylko wywołania API.',
+              'Prawy przycisk na requeście → Copy Value → Copy as cURL. W Windows są dwa: Copy as cURL (POSIX) i Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Jednorazowo: Safari → Settings → Advanced → zaznacz „Show features for web developers”.',
+              'Otwórz Web Inspector: Cmd+Option+I, potem zakładkę Network, i wykonaj akcję na stronie.',
+              'Prawy przycisk na requeście → Copy as cURL. Safari nie ma podmenu Copy.',
+            ],
+          },
+        },
+        pasteTitle: 'Gdzie wkleić',
+        terminals: [
+          'macOS i Linux: Terminal. Na Macu przeglądarka daje jeden wariant, w Linuksie weź bash (Chrome, Edge) albo POSIX (Firefox).',
+          'Windows, Wiersz polecenia: weź cmd (Chrome, Edge) albo Windows (Firefox).',
+          'Windows, Git Bash albo WSL: weź bash (Chrome, Edge) albo POSIX (Firefox).',
+          'Windows PowerShell: skopiowane polecenie nie wkleja się tak, jak jest, a słowo curl może tam być innym poleceniem (Invoke-WebRequest). Użyj Wiersza polecenia albo Git Bash.',
+        ],
+      },
+      flags: {
+        title: 'Flagi karuzeli',
+        lead: 'Opcje curl nazywają się flagami. Karuzela zna te: wypróbuj je z dowolnym przykładem.',
+        items: [
+          'pokazuje status i nagłówki odpowiedzi',
+          'idzie za przekierowaniem (301, 302) pod nowy adres',
+          'wysyła inną metodę',
+          'dodaje albo zmienia nagłówek',
+          'wysyła ciało (metoda staje się POST)',
+          'tylko nagłówki: metoda HEAD, bez ciała',
+          'cała wymiana: co poszło (>) i co wróciło (<)',
+          'tylko kod statusu: wygodne w skryptach i szybkich sprawdzeniach',
+        ],
+      },
+      pages: {
+        add: {
+          h: 'Nowy stworek',
+          name: 'Imię',
+          code: 'Kod HTTP',
+          send: 'Dodaj stworka',
+          sent: 'Stworek dodany. Teraz spójrz w dół, na Network.',
+          check: 'Formularz: kod musi być od 100 do 599. (To sprawdzenie w JavaScripcie, w przeglądarce.)',
+        },
+        list: {
+          h: 'Stworki w wybiegach',
+          send: 'Odśwież listę',
+          sent: 'Lista odświeżona. Spójrz w dół, na Network.',
+        },
+        one: { h: 'Karta stworka', send: 'Otwórz Teapot', sent: 'Karta otwarta. Spójrz w dół, na Network.' },
+        me: {
+          h: 'Mój profil',
+          send: 'Otwórz mój profil',
+          sent: 'Profil otwarty (zalogowano jako Anna). Spójrz w dół, na Network.',
+        },
+        admin: {
+          h: 'Strona admina',
+          token: 'Anna, zwykła użytkowniczka, ma token anna-7f3c.',
+          send: 'Usuń Owl',
+          sent: 'Owl usunięty (to konto admina). Spójrz w dół, na Network.',
+        },
+        register: {
+          h: 'Rejestracja',
+          email: 'E-mail',
+          password: 'Hasło',
+          send: 'Utwórz konto',
+          sent: 'Konto utworzone. Spójrz w dół, na Network.',
+          taken: 'anna@zoo.example ma już konto.',
+        },
+        login: {
+          h: 'Logowanie',
+          user: 'Nazwa użytkownika',
+          password: 'Hasło',
+          send: 'Zaloguj się',
+          sent: 'Zalogowano. Spójrz w dół, na Network.',
+        },
+        old: {
+          h: 'Stary link',
+          link: 'Teapot (stara zakładka)',
+          sent: 'Stary adres zaprowadził na nową stronę. Spójrz w dół, na Network: filtr Doc.',
+        },
+      },
+      presets: {
+        301: {
+          chip: '301 stary link',
+          title: 'Stary adres: 301, a -L idzie dalej',
+          now: 'Dodaj -i zaraz po curl i uruchom: widać 301 i Location. Potem dodaj też -L i uruchom jeszcze raz: curl przechodzi na nową stronę.',
+        },
+        304: {
+          chip: '304 bez zmian',
+          title: 'Nic się nie zmieniło: 304 zamiast całej listy',
+          now: 'Znajdź ETag w Headers requesta. Dodaj -i oraz -H \'if-none-match: "v7"\' i uruchom: 304 i puste ciało.',
+        },
+        400: {
+          chip: '400 zepsuty JSON',
+          title: 'Zepsuty JSON: 400, a nie 500',
+          now: 'W --data-raw usuń zamykający } (albo usuń "name"), dodaj -i zaraz po curl i naciśnij Enter.',
+        },
+        401: {
+          chip: '401 bez logowania',
+          title: 'Bez logowania: 401 i żadnych danych',
+          now: 'Usuń linię z authorization (-H i jego cudzysłowy), dodaj -i po curl i naciśnij Enter.',
+        },
+        403: {
+          chip: '403 brak zgody',
+          title: 'Akcja admina ze zwykłego konta: 403',
+          now: 'Polecenie niesie token admina. Zamień admin-91d2 na token Anny anna-7f3c, dodaj -i po curl i naciśnij Enter.',
+        },
+        404: {
+          chip: '404 nie ma takiego id',
+          title: 'Id, którego nie ma: 404, a nie 500',
+          now: 'W adresie zmień 42 na 999999, dodaj -i po curl i naciśnij Enter.',
+        },
+        405: {
+          chip: '405 zła metoda',
+          title: 'Lista tylko do odczytu: 405 dla DELETE',
+          now: 'Dodaj -i -X DELETE zaraz po curl i naciśnij Enter.',
+        },
+        409: {
+          chip: '409 już istnieje',
+          title: 'E-mail, który ma już konto: 409',
+          now: 'W --data-raw zmień e-mail na anna@zoo.example, dodaj -i po curl i naciśnij Enter.',
+        },
+        415: {
+          chip: '415 zły typ',
+          title: 'Zły typ treści: 415, a nie 500',
+          now: 'Zmień application/json na text/plain (albo usuń tę linię -H), dodaj -i po curl i naciśnij Enter.',
+        },
+        422: {
+          chip: '422 obok formularza',
+          title: 'Obejdź sprawdzenie formularza: 422, nigdy 500',
+          now: 'Formularz nie przepuszcza 999, curl tak. W --data-raw zmień 418 na 999, dodaj -i po curl i naciśnij Enter.',
+        },
+        429: {
+          chip: '429 za dużo',
+          title: 'Za dużo prób: 429 i Retry-After',
+          now: 'Dodaj -i po curl i uruchom polecenie 6 razy (↑ przywraca je). Szóste dostaje 429. Naciśnij „Minęło 60 sekund” i znów działa; "user":"bob" ma własny limit.',
+        },
+      },
+    },
+  },
   // Strona główna /<lang>/ (RSP-156).
   notFound: {
     title: '404: nikt tu nie mieszka · Mnemozoo',
@@ -648,6 +879,11 @@ export default {
     guestSign: 'Ekspozycja gościnna · wkrótce',
     guestName: 'Kolekcja ulubionych znalezisk',
     guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
+    // the Playground on the zoo map (RSP-26)
+    sandboxSign: 'Plac zabaw · otwarty',
+    sandboxName: 'Zabawne eksperymenty',
+    sandboxText: 'Bezpieczna praktyka: zmień request i zobacz, co odpowie serwer.',
+    sandboxEnter: 'Na plac zabaw →',
     howTitle: 'Jak to działa',
     steps: [
       ['Poznaj', 'Karta stworka: co znaczy kod, gdzie go spotkasz i co testować.'],

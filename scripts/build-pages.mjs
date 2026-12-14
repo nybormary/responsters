@@ -123,21 +123,20 @@ const FIRST_SCREEN_FONTS = {
     pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
-  // The Playground (RSP-26): the Lab's look; the carousel's terminal and DevTools come with the script. pl and lt show
-  // the Playground's texts in English until they are translated (only the header and footer need latin-ext); add
-  // 'bitter latin-ext 800' back with the translation (tests/ui/preloads.spec.ts says so if it's missing).
+  // The Playground (RSP-26): the Lab's look; the carousel's terminal and DevTools come with the script. pl «Plac
+  // zabaw» and «Zabawne eksperymenty» need no Bitter latin-ext; lt «Žaidimų aikštelė» (h1, 800) and «Smagūs
+  // eksperimentai» (sign, 700) do.
   sandbox: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
     pl: [...NEWS_FONTS, ...ATKINSON_EXT],
-    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
   },
   // The curl carousel: no sign, so no Bitter 700 (its headings are 800).
   'sandbox-curl': {
     uk: [...CURL_FONTS, 'bitter cyrillic 800'],
-    // only bold latin-ext above the fold (the crumb's «Strona główna» / «Pradžia», the language button) while the
-    // carousel's own texts wait for translation; the 400 file was preloaded for nothing
-    pl: [...CURL_FONTS, 'atkinson latin-ext 700'],
-    lt: [...CURL_FONTS, 'atkinson latin-ext 700'],
+    // the carousel's own texts (lead, note) need Atkinson latin-ext in both weights; lt «curl karuselė» (h1) Bitter too
+    pl: [...CURL_FONTS, ...ATKINSON_EXT],
+    lt: [...CURL_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
   'not-found': {
     uk: [...PAGE_FONTS, 'bitter cyrillic 800'],

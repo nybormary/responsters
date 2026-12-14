@@ -27,16 +27,7 @@ const problems = [];
 const PENDING = new Set([]);
 const pending = [];
 // new interface texts that wait the same way (RSP-226: the day row under a git card)
-// RSP-26: the Playground and the curl carousel wait for Maryna's review of uk/en; then pl/da/lt/et, and this list empties.
-const PENDING_UI = [
-  'sandbox',
-  'home.sandboxSign',
-  'home.sandboxName',
-  'home.sandboxText',
-  'home.sandboxEnter',
-  'ui.tryIt', // RSP-176
-  'ui.tryItLabel',
-];
+const PENDING_UI = [];
 const isPending = (path) => {
   if (PENDING_UI.some((p) => path === p || path.startsWith(p + '.'))) return true;
   const m = /^git\.cards\.([^.[]+)/.exec(path);
@@ -142,7 +133,7 @@ if (en.sandbox.curl.flags.items.length !== FLAGS.length)
 // RSP-176: no Postman on the site (its desktop app installed agent instructions without asking, 2026-11). Every file in
 // site/ is searched. Locale files whose four rewritten "What to test" items and tool label wait for Maryna's approval of
 // uk/en are a warning until translated; then take the language out of POSTMAN_PENDING (empty before the release).
-const POSTMAN_PENDING = new Set(['pl', 'da', 'lt', 'et']);
+const POSTMAN_PENDING = new Set([]);
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
