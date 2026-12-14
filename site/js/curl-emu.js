@@ -55,14 +55,30 @@ export const PRESETS = {
 };
 export const CODES = Object.keys(PRESETS);
 
-/** The command Chrome's "Copy as cURL (bash)" gives for a request: one option per line, single quotes. */
+/**
+ * One shell word the way Chrome's "Copy as cURL (bash)" quotes it: in single quotes; a value with an apostrophe, a "!"
+ * or a control character goes into $'…' with backslash escapes instead, so a form value can't end the quote (Copilot
+ * review C1: a name like O'Neil broke the copied command).
+ */
+export function shellQuote(str) {
+  // eslint-disable-next-line no-control-regex -- control characters are exactly what needs $'…' quoting
+  if (!/[\0-\x1F\x7F-\x9F!']/.test(str)) return `'${str}'`;
+  // eslint-disable-next-line no-control-regex -- escaped as \n, \r, \t or \xHH, the way Chrome writes them
+  const esc = str.replace(/[\\']/g, '\\$&').replace(/[\0-\x1F\x7F-\x9F]/g, (c) => {
+    const named = { '\n': '\\n', '\r': '\\r', '\t': '\\t' }[c];
+    return named ?? `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`;
+  });
+  return `$'${esc}'`;
+}
+
+/** The command Chrome's "Copy as cURL (bash)" gives for a request: one option per line, quoted by shellQuote. */
 export function copyAsCurl(req, body) {
-  const lines = [`curl '${HOST}${req.path}'`];
+  const lines = [`curl ${shellQuote(HOST + req.path)}`];
   lines.push(req.doc ? "-H 'accept: text/html'" : "-H 'accept: */*'");
-  if (req.token) lines.push(`-H 'authorization: Bearer ${req.token}'`);
+  if (req.token) lines.push(`-H ${shellQuote(`authorization: Bearer ${req.token}`)}`);
   if (body != null) lines.push("-H 'content-type: application/json'");
   if (req.method !== 'GET' && body == null) lines.push(`-X '${req.method}'`);
-  if (body != null) lines.push(`--data-raw '${body}'`);
+  if (body != null) lines.push(`--data-raw ${shellQuote(body)}`);
   return lines.join(' \\\n  ');
 }
 
@@ -100,7 +116,29 @@ export function parseCurl(src) {
     }
     let w = '';
     while (i < s.length && !/\s/.test(s[i])) {
-      if (s[i] === "'") {
+      if (s[i] === '$' && s[i + 1] === "'") {
+        // $'…': backslash escapes inside (\\ \' \" \n \r \t \xHH), as Copy as cURL (bash) writes them
+        let j = i + 2;
+        let v = '';
+        while (j < s.length && s[j] !== "'") {
+          if (s[j] === '\\' && j + 1 < s.length) {
+            const c = s[j + 1];
+            if (c === 'x' && /^[0-9a-fA-F]{2}$/.test(s.slice(j + 2, j + 4))) {
+              v += String.fromCharCode(parseInt(s.slice(j + 2, j + 4), 16));
+              j += 4;
+              continue;
+            }
+            v += { n: '\n', r: '\r', t: '\t' }[c] ?? c;
+            j += 2;
+          } else v += s[j++];
+        }
+        if (j >= s.length) return { error: 'quote' };
+        w += v;
+        i = j + 1;
+      } else if (s[i] === '\\' && i + 1 < s.length) {
+        w += s[i + 1]; // a backslash outside quotes keeps the next character as it is ('it'\''s' style)
+        i += 2;
+      } else if (s[i] === "'") {
         const j = s.indexOf("'", i + 1);
         if (j < 0) return { error: 'quote' };
         w += s.slice(i + 1, j);

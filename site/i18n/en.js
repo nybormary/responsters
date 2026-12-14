@@ -661,6 +661,8 @@ export default {
       changeTitle: 'Step 3: change the command and run it',
       noClip: 'Nothing copied yet: first copy the request in Network (Copy → Copy as cURL (bash)).',
       urlOnly: 'That copied only the address. The terminal needs the whole request: Copy → Copy as cURL (bash).',
+      urlFail:
+        'The browser didn’t let the page use the clipboard, so nothing was copied. The terminal needs the whole request anyway: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) is for the Windows Command Prompt. This terminal works like the one on a Mac: choose Copy as cURL (bash).',
       terminal: 'Terminal',
       command: 'curl command',

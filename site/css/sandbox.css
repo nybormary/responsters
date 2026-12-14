@@ -487,6 +487,9 @@ a.sbx-go {
   border-bottom: 1px solid var(--dt-line);
   white-space: nowrap;
 }
+.sbx-pane-tablist {
+  display: flex; /* the tabs in a row of their own, beside the close button (Copilot C2) */
+}
 .sbx-pane-tabs button {
   min-height: 30px;
   padding: 6px 9px;

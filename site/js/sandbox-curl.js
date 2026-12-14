@@ -319,18 +319,30 @@ function showPane(row) {
     inner =
       '<pre>Queueing                      0.4 ms\nWaiting for server response  58.0 ms\nContent Download              1.2 ms</pre>';
   pane.innerHTML = `<p class="sbx-next">${esc(T.next)}</p>
-    <div class="sbx-pane-tabs" role="tablist"><button type="button" class="sbx-x" aria-label="${esc(T.closePane)}">${svg('close')}</button>${tabs
+    <div class="sbx-pane-tabs"><button type="button" class="sbx-x" aria-label="${esc(T.closePane)}">${svg('close')}</button><div class="sbx-pane-tablist" role="tablist">${tabs
       .map(
         (t) =>
-          `<button type="button" role="tab" data-testid="sbx-pane-tab" aria-selected="${t === paneTab}">${t}</button>`,
+          `<button type="button" role="tab" id="sbx-pane-tab-${t}" aria-controls="sbx-pane-body" data-testid="sbx-pane-tab" aria-selected="${t === paneTab}" tabindex="${t === paneTab ? 0 : -1}">${t}</button>`,
       )
-      .join('')}</div><div class="sbx-pane-body" data-testid="sbx-pane-body" role="tabpanel">${inner}</div>`;
-  for (const b of pane.querySelectorAll('[role=tab]'))
-    b.addEventListener('click', () => {
-      paneTab = b.textContent;
-      showPane(row);
-      pane.querySelector('[aria-selected=true]').focus();
+      .join(
+        '',
+      )}</div></div><div class="sbx-pane-body" id="sbx-pane-body" data-testid="sbx-pane-body" role="tabpanel" aria-labelledby="sbx-pane-tab-${paneTab}">${inner}</div>`;
+  // the close button stands outside the tablist; the tabs move with ← → Home End like the browser tabs (Copilot C2)
+  const paneTabs = [...pane.querySelectorAll('[role=tab]')];
+  const pick = (b) => {
+    paneTab = b.textContent;
+    showPane(row);
+    pane.querySelector('[aria-selected=true]').focus();
+  };
+  paneTabs.forEach((b, k) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', (e) => {
+      const next = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: paneTabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      pick(paneTabs[(next + paneTabs.length) % paneTabs.length]);
     });
+  });
   pane.querySelector('.sbx-x').addEventListener('click', () => {
     pane.hidden = true;
     row.focus();
@@ -457,12 +469,13 @@ function openSub(focus) {
     if (b && b.getAttribute('aria-disabled') !== 'true') pick(b.dataset.act);
   };
 }
-function closeMenu() {
+/** Close the menu; the focus goes back to the request only on Escape or the keyboard, not on a click elsewhere (C3). */
+function closeMenu(giveBack = true) {
   menu.hidden = sub.hidden = true;
-  opener?.focus();
+  if (giveBack) opener?.focus();
 }
 document.addEventListener('click', (e) => {
-  if (!menu.hidden && !e.target.closest('.sbx-menu') && !e.target.closest('.sbx-more')) closeMenu();
+  if (!menu.hidden && !e.target.closest('.sbx-menu') && !e.target.closest('.sbx-more')) closeMenu(false);
 });
 
 async function toClipboard(text) {
@@ -479,8 +492,8 @@ function pick(act) {
   const path = i ? sent.res.headers.location : P.req.path;
   menu.hidden = sub.hidden = true;
   if (act === 'url') {
-    toClipboard(HOST + path);
-    task(T.step2Title, T.urlOnly);
+    // the hint says what really happened: copied, or the clipboard was refused (Copilot C4)
+    toClipboard(HOST + path).then((ok) => task(T.step2Title, ok ? T.urlOnly : T.urlFail));
     opener?.focus();
     return;
   }
@@ -529,6 +542,7 @@ function runCommand() {
   const result = q('sbx-result');
   if (!src) {
     out.textContent = T.errors.empty;
+    result.hidden = true; // no old green "Done" next to an empty run (Copilot C5)
     return;
   }
   typed.push(src);
@@ -595,9 +609,10 @@ if (tabs.length) {
   document.querySelector('.sbx-real').classList.add('sbx-tabbed');
   // the visitor's own browser first: Firefox, Safari (not Chrome on a Mac), else Chrome and Edge
   const ua = navigator.userAgent;
-  const mine = /Firefox\//.test(ua)
+  // iOS browsers say "Safari" too: CriOS / EdgiOS are Chrome and Edge, FxiOS is Firefox (Copilot C6)
+  const mine = /Firefox\/|FxiOS\//.test(ua)
     ? 'firefox'
-    : /Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\//.test(ua)
+    : /Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\/|CriOS\/|EdgiOS\//.test(ua)
       ? 'safari'
       : 'chrome';
   pickTab(tabs.find((t) => t.id === `sbx-tab-${mine}`) || tabs[0], false);
@@ -623,8 +638,7 @@ function ride(next, smooth) {
   copied = '';
   typed = [];
   paneTab = 'Headers';
-  opener = null; // the old preset's menu closes without taking the focus back to it
-  closeMenu();
+  closeMenu(false); // the old preset's menu closes without taking the focus back to it
   creature.href = CARDS[code].url;
   creature.textContent = fmt(T.creature, CARDS[code].name);
   turnRing(smooth);

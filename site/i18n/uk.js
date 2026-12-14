@@ -655,6 +655,8 @@ export default {
       changeTitle: 'Крок 3: зміни команду й запусти',
       noClip: 'Ще нічого не скопійовано: спершу скопіюй запит у Network (Copy → Copy as cURL (bash)).',
       urlOnly: 'Скопійовано лише адресу. Для термінала потрібен увесь запит: Copy → Copy as cURL (bash).',
+      urlFail:
+        'Браузер не дав сторінці доступ до буфера обміну, тож нічого не скопійовано. А термінал однаково потребує всього запиту: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) — для Командного рядка Windows. Цей термінал працює як на Mac, тож обери Copy as cURL (bash).',
       terminal: 'Термінал',
       command: 'Команда curl',
