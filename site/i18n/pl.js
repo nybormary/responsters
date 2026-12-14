@@ -537,7 +537,7 @@ export default {
   lab: {
     title: 'Laboratorium · Mnemozoo',
     description: 'Moje własne mnemoniki i schematy dla testerów: rodzaje testów na jednym kole produktu i nie tylko.',
-    sign: 'Laboratorium · własne metody',
+    sign: 'Własne metody',
     h1: 'Laboratorium',
     name: 'Laboratorium',
     geometry: {

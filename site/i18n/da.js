@@ -534,7 +534,7 @@ export default {
   lab: {
     title: 'Laboratoriet · Mnemozoo',
     description: 'Mine egne huskeregler og skemaer for testere: testtyper på én produktcirkel og mere.',
-    sign: 'Laboratoriet · egne metoder',
+    sign: 'Egne metoder',
     h1: 'Laboratoriet',
     name: 'Laboratoriet',
     geometry: {

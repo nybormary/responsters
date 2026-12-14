@@ -537,7 +537,7 @@ export default {
   lab: {
     title: 'Laboratorija · Mnemozoo',
     description: 'Mano pačios mnemonikos ir schemos testuotojams: testavimo rūšys viename produkto apskritime ir kt.',
-    sign: 'Laboratorija · savi metodai',
+    sign: 'Savi metodai',
     h1: 'Laboratorija',
     name: 'Laboratorija',
     geometry: {

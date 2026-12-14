@@ -542,7 +542,7 @@ export default {
   lab: {
     title: 'Lab · Mnemozoo',
     description: 'My own mnemonics and schemes for testers: test types on one product circle and more.',
-    sign: 'Lab · own methods',
+    sign: 'Own methods',
     h1: 'Lab',
     name: 'Lab',
     geometry: {
@@ -617,8 +617,8 @@ export default {
   // carousel /<lang>/sandbox/curl/. The Chrome DevTools labels on the carousel stay in English, as Chrome shows them.
   sandbox: {
     title: 'Playground · Mnemozoo',
-    description: 'Practice for testers: a safe playground for learning.',
-    sign: 'Playground · fun experiments',
+    description: 'Practice for testers: a safe place to make mistakes and learn.',
+    sign: 'Fun experiments',
     h1: 'Playground',
     name: 'Playground',
     curl: {

@@ -534,7 +534,7 @@ export default {
   lab: {
     title: 'Labor · Mnemozoo',
     description: 'Minu enda mnemoonikad ja skeemid testijatele: testiliigid ühel tooteringil ja muud.',
-    sign: 'Labor · omad meetodid',
+    sign: 'Omad meetodid',
     h1: 'Labor',
     name: 'Labor',
     geometry: {
