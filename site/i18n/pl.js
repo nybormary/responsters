@@ -801,7 +801,7 @@ export default {
         304: {
           chip: '304 bez zmian',
           title: 'Nic się nie zmieniło: 304 zamiast całej listy',
-          now: 'Znajdź ETag w Headers requesta. Dodaj -i oraz -H \'if-none-match: "v7"\' i uruchom: 304 i puste ciało.',
+          now: 'Otwórz zakładkę Headers i znajdź etag w Response Headers. Zaraz po curl dopisz cały kawałek -i -H \'if-none-match: "v7"\' i nie zapomnij o spacji przed adresem. Po uruchomieniu: 304 i puste ciało.',
         },
         400: {
           chip: '400 zepsuty JSON',

@@ -796,7 +796,7 @@ export default {
         304: {
           chip: '304 uændret',
           title: 'Intet ændret: 304 i stedet for hele listen',
-          now: 'Find ETag under requestens Headers. Tilføj -i og -H \'if-none-match: "v7"\' og kør: 304 og en tom body.',
+          now: 'Åbn fanen Headers og find etag under Response Headers. Lige efter curl tilføjer du hele stykket -i -H \'if-none-match: "v7"\', og glem ikke mellemrummet før adressen. Efter kørslen: 304 og en tom body.',
         },
         400: {
           chip: '400 ødelagt JSON',

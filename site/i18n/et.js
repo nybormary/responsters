@@ -795,7 +795,7 @@ export default {
         304: {
           chip: '304 muutmata',
           title: 'Midagi ei muutunud: 304 kogu nimekirja asemel',
-          now: 'Leia ETag requesti Headersist. Lisa -i ja -H \'if-none-match: "v7"\' ja käivita: 304 ja tühi sisu.',
+          now: 'Ava vahekaart Headers ja leia etag jaotisest Response Headers. Lisa kohe curli järele terve tükk -i -H \'if-none-match: "v7"\' ja ära unusta tühikut aadressi ees. Pärast käivitamist: 304 ja tühi sisu.',
         },
         400: {
           chip: '400 katkine JSON',

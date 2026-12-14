@@ -801,7 +801,7 @@ export default {
         304: {
           chip: '304 nepasikeitė',
           title: 'Niekas nepasikeitė: 304 vietoj viso sąrašo',
-          now: 'Rask ETag requesto Headers. Pridėk -i ir -H \'if-none-match: "v7"\' ir paleisk: 304 ir tuščias turinys.',
+          now: 'Atidaryk skirtuką Headers ir rask etag skiltyje Response Headers. Iškart po curl įrašyk visą gabalą -i -H \'if-none-match: "v7"\' ir nepamiršk tarpo prieš adresą. Po paleidimo: 304 ir tuščias turinys.',
         },
         400: {
           chip: '400 sugadintas JSON',
