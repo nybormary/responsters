@@ -706,8 +706,6 @@ a.sbx-go {
   background: color-mix(in srgb, var(--good) 18%, var(--surface));
 }
 .sbx-real {
-  display: grid;
-  gap: 6px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -745,9 +743,31 @@ a.sbx-go {
 }
 
 /* The carousel's flags (RSP-26, Maryna 2026-12-12): the short cheat sheet under the terminal */
-.sbx-flags {
-  display: grid;
-  gap: 10px;
+/* One step scale for the lower sections (review 8, box to box): h2 → lead 12, lead → tabs or box 16, tabs → panel 8,
+   panel → h3 24, h3 → list 8. Nothing flush ("його важко читати"). */
+.sbx-flags,
+.sbx-real {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sbx-flags > h2 + p,
+.sbx-real > h2 + p {
+  margin-top: 12px;
+}
+.sbx-flags > p + .sbx-flag-list,
+.sbx-real > p + .sbx-tabs,
+.sbx-real > .sbx-panel {
+  margin-top: 16px; /* without the script: every browser's panel in a row, 16 apart */
+}
+.sbx-real.sbx-tabbed > .sbx-panel {
+  margin-top: 8px;
+}
+.sbx-real > .sbx-panel ~ h3 {
+  margin-top: 24px;
+}
+.sbx-real > h3 + ul {
+  margin-top: 8px;
 }
 .sbx-flags p {
   margin: 0;
