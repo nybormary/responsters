@@ -13,62 +13,81 @@ const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]);
 const q = (id) => document.querySelector(`[data-testid="${id}"]`);
 const app = q('sbx-app');
 
-const asked = new URLSearchParams(location.search).get('code');
-const code = CODES.includes(asked) ? asked : '400';
-const P = PRESETS[code];
-const PT = T.presets[code];
+const fromAddress = () => {
+  const asked = new URLSearchParams(location.search).get('code');
+  return CODES.includes(asked) ? asked : '400';
+};
+// The preset being ridden: set at the start and again when another seat is chosen (review 11: in place, no reload)
+let code, P, PT, PG;
 const state = { now: 0, tries: {} }; // the pretend clock and login counters (429)
 let sent = null; // { req, body, res } of the request the pretend page sent
 let copied = ''; // the command "Copy as cURL" gave
-let history = []; // commands run, for ↑
+let typed = []; // commands run, for ↑
 let paneTab = 'Headers';
 let opener = null; // the element that opened the menu, to give focus back
 
 // The creature card of this code, under the task (and again in the Done message)
 const creature = q('sbx-creature-link');
-creature.href = CARDS[code].url;
-creature.textContent = fmt(T.creature, CARDS[code].name);
-for (const a of document.querySelectorAll('.sbx-chip'))
-  if (a.dataset.code === code) a.setAttribute('aria-current', 'page');
 
 // The presets as a carousel (review 1, 7a): seats in a ring, the current one in the middle, ‹ › go round to the previous and
-// next preset (real links, so every preset keeps its address), a counter "4 / 11". Swipe scrolls the row.
-// Without the script the presets stay a wrapped list of links.
-{
-  const nav = q('sbx-presets');
+// next preset, a counter "4 / 11". Swipe scrolls the row. The seats and arrows are real links (every preset keeps its
+// address, and without the script the presets stay a wrapped list of links); with the script a click swaps the preset
+// in place and the page stays where it is (review 11), the address changes and Back goes to the previous preset.
+const nav = q('sbx-presets');
+const row = nav.querySelector('ul');
+const n = CODES.length;
+function turnRing(smooth) {
   const i = CODES.indexOf(code);
-  const n = CODES.length;
-  const prev = q('sbx-prev');
-  const next = q('sbx-next');
-  prev.href = `?code=${CODES[(i - 1 + n) % n]}`;
-  next.href = `?code=${CODES[(i + 1) % n]}`;
-  const count = q('sbx-count');
-  count.textContent = fmt(T.count, i + 1, n);
-  prev.hidden = next.hidden = count.hidden = false;
-  nav.classList.add('sbx-carousel');
-  const row = nav.querySelector('ul');
-  // the row is a ring (review 7a): seats are put in round order with the current one in the middle, so 429 stands
-  // left of 400 and 400 right of 429, and the row has no empty ends whatever the preset
-  const lis = [...row.children];
+  q('sbx-prev').href = `?code=${CODES[(i - 1 + n) % n]}`;
+  q('sbx-next').href = `?code=${CODES[(i + 1) % n]}`;
+  q('sbx-count').textContent = fmt(T.count, i + 1, n);
+  let was = null; // where the new current seat stood on screen before the ring turned
+  for (const a of row.querySelectorAll('.sbx-chip')) {
+    const on = a.dataset.code === code;
+    if (on) was = a.getBoundingClientRect().left;
+    a.toggleAttribute('aria-current', on);
+    if (on) a.setAttribute('aria-current', 'page');
+  }
+  // the ring: seats in round order with the current one in the middle, so the row has no empty ends (review 7a)
+  const lis = [...row.children].sort(
+    (a, b) => CODES.indexOf(a.querySelector('a').dataset.code) - CODES.indexOf(b.querySelector('a').dataset.code),
+  );
   const from = (i - Math.floor(n / 2) + n) % n;
   row.append(...lis.slice(from), ...lis.slice(0, from));
-  const seat = row.querySelector('[aria-current=page]').parentElement;
-  // centre the current seat at once (no smooth scroll on load); measured on screen, so the row's own offset doesn't matter
+  const seat = row.querySelector('[aria-current=page]');
   const r = row.getBoundingClientRect();
-  const st = seat.getBoundingClientRect();
-  row.scrollTo({ left: row.scrollLeft + st.left - r.left - (r.width - st.width) / 2, behavior: 'instant' });
-  // ← → move along the seats (Enter rides the focused one)
-  const seats = [...row.querySelectorAll('a')];
-  row.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const at = seats.indexOf(document.activeElement);
-    seats[(at + step + n) % n].focus();
-  });
+  const centre = () => {
+    const st = seat.getBoundingClientRect();
+    return row.scrollLeft + st.left - r.left - (r.width - st.width) / 2;
+  };
+  if (smooth && was !== null) {
+    // keep the seat where it was for a moment, then ride it to the middle
+    row.scrollTo({ left: row.scrollLeft + seat.getBoundingClientRect().left - was, behavior: 'instant' });
+    row.scrollTo({ left: centre() });
+  } else row.scrollTo({ left: centre(), behavior: 'instant' });
 }
-app.hidden = false;
-
+q('sbx-prev').hidden = q('sbx-next').hidden = q('sbx-count').hidden = false;
+nav.classList.add('sbx-carousel');
+// ← → move along the seats (Enter rides the focused one)
+row.addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const seats = [...row.querySelectorAll('a')];
+  const at = seats.indexOf(document.activeElement);
+  seats[(at + step + n) % n].focus();
+});
+nav.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab stays a new tab
+  const next = new URL(a.href, location.href).searchParams.get('code');
+  if (!CODES.includes(next)) return;
+  e.preventDefault();
+  if (next === code) return;
+  history.pushState(null, '', `?code=${next}`);
+  ride(next, true);
+});
+addEventListener('popstate', () => ride(fromAddress(), false));
 // ── steps and task ──────────────────────────────────────────────────────────────────────────────────────────────
 function setStep(n) {
   for (let i = 1; i <= 3; i++) {
@@ -94,7 +113,6 @@ function fold(shut) {
 q('sbx-fold').addEventListener('click', () => fold(!q('sbx-window').hidden));
 
 // ── the pretend page (step 1) ───────────────────────────────────────────────────────────────────────────────────
-const PG = T.pages[P.page];
 const field = (id, label, value, type = 'text') =>
   `<label>${esc(label)}<input id="${id}" data-testid="${id}" type="${type}" value="${esc(value)}" autocomplete="off" /></label>`;
 const FORMS = {
@@ -500,13 +518,10 @@ q('sbx-paste').addEventListener('click', () => {
   cmd.focus();
   pasted();
 });
-if (code === '429') {
-  q('sbx-wait').hidden = false;
-  q('sbx-wait').addEventListener('click', () => {
-    state.now += WINDOW;
-    q('sbx-output').textContent = T.waited;
-  });
-}
+q('sbx-wait').addEventListener('click', () => {
+  state.now += WINDOW;
+  q('sbx-output').textContent = T.waited;
+});
 
 function runCommand() {
   const src = cmd.value.trim();
@@ -516,7 +531,7 @@ function runCommand() {
     out.textContent = T.errors.empty;
     return;
   }
-  history.push(src);
+  typed.push(src);
   const r = run(src, state);
   const shown = src.split('\n')[0].slice(0, 60);
   let html = `<span class="sbx-prompt">$ ${esc(shown)}${src.includes('\n') || src.length > 60 ? ' …' : ''}</span>\n`;
@@ -558,9 +573,9 @@ cmd.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     runCommand();
-  } else if (e.key === 'ArrowUp' && history.length && cmd.selectionStart === 0) {
+  } else if (e.key === 'ArrowUp' && typed.length && cmd.selectionStart === 0) {
     e.preventDefault();
-    cmd.value = history[history.length - 1];
+    cmd.value = typed[typed.length - 1];
   }
 });
 
@@ -597,7 +612,31 @@ if (tabs.length) {
   });
 }
 
-// ── start ───────────────────────────────────────────────────────────────────────────────────────────────────────
-drawWindow();
-setStep(1);
-task(PT.title, PT.now);
+// ── start, and every new seat: the preset from scratch (pretend page, DevTools, clipboard, terminal, clock) ──────
+function ride(next, smooth) {
+  code = next;
+  P = PRESETS[code];
+  PT = T.presets[code];
+  PG = T.pages[P.page];
+  Object.assign(state, { now: 0, tries: {} });
+  sent = null;
+  copied = '';
+  typed = [];
+  paneTab = 'Headers';
+  opener = null; // the old preset's menu closes without taking the focus back to it
+  closeMenu();
+  creature.href = CARDS[code].url;
+  creature.textContent = fmt(T.creature, CARDS[code].name);
+  turnRing(smooth);
+  q('sbx-fold').hidden = true;
+  q('sbx-window').hidden = false;
+  cmd.value = '';
+  q('sbx-output').textContent = '';
+  q('sbx-result').hidden = true;
+  q('sbx-wait').hidden = code !== '429';
+  drawWindow();
+  setStep(1);
+  task(PT.title, PT.now);
+}
+ride(fromAddress(), false);
+app.hidden = false;
