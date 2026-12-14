@@ -134,8 +134,10 @@ const FIRST_SCREEN_FONTS = {
   // The curl carousel: no sign, so no Bitter 700 (its headings are 800).
   'sandbox-curl': {
     uk: [...CURL_FONTS, 'bitter cyrillic 800'],
-    pl: [...CURL_FONTS, ...ATKINSON_EXT],
-    lt: [...CURL_FONTS, ...ATKINSON_EXT],
+    // only bold latin-ext above the fold (the crumb's «Strona główna» / «Pradžia», the language button) while the
+    // carousel's own texts wait for translation; the 400 file was preloaded for nothing
+    pl: [...CURL_FONTS, 'atkinson latin-ext 700'],
+    lt: [...CURL_FONTS, 'atkinson latin-ext 700'],
   },
   'not-found': {
     uk: [...PAGE_FONTS, 'bitter cyrillic 800'],
