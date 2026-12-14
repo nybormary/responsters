@@ -636,7 +636,7 @@ export default {
       card: 'Skopiuj request z przeglądarki, zmień go w terminalu i zobacz, co odpowie serwer: od 301 do 429.',
       go: 'Wsiądź na karuzelę →',
       art: 'Okrągła karuzela. Jadą na niej flagi curl: i, L, v i para nawiasów klamrowych, każda macha chorągiewką.',
-      lead: 'Sprawdzenie w przeglądarce testuje frontend. Tu testujemy backend: skopiuj request z DevTools, zmień go w terminalu i zobacz, co odpowie serwer.',
+      lead: 'Formularz na stronie sprawdza dane już w przeglądarce, ale serwer musi sprawdzać je sam. Tu wyprowadzamy formularz w pole: skopiuj request z DevTools, zmień go w terminalu i zobacz, co odpowie serwer.',
       note: 'To przejażdżka treningowa. Kopiowanie jest prawdziwe: polecenie trafia do schowka i działa też w prawdziwym terminalu. Przeglądarka, DevTools, terminal i serwer są tu na niby: żaden request nie opuszcza strony.',
       presetsLabel: 'Co sprawdzamy',
       prevPreset: 'Poprzedni przykład',

@@ -640,7 +640,7 @@ export default {
       card: 'Copy a request from the browser, change it in the terminal and see how the server answers: from 301 to 429.',
       go: 'Ride the carousel →',
       art: 'A round carousel. Its riders are curl flags: i, L, v and a pair of curly braces, each waving a little flag.',
-      lead: 'A check in the browser tests the front end. Here we test the back end: copy a request from DevTools, change it in the terminal and see what the server answers.',
+      lead: 'The form on the page checks the data in the browser, but the server must check it too. Here we go around the form: copy a request from DevTools, change it in the terminal and see what the server answers.',
       note: 'A practice ride. Copying is real: the command lands on your clipboard and works in a real terminal too. The browser, DevTools, the terminal and the server here are pretend: no request leaves the page.',
       presetsLabel: 'What we check',
       // review 1: the presets as a carousel, with ‹ › and a counter

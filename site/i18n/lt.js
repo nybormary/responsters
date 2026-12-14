@@ -637,7 +637,7 @@ export default {
       card: 'Nukopijuok requestą iš naršyklės, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris: nuo 301 iki 429.',
       go: 'Į karuselę →',
       art: 'Apvali karuselė. Joje važiuoja curl vėliavėlės: i, L, v ir pora riestinių skliaustų, kiekvienas mojuoja mažyte vėliavėle.',
-      lead: 'Patikrinimas naršyklėje testuoja frontendą. Čia testuojame backendą: nukopijuok requestą iš DevTools, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris.',
+      lead: 'Forma puslapyje tikrina duomenis dar naršyklėje, bet serveris turi juos tikrinti ir pats. Čia apeiname formą: nukopijuok requestą iš DevTools, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris.',
       note: 'Tai treniruočių pasivažinėjimas. Kopijavimas tikras: komanda patenka į iškarpinę ir veikia ir tikrame terminale. Naršyklė, DevTools, terminalas ir serveris čia netikri: joks requestas neišeina iš puslapio.',
       presetsLabel: 'Ką tikriname',
       prevPreset: 'Ankstesnis pavyzdys',

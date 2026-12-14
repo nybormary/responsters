@@ -633,7 +633,7 @@ export default {
       card: 'Kopeeri request brauserist, muuda seda terminalis ja vaata, mida server vastab: 301-st 429-ni.',
       go: 'Karussellile →',
       art: 'Ümmargune karussell. Sellel sõidavad curli lipud: i, L, v ja paar looksulge, igaüks lehvitab väikest lippu.',
-      lead: 'Kontroll brauseris testib frontendi. Siin testime backendi: kopeeri request DevToolsist, muuda seda terminalis ja vaata, mida server vastab.',
+      lead: 'Vorm lehel kontrollib andmeid juba brauseris, aga server peab neid ka ise kontrollima. Siin läheme vormist mööda: kopeeri request DevToolsist, muuda seda terminalis ja vaata, mida server vastab.',
       note: 'See on harjutussõit. Kopeerimine on päris: käsk jõuab lõikelauale ja töötab ka päris terminalis. Brauser, DevTools, terminal ja server on siin näilised: ükski request ei lahku lehelt.',
       presetsLabel: 'Mida kontrollime',
       prevPreset: 'Eelmine näide',

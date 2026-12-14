@@ -633,7 +633,7 @@ export default {
       card: 'Kopiér en request fra browseren, ret den i terminalen og se, hvad serveren svarer: fra 301 til 429.',
       go: 'Tag en tur i karrusellen →',
       art: 'En rund karrusel. Rytterne er curl-flag: i, L, v og et par krøllede parenteser, som hver vifter med et lille flag.',
-      lead: 'Et tjek i browseren tester frontenden. Her tester vi backenden: kopiér en request fra DevTools, ret den i terminalen og se, hvad serveren svarer.',
+      lead: 'Formularen på siden tjekker data allerede i browseren, men serveren skal også selv tjekke dem. Her snyder vi formularen: kopiér en request fra DevTools, ret den i terminalen og se, hvad serveren svarer.',
       note: 'En øvetur. Kopieringen er ægte: kommandoen havner i din udklipsholder og virker også i en rigtig terminal. Browseren, DevTools, terminalen og serveren her er på skrømt: ingen request forlader siden.',
       presetsLabel: 'Det tjekker vi',
       prevPreset: 'Forrige eksempel',
