@@ -102,6 +102,12 @@ export const FLAGS = [
  * short flags together (-iL, -sS). Returns { error } for what a
  * shell or curl would refuse (an open quote, a command that isn't curl, no URL).
  */
+// Options that browsers put into Copy as cURL, or that change nothing here: accepted and ignored (Copilot C8), so a
+// command pasted from a real browser still runs. Any other option is refused, as real curl does. Not the whole curl.
+const SKIP = new Set(['--compressed', '--insecure', '--fail', '--globoff', '-g', '--http1.1', '--http2', '--http3']);
+const SKIP_VALUE = new Set(['-b', '--cookie', '-A', '--user-agent', '-e', '--referer', '-m', '--max-time']);
+const unknown = (a) => `curl: option ${a}: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information`;
+
 export function parseCurl(src) {
   const s = String(src)
     .replace(/\\\r?\n/g, ' ')
@@ -168,7 +174,16 @@ export function parseCurl(src) {
     output: null,
     writeOut: null,
   };
-  const SHORT = { i: 'include', L: 'follow', I: 'head', v: 'verbose', s: 'silent', S: 'showError' };
+  const SHORT = {
+    i: 'include',
+    L: 'follow',
+    I: 'head',
+    v: 'verbose',
+    s: 'silent',
+    S: 'showError',
+    k: 'insecure',
+    f: 'fail',
+  };
   const LONG = {
     '--include': 'include',
     '--location': 'follow',
@@ -180,7 +195,9 @@ export function parseCurl(src) {
   for (let k = 1; k < words.length; k++) {
     const a = words[k];
     if (LONG[a]) q[LONG[a]] = true;
-    else if (/^-[iLIvsS]+$/.test(a)) for (const f of a.slice(1)) q[SHORT[f]] = true;
+    else if (/^-[iLIvsSkf]+$/.test(a)) for (const f of a.slice(1)) q[SHORT[f]] = true;
+    else if (SKIP.has(a)) continue;
+    else if (SKIP_VALUE.has(a)) k++;
     else if (a === '-o' || a === '--output') q.output = words[++k] ?? '';
     else if (a === '-w' || a === '--write-out') q.writeOut = words[++k] ?? '';
     else if (a === '-X' || a === '--request') q.method = (words[++k] || '').toUpperCase();
@@ -189,7 +206,8 @@ export function parseCurl(src) {
       const c = h.indexOf(':');
       if (c > 0) q.headers[h.slice(0, c).trim().toLowerCase()] = h.slice(c + 1).trim();
     } else if (/^(--data-raw|--data|--data-binary|-d)$/.test(a)) q.data = words[++k] ?? '';
-    else if (!a.startsWith('-') && !q.url) q.url = a;
+    else if (a.startsWith('-')) return { error: 'curl', message: unknown(a) };
+    else if (!q.url) q.url = a;
   }
   if (!q.url) return { error: 'url' };
   q.method ||= q.head ? 'HEAD' : q.data != null ? 'POST' : 'GET';

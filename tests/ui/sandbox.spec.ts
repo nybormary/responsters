@@ -200,9 +200,9 @@ test(
       await c.menuItem('cmd').click();
       await expect(c.taskText).toHaveText(cc.cmd);
     });
-    await test.step('Paste before any copy says to copy first', async () => {
-      await c.pasteButton.click({ force: true });
-      await expect(c.taskText).toHaveText(cc.noClip);
+    await test.step('before any copy the locked terminal takes no focus (inert, Copilot C9)', async () => {
+      await c.pasteButton.focus();
+      await expect(c.pasteButton).not.toBeFocused();
     });
     await test.step('without -i: the body only, and a hint to add -i', async () => {
       await c.copyAsCurl();

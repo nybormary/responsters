@@ -97,6 +97,7 @@ function setStep(n) {
     if (i === n) li.setAttribute('aria-current', 'step');
   }
   q('sbx-terminal').classList.toggle('sbx-locked', n < 3);
+  q('sbx-terminal').inert = n < 3; // not only faded: no focus, no clicks before step 3 (Copilot C9)
 }
 function task(title, text) {
   q('sbx-task-title').textContent = title;
@@ -262,7 +263,7 @@ function drawRows() {
         e.preventDefault();
         const b = row.getBoundingClientRect();
         openMenu(row, b.left + 40, b.bottom);
-      } else if (e.key === 'Enter') showPane(row);
+      } else if (e.key === 'Enter' && e.target === row) showPane(row); // not Enter on its ⋮ (Copilot C10)
     });
     row.querySelector('.sbx-more').addEventListener('click', (e) => {
       const b = e.currentTarget.getBoundingClientRect();
