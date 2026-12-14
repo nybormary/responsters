@@ -543,6 +543,7 @@ export default {
     geometry: {
       title: 'Testavimo geometrija · Laboratorija · Mnemozoo',
       name: 'Testavimo geometrija',
+      short: 'Geometrija', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testavimo rūšys kaip figūros: kurią produkto dalį tikriname ir kaip giliai.',
     },
     circles: {

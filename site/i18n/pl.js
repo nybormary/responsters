@@ -543,6 +543,7 @@ export default {
     geometry: {
       title: 'Geometria testowania · Laboratorium · Mnemozoo',
       name: 'Geometria testowania',
+      short: 'Geometria', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Rodzaje testów jako figury: którą część produktu sprawdzamy i jak głęboko.',
     },
     circles: {

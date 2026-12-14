@@ -548,6 +548,7 @@ export default {
     geometry: {
       title: 'Test geometry · Lab · Mnemozoo',
       name: 'Test geometry',
+      short: 'Geometry', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Test types as shapes: which part of the product we check, and how deep.',
     },
     circles: {

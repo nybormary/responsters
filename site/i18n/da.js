@@ -540,6 +540,7 @@ export default {
     geometry: {
       title: 'Testgeometri · Laboratoriet · Mnemozoo',
       name: 'Testgeometri',
+      short: 'Geometri', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testtyper som figurer: hvilken del af produktet vi tjekker, og hvor dybt.',
     },
     circles: {

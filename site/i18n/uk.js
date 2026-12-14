@@ -545,6 +545,7 @@ export default {
     geometry: {
       title: 'Геометрія тестування · Лабораторія · Mnemozoo',
       name: 'Геометрія тестування',
+      short: 'Геометрія', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Види тестування як фігури: яку частину продукту ми перевіряємо і наскільки глибоко.',
     },
     circles: {

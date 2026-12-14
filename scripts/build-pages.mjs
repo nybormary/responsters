@@ -974,7 +974,7 @@ function labSectionPage(lang, tx) {
         <h1 id="lab-title">${esc(t.h1)}</h1>
       </section>
       <section class="lab-section" aria-labelledby="lab-geometry" data-testid="lab-rubric-geometry">
-        <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.name)}</a></h2>
+        <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.short)}</a></h2>
         ${circlesCard(lang, t)}
       </section>`,
   });

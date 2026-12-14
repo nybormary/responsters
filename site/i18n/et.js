@@ -540,6 +540,7 @@ export default {
     geometry: {
       title: 'Testimise geomeetria · Labor · Mnemozoo',
       name: 'Testimise geomeetria',
+      short: 'Geomeetria', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testiliigid kujunditena: millist osa tootest me kontrollime ja kui sügavalt.',
     },
     circles: {
