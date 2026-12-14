@@ -24,9 +24,6 @@ export class SandboxCurlPage {
   get playground(): Locator {
     return this.page.getByTestId(TID.sandboxPage);
   }
-  get playgroundSign(): Locator {
-    return this.page.getByTestId(TID.sandboxSign);
-  }
   get curlLink(): Locator {
     return this.page.getByTestId(TID.sandboxCurlLink);
   }

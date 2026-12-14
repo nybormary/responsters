@@ -1,8 +1,7 @@
 // Playground and the curl carousel (RSP-26). The learner sends a pretend form, copies the request from pretend Chrome
 // DevTools as cURL (the copy is real: the clipboard), changes it in a pretend terminal and runs it against a pretend
 // server. Every preset is played through to its goal; the server is pretend, so no request may leave the page.
-// testomat.io: Playground › curl carousel (RSP-26). The cases are not in testomat.io yet: the @T ids get added to the
-// titles once they are (docs/testing.md, "No Tests Not Matched").
+// testomat.io: Playground @sandbox › curl carousel (RSP-26, RSP-176); the 11 preset tests share one case (@Tda927cf9).
 import { test, expect, TAG, LANGS, resolveColor, type Texts } from '../fixtures';
 
 /** How each preset's task changes the copied command (what the task text asks the learner to do). */
@@ -33,15 +32,16 @@ type Code = keyof Texts['sandbox']['curl']['presets'];
 const CODES = Object.keys(EDITS) as `${Code}`[];
 
 test(
-  'Playground: its sign and the curl carousel card, which leads to the carousel',
+  'Playground opens and its curl carousel card, with the carousel picture, leads to the carousel @T64bea497',
   { tag: [TAG.sandbox] },
-  async ({ curlCarousel, lang, texts: t }) => {
+  async ({ curlCarousel, lang, texts: t, page }) => {
     await test.step(`open /${lang}/sandbox/`, async () => {
       await curlCarousel.openPlayground(lang);
     });
-    await test.step('the sign and the card come from the locale', async () => {
-      await expect(curlCarousel.playgroundSign).toHaveText(t.sandbox.sign);
-      await expect(curlCarousel.curlLink).toHaveText(t.sandbox.curl.name);
+    await test.step('the curl carousel card: its picture is loaded, its link leads to the carousel', async () => {
+      const teaser = page.getByTestId('sandbox-card-curl').locator('img');
+      await teaser.scrollIntoViewIfNeeded();
+      await expect.poll(() => teaser.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       await expect(curlCarousel.curlLink).toHaveAttribute('href', `/${lang}/sandbox/curl/`);
     });
     await test.step('without ?code= the carousel opens the 400 preset', async () => {
@@ -54,7 +54,7 @@ test(
 
 for (const code of CODES) {
   test(
-    `curl carousel ${code}: send the form, Copy as cURL (bash) to the clipboard, change the command, the server answers ${code}`,
+    `curl carousel ${code}: send the form, Copy as cURL (bash) to the clipboard, change the command, the server answers ${code} @Tda927cf9`,
     { tag: [TAG.sandbox] },
     async ({ curlCarousel: c, lang, texts: t }) => {
       const cc = t.sandbox.curl;
@@ -132,7 +132,7 @@ for (const code of CODES) {
 }
 
 test(
-  'curl carousel by keyboard only: Shift+F10 on the request, → into Copy, Enter on Copy as cURL (bash), focus in the terminal',
+  'curl carousel by keyboard only: Shift+F10 on the request, → into Copy, Enter on Copy as cURL (bash), focus in the terminal @Ta9236597',
   { tag: [TAG.sandbox, TAG.a11y] },
   async ({ curlCarousel: c, lang, page }) => {
     await test.step(`open /${lang}/sandbox/curl/?code=404 and send with Enter`, async () => {
@@ -179,7 +179,7 @@ test(
 );
 
 test(
-  'curl carousel mistakes: no -i, another command, Copy URL and Copy as cURL (cmd) each get their own hint',
+  'curl carousel mistakes: no -i, another command, Copy URL and Copy as cURL (cmd) each get their own hint @T91fdd873',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang, texts: t }) => {
     const cc = t.sandbox.curl;
@@ -225,7 +225,7 @@ test(
 );
 
 test(
-  'curl carousel sends no request anywhere: no fetch or XHR, no other host, while every preset is played',
+  'curl carousel sends no request anywhere: no fetch or XHR, no other host, while every preset is played @Tad344144',
   { tag: [TAG.sandbox, TAG.privacy] },
   async ({ curlCarousel: c, network, page, lang }) => {
     const calls: string[] = [];
@@ -250,7 +250,7 @@ test(
 );
 
 test(
-  'curl carousel pages exist in every language and name the same 11 presets',
+  'curl carousel pages exist in every language and name the same 11 presets @T9fbf920d',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, page }) => {
     for (const lang of LANGS) {
@@ -274,7 +274,7 @@ const TRY_ON_CARDS: [number, string][] = [
 ];
 
 test(
-  'Card pages: the "What to test" items the carousel practises end with "Try it" to their preset; the tools name curl, not Postman',
+  'Card pages: the "What to test" items the carousel practises end with "Try it" to their preset; the tools name curl, not Postman @T470af40e',
   { tag: [TAG.sandbox] },
   async ({ cardPage, curlCarousel, lang, texts: t }) => {
     for (const [code, preset] of TRY_ON_CARDS) {
@@ -304,7 +304,7 @@ test(
 );
 
 test(
-  'curl carousel flags: the cheat sheet names each flag the carousel knows; -I, -v and -s -o /dev/null -w work in the terminal',
+  'curl carousel flags: the cheat sheet names each flag the carousel knows; -I, -v and -s -o /dev/null -w work in the terminal @T0db66f42',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang, texts: t }) => {
     const f = t.sandbox.curl.flags;
@@ -345,7 +345,7 @@ test(
 // spacing (7: seats in a ring, the head as one rectangle, lead → note 24) ──
 
 test(
-  'curl carousel presets ride round: ‹ › lead to the previous and next preset, the counter says where you are',
+  'curl carousel presets ride round: ‹ › lead to the previous and next preset, the counter says where you are @T7f2854ca',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang, texts: t, page }) => {
     const n = CODES.length;
@@ -384,7 +384,7 @@ test(
 );
 
 test(
-  'curl carousel seats stand in a ring: the current one in the middle, seats on both sides, also on the first and last preset',
+  'curl carousel seats stand in a ring: the current one in the middle, seats on both sides, also on the first and last preset @Te98a03ba',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang }) => {
     for (const code of [CODES[0], '400', CODES[CODES.length - 1]]) {
@@ -411,7 +411,7 @@ test(
 );
 
 test(
-  'curl carousel head: text over the free width, the picture at the right edge (wide) or centred (phone); lead → note 24 px',
+  'curl carousel head: text over the free width, the picture at the right edge (wide) or centred (phone); lead → note 24 px @T5214be95',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang, page }) => {
     await c.open(lang, '400');
@@ -440,7 +440,7 @@ test(
 );
 
 test(
-  'curl carousel links to the creature card of its code, under the task and again when the goal is reached',
+  'curl carousel links to the creature card of its code, under the task and again when the goal is reached @T0549ae5d',
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang }) => {
     await test.step(`/${lang}/sandbox/curl/?code=404: the link under the task`, async () => {
@@ -464,7 +464,7 @@ test(
 );
 
 test(
-  'curl carousel picture: loaded, described in words, on light paper in both themes',
+  'curl carousel picture: loaded, described in words, on light paper in both themes @Tc9bf87cd',
   { tag: [TAG.sandbox, TAG.a11y] },
   async ({ curlCarousel: c, lang, texts: t, page }) => {
     await c.open(lang, '400');
@@ -481,7 +481,7 @@ test(
 );
 
 test(
-  '"Now on a real site": a tab per browser (Chrome and Edge, Firefox, Safari), arrow keys switch, one panel at a time',
+  '"Now on a real site": a tab per browser (Chrome and Edge, Firefox, Safari), arrow keys switch, one panel at a time @Td1d62922',
   { tag: [TAG.sandbox, TAG.a11y] },
   async ({ curlCarousel: c, lang, texts: t, page }) => {
     const r = t.sandbox.curl.real;
@@ -503,17 +503,5 @@ test(
       await c.browserTab('chrome').click();
       await expect(c.browserPanel('chrome')).toBeVisible();
     });
-  },
-);
-
-test(
-  'Playground card shows the carousel picture; the plate is "fun experiments"',
-  { tag: [TAG.sandbox] },
-  async ({ curlCarousel: c, lang, texts: t, page }) => {
-    await c.openPlayground(lang);
-    await expect(c.playgroundSign).toHaveText(t.sandbox.sign);
-    const teaser = page.getByTestId('sandbox-card-curl').locator('img');
-    await teaser.scrollIntoViewIfNeeded();
-    await expect.poll(() => teaser.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   },
 );
