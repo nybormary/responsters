@@ -461,6 +461,15 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Zgłoszone przez odwiedzającego', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      playground: {
+        title: 'Plac zabaw',
+        line: 'Nowa strefa zabaw w zoo, nasza „piaskownica”. Zaczynamy od curl.',
+        items: [
+          'Karuzela curl: skopiuj request z przeglądarki, zmień go w terminalu i dostań 11 różnych odpowiedzi serwera, od 301 do 429.',
+          'Na kartach punkty „Co testować”, które można przećwiczyć, mają teraz link „Wypróbuj” do karuzeli.',
+          'Link do DevTools na kartach prowadzi do dokumentacji Twojej przeglądarki.',
+        ],
+      },
       breadcrumbs: {
         title: 'Okruszki',
         line: 'Zawsze widać, gdzie jesteś na stronie, i można cofnąć się o krok.',

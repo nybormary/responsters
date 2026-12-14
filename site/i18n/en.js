@@ -462,6 +462,15 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Reported by a visitor', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      playground: {
+        title: 'The Playground',
+        line: 'A new play area of the zoo, our "sandbox". We start with curl.',
+        items: [
+          'The curl carousel: copy a request from the browser, change it in the terminal and get 11 different server answers, from 301 to 429.',
+          'On card pages, the "What to test" items you can practise now have a "Try it" link to the carousel.',
+          'The DevTools link on card pages leads to the docs for your own browser.',
+        ],
+      },
       breadcrumbs: {
         title: 'Breadcrumbs',
         line: 'You always see where you are on the site, and can go one step back.',

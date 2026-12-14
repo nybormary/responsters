@@ -461,6 +461,15 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Pranešė lankytojas', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      playground: {
+        title: 'Žaidimų aikštelė',
+        line: 'Nauja zoologijos sodo žaidimų zona, mūsų „smėlio dėžė“. Pradedame nuo curl.',
+        items: [
+          'curl karuselė: nukopijuok requestą iš naršyklės, pakeisk jį terminale ir gauk 11 skirtingų serverio atsakymų, nuo 301 iki 429.',
+          'Kortelėse punktai „Ką testuoti“, kuriuos galima išbandyti, dabar turi nuorodą „Išbandyk“ į karuselę.',
+          'Nuoroda į DevTools kortelėse veda į būtent tavo naršyklės dokumentaciją.',
+        ],
+      },
       breadcrumbs: {
         title: 'Naršymo kelias',
         line: 'Visada matai, kur esi svetainėje, ir gali grįžti žingsniu atgal.',

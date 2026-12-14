@@ -458,6 +458,15 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Fundet af en besøgende', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      playground: {
+        title: 'Legepladsen',
+        line: 'Et nyt legeområde i zooen, vores “sandkasse”. Vi starter med curl.',
+        items: [
+          'curl-karrusellen: kopiér en request fra browseren, ret den i terminalen og få 11 forskellige svar fra serveren, fra 301 til 429.',
+          'På kortene har de punkter under “Hvad skal testes”, som du kan øve, nu et “Prøv det”-link til karrusellen.',
+          'DevTools-linket på kortene fører til dokumentationen for netop din browser.',
+        ],
+      },
       breadcrumbs: {
         title: 'Brødkrummer',
         line: 'Du kan altid se, hvor du er på sitet, og gå et skridt tilbage.',

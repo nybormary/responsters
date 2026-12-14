@@ -458,6 +458,15 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Leidis külastaja', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      playground: {
+        title: 'Mänguväljak',
+        line: 'Loomaaia uus mänguala, meie „liivakast“. Alustame curlist.',
+        items: [
+          'curli karussell: kopeeri request brauserist, muuda seda terminalis ja saa serverilt 11 erinevat vastust, 301-st 429-ni.',
+          'Kaartidel on „Mida testida“ punktidel, mida saab harjutada, nüüd link „Proovi“ karusselli juurde.',
+          'DevToolsi link kaartidel viib just sinu brauseri dokumentatsioonini.',
+        ],
+      },
       breadcrumbs: {
         title: 'Leivapururada',
         line: 'Alati on näha, kus sa saidil oled, ja saad astuda sammu tagasi.',
