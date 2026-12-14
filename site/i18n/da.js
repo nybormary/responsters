@@ -664,6 +664,8 @@ export default {
       urlFail:
         'Browseren gav ikke siden adgang til udklipsholderen, så intet blev kopieret. Terminalen skal alligevel bruge hele requesten: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) er til Windows’ Kommandoprompt. Denne terminal virker som den på en Mac: vælg Copy as cURL (bash).',
+      newPage:
+        'Det er allerede den nye adresse, den svarer 200 med det samme. Til denne opgave skal du kopiere den første request, det gamle link med status 301.',
       terminal: 'Terminal',
       command: 'curl-kommando',
       placeholder: 'Indsæt den kopierede kommando her: Cmd+V eller Ctrl+V',

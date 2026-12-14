@@ -668,6 +668,8 @@ export default {
       urlFail:
         'Przeglądarka nie dała stronie dostępu do schowka, więc nic nie skopiowano. Terminal i tak potrzebuje całego requesta: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) jest dla Wiersza polecenia Windows. Ten terminal działa jak na Macu: wybierz Copy as cURL (bash).',
+      newPage:
+        'To już nowy adres, od razu odpowiada 200. W tym zadaniu skopiuj pierwszy request, stary link ze statusem 301.',
       terminal: 'Terminal',
       command: 'polecenie curl',
       placeholder: 'Wklej tu skopiowane polecenie: Cmd+V albo Ctrl+V',

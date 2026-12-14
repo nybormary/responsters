@@ -668,6 +668,8 @@ export default {
       urlFail:
         'Naršyklė nedavė puslapiui prieigos prie iškarpinės, todėl nieko nenukopijuota. Terminalui vis tiek reikia viso requesto: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) skirtas Windows komandų eilutei. Šis terminalas veikia kaip Mac kompiuteryje: rinkis Copy as cURL (bash).',
+      newPage:
+        'Tai jau naujas adresas, jis iškart atsako 200. Šiai užduočiai nukopijuok pirmą requestą, seną nuorodą su būsena 301.',
       terminal: 'Terminalas',
       command: 'curl komanda',
       placeholder: 'Įklijuok čia nukopijuotą komandą: Cmd+V arba Ctrl+V',

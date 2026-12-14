@@ -673,6 +673,9 @@ export default {
       urlFail:
         'The browser didn’t let the page use the clipboard, so nothing was copied. The terminal needs the whole request anyway: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) is for the Windows Command Prompt. This terminal works like the one on a Mac: choose Copy as cURL (bash).',
+      // review 15: the second row of 301 (the new page) was copied; the task needs the old link
+      newPage:
+        'That is already the new address, it answers 200 straight away. For this task copy the first request, the old link with status 301.',
       terminal: 'Terminal',
       command: 'curl command',
       placeholder: 'Paste the copied command here: Cmd+V or Ctrl+V',

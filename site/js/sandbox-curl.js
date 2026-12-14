@@ -503,7 +503,15 @@ function pick(act) {
     opener?.focus();
     return;
   }
-  copied = copyAsCurl(i ? { ...P.req, path, method: 'GET' } : P.req, i ? null : sent.body);
+  const command = copyAsCurl(i ? { ...P.req, path, method: 'GET' } : P.req, i ? null : sent.body);
+  if (i) {
+    // review 15: the new page after a 301 already answers 200; the task needs the old link, so stay on step 2
+    toClipboard(command);
+    task(T.step2Title, T.newPage);
+    opener?.focus();
+    return;
+  }
+  copied = command;
   toClipboard(copied).then((ok) => {
     setStep(3);
     fold(true);
@@ -622,8 +630,19 @@ if (tabs.length) {
 }
 
 // ── start, and every new seat: the preset from scratch (pretend page, DevTools, clipboard, terminal, clock) ──────
+/** The language menu keeps the seat: /pl/sandbox/curl/?code=422 (Copilot C13); the page is built without ?code=. */
+function keepSeatInLanguageLinks() {
+  for (const a of document.querySelectorAll(
+    'a[data-testid^="lang-"][hreflang], a[data-testid^="lang-"][aria-current]',
+  )) {
+    const u = new URL(a.href, location.href);
+    u.search = `?code=${code}`;
+    a.href = u.pathname + u.search;
+  }
+}
 function ride(next, smooth) {
   code = next;
+  keepSeatInLanguageLinks();
   P = PRESETS[code];
   PT = T.presets[code];
   PG = T.pages[P.page];

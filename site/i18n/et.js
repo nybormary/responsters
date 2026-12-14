@@ -663,6 +663,8 @@ export default {
       urlFail:
         'Brauser ei andnud lehele ligipääsu lõikelauale, nii et midagi ei kopeeritud. Terminal vajab niikuinii kogu requesti: Copy → Copy as cURL (bash).',
       cmd: 'Copy as cURL (cmd) on Windowsi käsuviiba jaoks. See terminal töötab nagu Macis: vali Copy as cURL (bash).',
+      newPage:
+        'See on juba uus aadress, see vastab kohe 200. Selle ülesande jaoks kopeeri esimene request, vana link olekuga 301.',
       terminal: 'Terminal',
       command: 'curli käsk',
       placeholder: 'Kleebi kopeeritud käsk siia: Cmd+V või Ctrl+V',
