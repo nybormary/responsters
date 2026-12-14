@@ -652,7 +652,7 @@ export default {
       closePane: 'Luk requestens panel',
       step2Title: 'Trin 2: find requesten i Network',
       step2:
-        'Klik på requesten for at se Headers og Payload. Højreklik så på den (eller ⋮, eller Shift+F10) → Copy → Copy as cURL (bash). På en Mac hedder punktet bare Copy as cURL.',
+        'Klik på requesten for at se Headers og Payload. Højreklik så på den (eller ⋮, eller Shift+F10) → Copy → Copy as cURL (bash).',
       step3Title: 'Trin 3: indsæt kommandoen i terminalen',
       pasteOk:
         'Kommandoen ligger i udklipsholderen. Klik i terminalen og indsæt den: Cmd+V på en Mac, Ctrl+V på Windows og Linux. Eller tryk på Indsæt.',
@@ -791,7 +791,7 @@ export default {
         301: {
           chip: '301 gammelt link',
           title: 'Gammel adresse: 301, og -L følger med',
-          now: 'Tilføj -i lige efter curl og kør: du ser 301 og Location. Tilføj så også -L og kør igen: curl følger med til den nye side.',
+          now: 'Kopiér i Network requesten med status 301, ikke den nye side. Tilføj -i lige efter curl og kør: du ser 301 og Location. Tilføj så også -L og kør igen: curl følger med til den nye side.',
         },
         304: {
           chip: '304 uændret',

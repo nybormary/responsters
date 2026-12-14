@@ -652,7 +652,7 @@ export default {
       closePane: 'Sulge requesti paneel',
       step2Title: '2. samm: leia request Networkist',
       step2:
-        'Klõpsa requestil, et näha Headers ja Payload. Siis paremklõps sellel (või ⋮, või Shift+F10) → Copy → Copy as cURL (bash). Macis on punkti nimi lihtsalt Copy as cURL.',
+        'Klõpsa requestil, et näha Headers ja Payload. Siis paremklõps sellel (või ⋮, või Shift+F10) → Copy → Copy as cURL (bash).',
       step3Title: '3. samm: kleebi käsk terminali',
       pasteOk:
         'Käsk on lõikelaual. Klõpsa terminalis ja kleebi see: Macis Cmd+V, Windowsis ja Linuxis Ctrl+V. Või vajuta Kleebi.',
@@ -790,7 +790,7 @@ export default {
         301: {
           chip: '301 vana link',
           title: 'Vana aadress: 301 ja -L järgib seda',
-          now: 'Lisa -i kohe curli järele ja käivita: näed 301 ja Location. Siis lisa ka -L ja käivita uuesti: curl liigub uuele lehele.',
+          now: 'Kopeeri Networkis request olekuga 301, mitte uus leht. Lisa -i kohe curli järele ja käivita: näed 301 ja Location. Siis lisa ka -L ja käivita uuesti: curl liigub uuele lehele.',
         },
         304: {
           chip: '304 muutmata',

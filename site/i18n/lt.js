@@ -657,7 +657,7 @@ export default {
       closePane: 'Uždaryti requesto skydelį',
       step2Title: '2 žingsnis: rask requestą Network',
       step2:
-        'Spustelėk requestą, kad pamatytum Headers ir Payload. Tada dešiniuoju pelės mygtuku ant jo (arba ⋮, arba Shift+F10) → Copy → Copy as cURL (bash). Mac kompiuteryje punktas vadinasi tiesiog Copy as cURL.',
+        'Spustelėk requestą, kad pamatytum Headers ir Payload. Tada dešiniuoju pelės mygtuku ant jo (arba ⋮, arba Shift+F10) → Copy → Copy as cURL (bash).',
       step3Title: '3 žingsnis: įklijuok komandą į terminalą',
       pasteOk:
         'Komanda yra iškarpinėje. Spustelėk terminale ir įklijuok ją: Cmd+V Mac kompiuteryje, Ctrl+V Windows ir Linux. Arba spausk Įklijuoti.',
@@ -796,7 +796,7 @@ export default {
         301: {
           chip: '301 sena nuoroda',
           title: 'Senas adresas: 301, o -L seka toliau',
-          now: 'Pridėk -i iškart po curl ir paleisk: matai 301 ir Location. Tada pridėk dar -L ir paleisk vėl: curl nueina į naują puslapį.',
+          now: 'Network nukopijuok requestą su būsena 301, o ne naują puslapį. Pridėk -i iškart po curl ir paleisk: matai 301 ir Location. Tada pridėk dar -L ir paleisk vėl: curl nueina į naują puslapį.',
         },
         304: {
           chip: '304 nepasikeitė',

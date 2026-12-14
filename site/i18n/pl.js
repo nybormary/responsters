@@ -656,7 +656,7 @@ export default {
       closePane: 'Zamknij panel requesta',
       step2Title: 'Krok 2: znajdź request w Network',
       step2:
-        'Kliknij request, żeby zobaczyć Headers i Payload. Potem prawy przycisk na nim (albo ⋮, albo Shift+F10) → Copy → Copy as cURL (bash). Na Macu ten punkt nazywa się po prostu Copy as cURL.',
+        'Kliknij request, żeby zobaczyć Headers i Payload. Potem prawy przycisk na nim (albo ⋮, albo Shift+F10) → Copy → Copy as cURL (bash).',
       step3Title: 'Krok 3: wklej polecenie do terminala',
       pasteOk:
         'Polecenie jest w schowku. Kliknij w terminal i wklej je: Cmd+V na Macu, Ctrl+V w Windows i Linuksie. Albo naciśnij Wklej.',
@@ -796,7 +796,7 @@ export default {
         301: {
           chip: '301 stary link',
           title: 'Stary adres: 301, a -L idzie dalej',
-          now: 'Dodaj -i zaraz po curl i uruchom: widać 301 i Location. Potem dodaj też -L i uruchom jeszcze raz: curl przechodzi na nową stronę.',
+          now: 'W Network skopiuj request ze statusem 301, a nie nową stronę. Dodaj -i zaraz po curl i uruchom: widać 301 i Location. Potem dodaj też -L i uruchom jeszcze raz: curl przechodzi na nową stronę.',
         },
         304: {
           chip: '304 bez zmian',
