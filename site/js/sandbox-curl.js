@@ -19,7 +19,7 @@ const fromAddress = () => {
 };
 // The preset being ridden: set at the start and again when another seat is chosen (review 11: in place, no reload)
 let code, P, PT, PG;
-const state = { now: 0, tries: {} }; // the pretend clock and login counters (429)
+const state = { now: 0, tries: new Map() }; // the pretend clock and login counters (429)
 let sent = null; // { req, body, res } of the request the pretend page sent
 let copied = ''; // the command "Copy as cURL" gave
 let typed = []; // commands run, for ↑
@@ -179,7 +179,7 @@ function send() {
   const headers = { accept: req.doc ? 'text/html' : '*/*' };
   if (req.token) headers.authorization = `Bearer ${req.token}`;
   if (b != null) headers['content-type'] = 'application/json';
-  const res = answer({ method: req.method, url: HOST + req.path, headers, data: b }, { now: 0, tries: {} });
+  const res = answer({ method: req.method, url: HOST + req.path, headers, data: b }, { now: 0, tries: new Map() });
   const hops = req.doc ? [res, answer({ method: 'GET', url: HOST + res.headers.location, headers }, null)] : [res];
   sent = { req, body: b, res, hops, headers };
   msg.className = 'sbx-msg good';
@@ -627,7 +627,7 @@ function ride(next, smooth) {
   P = PRESETS[code];
   PT = T.presets[code];
   PG = T.pages[P.page];
-  Object.assign(state, { now: 0, tries: {} });
+  Object.assign(state, { now: 0, tries: new Map() });
   sent = null;
   copied = '';
   typed = [];

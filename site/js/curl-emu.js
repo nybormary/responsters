@@ -97,17 +97,17 @@ export const FLAGS = [
   "-s -o /dev/null -w '%{http_code}\\n'",
 ];
 
+// Options that browsers put into Copy as cURL, or that change nothing here: accepted and ignored (Copilot C8), so a
+// command pasted from a real browser still runs. Any other option is refused, as real curl does. Not the whole curl.
+const SKIP = new Set(['--compressed', '--insecure', '--globoff', '-g', '--http1.1', '--http2', '--http3']);
+const SKIP_VALUE = new Set(['-b', '--cookie', '-A', '--user-agent', '-e', '--referer', '-m', '--max-time']);
+const unknown = (a) => `curl: option ${a}: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information`;
+
 /**
  * Read a curl command: quotes, backslash line ends, -i, -L, -X, -H, --data-raw / -d, -I, -v, -s, -S, -o, -w, and
  * short flags together (-iL, -sS). Returns { error } for what a
  * shell or curl would refuse (an open quote, a command that isn't curl, no URL).
  */
-// Options that browsers put into Copy as cURL, or that change nothing here: accepted and ignored (Copilot C8), so a
-// command pasted from a real browser still runs. Any other option is refused, as real curl does. Not the whole curl.
-const SKIP = new Set(['--compressed', '--insecure', '--fail', '--globoff', '-g', '--http1.1', '--http2', '--http3']);
-const SKIP_VALUE = new Set(['-b', '--cookie', '-A', '--user-agent', '-e', '--referer', '-m', '--max-time']);
-const unknown = (a) => `curl: option ${a}: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information`;
-
 export function parseCurl(src) {
   const s = String(src)
     .replace(/\\\r?\n/g, ' ')
@@ -191,6 +191,7 @@ export function parseCurl(src) {
     '--verbose': 'verbose',
     '--silent': 'silent',
     '--show-error': 'showError',
+    '--fail': 'fail',
   };
   for (let k = 1; k < words.length; k++) {
     const a = words[k];
@@ -264,7 +265,7 @@ function body(q) {
 }
 
 /**
- * One response of the pretend API. `state` keeps the login counters: { now: seconds, tries: { user: [times] } }.
+ * One response of the pretend API. `state` keeps the login counters: { now: seconds, tries: Map user → [times] }.
  * Unknown hosts get a curl error, as curl prints it.
  */
 export function answer(q, state) {
@@ -352,8 +353,9 @@ export function answer(q, state) {
     if (b.bad) return json(400, { error: b.bad });
     const user = String(b.value.user || '');
     const now = state?.now ?? 0;
-    const tries = ((state && (state.tries[user] ||= [])) || []).filter((t) => now - t < WINDOW);
-    if (state) state.tries[user] = tries;
+    // a Map, so a user named __proto__ or constructor is just a name (Copilot C12)
+    const tries = (state?.tries.get(user) ?? []).filter((t) => now - t < WINDOW);
+    state?.tries.set(user, tries);
     if (tries.length >= LIMIT) {
       const wait = WINDOW - (now - tries[0]);
       return json(
@@ -399,6 +401,12 @@ export function run(src, state) {
     responses.push(q.head ? { ...r, body: '' } : r);
     if (!(q.follow && r.status >= 300 && r.status < 400 && r.headers.location)) break;
     cur = { ...cur, url: new URL(r.headers.location, cur.url).href, method: q.head ? 'HEAD' : 'GET', data: null };
+  }
+  // -f / --fail (Copilot C11): an HTTP error prints no body, only curl's error 22 (nothing with -s, again with -sS)
+  const last = responses[responses.length - 1];
+  if (q.fail && last.status >= 400) {
+    const message = q.silent && !q.showError ? '' : `curl: (22) The requested URL returned error: ${last.status}`;
+    return { error: 'curl', message, responses };
   }
   const shown = q.include || q.head || q.verbose || /%\{http_code\}/.test(q.writeOut ?? '');
   return {
