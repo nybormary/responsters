@@ -895,6 +895,11 @@ a.sbx-go {
   .sbx-head .sbx-hero {
     justify-self: end;
   }
+  .sbx-head {
+    /* beside the text the picture is the top of the head: its paper edge keeps the eye's 24 px under the crumbs'
+       baseline (RSP-234 AC5), like the h1's caps do on a phone */
+    margin-top: 5.5px;
+  }
 }
 .sbx-head-text {
   display: flex;
