@@ -875,7 +875,7 @@ export default {
     sign: 'A collection of favourite finds',
     h1: 'Guest exhibition',
     name: 'Guest exhibition',
-    lead: 'The best mnemonics and heuristics by other authors. Open a card to see what the letters stand for, who made it and when it helps.',
+    lead: 'Mnemonics and heuristics by other authors that I love. Open a card for the decoding, when to use it and, now and then, a tested prompt.',
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
     back: 'To the guest exhibition',
     tileBy: 'by', // before the author on a tile
