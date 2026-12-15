@@ -905,7 +905,7 @@ export default {
     noAuthor: 'We couldn’t find the author yet.',
     noAuthorAsk: 'Know who it is? Tell us.', // a mail link
     newTab: '(opens in a new tab)',
-    toLab: 'Our own mnemonics live in the Lab.',
+    toLab: 'DIY mnemonics live in the Lab.',
     toLabGo: 'To the Lab →',
     cards: {
       spies: {
