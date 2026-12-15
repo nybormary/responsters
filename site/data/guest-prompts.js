@@ -28,6 +28,29 @@ Rules:
 Output: first the list of pages you actually opened (URL each), and what in the scope you did not reach;
 then one table per letter (idea · language · result · evidence);
 then the 5 most important findings by risk to the user.`,
+  // SPIFFy (Maryna 2026-12-15, approved): run in a clean Claude Code session on Mnemozoo's own Playwright suite against
+  // a deploy preview; it ran the tests normal and shuffled and read the CI history. Report in the project files.
+  spiffy: `You are reviewing an automated test suite with the SPIFFy heuristic (Industrial Logic): S Small · P Precise · I Isolated · F Fast · Fy Frequently run.
+
+Tests: <folder or files>
+Kind of tests: <unit / API / UI>; how they run: <command; CI workflow file>
+Agreed on purpose: <e.g. UI tests run against the deploy preview, so they are slower by design>
+
+For each letter, look for evidence in the code and in runs:
+- S: steps and assertions per test; tests that check several things at once.
+- P: one reason to fail per test; does the name and the failure message say what broke?
+- I: shared state, order dependence, real network, the clock, randomness. If the runner can shuffle tests, run them shuffled.
+- F: run the suite and measure; list the 10 slowest tests.
+- Fy: when the tests run (before commit, on every PR, nightly), from the CI config.
+
+Rules:
+- Run the tests if you can. If you didn't run or measure something, write "not measured".
+- Quote file:line for every finding. Don't change any test yet.
+- Some tests can't be microtests by nature (end-to-end UI). Don't punish them for that; instead, point out logic inside them that could move to a fast unit test.
+
+Output: one table per letter (finding · file:line · evidence);
+then the 5 changes with the best value for the effort;
+then a list of candidates for unit tests.`,
 };
 
 // A ready-made skill by someone else, tried by us on Mnemozoo (SFDIPOT: Maryna ran it in Claude Code on the live site,
