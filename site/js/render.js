@@ -154,6 +154,6 @@ export function siteFooter(lang, site, copy, pageUrl) {
         <li><a href="${esc(contactHref(subject, site.page, pageUrl))}" data-subject="${esc(subject)}" data-page="${esc(site.page)}" data-testid="foot-contact"><span class="foot-contact-text">${esc(site.contact)}</span><span class="sr-only foot-mail"> (${esc(site.mail)})</span></a></li>
         <li><a href="/.well-known/security.txt" data-testid="foot-security">security.txt</a></li>
       </ul>
-      <p class="foot-note"><span data-testid="foot-copy">${esc(copy)}</span><span data-testid="foot-credits">${esc(site.foot)}</span></p>
+      <p class="foot-note"><span data-testid="foot-copy">${esc(copy)}</span> <span data-testid="foot-credits">${esc(site.foot)}</span></p>
     </footer>`;
 }
