@@ -1,0 +1,142 @@
+/* The guest exhibition /<lang>/guests/ (RSP-165). Alignment standards (RSP-165 comment 10546, 2026-11-22): the home
+   page's width; cards 3 in a row wide, 2 on a tablet, 1 on a phone; the way to the Lab: text left, link right on one
+   line, on a phone the link under the text; at 130 % and 150 % text nothing overlaps. */
+.g-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-card {
+  perspective: 1200px;
+}
+.g-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  transition: transform 0.16s ease-in;
+}
+.g-turning .g-inner {
+  transform: rotateY(90deg);
+}
+.g-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.lab .g-word {
+  font-size: var(--fs-h3);
+  letter-spacing: 0.04em;
+}
+.g-head .sign {
+  margin: 0;
+}
+.g-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-l) - 6px);
+}
+.g-back {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--fs-2);
+  line-height: 1.45;
+}
+/* Without JS both sides show: a line between them. */
+.g-face + .g-back {
+  padding-top: 14px;
+  border-top: 1px dashed var(--muted);
+}
+.g-turnable .g-face + .g-back {
+  padding-top: 0;
+  border-top: 0;
+}
+.g-back p {
+  margin: 0;
+}
+.g-letters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-letters li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  column-gap: 10px;
+}
+.g-letter {
+  grid-row: span 2;
+  font: 800 var(--fs-h3) / 1.1 var(--display);
+  color: var(--accent);
+}
+.g-term b {
+  font-weight: 700;
+}
+.g-line {
+  color: var(--muted);
+}
+.g-src a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.g-turn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 16px;
+  border: var(--outline);
+  border-radius: var(--r-s);
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 var(--fs-2) / 1.2 var(--body);
+  cursor: pointer;
+}
+.g-turn:hover {
+  color: var(--accent);
+}
+.g-turn[hidden] {
+  display: none;
+}
+
+/* The way to the Lab: text left, link right; on a phone the link under the text. */
+.g-to-lab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 20px 24px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.g-to-lab a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .g-to-lab {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-inner {
+    transition: none;
+  }
+}

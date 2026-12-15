@@ -861,6 +861,74 @@ export default {
       },
     },
   },
+  // The guest exhibition /<lang>/guests/ (RSP-165): other people's mnemonics, credited and linked, in our own words.
+  // Each card: the face is the picture, the back the decoding; the button turns it. cards.<id>.letters: one
+  // [translation, explanation] per letter of data/guests.js (en: the translation is the term itself, so it isn't shown).
+  guests: {
+    title: 'Guest exhibition · Mnemozoo',
+    description:
+      'Mnemonics and heuristics for testers by other authors: SPIES, SFDIPOT and SPIFFy, decoded and linked to their sources.',
+    sign: 'A collection of favourite finds',
+    h1: 'Guest exhibition',
+    name: 'Guest exhibition',
+    lead: 'The best mnemonics and heuristics by other authors. Turn a card over to see what the letters stand for, who made it and when it helps.',
+    kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
+    turn: 'Decode', // the button on the face: shows the back
+    turnBack: 'Picture', // the button on the back: shows the face again
+    when: 'When to use',
+    author: 'Source',
+    noAuthor: 'We couldn’t find the author yet.',
+    noAuthorAsk: 'Know who it is? Tell us.', // a mail link
+    newTab: '(opens in a new tab)',
+    toLab: 'Our own mnemonics live in the Lab.',
+    toLabGo: 'To the Lab →',
+    cards: {
+      spies: {
+        alt: 'The word SPIES in big letters under a lamp; a spy in a hat hides behind the narrow I, and a second pair of eyes glints inside the P.',
+        when: 'Before a product goes out in a new language or to a new market.',
+        letters: [
+          [
+            'Special Characters',
+            'Accents, Cyrillic, emoji, quotes: do they survive fields, search, sorting and links?',
+          ],
+          [
+            'Pages & Content',
+            'Is everything translated, does longer text fit, is any text stuck in the code or in pictures?',
+          ],
+          ['Integrations', 'Do emails, PDFs, payments and other services keep the language and the letters?'],
+          ['Error & Warning Messages', 'Messages are translated too, make sense and use the right plural forms.'],
+          [
+            'Special Formats',
+            'Dates, times, numbers, money, addresses, phone numbers and units follow the local rules.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'The letters SFDIPOT as cable cars climbing a hill from a brick depot; a conductor’s cap peeks out of the O, the T rings its bell, a bridge stands in the fog far away.',
+        when: 'At the start of an exploratory session, or when you plan tests for a product you don’t know yet: it shows what you’ve missed.',
+        letters: [
+          ['Structure', 'What the product is made of: code, files, services, documents.'],
+          ['Function', 'What the product does, error handling included.'],
+          ['Data', 'What goes in and out, what is stored, what can be wrong.'],
+          ['Interfaces', 'Every way in and out: screens, APIs, import and export.'],
+          ['Platform', 'What it depends on outside: the system, the browser, other services.'],
+          ['Operations', 'Who uses it and how: the usual, the rare and the extreme.'],
+          ['Time', 'Fast or slow, at once or in turn, across time zones.'],
+        ],
+      },
+      spiffy: {
+        alt: 'The word SPIFFy in elegant italics: a bow tie on the I, a pocket square in the F, the tail of the y ends in a golden cane handle, a sparkle by the S.',
+        when: 'When you write or review unit tests: run each one past the five qualities.',
+        letters: [
+          ['Small', 'Checks one small thing and is easy to read.'],
+          ['Precise', 'When it fails, you know exactly what broke.'],
+          ['Isolated', 'Needs no other test, no network, no database and no run order.'],
+          ['Fast', 'Runs in milliseconds, so running it costs nothing.'],
+          ['Frequently run', 'Runs after every change, not once a week.'],
+        ],
+      },
+    },
+  },
   // Home page /<lang>/ (RSP-156). Numbers come from site/data, so they stay true when cards or pairs are added.
   // Page for a missing address (RSP-148): /<lang>/404.html, served by Netlify with status 404.
   notFound: {
