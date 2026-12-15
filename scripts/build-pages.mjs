@@ -1418,14 +1418,23 @@ function guestSource(g, t, lang, site) {
   return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> <a href="${esc(a.url)}" target="_blank" rel="noopener" data-testid="guest-source-link">${esc(a.name)}, <span lang="en">${esc(a.work)}</span> (${a.year}) ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>`;
 }
 
-/** One tile on /<lang>/guests/: the picture, the name, the area and the author; the name is the link over the tile. */
+/** "by" before the author on a tile (Maryna 2026-12-15); uk shows «авт.», read in full by screen readers. */
+const guestTileBy = (g, t) =>
+  !g.author
+    ? ''
+    : t.tileBy === t.tileByFull
+      ? `<span class="g-by">${esc(t.tileBy)}</span> `
+      : `<span class="g-by" aria-hidden="true">${esc(t.tileBy)}</span><span class="sr-only">${esc(t.tileByFull)}</span> `;
+
+/** One tile on /<lang>/guests/: the area's sign first (CSS order, Maryna 2026-12-15), the picture, the name and "by"
+ *  the author; the name is the link over the tile. The sign comes last in the markup, so it is read after the name. */
 const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
           <img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" />
           <div class="g-tile-text">
             <h2 class="g-word"><a href="${guestUrl(lang, g.id)}" lang="en" data-testid="guest-link">${esc(g.word)}</a></h2>
-            <p class="g-author" data-testid="guest-author">${esc(guestAuthor(g, t))}</p>
-            <p class="sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+            <p class="g-author" data-testid="guest-author">${guestTileBy(g, t)}${esc(guestAuthor(g, t))}</p>
           </div>
+          <p class="sign g-tile-sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
         </li>`;
 
 /** A prompt we tried, built on the mnemonic (review 6): collapsed, in English; none for the others. */
@@ -1445,7 +1454,7 @@ const guestSkill = (g, t) => {
   if (!k) return '';
   return `<details class="g-prompt" data-testid="guest-skill">
             <summary>${esc(t.skill)}</summary>
-            <p>${esc(t.skillNote[g.term])}</p>
+            <p>${esc(t.skillNote[g.term](k.author))}</p>
             <p><a href="${esc(k.url)}" target="_blank" rel="noopener" data-testid="guest-skill-link">${esc(k.author)}, <span lang="en">${esc(k.name)}</span> ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>
             <p>${esc(t.skillCharter)}</p>
             <pre lang="en"><code>${esc(k.charter)}</code></pre>

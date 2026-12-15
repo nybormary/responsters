@@ -878,6 +878,8 @@ export default {
     lead: 'The best mnemonics and heuristics by other authors. Open a card to see what the letters stand for, who made it and when it helps.',
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
     back: 'To the guest exhibition',
+    tileBy: 'by', // before the author on a tile
+    tileByFull: 'by', // what a screen reader says for tileBy
     say: 'Say it as',
     // before the name on a mnemonic's page (review 7: not the author of the source text), named as the author names it
     // (data/guests.js term; Maryna 2026-12-15)
@@ -891,10 +893,11 @@ export default {
     },
     skill: 'Ready-made skill for an AI assistant',
     skillNote: {
-      mnemonic:
-        'Someone else’s skill that uses this mnemonic among others. We tried it on Mnemozoo itself and liked the result.',
-      heuristic:
-        'Someone else’s skill that uses this heuristic among others. We tried it on Mnemozoo itself and liked the result.',
+      // the skill's author by name (Maryna 2026-12-15: not "someone else's")
+      mnemonic: (a) =>
+        `${a}’s skill that uses this mnemonic among others. We tried it on Mnemozoo itself and liked the result.`,
+      heuristic: (a) =>
+        `${a}’s skill that uses this heuristic among others. We tried it on Mnemozoo itself and liked the result.`,
     },
     skillCharter: 'Our charter for the run. Fill in the angle brackets before you send it.',
     when: 'When to use',

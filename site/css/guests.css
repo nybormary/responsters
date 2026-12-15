@@ -37,11 +37,18 @@
   flex: 1 1 auto;
 }
 .g-tile-text .g-author {
-  order: 3;
   flex-basis: 100%;
 }
-.g-tile-text .sign {
+.g-by {
+  font-size: var(--fs-min);
+}
+/* the area's sign first in the tile, above the picture, like the signs on the home page's zoo map, light (Maryna
+   2026-12-15, variant C): tiles of equal height however long the name. It comes last in the markup, so a screen reader
+   reads the name first; a click on it still opens the card. */
+.g-tile-sign {
+  order: -1;
   margin: 0;
+  pointer-events: none;
 }
 .lab .g-word {
   font-size: var(--fs-h3);
