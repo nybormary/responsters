@@ -27,7 +27,7 @@ const problems = [];
 const PENDING = new Set([]);
 const pending = [];
 // new interface texts that wait the same way (RSP-226: the day row under a git card)
-const PENDING_UI = ['guests', 'lab.toGuests', 'lab.toGuestsGo']; // RSP-165: pl/da/lt/et after Maryna approves uk/en
+const PENDING_UI = ['guests', 'lab.toGuests', 'lab.toGuestsGo', 'ui.peek']; // RSP-165: pl/da/lt/et after Maryna approves uk/en
 const isPending = (path) => {
   if (PENDING_UI.some((p) => path === p || path.startsWith(p + '.'))) return true;
   const m = /^git\.cards\.([^.[]+)/.exec(path);

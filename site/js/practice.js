@@ -48,7 +48,16 @@ export function nextRound() {
   }
   p.focus({ preventScroll: true });
 }
+// Easter egg (Maryna 2026-12-15, after the SFDIPOT run found it): picture files are named by code (img/429-art.jpg), so
+// the Network tab gives the answer away. We keep it and say so in the console, once a page, when pictures are shown.
+let peekSaid = false;
+function sayPeek() {
+  if (peekSaid || state.mode === 'nerd' || state.mode === 'hard') return;
+  peekSaid = true;
+  console.info(t().peek);
+}
 export function renderPractice() {
+  sayPeek();
   if (!state.cur) return newRound();
   $('score').textContent = t().score(state.stats.r, state.stats.t, state.stats.s);
   const d = state.cur;

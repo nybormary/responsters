@@ -23,6 +23,8 @@ export default {
     qArt: 'Which code is this?',
     qCode: 'Which one is it?',
     qHard: 'What is this status called?',
+    // Easter egg in the console (Maryna 2026-12-15): the picture's file name gives the answer away in DevTools.
+    peek: 'Peeking at the Network tab? Yes, the picture’s file name is the answer. That’s not cheating, that’s exploratory testing 😉',
     hint: 'Hint',
     hintIs: (n) => `The creature is ${n}`,
     hintUsed: 'With a hint: counts in the score, not toward the ✓.',
@@ -916,7 +918,7 @@ export default {
         ],
       },
       sfdipot: {
-        alt: 'The letters SFDIPOT as cable cars climbing a hill from a brick depot; a conductor’s cap peeks out of the O, the T rings its bell, a bridge stands in the fog far away.',
+        alt: 'The letters SFDIPOT as cable cars climbing a hill out of the wide open gate of a big brick depot; a conductor’s cap peeks out of the O, the T rings its bell, a bridge stands in the fog far away.',
         when: 'At the start of an exploratory session, or when you plan tests for a product you don’t know yet: it shows what you’ve missed.',
         letters: [
           ['Structure', 'What the product is made of: code, files, services, documents.'],
