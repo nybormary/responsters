@@ -63,7 +63,14 @@ export const GUESTS = [
       ['F', 'Fast'],
       ['F', 'Frequently run'],
     ],
-    // Often credited to Industrial Logic, but we found no page of theirs that names it (2026-12-15): Maryna decides.
-    author: null,
+    // No page of Industrial Logic names it; the earliest record we found (2026-12-15) is Keith Ray's comment of
+    // 2009-11-15: he, Mike Hill and colleagues at Industrial Logic call TDD's tests microtests and want them SPIFFy.
+    // Author "Industrial Logic" with that comment (Maryna, 2026-12-15).
+    author: {
+      name: 'Industrial Logic',
+      work: 'Keith Ray’s comment on “It’s OK not to call them unit tests”',
+      year: 2009,
+      url: 'https://lizkeogh.com/2009/11/06/its-ok-not-to-call-them-unit-tests/',
+    },
   },
 ];
