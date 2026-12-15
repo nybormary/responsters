@@ -554,6 +554,8 @@ export default {
     sign: 'Own methods',
     h1: 'Lab',
     name: 'Lab',
+    toGuests: 'Mnemonics by other authors are in the guest exhibition.',
+    toGuestsGo: 'To the guest exhibition →',
     geometry: {
       title: 'Test geometry · Lab · Mnemozoo',
       name: 'Test geometry',
@@ -862,7 +864,7 @@ export default {
     },
   },
   // The guest exhibition /<lang>/guests/ (RSP-165): other people's mnemonics, credited and linked, in our own words.
-  // Each card: the face is the picture, the back the decoding; the button turns it. cards.<id>.letters: one
+  // Tiles on /<lang>/guests/, a page per mnemonic /<lang>/guests/<id>/ (review 2–4). cards.<id>.letters: one
   // [translation, explanation] per letter of data/guests.js (en: the translation is the term itself, so it isn't shown).
   guests: {
     title: 'Guest exhibition · Mnemozoo',
@@ -871,10 +873,10 @@ export default {
     sign: 'A collection of favourite finds',
     h1: 'Guest exhibition',
     name: 'Guest exhibition',
-    lead: 'The best mnemonics and heuristics by other authors. Turn a card over to see what the letters stand for, who made it and when it helps.',
+    lead: 'The best mnemonics and heuristics by other authors. Open a card to see what the letters stand for, who made it and when it helps.',
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
-    turn: 'Decode', // the button on the face: shows the back
-    turnBack: 'Picture', // the button on the back: shows the face again
+    back: 'To the guest exhibition',
+    say: 'Say it as',
     when: 'When to use',
     author: 'Source',
     noAuthor: 'We couldn’t find the author yet.',
@@ -889,7 +891,7 @@ export default {
         letters: [
           [
             'Special Characters',
-            'Accents, Cyrillic, emoji, quotes: do they survive fields, search, sorting and links?',
+            'Extended Latin (ä, ł, ė), Cyrillic, CJK, emoji, quotes: do they survive fields, search, sorting and links?',
           ],
           [
             'Pages & Content',
@@ -961,14 +963,15 @@ export default {
     pairsName: 'Look-alike species',
     pairsText: 'Pairs people mix up: 401 and 403, 502 and 504. A rule and situations to sort them.',
     pairsLink: (n) => `${n} pairs in the HTTP enclosure →`,
-    // the Lab and the guest exhibition on the zoo map (RSP-233): the guest exhibition is "soon", without a date
+    // the Lab and the guest exhibition on the zoo map (RSP-233); the guest exhibition is open since RSP-165
     labSign: 'The Lab · open',
     labName: 'DIY mnemonics',
     labText: 'Plus visualisations and translations.',
     labEnter: 'Enter the Lab →',
-    guestSign: 'Guest exhibition · soon',
+    guestSign: 'Guest exhibition · open',
     guestName: 'A collection of favourite finds',
     guestText: 'The best mnemonics and heuristics by other authors',
+    guestEnter: 'Visit the exhibition →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Playground · open',
     sandboxName: 'Fun experiments',

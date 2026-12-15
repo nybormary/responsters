@@ -93,6 +93,8 @@ const APP_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800
 const NEWS_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 700', 'bitter latin 800'];
 const CURL_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800']; // RSP-26
 const ATKINSON_EXT = ['atkinson latin-ext 400', 'atkinson latin-ext 700']; // ą ę ł ś ž ė ų … in body text (pl, lt)
+// a guest mnemonic's page in Ukrainian (RSP-165): Latin name in Bitter 800, Cyrillic sign in Bitter 700
+const GUEST_UK = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800', 'bitter cyrillic 700'];
 const FIRST_SCREEN_FONTS = {
   home: {
     uk: [...PAGE_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
@@ -147,6 +149,21 @@ const FIRST_SCREEN_FONTS = {
     pl: [...NEWS_FONTS, 'atkinson latin-ext 700'],
     lt: [...NEWS_FONTS, 'atkinson latin-ext 700'],
   },
+  // One mnemonic's page: its name (h1, Bitter 800) is Latin in every language; the sign (Bitter 700) is translated.
+  guest: {
+    uk: GUEST_UK,
+    pl: [...NEWS_FONTS, 'atkinson latin-ext 700'],
+    lt: [...NEWS_FONTS, 'atkinson latin-ext 700'],
+  },
+  // A mnemonic whose texts have letters beyond Latin-1 (SPIES: «ä, ł, ė», review 1) also needs Atkinson latin-ext 400.
+  'guest-ext': {
+    en: [...NEWS_FONTS, 'atkinson latin-ext 400'],
+    uk: [...GUEST_UK, 'atkinson latin-ext 400'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    da: [...NEWS_FONTS, 'atkinson latin-ext 400'],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
+    et: [...NEWS_FONTS, 'atkinson latin-ext 400'],
+  },
   'not-found': {
     uk: [...PAGE_FONTS, 'bitter cyrillic 800'],
     pl: [...PAGE_FONTS, ...ATKINSON_EXT],
@@ -156,6 +173,9 @@ const FIRST_SCREEN_FONTS = {
 // One card page needs more than its language's list: the Estonian 503 text has a š in the first screen's body text
 // (wider screens only; the page loads the file on every screen).
 const CARD_FONTS = { et: { 503: ['atkinson latin-ext 400'] } };
+// The same for one guest mnemonic (RSP-165): the uk sign «Дослідницьке тестування» has a space, which Bitter takes
+// from its latin file.
+const GUEST_FONTS = { uk: { sfdipot: ['bitter latin 700'] } };
 // Every page type × language not listed above uses its type's common set.
 const firstScreenFonts = (type, lang, code) =>
   [
@@ -166,10 +186,12 @@ const firstScreenFonts = (type, lang, code) =>
         lab: NEWS_FONTS,
         sandbox: NEWS_FONTS,
         guests: NEWS_FONTS,
+        guest: NEWS_FONTS,
         'sandbox-curl': CURL_FONTS,
       }[type] ||
       PAGE_FONTS),
     ...((type === 'creature' && CARD_FONTS[lang]?.[code]) || []),
+    ...((type.startsWith('guest') && GUEST_FONTS[lang]?.[code]) || []),
   ].map(fontFile);
 
 /**
@@ -198,7 +220,6 @@ const MODULES = {
   app: await moduleGraph('/js/app.js'),
   site: await moduleGraph('/js/site.js'),
   '/js/sandbox-curl.js': await moduleGraph('/js/sandbox-curl.js'), // the curl carousel (RSP-26)
-  '/js/guests.js': await moduleGraph('/js/guests.js'), // the guest cards turn over (RSP-165)
 };
 
 /**
@@ -327,6 +348,10 @@ const sandboxCurlUrl = (lang) => `${sandboxUrl(lang)}curl/`;
 const SANDBOX_URLS = [sandboxUrl, sandboxCurlUrl];
 /** The guest exhibition (RSP-165): guestsUrl('uk') → '/uk/guests/'. */
 const guestsUrl = (lang) => (lang ? `/${lang}` : '') + '/guests/';
+/** One mnemonic of the guest exhibition: guestUrl('uk', 'spies') → '/uk/guests/spies/'. */
+const guestUrl = (lang, id) => `${guestsUrl(lang)}${id}/`;
+/** The guest exhibition's pages: the tiles, then one page per mnemonic. */
+const GUEST_URLS = [guestsUrl, ...GUESTS.map((g) => (lang) => guestUrl(lang, g.id))];
 /** Path of a creature page, e.g. creatureUrl('uk', 401) → '/uk/http/401/'. */
 const creatureUrl = (lang, c) => `${appUrl(lang)}${c}/`;
 /** Path of the git rubric (the advent wall, RSP-195), e.g. gitHome('uk') → '/uk/git/'. */
@@ -807,10 +832,13 @@ function homePage(lang, tx) {
               <span class="enclosure-go">${esc(h.sandboxEnter)}</span>
             </a>
           </li>
-          <li class="enclosure enclosure-soon" style="--stripe: var(--guest)" data-testid="enclosure-guest">
-            <span class="enclosure-top"><span class="sign sign-notice" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
-            <span class="enclosure-name">${esc(h.guestName)}</span>
-            <span>${esc(h.guestText)}</span>
+          <li class="enclosure" style="--stripe: var(--guest)" data-testid="enclosure-guest">
+            <a href="${guestsUrl(lang)}" data-testid="enclosure-guest-link">
+              <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
+              <span class="enclosure-name">${esc(h.guestName)}</span>
+              <span>${esc(h.guestText)}</span>
+              <span class="enclosure-go">${esc(h.guestEnter)}</span>
+            </a>
           </li>
         </ul>
         <div class="pavilions">
@@ -932,7 +960,7 @@ function labPage(
   lang,
   tx,
   url,
-  { title, description, testid, body, type = 'lab', fonts = type, main = 'lab', script = '/js/site.js' },
+  { title, description, testid, body, type = 'lab', fonts = type, main = 'lab', script = '/js/site.js', code },
 ) {
   return `<!doctype html>
 <html lang="${lang}">
@@ -946,7 +974,7 @@ function labPage(
     ${alternates(url)}
     ${ICONS}
     ${styles(type)}
-    ${preloads(fonts, lang, undefined, script)}
+    ${preloads(fonts, lang, code, script)}
     <script type="module" src="${script}"></script>
   </head>
   <body>
@@ -1005,7 +1033,8 @@ function labSectionPage(lang, tx) {
       <section class="lab-section" aria-labelledby="lab-geometry" data-testid="lab-rubric-geometry">
         <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.short)}</a></h2>
         ${circlesCard(lang, t)}
-      </section>`,
+      </section>
+      <p class="lab-way" data-testid="lab-to-guests"><span>${esc(t.toGuests)}</span> <a href="${guestsUrl(lang)}" data-testid="lab-guests-link">${esc(t.toGuestsGo)}</a></p>`,
   });
 }
 
@@ -1363,54 +1392,46 @@ function sandboxCurlPage(lang, tx) {
 }
 
 // ── The guest exhibition (RSP-165) ──────────────────────────────────────────────────────────────────────────────
-// Other people's mnemonics, credited and linked (data/guests.js). Each card: the face is the picture (the letters are
-// the picture), the back the decoding, the source and when to use it. Without JS both sides show, one under the
-// other; js/guests.js hides the back and shows the button that turns the card. The page ends with the way to the
-// Lab, where our own mnemonics live (RSP-165 comment 10541: each page links to the other).
+// Other people's mnemonics, credited and linked (data/guests.js). /<lang>/guests/ shows them as tiles (picture, name,
+// area, author; the whole tile is the link), each mnemonic has its own page /<lang>/guests/<id>/ like our other cards:
+// the picture beside the decoding, when to use it and the source (review 2–4, Maryna 2026-12-15: no turning over).
+// Both pages end with the way to the Lab, where our own mnemonics live (RSP-165 comment 10541).
 
-/** One letter of the back: the big letter (decoration: the term starts with it), the term, its translation, a line. */
+/** The author's name for a tile, or "not found yet". */
+const guestAuthor = (g, t) => (g.author ? g.author.name : t.noAuthor);
+
+/** One letter of the decoding: the big letter (decoration: the term starts with it), the term, its translation, a line. */
 const guestLetter = ([letter, term], [tr, line], lang) => `<li>
-                <span class="g-letter" aria-hidden="true">${esc(letter)}</span>
-                <span class="g-term"><b lang="en">${esc(term)}</b>${lang !== 'en' && tr !== term ? ` · ${esc(tr)}` : ''}</span>
-                <span class="g-line">${esc(line)}</span>
-              </li>`;
+              <span class="g-letter" aria-hidden="true">${esc(letter)}</span>
+              <span class="g-term"><b lang="en">${esc(term)}</b>${lang !== 'en' && tr !== term ? ` · ${esc(tr)}` : ''}</span>
+              <span class="g-line">${esc(line)}</span>
+            </li>`;
 
 /** The source line: author, work and year, a link to the author's own page (new tab); or "author not found yet". */
 function guestSource(g, t, lang, site) {
   const a = g.author;
   if (!a) {
     const subject = `Mnemozoo: ${g.word}`;
-    return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> ${esc(t.noAuthor)} <a href="${esc(contactHref(subject, site.page, `${ORIGIN}${guestsUrl(lang)}`))}" data-testid="guest-ask">${esc(t.noAuthorAsk)}</a></p>`;
+    return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> ${esc(t.noAuthor)} <a href="${esc(contactHref(subject, site.page, `${ORIGIN}${guestUrl(lang, g.id)}`))}" data-testid="guest-ask">${esc(t.noAuthorAsk)}</a></p>`;
   }
   return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> <a href="${esc(a.url)}" target="_blank" rel="noopener" data-testid="guest-source-link">${esc(a.name)}, <span lang="en">${esc(a.work)}</span> (${a.year}) ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>`;
 }
 
-/** One guest card: name and area, the face (picture), the back (decoding), the button that turns it (JS only). */
-function guestCard(g, t, lang, site) {
-  const c = t.cards[g.id];
-  return `<li class="g-card" data-testid="guest-card" data-id="${g.id}">
-          <article class="g-inner" aria-labelledby="g-${g.id}">
-            <div class="g-head">
-              <h2 id="g-${g.id}" class="g-word" lang="en">${esc(g.word)}</h2>
-              <p class="sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
-            </div>
-            <div class="g-face" data-testid="guest-face">
-              <img src="${g.art}" width="720" height="720" alt="${esc(c.alt)}" loading="lazy" decoding="async" />
-            </div>
-            <div class="g-back" id="g-${g.id}-back" data-testid="guest-back">
-              ${g.say ? `<p class="g-say">${esc(t.say)}: <span lang="en">${esc(g.say)}</span></p>` : ''}
-              <ol class="g-letters" data-testid="guest-letters">
-              ${g.letters.map((l, i) => guestLetter(l, c.letters[i], lang)).join('\n              ')}
-              </ol>
-              <p class="g-when"><b>${esc(t.when)}:</b> ${esc(c.when)}</p>
-              ${guestSource(g, t, lang, site)}
-            </div>
-            <button type="button" class="g-turn" hidden aria-expanded="false" aria-controls="g-${g.id}-back" data-testid="guest-turn" data-front="${esc(t.turn)}" data-back="${esc(t.turnBack)}"><span class="g-turn-text">${esc(t.turn)}</span><span class="sr-only" lang="en"> ${esc(g.word)}</span></button>
-          </article>
+/** One tile on /<lang>/guests/: the picture, the name, the area and the author; the name is the link over the tile. */
+const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
+          <img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" />
+          <div class="g-tile-text">
+            <h2 class="g-word"><a href="${guestUrl(lang, g.id)}" lang="en" data-testid="guest-link">${esc(g.word)}</a></h2>
+            <p class="g-author" data-testid="guest-author">${esc(guestAuthor(g, t))}</p>
+            <p class="sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+          </div>
         </li>`;
-}
 
-/** The guest exhibition /<lang>/guests/ (RSP-165): breadcrumbs, sign, title, lead, the cards, the way to the Lab. */
+/** The way to the Lab, at the end of the exhibition pages. */
+const toLab = (lang, t) =>
+  `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
+
+/** The guest exhibition /<lang>/guests/ (RSP-165): breadcrumbs, sign, title, lead, the tiles, the way to the Lab. */
 function guestsPage(lang, tx) {
   const t = tx.guests;
   return labPage(lang, tx, guestsUrl, {
@@ -1418,17 +1439,50 @@ function guestsPage(lang, tx) {
     description: t.description,
     testid: 'guests-page',
     type: 'guests',
-    script: '/js/guests.js',
     body: `<section class="lab-intro" aria-labelledby="guests-title">
         ${crumbs(lang, tx.site, [{ name: t.name }])}
         <p class="sign sign-open" data-testid="guests-sign">${esc(t.sign)}</p>
         <h1 id="guests-title">${esc(t.h1)}</h1>
         <p class="lab-lead">${esc(t.lead)}</p>
       </section>
-      <ul class="g-cards" data-testid="guest-cards">
-        ${GUESTS.map((g) => guestCard(g, t, lang, tx.site)).join('\n        ')}
+      <ul class="g-tiles" data-testid="guest-tiles">
+        ${GUESTS.map((g) => guestTile(g, t, lang)).join('\n        ')}
       </ul>
-      <p class="g-to-lab" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`,
+      ${toLab(lang, t)}`,
+  });
+}
+
+/** One mnemonic /<lang>/guests/<id>/: breadcrumbs, area, name, author; the picture beside the decoding. */
+function guestPage(lang, tx, g) {
+  const t = tx.guests;
+  const c = t.cards[g.id];
+  const terms = g.letters.map(([, term]) => term).join(', ');
+  return labPage(lang, tx, (l) => guestUrl(l, g.id), {
+    title: `${g.word}: ${t.kinds[g.kind]} · ${t.name} · Mnemozoo`,
+    description: `${g.word}: ${terms}. ${c.when}`,
+    testid: 'guest-page',
+    type: 'guests',
+    fonts: /[\u0100-\u024f]/.test(JSON.stringify(c)) ? 'guest-ext' : 'guest',
+    code: g.id,
+    body: `<section class="lab-intro" aria-labelledby="guest-title">
+        ${crumbs(lang, tx.site, [{ name: t.name, href: guestsUrl(lang) }, { name: g.word }])}
+        <p class="sign sign-open" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+        <h1 id="guest-title" lang="en">${esc(g.word)}</h1>
+        <p class="lab-lead g-author" data-testid="guest-author">${esc(guestAuthor(g, t))}</p>
+      </section>
+      <article class="g-sheet" aria-labelledby="guest-title" data-testid="guest-sheet">
+        <img class="g-art" src="${g.art}" width="720" height="720" alt="${esc(c.alt)}" decoding="async" data-testid="guest-art" />
+        <div class="g-text">
+          ${g.say ? `<p class="g-say">${esc(t.say)}: <span lang="en">${esc(g.say)}</span></p>` : ''}
+          <ol class="g-letters" data-testid="guest-letters">
+            ${g.letters.map((l, i) => guestLetter(l, c.letters[i], lang)).join('\n            ')}
+          </ol>
+          <p class="g-when"><b>${esc(t.when)}:</b> ${esc(c.when)}</p>
+          ${guestSource(g, t, lang, tx.site)}
+        </div>
+      </article>
+      <p class="g-back-link"><a class="back" href="${guestsUrl(lang)}" data-testid="guest-back">← ${esc(t.back)}</a></p>
+      ${toLab(lang, t)}`,
   });
 }
 
@@ -1437,7 +1491,7 @@ function guestsPage(lang, tx) {
  * has come (gitIndexed: by INDEX_UNTIL, RSP-199, RSP-232) in every language, each with its hreflang alternates.
  */
 function sitemap(today) {
-  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS, ...SANDBOX_URLS, guestsUrl]
+  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS, ...SANDBOX_URLS, ...GUEST_URLS]
     .concat(D.map((d) => (l) => creatureUrl(l, d.c)))
     .concat(wallIndexed ? [gitHome] : [])
     .concat(GIT.filter(gitIndexed).map((g) => (l) => gitUrl(l, g.id)));
@@ -1490,7 +1544,7 @@ async function checkBeacons() {
     `${gitHome(l).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(l, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(l).slice(1)}index.html`),
-    `${guestsUrl(l).slice(1)}index.html`,
+    ...GUEST_URLS.map((url) => `${url(l).slice(1)}index.html`),
   ]).concat('404.html');
   const bare = [
     'index.html',
@@ -1500,7 +1554,7 @@ async function checkBeacons() {
     `${gitHome(null).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(null, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(null).slice(1)}index.html`),
-    `${guestsUrl(null).slice(1)}index.html`,
+    ...GUEST_URLS.map((url) => `${url(null).slice(1)}index.html`),
   ];
   for (const file of stay.concat(bare))
     if ((await count(file)) !== 1)
@@ -1615,6 +1669,7 @@ async function build() {
     await page(sandboxUrl(lang), sandboxPage(lang, tx));
     await page(sandboxCurlUrl(lang), sandboxCurlPage(lang, tx));
     await page(guestsUrl(lang), guestsPage(lang, tx));
+    for (const g of GUESTS) await page(guestUrl(lang, g.id), guestPage(lang, tx, g));
     for (const d of D) {
       await page(creatureUrl(lang, d.c), creaturePage(lang, tx, d));
       pages++;
@@ -1632,7 +1687,7 @@ async function build() {
     gitHome(null),
     ...LAB_URLS.map((url) => url(null)),
     ...SANDBOX_URLS.map((url) => url(null)),
-    guestsUrl(null),
+    ...GUEST_URLS.map((url) => url(null)),
   ]
     .concat(D.map((d) => creatureUrl(null, d.c)))
     .concat(GIT.map((g) => gitUrl(null, g.id))))
@@ -1642,7 +1697,7 @@ async function build() {
   await checkBeacons();
   const pictures = await stampPictures();
   console.log(
-    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${LANGS.length * SANDBOX_URLS.length} Playground pages + ${LANGS.length} guest exhibition pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
+    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${LANGS.length * SANDBOX_URLS.length} Playground pages + ${LANGS.length * GUEST_URLS.length} guest exhibition pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
   );
 }
 

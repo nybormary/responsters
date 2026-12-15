@@ -1,74 +1,116 @@
-/* The guest exhibition /<lang>/guests/ (RSP-165). Alignment standards (RSP-165 comment 10546, 2026-11-22): the home
-   page's width; cards 3 in a row wide, 2 on a tablet, 1 on a phone; the way to the Lab: text left, link right on one
-   line, on a phone the link under the text; at 130 % and 150 % text nothing overlaps. */
-.g-cards {
+/* The guest exhibition (RSP-165): the tiles on /<lang>/guests/ and the page of one mnemonic /<lang>/guests/<id>/.
+   Alignment standards (RSP-165 comment 10546, 2026-11-22): the home page's width; tiles 3 in a row wide, 2 on a
+   tablet, 1 on a phone; at 130 % and 150 % text nothing overlaps. Review 2–4 (2026-12-15): tiles of equal height
+   with no empty space, the whole tile is the link, the author on the tile; a page per mnemonic like our other cards.
+   The way to the Lab is .lab-way in lab.css. */
+.g-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.g-card {
-  perspective: 1200px;
-}
-.g-inner {
+.g-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  height: 100%;
   padding: 16px;
   border: var(--outline);
   border-radius: var(--r-l);
   background: var(--surface);
-  transition: transform 0.16s ease-in;
 }
-.g-turning .g-inner {
-  transform: rotateY(90deg);
-}
-.g-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-.lab .g-word {
-  font-size: var(--fs-h3);
-  letter-spacing: 0.04em;
-}
-.g-head .sign {
-  margin: 0;
-}
-.g-face img {
+.g-tile img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: calc(var(--r-l) - 6px);
 }
-.g-back {
+.g-tile-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.g-tile-text .g-word {
+  flex: 1 1 auto;
+}
+.g-tile-text .g-author {
+  order: 3;
+  flex-basis: 100%;
+}
+.g-tile-text .sign {
+  margin: 0;
+}
+.lab .g-word {
+  font-size: var(--fs-h3);
+  letter-spacing: 0.04em;
+}
+.g-word a {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* the name's link covers the whole tile */
+.g-word a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-l);
+}
+.g-word a:focus-visible {
+  outline: none;
+}
+.g-tile:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.g-tile:hover .g-word a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.g-author {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* One mnemonic: the picture beside the decoding; on a phone one under the other. */
+.g-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 32px;
+  padding: 24px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+@media (max-width: 760px) {
+  .g-sheet {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+}
+.g-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-l) - 6px);
+}
+.g-text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: var(--fs-2);
-  line-height: 1.45;
+  gap: 16px;
 }
-/* Without JS both sides show: a line between them. */
-.g-face + .g-back {
-  padding-top: 14px;
-  border-top: 1px dashed var(--muted);
-}
-.g-turnable .g-face + .g-back {
-  padding-top: 0;
-  border-top: 0;
-}
-.g-back p {
+.g-text p {
   margin: 0;
 }
 .g-letters {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -76,11 +118,11 @@
 .g-letters li {
   display: grid;
   grid-template-columns: 1.6em 1fr;
-  column-gap: 10px;
+  column-gap: 12px;
 }
 .g-letter {
   grid-row: span 2;
-  font: 800 var(--fs-h3) / 1.1 var(--display);
+  font: 800 var(--fs-h2) / 1.05 var(--display);
   color: var(--accent);
 }
 .g-term b {
@@ -94,49 +136,14 @@
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
-.g-turn {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 8px 16px;
-  border: var(--outline);
-  border-radius: var(--r-s);
-  background: var(--bg);
-  color: var(--ink);
-  font: 700 var(--fs-2) / 1.2 var(--body);
-  cursor: pointer;
-}
-.g-turn:hover {
-  color: var(--accent);
-}
-.g-turn[hidden] {
-  display: none;
-}
-
-/* The way to the Lab: text left, link right; on a phone the link under the text. */
-.g-to-lab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
+.g-back-link {
   margin: 0;
-  padding: 20px 24px;
-  border: var(--outline);
-  border-radius: var(--r-l);
-  background: var(--surface);
 }
-.g-to-lab a {
-  color: var(--accent);
+.g-back-link a {
+  color: var(--ink);
   font-weight: 700;
   text-underline-offset: 4px;
 }
-@media (max-width: 600px) {
-  .g-to-lab {
-    flex-direction: column;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .g-inner {
-    transition: none;
-  }
+.g-back-link a:hover {
+  color: var(--accent);
 }

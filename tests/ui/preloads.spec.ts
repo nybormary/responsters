@@ -16,8 +16,9 @@ const pagesOf = (lang: Lang) => {
     // RSP-26: the curl carousel loads its own script (js/sandbox-curl.js) and its modules
     { name: 'Playground', path: `/${lang}/sandbox/` },
     { name: 'curl carousel', path: `/${lang}/sandbox/curl/` },
-    // RSP-165: the guest exhibition loads js/guests.js (the cards turn over)
+    // RSP-165: the guest exhibition and one mnemonic's page
     { name: 'guest exhibition', path: `/${lang}/guests/` },
+    { name: 'guest mnemonic', path: `/${lang}/guests/spies/` },
     // A missing address shows this file (with status 404 on Netlify; a local run shows the English one, dist/404.html).
     { name: '404 page', path: `/${lang}/no-such-page/` },
   ];
