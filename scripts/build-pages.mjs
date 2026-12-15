@@ -118,7 +118,8 @@ const FIRST_SCREEN_FONTS = {
   // Bitter latin-ext 700. Re-check with the preload test in every language when a new entry goes on top.
   news: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    // pl: the guests entry title «Ekspozycja gościnna» (Bitter 700) has an ś
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
   },
   // Lab pages (RSP-209, RSP-211): like "What's new", no codes; headings in Bitter 800 (h1, h2) and 700 (signs).
@@ -142,13 +143,13 @@ const FIRST_SCREEN_FONTS = {
     pl: [...CURL_FONTS, ...ATKINSON_EXT],
     lt: [...CURL_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
-  // The guest exhibition (RSP-165): the Lab's look; Bitter 800 (h1, card names), 700 (signs). pl/lt show English texts
-  // until their translations (PENDING_UI in check-locales): only the bold breadcrumbs «Strona główna» / «Pradžia»
-  // need Atkinson latin-ext 700. Re-check with the preload test once pl/lt are translated.
+  // The guest exhibition (RSP-165): the Lab's look; Bitter 800 (h1, card names), 700 (signs). pl «Ekspozycja
+  // gościnna» (h1) and the lead need latin-ext; lt «Svečių ekspozicija» (h1) and «Mėgstamiausių radinių kolekcija»
+  // (sign) too. da/et texts stay within Latin-1.
   guests: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    pl: [...NEWS_FONTS, 'atkinson latin-ext 700'],
-    lt: [...NEWS_FONTS, 'atkinson latin-ext 700'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
   },
   // One mnemonic's page: its name (h1, Bitter 800) is Latin in every language; the sign (Bitter 700) is translated.
   guest: {

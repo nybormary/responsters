@@ -22,6 +22,7 @@ export default {
     qArt: 'Mis kood see on?',
     qCode: 'Kes see on?',
     qHard: 'Mis on selle oleku nimi?',
+    peek: 'Piilud Network-vahelehte? Jah, pildi failinimi ongi vastus. See pole sohk, see on uuriv testimine 😉',
     hint: 'Vihje',
     hintIs: (n) => `See on ${n}`,
     hintUsed: 'Vihjega: läheb punktide sisse, aga mitte ✓ jaoks.',
@@ -458,6 +459,15 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Külalisnäitus',
+        line: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan, elavad nüüd loomaaias.',
+        items: [
+          'SPIES, SFDIPOT ja SPIFFy, igaüks koos lahtiseletuse, autori ja lingiga algallikale.',
+          'Igaühega on kaasas testitud prompt või valmis oskus tehisintellekti assistendile, proovitud Mnemozoo enda peal.',
+          'Loomaaia kaardil on külalisnäitus avatud ning Labor ja külalised viitavad teineteisele.',
+        ],
+      },
       playground: {
         title: 'Mänguväljak',
         line: 'Loomaaia uus mänguala, meie „liivakast“. Alustame curlist.',
@@ -548,6 +558,8 @@ export default {
     sign: 'Omad meetodid',
     h1: 'Labor',
     name: 'Labor',
+    toGuests: 'Teiste autorite mnemoonikad on külalisnäitusel.',
+    toGuestsGo: 'Külalisnäitusele →',
     geometry: {
       title: 'Testimise geomeetria · Labor · Mnemozoo',
       name: 'Testimise geomeetria',
@@ -846,6 +858,89 @@ export default {
     },
   },
   // Avaleht /<lang>/ (RSP-156).
+  guests: {
+    title: 'Külalisnäitus · Mnemozoo',
+    description:
+      'Teiste autorite mnemoonikad ja heuristikad testijatele: SPIES, SFDIPOT ja SPIFFy koos lahtiseletuse ja linkidega allikatele.',
+    sign: 'Lemmikleidude kogu',
+    h1: 'Külalisnäitus',
+    name: 'Külalisnäitus',
+    lead: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan. Ava kaart: seal on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
+    kinds: { i18n: 'Rahvusvahelistamine', exploratory: 'Uuriv testimine', automation: 'Automatiseerimine' },
+    back: 'Külalisnäitusele',
+    tileBy: 'aut.',
+    tileByFull: 'autor:',
+    say: 'Hääldatakse',
+    by: { mnemonic: 'Mnemoonika autor', heuristic: 'Heuristika autor' },
+    prompt: 'Prompt tehisintellekti assistendile',
+    promptNote: {
+      mnemonic:
+        'Katse automatiseerida kontrolli selle mnemoonika järgi, proovitud Mnemozoo enda peal. Täida enne saatmist noolsulud.',
+      heuristic:
+        'Katse automatiseerida kontrolli selle heuristika järgi, proovitud Mnemozoo enda peal. Täida enne saatmist noolsulud.',
+    },
+    skill: 'Valmis oskus (skill) tehisintellekti assistendile',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a} oskus, mis kasutab teiste seas ka seda mnemoonikat. Proovisime seda Mnemozoo enda peal ja tulemus meeldis meile.`,
+      heuristic: (a) =>
+        `${a} oskus, mis kasutab teiste seas ka seda heuristikat. Proovisime seda Mnemozoo enda peal ja tulemus meeldis meile.`,
+    },
+    skillCharter: 'Meie ülesande kirjeldus (charter) käivitamiseks. Täida enne saatmist noolsulud.',
+    when: 'Millal kasutada',
+    author: 'Allikas',
+    noAuthor: 'Autorit me veel ei leidnud.',
+    noAuthorAsk: 'Tead, kes see on? Kirjuta meile.',
+    newTab: '(avaneb uuel vahelehel)',
+    toLab: 'DIY mnemoonikad elavad Laboris.',
+    toLabGo: 'Laborisse →',
+    cards: {
+      spies: {
+        alt: 'Sõna SPIES suurte tähtedega lambi all; kitsa I taga peidab end kübaraga spioon ja P avas helgib teine silmapaar.',
+        when: 'Enne kui toode jõuab uues keeles või uuele turule.',
+        letters: [
+          [
+            'Erimärgid',
+            'Laiendatud ladina (ä, ł, ė), kirillitsa, CJK, emoji, jutumärgid: kas need püsivad väljades, otsingus, sortimisel ja linkides?',
+          ],
+          [
+            'Lehed ja sisu',
+            'Kas kõik on tõlgitud, kas pikem tekst mahub, kas mõni tekst on jäänud koodi või piltidele kinni?',
+          ],
+          ['Integratsioonid', 'Kas e-kirjad, PDF-id, maksed ja muud teenused säilitavad keele ja tähed?'],
+          ['Vead ja hoiatused', 'Teated on samuti tõlgitud, arusaadavad ja õigete mitmuse vormidega.'],
+          [
+            'Erivormingud',
+            'Kuupäevad, kellaajad, arvud, rahasummad, aadressid, telefoninumbrid ja ühikud kohalike reeglite järgi.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Tähed SFDIPOT köistrammi vagunitena sõitmas mäest üles suure telliskividepoo laiast väravast; O aknast piilub konduktorimüts, T helistab kella, kaugel udus seisab sild.',
+        when: 'Uuriva sessiooni alguses või kui plaanid testida veel tundmatut toodet: see näitab, mis on vahele jäänud.',
+        letters: [
+          ['Struktuur', 'Millest toode koosneb: kood, failid, teenused, dokumendid.'],
+          ['Funktsioon', 'Mida toode teeb, kaasa arvatud vigade käsitlemine.'],
+          ['Andmed', 'Mis läheb sisse ja välja, mida salvestatakse, mis võib olla vale.'],
+          ['Liidesed', 'Kõik teed sisse ja välja: ekraanid, API-d, import ja eksport.'],
+          ['Platvorm', 'Millest see väljastpoolt sõltub: süsteem, brauser, muud teenused.'],
+          ['Kasutus', 'Kes ja kuidas seda kasutab: tavaline, harv ja äärmuslik.'],
+          ['Aeg', 'Kiiresti või aeglaselt, korraga või järjest, eri ajavööndites.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Sõna SPIFFy elegantses kursiivis: kikilips I peal, taskurätik F-is, y saba lõpeb kuldse jalutuskepi käepidemega, S juures sädeleb täheke.',
+        when: 'Kui kirjutad või vaatad üle ühikteste: lase igaüks viiest omadusest läbi.',
+        letters: [
+          ['Väike', 'Kontrollib üht väikest asja ja on kergesti loetav.'],
+          ['Täpne', 'Kui see kukub läbi, tead täpselt, mis katki läks.'],
+          ['Isoleeritud', 'Ei vaja teist testi, võrku, andmebaasi ega käivitamise järjekorda.'],
+          ['Kiire', 'Jookseb millisekunditega, nii et käivitamine ei maksa midagi.'],
+          ['Sageli käivitatud', 'Pärast iga muudatust, mitte kord nädalas.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: siin ei ela kedagi · Mnemozoo',
     h1: 'Sellel aadressil ei ela kedagi',

@@ -464,6 +464,15 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'The guest exhibition',
+        line: 'Mnemonics and heuristics by other authors that I love now live in the zoo.',
+        items: [
+          'SPIES, SFDIPOT and SPIFFy, each with its decoding, its author and a link to the original source.',
+          'Each comes with a tested prompt or a ready-made skill for an AI assistant, tried on Mnemozoo itself.',
+          'On the zoo map the guest exhibition is open, and the Lab and the guests link to each other.',
+        ],
+      },
       playground: {
         title: 'The Playground',
         line: 'A new play area of the zoo, our "sandbox". We start with curl.',

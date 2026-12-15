@@ -22,6 +22,7 @@ export default {
     qArt: 'Hvilken kode er det?',
     qCode: 'Hvem er det?',
     qHard: 'Hvad hedder denne status?',
+    peek: 'Kigger du i Network-fanen? Ja, billedets filnavn er svaret. Det er ikke snyd, det er udforskende test 😉',
     hint: 'Hint',
     hintIs: (n) => `Det er ${n}`,
     hintUsed: 'Med hint: tæller med i scoren, men ikke til ✓.',
@@ -458,6 +459,15 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Gæsteudstilling',
+        line: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af, bor nu i zooen.',
+        items: [
+          'SPIES, SFDIPOT og SPIFFy, hver med forklaring, ophav og link til den oprindelige kilde.',
+          'Til hver hører en testet prompt eller en færdig skill til en AI-assistent, afprøvet på selve Mnemozoo.',
+          'På zookortet er gæsteudstillingen åben, og Laboratoriet og gæsterne linker til hinanden.',
+        ],
+      },
       playground: {
         title: 'Legepladsen',
         line: 'Et nyt legeområde i zooen, vores “sandkasse”. Vi starter med curl.',
@@ -548,6 +558,8 @@ export default {
     sign: 'Egne metoder',
     h1: 'Laboratoriet',
     name: 'Laboratoriet',
+    toGuests: 'Huskeregler fra andre forfattere findes i gæsteudstillingen.',
+    toGuestsGo: 'Til gæsteudstillingen →',
     geometry: {
       title: 'Testgeometri · Laboratoriet · Mnemozoo',
       name: 'Testgeometri',
@@ -847,6 +859,89 @@ export default {
     },
   },
   // Forside /<lang>/ (RSP-156).
+  guests: {
+    title: 'Gæsteudstilling · Mnemozoo',
+    description:
+      'Huskeregler og heuristikker for testere fra andre forfattere: SPIES, SFDIPOT og SPIFFy, forklaret og med links til kilderne.',
+    sign: 'En samling af yndlingsfund',
+    h1: 'Gæsteudstilling',
+    name: 'Gæsteudstilling',
+    lead: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af. Åbn et kort: der står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
+    kinds: { i18n: 'Internationalisering', exploratory: 'Udforskende test', automation: 'Automatisering' },
+    back: 'Til gæsteudstillingen',
+    tileBy: 'af',
+    tileByFull: 'af',
+    say: 'Udtales som',
+    by: { mnemonic: 'Huskereglens ophav', heuristic: 'Heuristikkens ophav' },
+    prompt: 'Prompt til en AI-assistent',
+    promptNote: {
+      mnemonic:
+        'Et forsøg på at automatisere tjekket med denne huskeregel, afprøvet på selve Mnemozoo. Udfyld vinkelparenteserne, før du sender den.',
+      heuristic:
+        'Et forsøg på at automatisere tjekket med denne heuristik, afprøvet på selve Mnemozoo. Udfyld vinkelparenteserne, før du sender den.',
+    },
+    skill: 'Færdig skill til en AI-assistent',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a}s skill, der blandt andet bruger denne huskeregel. Vi har afprøvet den på selve Mnemozoo og kunne lide resultatet.`,
+      heuristic: (a) =>
+        `${a}s skill, der blandt andet bruger denne heuristik. Vi har afprøvet den på selve Mnemozoo og kunne lide resultatet.`,
+    },
+    skillCharter: 'Vores charter til kørslen. Udfyld vinkelparenteserne, før du sender den.',
+    when: 'Hvornår den bruges',
+    author: 'Kilde',
+    noAuthor: 'Vi har ikke fundet forfatteren endnu.',
+    noAuthorAsk: 'Ved du, hvem det er? Skriv til os.',
+    newTab: '(åbner i en ny fane)',
+    toLab: 'DIY-huskeregler bor i Laboratoriet.',
+    toLabGo: 'Til Laboratoriet →',
+    cards: {
+      spies: {
+        alt: 'Ordet SPIES med store bogstaver under en lampe; bag det smalle I gemmer en spion med hat sig, og i hullet i P lyser et andet par øjne.',
+        when: 'Før et produkt udkommer på et nyt sprog eller på et nyt marked.',
+        letters: [
+          [
+            'Specialtegn',
+            'Udvidet latin (ä, ł, ė), kyrillisk, CJK, emoji, anførselstegn: overlever de i felter, søgning, sortering og links?',
+          ],
+          [
+            'Sider og indhold',
+            'Er alt oversat, kan længere tekst være der, og sidder der tekst fast i koden eller på billeder?',
+          ],
+          ['Integrationer', 'Bevarer mails, PDF’er, betalinger og andre tjenester sproget og bogstaverne?'],
+          ['Fejl og advarsler', 'Beskederne er også oversat, giver mening og bruger de rigtige flertalsformer.'],
+          [
+            'Særlige formater',
+            'Datoer, klokkeslæt, tal, beløb, adresser, telefonnumre og enheder følger de lokale regler.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Bogstaverne SFDIPOT som kabelsporvogne, der kører op ad en bakke ud af den brede port i et stort murstensdepot; en konduktørkasket kigger ud af O, T ringer med sin klokke, og langt væk står en bro i tågen.',
+        when: 'I starten af en udforskende session, eller når du planlægger test af et produkt, du ikke kender endnu: den viser, hvad du har overset.',
+        letters: [
+          ['Struktur', 'Hvad produktet består af: kode, filer, tjenester, dokumenter.'],
+          ['Funktion', 'Hvad produktet gør, fejlhåndtering medregnet.'],
+          ['Data', 'Hvad der går ind og ud, hvad der gemmes, hvad der kan være forkert.'],
+          ['Grænseflader', 'Alle veje ind og ud: skærme, API’er, import og eksport.'],
+          ['Platform', 'Hvad det afhænger af udefra: systemet, browseren, andre tjenester.'],
+          ['Drift', 'Hvem der bruger det og hvordan: det almindelige, det sjældne og det ekstreme.'],
+          ['Tid', 'Hurtigt eller langsomt, samtidig eller efter tur, på tværs af tidszoner.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Ordet SPIFFy i elegant kursiv: en butterfly på I, et lommetørklæde i F, halen på y ender i et gyldent stokkehåndtag, og et glimt ved S.',
+        when: 'Når du skriver eller gennemgår unittests: lad hver test passere de fem egenskaber.',
+        letters: [
+          ['Lille', 'Tjekker én lille ting og er let at læse.'],
+          ['Præcis', 'Når den fejler, ved du præcis, hvad der gik i stykker.'],
+          ['Isoleret', 'Har ikke brug for andre tests, netværk, database eller en bestemt rækkefølge.'],
+          ['Hurtig', 'Kører på millisekunder, så det koster intet at køre den.'],
+          ['Kørt ofte', 'Kører efter hver ændring, ikke en gang om ugen.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: her bor ingen · Mnemozoo',
     h1: 'Der bor ingen på denne adresse',

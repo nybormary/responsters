@@ -25,6 +25,7 @@ export default {
     qArt: 'Jaki to kod?',
     qCode: 'Który to?',
     qHard: 'Jak nazywa się ten status?',
+    peek: 'Podglądasz zakładkę Network? Tak, nazwa obrazka to odpowiedź. To nie oszustwo, to testowanie eksploracyjne 😉',
     hint: 'Podpowiedź',
     hintIs: (n) => `To ${n}`,
     hintUsed: 'Z podpowiedzią: liczy się do wyniku, ale nie do ✓.',
@@ -461,6 +462,15 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Ekspozycja gościnna',
+        line: 'Mnemoniki i heurystyki innych autorów, które lubię, zamieszkały teraz w zoo.',
+        items: [
+          'SPIES, SFDIPOT i SPIFFy, każda z rozszyfrowaniem, autorem i linkiem do pierwotnego źródła.',
+          'Do każdej jest przetestowany prompt albo gotowy skill dla asystenta AI, wypróbowany na samym Mnemozoo.',
+          'Na mapie zoo ekspozycja gościnna jest otwarta, a Laboratorium i goście linkują do siebie nawzajem.',
+        ],
+      },
       playground: {
         title: 'Plac zabaw',
         line: 'Nowa strefa zabaw w zoo, nasza „piaskownica”. Zaczynamy od curl.',
@@ -551,6 +561,8 @@ export default {
     sign: 'Własne metody',
     h1: 'Laboratorium',
     name: 'Laboratorium',
+    toGuests: 'Mnemoniki innych autorów są w ekspozycji gościnnej.',
+    toGuestsGo: 'Do ekspozycji gościnnej →',
     geometry: {
       title: 'Geometria testowania · Laboratorium · Mnemozoo',
       name: 'Geometria testowania',
@@ -852,6 +864,92 @@ export default {
     },
   },
   // Strona główna /<lang>/ (RSP-156).
+  guests: {
+    title: 'Ekspozycja gościnna · Mnemozoo',
+    description:
+      'Mnemoniki i heurystyki dla testerów od innych autorów: SPIES, SFDIPOT i SPIFFy z rozszyfrowaniem i linkami do źródeł.',
+    sign: 'Kolekcja ulubionych znalezisk',
+    h1: 'Ekspozycja gościnna',
+    name: 'Ekspozycja gościnna',
+    lead: 'Mnemoniki i heurystyki innych autorów, które lubię. Otwórz kartę: jest tam rozszyfrowanie, kiedy stosować, a czasem przetestowany prompt.',
+    kinds: { i18n: 'Internacjonalizacja', exploratory: 'Testowanie eksploracyjne', automation: 'Automatyzacja' },
+    back: 'Do ekspozycji gościnnej',
+    tileBy: 'aut.',
+    tileByFull: 'autorstwo:',
+    say: 'Czyta się jak',
+    by: { mnemonic: 'Autorstwo', heuristic: 'Autorstwo' },
+    prompt: 'Prompt dla asystenta AI',
+    promptNote: {
+      mnemonic:
+        'Próba zautomatyzowania sprawdzenia według tej mnemoniki, wypróbowana na samym Mnemozoo. Przed wysłaniem uzupełnij nawiasy ostre.',
+      heuristic:
+        'Próba zautomatyzowania sprawdzenia według tej heurystyki, wypróbowana na samym Mnemozoo. Przed wysłaniem uzupełnij nawiasy ostre.',
+    },
+    skill: 'Gotowy skill dla asystenta AI',
+    skillNote: {
+      mnemonic: (a) =>
+        `Skill od ${a}, w którym wśród innych jest ta mnemonika. Wypróbowaliśmy go na samym Mnemozoo i wynik nam się spodobał.`,
+      heuristic: (a) =>
+        `Skill od ${a}, w którym wśród innych jest ta heurystyka. Wypróbowaliśmy go na samym Mnemozoo i wynik nam się spodobał.`,
+    },
+    skillCharter: 'Nasz charter do uruchomienia. Przed wysłaniem uzupełnij nawiasy ostre.',
+    when: 'Kiedy stosować',
+    author: 'Źródło',
+    noAuthor: 'Autora jeszcze nie znaleźliśmy.',
+    noAuthorAsk: 'Wiesz, kto to? Napisz do nas.',
+    newTab: '(otwiera się w nowej karcie)',
+    toLab: 'Mnemoniki DIY mieszkają w Laboratorium.',
+    toLabGo: 'Do Laboratorium →',
+    cards: {
+      spies: {
+        alt: 'Słowo SPIES wielkimi literami pod lampą; za wąską literą I chowa się szpieg w kapeluszu, a w otworze P świecą oczy drugiego.',
+        when: 'Zanim produkt wyjdzie w nowym języku albo na nowy rynek.',
+        letters: [
+          [
+            'Znaki specjalne',
+            'Rozszerzona łacinka (ä, ł, ė), cyrylica, znaki CJK, emoji, cudzysłowy: czy przetrwają w polach, wyszukiwaniu, sortowaniu i linkach?',
+          ],
+          [
+            'Strony i treść',
+            'Czy wszystko jest przetłumaczone, czy dłuższy tekst się mieści, czy jakiś tekst nie utknął w kodzie albo na obrazkach?',
+          ],
+          ['Integracje', 'Czy e-maile, PDF-y, płatności i inne usługi zachowują język i litery?'],
+          [
+            'Błędy i ostrzeżenia',
+            'Komunikaty też są przetłumaczone, zrozumiałe i z poprawnymi formami liczby mnogiej.',
+          ],
+          [
+            'Formaty specjalne',
+            'Daty, godziny, liczby, kwoty, adresy, numery telefonów i jednostki według lokalnych zasad.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Litery SFDIPOT jako wagoniki kolejki linowej wyjeżdżają pod górę z szerokiej bramy dużej ceglanej zajezdni; z okna O wygląda czapka konduktora, na T dzwoni dzwonek, w oddali we mgle stoi most.',
+        when: 'Na początku sesji eksploracyjnej albo gdy planujesz testy nieznanego produktu: pokaże, co pominięto.',
+        letters: [
+          ['Struktura', 'Z czego składa się produkt: kod, pliki, usługi, dokumenty.'],
+          ['Funkcje', 'Co produkt robi, łącznie z obsługą błędów.'],
+          ['Dane', 'Co wchodzi i wychodzi, co jest zapisywane, co może być błędne.'],
+          ['Interfejsy', 'Każda droga do środka i na zewnątrz: ekrany, API, import i eksport.'],
+          ['Platforma', 'Od czego zależy z zewnątrz: system, przeglądarka, inne usługi.'],
+          ['Operacje', 'Kto i jak z niego korzysta: zwykle, rzadko i w skrajnych przypadkach.'],
+          ['Czas', 'Szybko czy wolno, naraz czy po kolei, w różnych strefach czasowych.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Słowo SPIFFy elegancką kursywą: muszka na I, poszetka w F, ogonek y kończy się złotą rączką laski, przy S błyszczy iskierka.',
+        when: 'Kiedy piszesz albo przeglądasz testy jednostkowe: przepuść każdy przez pięć cech.',
+        letters: [
+          ['Mały', 'Sprawdza jedną małą rzecz i łatwo go przeczytać.'],
+          ['Precyzyjny', 'Kiedy nie przechodzi, wiadomo dokładnie, co się zepsuło.'],
+          ['Izolowany', 'Nie potrzebuje innego testu, sieci, bazy danych ani kolejności uruchamiania.'],
+          ['Szybki', 'Trwa milisekundy, więc uruchomienie nic nie kosztuje.'],
+          ['Uruchamiany często', 'Po każdej zmianie, a nie raz w tygodniu.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: nikt tu nie mieszka · Mnemozoo',
     h1: 'Pod tym adresem nikt nie mieszka',

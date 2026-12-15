@@ -25,6 +25,7 @@ export default {
     qArt: 'Koks tai kodas?',
     qCode: 'Kuris iš jų?',
     qHard: 'Kaip vadinasi ši būsena?',
+    peek: 'Žvilgčioji į Network skirtuką? Taip, paveikslėlio failo pavadinimas ir yra atsakymas. Tai ne sukčiavimas, tai tiriamasis testavimas 😉',
     hint: 'Užuomina',
     hintIs: (n) => `Tai ${n}`,
     hintUsed: 'Su užuomina: skaičiuojama į rezultatą, bet ne į ✓.',
@@ -461,6 +462,15 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Svečių ekspozicija',
+        line: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu, dabar gyvena zoologijos sode.',
+        items: [
+          'SPIES, SFDIPOT ir SPIFFy, kiekviena su paaiškinimu, autoriumi ir nuoroda į pirminį šaltinį.',
+          'Prie kiekvienos yra išbandytas promptas arba paruoštas įgūdis DI asistentui, išbandytas pačiame Mnemozoo.',
+          'Zoologijos sodo žemėlapyje svečių ekspozicija atidaryta, o Laboratorija ir svečiai nurodo vieni į kitus.',
+        ],
+      },
       playground: {
         title: 'Žaidimų aikštelė',
         line: 'Nauja zoologijos sodo žaidimų zona, mūsų „smėlio dėžė“. Pradedame nuo curl.',
@@ -551,6 +561,8 @@ export default {
     sign: 'Savi metodai',
     h1: 'Laboratorija',
     name: 'Laboratorija',
+    toGuests: 'Kitų autorių mnemonikos yra svečių ekspozicijoje.',
+    toGuestsGo: 'Į svečių ekspoziciją →',
     geometry: {
       title: 'Testavimo geometrija · Laboratorija · Mnemozoo',
       name: 'Testavimo geometrija',
@@ -852,6 +864,89 @@ export default {
     },
   },
   // Pagrindinis puslapis /<lang>/ (RSP-156).
+  guests: {
+    title: 'Svečių ekspozicija · Mnemozoo',
+    description:
+      'Kitų autorių mnemonikos ir euristikos testuotojams: SPIES, SFDIPOT ir SPIFFy su paaiškinimais ir nuorodomis į šaltinius.',
+    sign: 'Mėgstamiausių radinių kolekcija',
+    h1: 'Svečių ekspozicija',
+    name: 'Svečių ekspozicija',
+    lead: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu. Atsidaryk kortelę: ten paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
+    kinds: { i18n: 'Internacionalizacija', exploratory: 'Tiriamasis testavimas', automation: 'Automatizavimas' },
+    back: 'Į svečių ekspoziciją',
+    tileBy: 'aut.',
+    tileByFull: 'autorystė:',
+    say: 'Tariama kaip',
+    by: { mnemonic: 'Autorystė', heuristic: 'Autorystė' },
+    prompt: 'Promptas DI asistentui',
+    promptNote: {
+      mnemonic:
+        'Bandymas automatizuoti patikrą pagal šią mnemoniką, išbandytas pačiame Mnemozoo. Prieš siunčiant užpildyk kampinius skliaustus.',
+      heuristic:
+        'Bandymas automatizuoti patikrą pagal šią euristiką, išbandytas pačiame Mnemozoo. Prieš siunčiant užpildyk kampinius skliaustus.',
+    },
+    skill: 'Paruoštas įgūdis (skill) DI asistentui',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a} sukurtas įgūdis, kuriame tarp kitų yra ir ši mnemonika. Išbandėme jį pačiame Mnemozoo, ir rezultatas mums patiko.`,
+      heuristic: (a) =>
+        `${a} sukurtas įgūdis, kuriame tarp kitų yra ir ši euristika. Išbandėme jį pačiame Mnemozoo, ir rezultatas mums patiko.`,
+    },
+    skillCharter: 'Mūsų užduoties aprašas (charter) paleidimui. Prieš siunčiant užpildyk kampinius skliaustus.',
+    when: 'Kada taikyti',
+    author: 'Šaltinis',
+    noAuthor: 'Autoriaus kol kas neradome.',
+    noAuthorAsk: 'Žinai, kas tai? Parašyk mums.',
+    newTab: '(atsidaro naujame skirtuke)',
+    toLab: 'DIY mnemonikos gyvena Laboratorijoje.',
+    toLabGo: 'Į Laboratoriją →',
+    cards: {
+      spies: {
+        alt: 'Žodis SPIES didelėmis raidėmis po lempa; už siauros raidės I slepiasi šnipas su skrybėle, o P angoje šviečia antra akių pora.',
+        when: 'Prieš išleidžiant produktą nauja kalba arba naujoje rinkoje.',
+        letters: [
+          [
+            'Specialieji simboliai',
+            'Išplėstinė lotynų abėcėlė (ä, ł, ė), kirilica, CJK, jaustukai, kabutės: ar jie išlieka laukuose, paieškoje, rikiavime ir nuorodose?',
+          ],
+          [
+            'Puslapiai ir turinys',
+            'Ar viskas išversta, ar telpa ilgesnis tekstas, ar neužstrigo tekstas kode ar paveikslėliuose?',
+          ],
+          ['Integracijos', 'Ar laiškai, PDF, mokėjimai ir kitos paslaugos išlaiko kalbą ir raides?'],
+          ['Klaidos ir įspėjimai', 'Pranešimai irgi išversti, suprantami ir su teisingomis daugiskaitos formomis.'],
+          [
+            'Specialūs formatai',
+            'Datos, laikas, skaičiai, pinigai, adresai, telefonai ir matavimo vienetai pagal vietos taisykles.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Raidės SFDIPOT kaip lyninio tramvajaus vagonėliai kyla į kalną pro plačius didelio plytinio depo vartus; pro O langą žvelgia konduktoriaus kepurė, ant T skamba varpelis, toli rūke stovi tiltas.',
+        when: 'Tiriamojo testavimo sesijos pradžioje arba planuojant nepažįstamo produkto testus: ji parodo, kas praleista.',
+        letters: [
+          ['Struktūra', 'Iš ko sudarytas produktas: kodas, failai, paslaugos, dokumentai.'],
+          ['Funkcijos', 'Ką produktas daro, įskaitant klaidų apdorojimą.'],
+          ['Duomenys', 'Kas įeina ir išeina, kas saugoma, kas gali būti neteisinga.'],
+          ['Sąsajos', 'Visi keliai į vidų ir į išorę: ekranai, API, importas ir eksportas.'],
+          ['Platforma', 'Nuo ko priklauso iš išorės: sistema, naršyklė, kitos paslaugos.'],
+          ['Naudojimas', 'Kas ir kaip naudoja: įprasta, reta ir kraštutinė.'],
+          ['Laikas', 'Greitai ar lėtai, vienu metu ar paeiliui, skirtingose laiko juostose.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Žodis SPIFFy elegantišku kursyvu: peteliškė ant I, nosinaitė F kišenėje, y uodega baigiasi auksine lazdos rankena, prie S žiba žvaigždutė.',
+        when: 'Kai rašai ar peržiūri vienetų testus: patikrink kiekvieną pagal penkias savybes.',
+        letters: [
+          ['Mažas', 'Tikrina vieną mažą dalyką ir lengvai skaitomas.'],
+          ['Tikslus', 'Kai nepavyksta, tiksliai žinai, kas sugedo.'],
+          ['Izoliuotas', 'Nereikia kito testo, tinklo, duomenų bazės ar vykdymo tvarkos.'],
+          ['Greitas', 'Veikia milisekundes, todėl paleisti nieko nekainuoja.'],
+          ['Dažnai paleidžiamas', 'Po kiekvieno pakeitimo, o ne kartą per savaitę.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: čia niekas negyvena · Mnemozoo',
     h1: 'Šiuo adresu niekas negyvena',
