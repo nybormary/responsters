@@ -49,15 +49,11 @@ export function nextRound() {
   p.focus({ preventScroll: true });
 }
 // Easter egg (Maryna 2026-12-15, after the SFDIPOT run found it): picture files are named by code (img/429-art.jpg), so
-// the Network tab gives the answer away. We keep it and say so in the console, once a page, when pictures are shown.
-let peekSaid = false;
-function sayPeek() {
-  if (peekSaid || state.mode === 'nerd' || state.mode === 'hard') return;
-  peekSaid = true;
-  console.info(t().peek);
-}
+// DevTools give the answer away. We keep it and say so in two places (not the Console): Elements (a comment beside the
+// quiz picture) and Network (an X-Psst header on pictures, site/_headers).
+// An HTML comment, for whoever opens the picture in Elements; "--" would end the comment early.
+const peekComment = () => `<!-- ${esc(t().peek).replace(/--/g, '-')} -->`;
 export function renderPractice() {
-  sayPeek();
   if (!state.cur) return newRound();
   $('score').textContent = t().score(state.stats.r, state.stats.t, state.stats.s);
   const d = state.cur;
@@ -72,7 +68,7 @@ export function renderPractice() {
   // RSP-19: the picture has the card's scene description as alt, the same scene a sighted player sees.
   p.innerHTML =
     state.mode === 'art'
-      ? `<div class="q">${t().qArt}</div><span class="artwrap"><img class="art" src="${art(d.c)}" alt="${esc(L.art)}"><i class="pr-sym">${clsSym(cls(d.c))}</i></span>`
+      ? `<div class="q">${t().qArt}</div><span class="artwrap">${peekComment()}<img class="art" src="${art(d.c)}" alt="${esc(L.art)}"><i class="pr-sym">${clsSym(cls(d.c))}</i></span>`
       : nerd
         ? `<div class="q">${t().qArt}</div><p class="nerdq">${L.mean}</p>`
         : // Hardcore (RSP-101): the bare code; the creature name only on request, and not after the answer (the reveal has it).

@@ -25,7 +25,7 @@ export default {
     qArt: 'Jaki to kod?',
     qCode: 'Który to?',
     qHard: 'Jak nazywa się ten status?',
-    peek: 'Podglądasz zakładkę Network? Tak, nazwa obrazka to odpowiedź. To nie oszustwo, to testowanie eksploracyjne 😉',
+    peek: 'Zaglądasz do DevTools? Tak, nazwa pliku obrazka to odpowiedź. To nie oszustwo, to testowanie eksploracyjne 😉',
     hint: 'Podpowiedź',
     hintIs: (n) => `To ${n}`,
     hintUsed: 'Z podpowiedzią: liczy się do wyniku, ale nie do ✓.',
@@ -468,7 +468,6 @@ export default {
         items: [
           'SPIES, SFDIPOT i SPIFFy, każda z rozszyfrowaniem, autorem i linkiem do pierwotnego źródła.',
           'Do każdej jest przetestowany prompt albo gotowy skill dla asystenta AI, wypróbowany na samym Mnemozoo.',
-          'Na mapie zoo ekspozycja gościnna jest otwarta, a Laboratorium i goście linkują do siebie nawzajem.',
         ],
       },
       playground: {

@@ -22,7 +22,7 @@ export default {
     qArt: 'Hvilken kode er det?',
     qCode: 'Hvem er det?',
     qHard: 'Hvad hedder denne status?',
-    peek: 'Kigger du i Network-fanen? Ja, billedets filnavn er svaret. Det er ikke snyd, det er udforskende test 😉',
+    peek: 'Kigger du i DevTools? Ja, billedets filnavn er svaret. Det er ikke snyd, det er udforskende test 😉',
     hint: 'Hint',
     hintIs: (n) => `Det er ${n}`,
     hintUsed: 'Med hint: tæller med i scoren, men ikke til ✓.',
@@ -465,7 +465,6 @@ export default {
         items: [
           'SPIES, SFDIPOT og SPIFFy, hver med forklaring, ophav og link til den oprindelige kilde.',
           'Til hver hører en testet prompt eller en færdig skill til en AI-assistent, afprøvet på selve Mnemozoo.',
-          'På zookortet er gæsteudstillingen åben, og Laboratoriet og gæsterne linker til hinanden.',
         ],
       },
       playground: {

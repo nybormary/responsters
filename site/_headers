@@ -1,6 +1,9 @@
 # Card images rarely change: let browsers keep them for a week without asking again.
 /img/*
   Cache-Control: public, max-age=604800
+  # Easter egg (RSP-165): the quiz picture's file name is its answer; whoever reads the headers in Network finds this.
+  # Headers carry ASCII only, so English and no emoji.
+  X-Psst: Yes, the file name is the answer. Not cheating, exploratory testing ;)
 
 /favicon.ico
   Cache-Control: public, max-age=604800

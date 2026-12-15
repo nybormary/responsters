@@ -24,7 +24,7 @@ export default {
     qCode: 'Which one is it?',
     qHard: 'What is this status called?',
     // Easter egg in the console (Maryna 2026-12-15): the picture's file name gives the answer away in DevTools.
-    peek: 'Peeking at the Network tab? Yes, the picture’s file name is the answer. That’s not cheating, that’s exploratory testing 😉',
+    peek: 'Peeking in DevTools? Yes, the picture’s file name is the answer. That’s not cheating, that’s exploratory testing 😉',
     hint: 'Hint',
     hintIs: (n) => `The creature is ${n}`,
     hintUsed: 'With a hint: counts in the score, not toward the ✓.',
@@ -470,7 +470,6 @@ export default {
         items: [
           'SPIES, SFDIPOT and SPIFFy, each with its decoding, its author and a link to the original source.',
           'Each comes with a tested prompt or a ready-made skill for an AI assistant, tried on Mnemozoo itself.',
-          'On the zoo map the guest exhibition is open, and the Lab and the guests link to each other.',
         ],
       },
       playground: {

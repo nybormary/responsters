@@ -22,7 +22,7 @@ export default {
     qArt: 'Mis kood see on?',
     qCode: 'Kes see on?',
     qHard: 'Mis on selle oleku nimi?',
-    peek: 'Piilud Network-vahelehte? Jah, pildi failinimi ongi vastus. See pole sohk, see on uuriv testimine 😉',
+    peek: 'Piilud DevToolsi? Jah, pildi failinimi ongi vastus. See pole sohk, see on uuriv testimine 😉',
     hint: 'Vihje',
     hintIs: (n) => `See on ${n}`,
     hintUsed: 'Vihjega: läheb punktide sisse, aga mitte ✓ jaoks.',
@@ -465,7 +465,6 @@ export default {
         items: [
           'SPIES, SFDIPOT ja SPIFFy, igaüks koos lahtiseletuse, autori ja lingiga algallikale.',
           'Igaühega on kaasas testitud prompt või valmis oskus tehisintellekti assistendile, proovitud Mnemozoo enda peal.',
-          'Loomaaia kaardil on külalisnäitus avatud ning Labor ja külalised viitavad teineteisele.',
         ],
       },
       playground: {

@@ -7,7 +7,7 @@
 // is now much faster", not "modulepreloads"); no ticket numbers. Tone set by Maryna, 2026-11-13.
 // reported (RSP-238): indexes of the items a visitor reported (counted from 0); they get the label news.reported.
 export const NEWS = [
-  { id: 'guests', date: '2026-12', kinds: ['new', 'new', 'improved'] },
+  { id: 'guests', date: '2026-12', kinds: ['new', 'new'] },
   { id: 'playground', date: '2026-12', kinds: ['new', 'improved', 'improved'] },
   { id: 'breadcrumbs', date: '2026-12-04', kinds: ['new', 'improved'] },
   { id: 'git-fixes', date: '2026-12-01', kinds: ['fixed', 'fixed'], reported: [0, 1] },

@@ -25,7 +25,7 @@ export default {
     qArt: 'Koks tai kodas?',
     qCode: 'Kuris iš jų?',
     qHard: 'Kaip vadinasi ši būsena?',
-    peek: 'Žvilgčioji į Network skirtuką? Taip, paveikslėlio failo pavadinimas ir yra atsakymas. Tai ne sukčiavimas, tai tiriamasis testavimas 😉',
+    peek: 'Žvilgčioji į DevTools? Taip, paveikslėlio failo pavadinimas ir yra atsakymas. Tai ne sukčiavimas, tai tiriamasis testavimas 😉',
     hint: 'Užuomina',
     hintIs: (n) => `Tai ${n}`,
     hintUsed: 'Su užuomina: skaičiuojama į rezultatą, bet ne į ✓.',
@@ -468,7 +468,6 @@ export default {
         items: [
           'SPIES, SFDIPOT ir SPIFFy, kiekviena su paaiškinimu, autoriumi ir nuoroda į pirminį šaltinį.',
           'Prie kiekvienos yra išbandytas promptas arba paruoštas įgūdis DI asistentui, išbandytas pačiame Mnemozoo.',
-          'Zoologijos sodo žemėlapyje svečių ekspozicija atidaryta, o Laboratorija ir svečiai nurodo vieni į kitus.',
         ],
       },
       playground: {
