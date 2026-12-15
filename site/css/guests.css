@@ -147,3 +147,28 @@
 .g-back-link a:hover {
   color: var(--accent);
 }
+
+/* A prompt we tried (review 6): collapsed; the prompt keeps its lines and wraps inside the card. */
+.g-prompt {
+  border: 1px dashed var(--muted);
+  border-radius: var(--r-s);
+  padding: 10px 14px;
+}
+.g-prompt summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.g-prompt[open] summary {
+  margin-bottom: 10px;
+}
+.g-prompt p {
+  margin: 0 0 10px;
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.g-prompt pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--fs-min) / 1.5 var(--mono);
+}

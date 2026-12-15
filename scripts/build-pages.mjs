@@ -22,6 +22,7 @@ import { CONF, PAIRS } from '../site/data/http/traps.js';
 import { TRY } from '../site/data/http/links.js';
 import { NEWS } from '../site/data/news.js';
 import { GUESTS } from '../site/data/guests.js';
+import { PROMPTS } from '../site/data/guest-prompts.js';
 import { GIT, EGG, WALL, TILT } from '../site/data/git/cards.js';
 import { GROUPS } from '../site/data/git/groups.js';
 import { gitCardBody, gitDocs, gitMain, gitSide, groupIcon, inline } from '../site/js/gitcard.js';
@@ -1427,6 +1428,16 @@ const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" d
           </div>
         </li>`;
 
+/** A prompt we tried, built on the mnemonic (review 6): collapsed, in English; none for the others. */
+const guestPrompt = (g, t) =>
+  PROMPTS[g.id]
+    ? `<details class="g-prompt" data-testid="guest-prompt">
+            <summary>${esc(t.prompt)}</summary>
+            <p>${esc(t.promptNote)}</p>
+            <pre lang="en"><code>${esc(PROMPTS[g.id])}</code></pre>
+          </details>`
+    : '';
+
 /** The way to the Lab, at the end of the exhibition pages. */
 const toLab = (lang, t) =>
   `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
@@ -1468,7 +1479,7 @@ function guestPage(lang, tx, g) {
         ${crumbs(lang, tx.site, [{ name: t.name, href: guestsUrl(lang) }, { name: g.word }])}
         <p class="sign sign-open" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
         <h1 id="guest-title" lang="en">${esc(g.word)}</h1>
-        <p class="lab-lead g-author" data-testid="guest-author">${esc(guestAuthor(g, t))}</p>
+        <p class="lab-lead g-author" data-testid="guest-author">${esc(t.by)}: ${esc(guestAuthor(g, t))}</p>
       </section>
       <article class="g-sheet" aria-labelledby="guest-title" data-testid="guest-sheet">
         <img class="g-art" src="${g.art}" width="720" height="720" alt="${esc(c.alt)}" decoding="async" data-testid="guest-art" />
@@ -1479,6 +1490,7 @@ function guestPage(lang, tx, g) {
           </ol>
           <p class="g-when"><b>${esc(t.when)}:</b> ${esc(c.when)}</p>
           ${guestSource(g, t, lang, tx.site)}
+          ${guestPrompt(g, t)}
         </div>
       </article>
       <p class="g-back-link"><a class="back" href="${guestsUrl(lang)}" data-testid="guest-back">← ${esc(t.back)}</a></p>
