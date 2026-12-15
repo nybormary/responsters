@@ -460,7 +460,7 @@ export default {
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
     bug: 'Spotted a bug? Tell the zookeeper', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
-    reported: 'Reported by a visitor', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'The Playground',

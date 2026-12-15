@@ -459,7 +459,7 @@ export default {
     kinds: { new: 'Нове', improved: 'Покращено', fixed: 'Виправлено' },
     bug: 'Бачиш баг? Дай знати в зоо', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Баг у релізі «${t}»`, // subject of that mail; t = the entry's title
-    reported: 'Знайдено відвідувачем', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Дякуємо за підказку!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'Ігровий майданчик',

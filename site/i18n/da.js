@@ -456,7 +456,7 @@ export default {
     kinds: { new: 'Nyt', improved: 'Forbedret', fixed: 'Rettet' },
     bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
-    reported: 'Fundet af en besøgende', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'Legepladsen',

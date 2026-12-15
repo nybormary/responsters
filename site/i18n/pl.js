@@ -459,7 +459,7 @@ export default {
     kinds: { new: 'Nowe', improved: 'Ulepszone', fixed: 'Naprawione' },
     bug: 'Widzisz buga? Daj znać w zoo', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
-    reported: 'Zgłoszone przez odwiedzającego', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'Plac zabaw',

@@ -459,7 +459,7 @@ export default {
     kinds: { new: 'Nauja', improved: 'Patobulinta', fixed: 'Ištaisyta' },
     bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
-    reported: 'Pranešė lankytojas', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'Žaidimų aikštelė',

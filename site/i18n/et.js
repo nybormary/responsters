@@ -456,7 +456,7 @@ export default {
     kinds: { new: 'Uus', improved: 'Täiustatud', fixed: 'Parandatud' },
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
-    reported: 'Leidis külastaja', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
       playground: {
         title: 'Mänguväljak',
