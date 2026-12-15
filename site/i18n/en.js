@@ -889,6 +889,14 @@ export default {
       heuristic:
         'An attempt to automate the check with this heuristic, tried on Mnemozoo itself. Fill in the angle brackets before you send it.',
     },
+    skill: 'Ready-made skill for an AI assistant',
+    skillNote: {
+      mnemonic:
+        'Someone else’s skill that uses this mnemonic among others. We tried it on Mnemozoo itself and liked the result.',
+      heuristic:
+        'Someone else’s skill that uses this heuristic among others. We tried it on Mnemozoo itself and liked the result.',
+    },
+    skillCharter: 'Our charter for the run. Fill in the angle brackets before you send it.',
     when: 'When to use',
     author: 'Source',
     noAuthor: 'We couldn’t find the author yet.',

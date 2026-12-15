@@ -29,3 +29,15 @@ Output: first the list of pages you actually opened (URL each), and what in the 
 then one table per letter (idea · language · result · evidence);
 then the 5 most important findings by risk to the user.`,
 };
+
+// A ready-made skill by someone else, tried by us on Mnemozoo (SFDIPOT: Maryna ran it in Claude Code on the live site,
+// 2026-12-15, a good run; findings became RSP-253..258). Linked, never copied: the author's own repository. charter =
+// what we gave it, with the angle brackets for the reader. Dan Ashby's skill: MIT per its README (no LICENSE file).
+export const SKILLS = {
+  sfdipot: {
+    author: 'Dan Ashby',
+    name: 'Exploratory Testing Skill',
+    url: 'https://github.com/danashby/Exploratory-Testing-Skill',
+    charter: `/exploratory-testing Explore <URL>, with SFDIPOT as the main coverage lens and a real browser, to discover <risks for whom, doing what>. Time box: <minutes>. Start the report with the list of pages you actually opened.`,
+  },
+};

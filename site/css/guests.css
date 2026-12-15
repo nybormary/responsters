@@ -131,7 +131,8 @@
 .g-line {
   color: var(--muted);
 }
-.g-src a {
+.g-src a,
+.g-prompt a {
   color: var(--accent);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;

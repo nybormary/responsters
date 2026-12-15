@@ -22,7 +22,7 @@ import { CONF, PAIRS } from '../site/data/http/traps.js';
 import { TRY } from '../site/data/http/links.js';
 import { NEWS } from '../site/data/news.js';
 import { GUESTS } from '../site/data/guests.js';
-import { PROMPTS } from '../site/data/guest-prompts.js';
+import { PROMPTS, SKILLS } from '../site/data/guest-prompts.js';
 import { GIT, EGG, WALL, TILT } from '../site/data/git/cards.js';
 import { GROUPS } from '../site/data/git/groups.js';
 import { gitCardBody, gitDocs, gitMain, gitSide, groupIcon, inline } from '../site/js/gitcard.js';
@@ -1438,6 +1438,20 @@ const guestPrompt = (g, t) =>
           </details>`
     : '';
 
+/** A ready-made skill by another author that we tried (SFDIPOT): collapsed like our prompt, with the author's link and
+ *  the charter we ran it with. */
+const guestSkill = (g, t) => {
+  const k = SKILLS[g.id];
+  if (!k) return '';
+  return `<details class="g-prompt" data-testid="guest-skill">
+            <summary>${esc(t.skill)}</summary>
+            <p>${esc(t.skillNote[g.term])}</p>
+            <p><a href="${esc(k.url)}" target="_blank" rel="noopener" data-testid="guest-skill-link">${esc(k.author)}, <span lang="en">${esc(k.name)}</span> ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>
+            <p>${esc(t.skillCharter)}</p>
+            <pre lang="en"><code>${esc(k.charter)}</code></pre>
+          </details>`;
+};
+
 /** The way to the Lab, at the end of the exhibition pages. */
 const toLab = (lang, t) =>
   `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
@@ -1490,7 +1504,7 @@ function guestPage(lang, tx, g) {
           </ol>
           <p class="g-when"><b>${esc(t.when)}:</b> ${esc(c.when)}</p>
           ${guestSource(g, t, lang, tx.site)}
-          ${guestPrompt(g, t)}
+          ${guestPrompt(g, t)}${guestSkill(g, t)}
         </div>
       </article>
       <p class="g-back-link"><a class="back" href="${guestsUrl(lang)}" data-testid="guest-back">← ${esc(t.back)}</a></p>
