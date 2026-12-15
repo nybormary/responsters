@@ -110,6 +110,10 @@ export class SandboxCurlPage {
   get paneBody(): Locator {
     return this.page.getByTestId(TID.sbxPaneBody);
   }
+  /** The ⋮ button of each request row (Copilot C10). */
+  get requestMore(): Locator {
+    return this.page.getByTestId('sbx-request-more');
+  }
   get menu(): Locator {
     return this.page.getByTestId(TID.sbxMenu);
   }

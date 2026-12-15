@@ -164,9 +164,9 @@ export class HomePage {
   get sandboxLink(): Locator {
     return this.root.getByTestId(TID.enclosureSandboxLink);
   }
-  /** The guest exhibition's "soon" tile on the zoo map (RSP-233): no link while it is not open. */
-  get guestLinks(): Locator {
-    return this.root.getByTestId(TID.enclosure('guest')).locator('a');
+  /** The guest exhibition's tile on the zoo map (RSP-233; open since RSP-165): a link to /<lang>/guests/. */
+  get guestLink(): Locator {
+    return this.root.getByTestId(TID.enclosureGuestLink);
   }
 
   /** Signs (RSP-170): the kicker above the h1, the signs of the enclosures (HTTP, Git, Lab, Playground, guest exhibition) and of the pavilion. */

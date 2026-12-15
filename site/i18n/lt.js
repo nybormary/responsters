@@ -887,9 +887,10 @@ export default {
     labName: 'DIY mnemonikos',
     labText: 'Taip pat vizualizacijos ir vertimai.',
     labEnter: 'Užeik į laboratoriją →',
-    guestSign: 'Svečių ekspozicija · netrukus',
+    guestSign: 'Svečių ekspozicija · atidaryta',
     guestName: 'Mėgstamų radinių kolekcija',
     guestText: 'Geriausios kitų autorių mnemonikos ir euristikos',
+    guestEnter: 'Į ekspoziciją →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Žaidimų aikštelė · atidaryta',
     sandboxName: 'Smagūs eksperimentai',

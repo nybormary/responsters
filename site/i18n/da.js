@@ -882,9 +882,10 @@ export default {
     labName: 'DIY-huskeregler',
     labText: 'Og også visualiseringer og oversættelser.',
     labEnter: 'Gå ind i laboratoriet →',
-    guestSign: 'Gæsteudstilling · snart',
+    guestSign: 'Gæsteudstilling · åben',
     guestName: 'En samling af yndlingsfund',
     guestText: 'De bedste huskeregler og heuristikker fra andre forfattere',
+    guestEnter: 'Til udstillingen →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Legepladsen · åben',
     sandboxName: 'Sjove eksperimenter',

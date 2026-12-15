@@ -1,5 +1,6 @@
 // Accessibility: landmarks and alt text (automated part; manual checks follow KAZOO).
-// testomat.io folder "Accessibility", suites "Landmarks and alt text (RSP-138)" and "axe checks (RSP-162)".
+// testomat.io folder "Accessibility", suites "Landmarks and alt text (RSP-138)", "axe checks (RSP-162)" and
+// "Screen readers in Practice and Traps (RSP-19, RSP-21, RSP-22)".
 import {
   test,
   expect,
@@ -15,6 +16,7 @@ import {
   type Mark,
   focusRingsByTab,
 } from '../fixtures';
+import { PAIRS } from '../../site/data/http/traps.js';
 
 // ── d6f8bf2f ────────────────────────────────────────────────────────────────────────────────────
 
@@ -378,5 +380,39 @@ test(
         }
       });
     }
+  },
+);
+
+// ── 622725a9 ────────────────────────────────────────────────────────────────────────────────────
+// testomat.io folder "Accessibility", suite "Screen readers in Practice and Traps (RSP-19, RSP-21, RSP-22)".
+
+test(
+  'Practice and Traps for screen readers: the picture has its scene as alt, Traps titles are h2, results are in live regions and the focus stays sensible @T622725a9',
+  { tag: [TAG.a11y] },
+  async ({ app, texts: t }) => {
+    await test.step('Practice, picture → code: the picture says its scene, as on the card page (RSP-19)', async () => {
+      await app.open('practice');
+      const code = await app.rightCode();
+      await expect(app.questionArt).toHaveAttribute('alt', t.cards[code as keyof typeof t.cards].art);
+    });
+    await test.step('an answer: the result is in a polite live region, the focus goes to "Next" (RSP-22)', async () => {
+      await expect(app.practiceResult).toHaveAttribute('aria-live', 'polite');
+      await app.answer(await app.rightCode()).click();
+      await expect(app.feedback).toBeVisible();
+      await expect(app.nextButton).toBeFocused();
+    });
+    await test.step('Traps: every pair title is an h2 right under the page h1, no h3 (RSP-21)', async () => {
+      await app.open('traps');
+      await expect(app.trapTitles).toHaveCount(PAIRS.length);
+      await expect(app.trapH3s).toHaveCount(0);
+    });
+    await test.step('a situation answered: the reason is announced, the focus stays on the pressed button (RSP-22)', async () => {
+      const pressed = app.situationAnswers(0, 0).first();
+      await pressed.click();
+      await expect(pressed).toBeFocused();
+      await expect(pressed).toHaveAttribute('aria-disabled', 'true');
+      await expect(app.trapsStatus).toHaveAttribute('role', 'status');
+      await expect(app.trapsStatus).toContainText(t.cards[PAIRS[0].s[0] as keyof typeof t.cards].mean);
+    });
   },
 );

@@ -3,6 +3,7 @@
 // server. Every preset is played through to its goal; the server is pretend, so no request may leave the page.
 // testomat.io: Playground @sandbox › curl carousel (RSP-26, RSP-176); the 11 preset tests share one case (@Tda927cf9).
 import { test, expect, TAG, LANGS, resolveColor, type Texts } from '../fixtures';
+import { DEVTOOLS } from '../../site/data/http/links.js';
 
 /** How each preset's task changes the copied command (what the task text asks the learner to do). */
 const iAfterCurl = (c: string) => c.replace(/^curl /, 'curl -i ');
@@ -499,5 +500,221 @@ test(
       await c.browserTab('chrome').click();
       await expect(c.browserPanel('chrome')).toBeVisible();
     });
+  },
+);
+
+// ── after Maryna's acceptance (2026-12-15): review 11-16, Copilot C1-C14 ─────────────────────────────────────────
+
+/** Send the preset's form, copy its request as cURL (bash) and paste it: step 3, the terminal open. */
+async function toTerminal(c: CurlCarousel, lang: string, code: string): Promise<string> {
+  await c.open(lang, code);
+  await c.send.click();
+  await c.copyAsCurl();
+  await c.pasteButton.click();
+  return c.clipboard();
+}
+type CurlCarousel = Parameters<Parameters<typeof test>[2]>[0]['curlCarousel'];
+
+test(
+  'curl carousel: a seat change keeps the scroll, Back returns the seat, the language menu keeps the seat @T5cc20446',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, langMenu, page, lang }) => {
+    const other = LANGS.find((l) => l !== lang)!;
+    await test.step(`open ?code=400: the language links keep ?code=400 (Copilot C13)`, async () => {
+      await c.open(lang, '400');
+      await expect(langMenu.option(other)).toHaveAttribute('href', `/${other}/sandbox/curl/?code=400`);
+    });
+    await test.step('scrolled down, another seat: the page stays where it was (review 11)', async () => {
+      await c.preset('404').scrollIntoViewIfNeeded();
+      await page.evaluate(() => scrollBy(0, 40));
+      const before = await page.evaluate(() => scrollY);
+      await c.preset('404').click();
+      await expect(page).toHaveURL(/\?code=404$/);
+      await expect(c.preset('404')).toHaveAttribute('aria-current', 'page');
+      expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThanOrEqual(2);
+      await expect(langMenu.option(other)).toHaveAttribute('href', `/${other}/sandbox/curl/?code=404`);
+    });
+    await test.step('Back returns the previous seat', async () => {
+      await page.goBack();
+      await expect(page).toHaveURL(/\?code=400$/);
+      await expect(c.preset('400')).toHaveAttribute('aria-current', 'page');
+      await expect(langMenu.option(other)).toHaveAttribute('href', `/${other}/sandbox/curl/?code=400`);
+    });
+  },
+);
+
+test(
+  'curl carousel 301: copying the new page keeps step 2 and points to the old link @Td66824f5',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, texts: t }) => {
+    const cc = t.sandbox.curl;
+    await test.step(`open /${lang}/sandbox/curl/?code=301: the task says to copy the request with 301`, async () => {
+      await c.open(lang, '301');
+      await expect(c.taskText).toHaveText(cc.presets[301].now);
+      await c.send.click();
+      await expect(c.requests).toHaveCount(2);
+    });
+    await test.step('Copy as cURL (bash) on the new page (row 2): step 2 stays, with the hint (review 15)', async () => {
+      await c.copyAsCurl(1);
+      await expect(c.taskText).toHaveText(cc.newPage);
+      await expect(c.step(2)).toHaveAttribute('aria-current', 'step');
+      await c.pasteButton.focus();
+      await expect(c.pasteButton).not.toBeFocused();
+    });
+    await test.step('Copy as cURL (bash) on the old link (row 1): step 3', async () => {
+      await c.copyAsCurl(0);
+      await expect(c.step(3)).toHaveAttribute('aria-current', 'step');
+    });
+  },
+);
+
+test(
+  'curl carousel request menu by keyboard: Enter on ⋮ opens only the menu, ← → move along the pane tabs, an outside click leaves the focus @Ta6ff2f17',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang }) => {
+    await test.step(`open ?code=404 and send`, async () => {
+      await c.open(lang, '404');
+      await c.send.click();
+    });
+    await test.step('Enter on ⋮ opens the menu, not the request pane (Copilot C10)', async () => {
+      await c.requestMore.first().focus();
+      await c.page.keyboard.press('Enter');
+      await expect(c.menu).toBeVisible();
+      await expect(c.pane).toBeHidden();
+    });
+    await test.step('a click outside closes the menu and does not pull the focus back to the row (Copilot C3)', async () => {
+      await c.taskText.click();
+      await expect(c.menu).toBeHidden();
+      await expect(c.requests.first()).not.toBeFocused();
+      await expect(c.requestMore.first()).not.toBeFocused();
+    });
+    await test.step('the pane tabs: → and ← move the selection and the focus (Copilot C2)', async () => {
+      await c.requests.first().click();
+      const tabs = c.page.getByTestId('sbx-pane-tab');
+      const first = tabs.first();
+      await first.focus();
+      await c.page.keyboard.press('ArrowRight');
+      await expect(tabs.nth(1)).toBeFocused();
+      await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+      await c.page.keyboard.press('ArrowLeft');
+      await expect(first).toBeFocused();
+      await expect(first).toHaveAttribute('aria-selected', 'true');
+    });
+  },
+);
+
+test(
+  'curl carousel copying: a refused clipboard says so for Copy URL; a quote and ! in the body are quoted for bash @Taeb1c433',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, page, lang, texts: t }) => {
+    await test.step("a name with ' and !: Copy as cURL quotes it as $'…' and the command still runs (Copilot C1)", async () => {
+      await c.open(lang, '415');
+      await c.field('name').fill("O'Neil!");
+      await c.send.click();
+      await c.copyAsCurl();
+      const copied = await c.clipboard();
+      expect(copied).toContain("--data-raw $'");
+      expect(copied).toContain("O\\'Neil!");
+      await c.pasteButton.click();
+      await c.runCommand(EDITS['415'](copied));
+      await expect(c.statusLines.first()).toHaveText(/^HTTP\/1\.1 415 /);
+    });
+    await test.step('the clipboard refused: Copy URL says nothing was copied (Copilot C4)', async () => {
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+      });
+      await c.fold.click(); // step 3 folds the browser: unfold it to reach Network again
+      await c.requests.first().click({ button: 'right' });
+      await c.menuItem('copy').hover();
+      await c.menuItem('url').click();
+      await expect(c.taskText).toHaveText(t.sandbox.curl.urlFail);
+    });
+  },
+);
+
+test(
+  'curl carousel terminal: an empty run hides the result, an unknown option is refused, -f prints error 22 (nothing with -fs) @T75e6722b',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang, texts: t }) => {
+    const cc = t.sandbox.curl;
+    let copied = '';
+    await test.step('open ?code=404 and get to the terminal', async () => {
+      copied = await toTerminal(c, lang, '404');
+    });
+    await test.step('options a browser adds (--compressed, -b) are accepted (Copilot C8)', async () => {
+      await c.runCommand(`${EDITS['404'](copied)} --compressed -b 'sid=1'`);
+      await expect(c.statusLines.first()).toHaveText(/^HTTP\/1\.1 404 /);
+      await expect(c.result).toBeVisible();
+    });
+    await test.step('an empty run hides the last result (Copilot C5)', async () => {
+      await c.runCommand('');
+      await expect(c.result).toBeHidden();
+      await expect(c.output).toContainText(cc.errors.empty);
+    });
+    await test.step('an unknown option: curl refuses it (Copilot C8)', async () => {
+      await c.runCommand('curl --nonsense -i https://zoo.example/api/creatures');
+      await expect(c.error).toContainText('curl: option --nonsense: is unknown');
+    });
+    await test.step('-f on an error: no body, error 22; with -fs nothing at all (Copilot C11)', async () => {
+      await c.runCommand('curl -f https://zoo.example/api/creatures/999999');
+      await expect(c.error).toHaveText('curl: (22) The requested URL returned error: 404');
+      await c.runCommand('curl -fs https://zoo.example/api/creatures/999999');
+      await expect(c.error).toHaveText('');
+      await expect(c.statusLines).toHaveCount(0);
+    });
+  },
+);
+
+test(
+  'curl carousel awkward names: user constructor reaches 429, token constructor gets 401 @T3be0028a',
+  { tag: [TAG.sandbox] },
+  async ({ curlCarousel: c, lang }) => {
+    await test.step('429: the user "constructor" has its own counter and gets 429 on the sixth try (Copilot C12)', async () => {
+      await c.open(lang, '429');
+      await c.field('user').fill('constructor');
+      await c.send.click();
+      await c.copyAsCurl();
+      await c.pasteButton.click();
+      const cmd = EDITS['429'](await c.clipboard());
+      expect(cmd).toContain('"user":"constructor"');
+      for (let i = 1; i <= 6; i++) await c.runCommand(cmd);
+      await expect(c.statusLines.first()).toHaveText(/^HTTP\/1\.1 429 /);
+    });
+    await test.step('403: the token "constructor" is no token: 401 (Copilot C14)', async () => {
+      const copied = await toTerminal(c, lang, '403');
+      await c.runCommand(iAfterCurl(copied).replace('admin-91d2', 'constructor'));
+      await expect(c.statusLines.first()).toHaveText(/^HTTP\/1\.1 401 /);
+    });
+  },
+);
+
+const BROWSER_UA = {
+  firefox: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14.0; rv:133.0) Gecko/20100101 Firefox/133.0',
+  safari:
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15',
+};
+test(
+  "Card pages: one DevTools link, for the visitor's browser (Chrome, Firefox, Safari) @Taa60b156",
+  { tag: [TAG.sandbox] },
+  async ({ cardPage, page, lang, texts: t }) => {
+    const chromeLabel = t.tools[0];
+    await test.step(`/${lang}/http/400/ in Chrome: the Chrome DevTools Network reference`, async () => {
+      await cardPage.open(lang, 400);
+      await expect(cardPage.devtoolsLink).toHaveCount(1);
+      await expect(cardPage.devtoolsLink).toHaveAttribute('href', DEVTOOLS.chrome.u);
+      await expect(cardPage.devtoolsLink).toContainText(chromeLabel);
+    });
+    for (const b of ['firefox', 'safari'] as const) {
+      await test.step(`in ${b}: its own Network documentation and name`, async () => {
+        await page.addInitScript(
+          (ua) => Object.defineProperty(navigator, 'userAgent', { get: () => ua, configurable: true }),
+          BROWSER_UA[b],
+        );
+        await cardPage.open(lang, 400);
+        await expect(cardPage.devtoolsLink).toHaveCount(1);
+        await expect(cardPage.devtoolsLink).toHaveAttribute('href', DEVTOOLS[b].u);
+        await expect(cardPage.devtoolsLink).toContainText(chromeLabel.replace(DEVTOOLS.chrome.name, DEVTOOLS[b].name));
+      });
+    }
   },
 );

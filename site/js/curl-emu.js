@@ -249,7 +249,7 @@ function userOf(h) {
   const a = h.authorization;
   if (!a) return null;
   const m = /^Bearer\s+(\S+)$/i.exec(a);
-  return (m && TOKENS[m[1]]) || false;
+  return (m && Object.hasOwn(TOKENS, m[1]) && TOKENS[m[1]]) || false; // own keys only: not `constructor` (Copilot C14)
 }
 
 /** Read a JSON body the way the API does: { ok, value } or { ok: false } for anything that isn't a JSON object. */

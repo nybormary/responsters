@@ -137,6 +137,7 @@ export const TID = {
   enclosureGitLink: 'enclosure-git-link', // the open Git enclosure's link to the advent wall (RSP-195)
   enclosureLabLink: 'enclosure-lab-link', // the Lab's tile on the zoo map leads to /<lang>/lab/ (RSP-233)
   enclosureSandboxLink: 'enclosure-sandbox-link', // the Playground's tile leads to /<lang>/sandbox/ (RSP-26)
+  enclosureGuestLink: 'enclosure-guest-link', // RSP-165
   pavilionTraps: 'pavilion-traps',
   homeAbout: 'home-about',
   heroCard: (code: number) => `hero-card-${code}`, // one creature in the hero (RSP-172)

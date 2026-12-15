@@ -882,9 +882,10 @@ export default {
     labName: 'DIY mnemoonikad',
     labText: 'Samuti visualiseeringud ja tõlked.',
     labEnter: 'Astu laborisse →',
-    guestSign: 'Külalisnäitus · varsti',
+    guestSign: 'Külalisnäitus · avatud',
     guestName: 'Lemmikleidude kogu',
     guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
+    guestEnter: 'Näitusele →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Mänguväljak · avatud',
     sandboxName: 'Lõbusad katsed',

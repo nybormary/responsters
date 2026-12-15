@@ -887,9 +887,10 @@ export default {
     labName: 'Mnemoniki DIY',
     labText: 'A także wizualizacje i tłumaczenia.',
     labEnter: 'Wejdź do laboratorium →',
-    guestSign: 'Ekspozycja gościnna · wkrótce',
+    guestSign: 'Ekspozycja gościnna · otwarta',
     guestName: 'Kolekcja ulubionych znalezisk',
     guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
+    guestEnter: 'Do ekspozycji →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Plac zabaw · otwarty',
     sandboxName: 'Zabawne eksperymenty',

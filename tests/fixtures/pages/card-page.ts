@@ -36,6 +36,11 @@ export class CardPage {
     return this.root.locator('ul.links a');
   }
 
+  /** The one DevTools link, for the visitor's browser (RSP-26 review 12). */
+  get devtoolsLink(): Locator {
+    return this.root.getByTestId('devtools-link');
+  }
+
   /** The creature picture on the card page. */
   get art(): Locator {
     return this.root.getByTestId(TID.cardArt);
