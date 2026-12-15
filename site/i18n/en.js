@@ -877,10 +877,16 @@ export default {
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
     back: 'To the guest exhibition',
     say: 'Say it as',
-    by: 'Author of the mnemonic', // before the name on a mnemonic's page (review 7: not the author of the source text)
+    // before the name on a mnemonic's page (review 7: not the author of the source text), named as the author names it
+    // (data/guests.js term; Maryna 2026-12-15)
+    by: { mnemonic: 'Author of the mnemonic', heuristic: 'Author of the heuristic' },
     prompt: 'Prompt for an AI assistant',
-    promptNote:
-      'Our own prompt built on this mnemonic, tried on Mnemozoo itself. Fill in the angle brackets before you send it.',
+    promptNote: {
+      mnemonic:
+        'An attempt to automate the check with this mnemonic, tried on Mnemozoo itself. Fill in the angle brackets before you send it.',
+      heuristic:
+        'An attempt to automate the check with this heuristic, tried on Mnemozoo itself. Fill in the angle brackets before you send it.',
+    },
     when: 'When to use',
     author: 'Source',
     noAuthor: 'We couldn’t find the author yet.',

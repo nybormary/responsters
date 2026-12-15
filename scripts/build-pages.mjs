@@ -1433,7 +1433,7 @@ const guestPrompt = (g, t) =>
   PROMPTS[g.id]
     ? `<details class="g-prompt" data-testid="guest-prompt">
             <summary>${esc(t.prompt)}</summary>
-            <p>${esc(t.promptNote)}</p>
+            <p>${esc(t.promptNote[g.term])}</p>
             <pre lang="en"><code>${esc(PROMPTS[g.id])}</code></pre>
           </details>`
     : '';
@@ -1479,7 +1479,7 @@ function guestPage(lang, tx, g) {
         ${crumbs(lang, tx.site, [{ name: t.name, href: guestsUrl(lang) }, { name: g.word }])}
         <p class="sign sign-open" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
         <h1 id="guest-title" lang="en">${esc(g.word)}</h1>
-        <p class="lab-lead g-author" data-testid="guest-author">${esc(t.by)}: ${esc(guestAuthor(g, t))}</p>
+        <p class="lab-lead g-author" data-testid="guest-author">${esc(t.by[g.term])}: ${esc(guestAuthor(g, t))}</p>
       </section>
       <article class="g-sheet" aria-labelledby="guest-title" data-testid="guest-sheet">
         <img class="g-art" src="${g.art}" width="720" height="720" alt="${esc(c.alt)}" decoding="async" data-testid="guest-art" />

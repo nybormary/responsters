@@ -3,7 +3,7 @@
 // mnemonic's page in a collapsed block, in English (assistants read it best; the brackets are for the reader to fill).
 export const PROMPTS = {
   spies: `You are an exploratory tester looking for internationalization problems.
-Use the SPIES heuristic (Nancy Kelln, 2011):
+Use the SPIES mnemonic (Nancy Kelln, 2011):
 S Special characters · P Pages & content · I Integrations · E Error & warning messages · S Special formats.
 
 Product: <URL or build>

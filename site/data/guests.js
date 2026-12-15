@@ -6,6 +6,7 @@
 // own latest version, never a copy from a compilation; no author we couldn't check: author null → "author not
 // established"; the original terms stay in English (the letters only work with them).
 //   letters: the letters in order, each with its original term (shown as is, lang="en")
+//   term: 'mnemonic' | 'heuristic', as the author calls it (names the author label and the prompt note)
 //   kind: the testing area, shown as the card's sign (i18n guests.kinds.<kind>)
 //   say: how to say it, if the word isn't one (shown as is)
 //   author: { name, work, year, url } of the first source, checked 2026-12-15
@@ -13,6 +14,7 @@ export const GUESTS = [
   {
     id: 'spies',
     word: 'SPIES',
+    term: 'mnemonic', // what the author calls it (Maryna 2026-12-15): Kelln: "SPIES, a mnemonic for testing internationalization"
     kind: 'i18n',
     art: '/img/guests/spies.webp',
     letters: [
@@ -32,6 +34,7 @@ export const GUESTS = [
   {
     id: 'sfdipot',
     word: 'SFDIPOT',
+    term: 'heuristic', // the source, HTSM v6.3, is "a set of guideword heuristics"
     kind: 'exploratory',
     art: '/img/guests/sfdipot.webp',
     say: 'San Francisco Depot',
@@ -54,6 +57,7 @@ export const GUESTS = [
   {
     id: 'spiffy',
     word: 'SPIFFy',
+    term: 'mnemonic', // Keith Ray's comment gives no name for it; a word made of first letters, so a mnemonic
     kind: 'automation',
     art: '/img/guests/spiffy.webp',
     letters: [
