@@ -166,7 +166,7 @@ unset TESTOMATIO
 ```
 
 - **Check:** see [Check a reported run](#check-a-reported-run).
-- **Then:** link the run in the tickets and in the release notes.
+- **Then:** link the run in the tickets and in the release notes, then release the Jira version: a Jira automation moves its tickets from Ready for release (Prod) to Done.
 
 ### 10. Production smoke
 

@@ -1,6 +1,6 @@
 # Mnemozoo
 
-Learn HTTP status codes with original creatures. Also a portfolio project: a small product run with a full QA process, from Jira ticket to production.
+Learn HTTP status codes and git commands with original creatures, and practise testing in a safe playground. Also a portfolio project: a small product run with a full QA process, from Jira ticket to production.
 
 **Live:** https://mnemozoo.com. The repository keeps the working name Responsters, which is also the name of the HTTP rubric (`/<lang>/http/`).
 
@@ -10,7 +10,7 @@ Every status code has its own creature, a pun name and a "move" that explains wh
 
 The backlog in Jira is private, so here is where the process shows in public:
 
-- **The live site:** [mnemozoo.com](https://mnemozoo.com): the home page says what the zoo is; its zoo map leads to the HTTP rubric.
+- **The live site:** [mnemozoo.com](https://mnemozoo.com): the home page says what the zoo is; its zoo map leads to every part of the zoo (see [The site](#the-site)).
 - **Pull requests:** each one carries its ticket key, and its checks show the Playwright run against the Netlify deploy preview.
 - **Commit messages:** ticket key, then *Why* and *Checked* (`RSP-N: … / Why: … / Checked: …`).
 - **[docs/testing.md](docs/testing.md):** how tests are run and reported, from a local check to a production run after a release.
@@ -30,6 +30,11 @@ The backlog in Jira is private, so here is where the process shows in public:
   - 400/404, 400/415, 400/422, 404/405, 409/422.
 - **Six languages:** Ukrainian, English, Polish, Danish, Lithuanian and Estonian. Every language has its own URLs (see [URLs](#urls)). On a link without a language, the site uses your saved choice, then the browser language, then English.
 - **A page per creature:** `/<lang>/http/<code>/`, e.g. `/en/http/404/`, so one creature can be found in search and shared.
+- **Git rubric:** git commands as cards, opened one door a day on the advent wall (`/<lang>/git/`), a page per command (`/<lang>/git/<command>/`).
+- **Lab:** my own mnemonics and schemes, e.g. test geometry: test types drawn on one product circle.
+- **Playground:** hands-on practice where mistakes are safe. First attraction: the curl carousel, copy a request from (emulated) Chrome DevTools as cURL, change it in the terminal and see which status the server answers. Copying is real; the browser, DevTools, terminal and server are emulated, no request leaves the page.
+- **Guest exhibition:** mnemonics and heuristics by other authors (SPIES, SFDIPOT, SPIFFy so far), credited and linked, a page each, with a prompt we tried ourselves where there is one.
+- **What's new:** release notes for visitors, newest first.
 
 The site is plain HTML, CSS and JavaScript modules, no framework. A small build script copies them and writes the pages per language and creature.
 
@@ -42,12 +47,17 @@ The language is always the first part of the path, then the rubric. URLs end wit
 | `/<lang>/` | The home page: zoo map (`#map`), about (`#about`) |
 | `/<lang>/http/` | The HTTP rubric: Collection, Practice, Traps (`#collection`, `#practice`, `#traps`) |
 | `/<lang>/http/<code>/` | One creature, e.g. `/uk/http/401/` |
+| `/<lang>/git/` | The git rubric: the advent wall of git commands |
+| `/<lang>/git/<command>/` | One git card, e.g. `/en/git/stash/` |
 | `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle) |
-| `/`, `/http/`, `/http/<code>/` | No language: sends you to your language with the same hash. Use these in shared links and QR codes. |
+| `/<lang>/sandbox/` | The Playground; `/<lang>/sandbox/curl/` (the curl carousel) |
+| `/<lang>/guests/` | The guest exhibition: tiles; `/<lang>/guests/<id>/` one mnemonic, e.g. `/en/guests/spies/` |
+| `/<lang>/news/` | What's new |
+| `/`, `/http/`, `/http/<code>/`, and the same for every page above | No language: sends you to your language with the same hash. Use these in shared links and QR codes. |
 | Any missing address | The 404 page in your language (status 404): the path's language, otherwise your saved or browser language |
 | `/#collection`, `/#practice`, `/#traps` | Old links: land on the home page, which sends them on to `/<lang>/http/` with the same hash |
 
-`<lang>` is one of `uk`, `en`, `pl`, `da`, `lt`, `et`. Later rubrics follow the same pattern (`/<lang>/git/…`).
+`<lang>` is one of `uk`, `en`, `pl`, `da`, `lt`, `et`. New sections follow the same pattern.
 
 **How a link without a language is resolved:** a small chooser page at that path (written by the build) picks the language in the browser: the saved choice (localStorage, then the cookie `nf_lang`), then the whole browser language list, then English, and moves on to `/<lang>/…`. The same file on Netlify and locally; no server-side language redirect (RSP-183: Netlify's cache mixed up the cookie). A missing address without a language gets the English 404 page.
 
@@ -71,15 +81,16 @@ Your progress is saved in your browser only (localStorage). There's no account, 
 - **A page per trap:** so an "X vs Y" trap can be found in search and shared.
 - **Accessibility pass:** WCAG 2.2 AA checks for the whole site.
 - **Visitor feedback:** ideas and bug reports through GitHub Issues.
-- **Git rubric:** a second collection, for Git commands.
-- **API + tests:** a small Responsters API on Netlify Functions where each endpoint returns real status codes. It's covered by Playwright API tests tagged by code (`npx playwright test --grep @404`).
+- **Try it live:** a small API of our own on Netlify Functions that returns real status codes, so the curl carousel's commands can also be sent for real; covered by API tests.
+- **More in the Lab and the Playground:** new rubrics and attractions; more guests in the exhibition.
 - **Hand-drawn edition:** all creatures redrawn by a human illustrator.
 
 ## How it's built
 
 - **Backlog:** Jira project RSP. Branches, commits and pull requests carry the ticket key, so every change links back to its ticket.
-- **Flow:** one branch per ticket → pull request → CI runs the Playwright tests on the Netlify deploy preview and reports them to testomat.io → manual check on the preview → merge.
-- **Release:** tickets that go to production together share a Jira version. Before the merge a JQL query checks the version is complete; release notes go to Confluence; after the deploy a production test run decides whether the tickets move to Done.
+- **Flow:** one branch per ticket (or per release) → pull request → CI runs the Playwright tests on the Netlify deploy preview and reports them to testomat.io → code review (an AI reviewer, Copilot on request) → fixes → manual check on the preview → merge.
+- **Ticket status follows the stage:** In Progress while it's built; In Review once its code is in the pull request and review fixes run; In test when every review remark is closed and I test on the preview; Done only after the production run.
+- **Release:** tickets that go to production together share a Jira version. Before the merge the version is checked for completeness, and the README and `docs/` are checked against what ships, in the same pull request. After the merge I publish production by hand (see below), run the production checks, write the release notes in Confluence and release the Jira version; a Jira automation then moves its tickets to Done. A release is finished only when the version is released and its release notes exist.
 - **Docs:** the repository is the source of truth (README, `docs/`); Confluence pages mirror them for people.
 - **Secrets:** tokens and keys live only in CI secrets (GitHub Actions) or the connector settings, never in files. Anything that was ever committed stays public in the history. `master` is protected: changes only through a pull request with green UI tests.
 - **Daily updates:** a Slack channel gets an evening summary and a morning list of open questions, written by an AI helper.
@@ -88,11 +99,11 @@ Your progress is saved in your browser only (localStorage). There's no account, 
 
 The site runs on Netlify's free plan (300 credits a month). When the credits run out, the site is paused until the next month.
 
-- **Production deploys cost credits:** 15 per deploy. A deploy happens on every merge to `master` that changes `site/`, `netlify/`, `scripts/build-pages.mjs` or `netlify.toml`.
+- **Production deploys cost credits:** 15 per deploy. Auto publishing is locked: a merge to `master` builds the deploy, and I publish it to mnemozoo.com by hand once per release.
 - **Deploy previews are free.** Open pull requests and test on the preview as often as needed.
 - **Other changes don't deploy at all.** The `ignore` rule in `netlify.toml` skips the build.
 
-**Rule:** check the credit balance before every merge to `master`, and aim for at most 10 production deploys a month. Batch several tickets into one merge when possible.
+**Rule:** check the credit balance before every merge to `master`, and aim for at most 10 production deploys a month. Batch several tickets into one release.
 
 ## Repository layout
 
@@ -114,11 +125,20 @@ site/              the site's sources; the build turns them into dist/, which Ne
     site.js        script of the generated pages (home page): saves a language picked in the menu, sends old app links on
     modes.js       the Practice modes shown as cards (add a line per new mode)
     chrome.js · collection.js · practice.js · traps.js
-  img/             creature art ({code}-art.jpg) and the old full card images ({code}.jpg)
-  _headers         cache rules (images and icons: one week; fonts: one year)
+    advent.js · gitcard.js   the git advent wall and git card pages
+    sandbox-curl.js  the curl carousel (Playground); curl-emu.js is its emulated curl and server
+  data/http/       HTTP cards, classes, traps, links (incl. which carousel preset a card's "Try it" opens)
+  data/git/        git cards and groups
+  data/guests.js   the guest exhibition (guest-prompts.js: prompts we tried); data/news.js: What's new entries
+  img/             creature art ({code}-art.jpg) and the old full card images ({code}.jpg); git/, guests/, sandbox/, brand/
+  _headers         cache rules (images and icons: one week; fonts: one year), see docs/caching.md
 scripts/
-  build-pages.mjs    the build: copies site/ to dist/ and writes the home page, the rubric page, a card page per creature and the 404 page
-                     for every language, the chooser pages for links without a language, _redirects and sitemap.xml
+  build-pages.mjs    the build: copies site/ to dist/ and writes, for every language, the home page, the HTTP rubric page, a card page
+                     per creature, the git wall and card pages, the Lab, Playground, guest exhibition and What's new pages and the
+                     404 page; the chooser pages for links without a language, _redirects and sitemap.xml
+  lab-circle.mjs     the Lab's product-circle pictures
+  ci-alert.mjs       the Slack alert of a red CI run
+  check-font-sizes.mjs  checks font sizes in the CSS
   check-locales.mjs  checks that every language file has the same keys as en.js
 tests/             Playwright UI tests (TypeScript); never deployed
   targets.ts       site addresses: local, deploy preview, production
@@ -127,8 +147,10 @@ tests/             Playwright UI tests (TypeScript); never deployed
 docs/
   testing.md       how to run and report UI tests; the Confluence page mirrors it
   glossary.md      one name per concept: code, test id, texts in each language
+  caching.md · card-schema.md · design-tokens.md   picture/font caching, the card data shape, colours and type
 .github/
   workflows/ui-tests.yml   CI: Playwright tests on every pull request
+  workflows/prod-smoke.yml production smoke, started by hand (Actions → Production smoke → Run workflow)
   copilot-instructions.md  rules for AI assistants, incl. how tests are written
 playwright.config.ts  test targets; screen sizes are in tests/fixtures/screens.ts
 netlify.toml       publish folder and the rule that skips builds without site changes
@@ -149,7 +171,8 @@ Every test runs in a **random site language** and on a **random screen size**; t
 ```
 npm test                         # local copy, before every commit that touches site/ or tests/
 PR=12 npm run test:preview       # deploy preview of PR #12
-npm run test:prod                # production
+npm run test:prod                # production, after a release
+npm run test:prod:smoke          # production, @smoke only
 ```
 
 **Code style:** `npm run format` (Prettier) and `npm run lint` (ESLint) before each commit; CI checks both on every PR.
