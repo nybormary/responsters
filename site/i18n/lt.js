@@ -25,6 +25,7 @@ export default {
     qArt: 'Koks tai kodas?',
     qCode: 'Kuris iš jų?',
     qHard: 'Kaip vadinasi ši būsena?',
+    peek: 'Žvilgčioji į DevTools? Taip, paveikslėlio failo pavadinimas ir yra atsakymas. Tai ne sukčiavimas, tai tiriamasis testavimas 😉',
     hint: 'Užuomina',
     hintIs: (n) => `Tai ${n}`,
     hintUsed: 'Su užuomina: skaičiuojama į rezultatą, bet ne į ✓.',
@@ -36,6 +37,8 @@ export default {
     when: 'Kur su juo susiduri',
     conf: 'Dažnai painiojamas su',
     qa: 'Ką testuoti',
+    tryIt: 'Išbandyk', // RSP-176
+    tryItLabel: (code) => `Išbandyk curl karuselėje: ${code}`,
     links: 'Įrankiai ir daugiau skaitymo',
     traps: 'Kodų poros, kurias dažniausiai supainioja. Perskaityk taisyklę ir surūšiuok situacijas.',
     lang: 'Kalba',
@@ -237,7 +240,7 @@ export default {
       'Po diegimo atidaryk svetainę naršyklėje, kuri ją jau lankė, neišvalius talpyklos → svetainė veikia be klaidų (senų ir naujų failų mišinio nėra), o nauja versija atsiranda iš karto arba per nurodytą talpyklos laiką.',
     ],
     400: [
-      'Postman (arba DevTools) išsiųsk requestą su sugadintu JSON arba be privalomo lauko → būsena 400, o ne 500.',
+      'Išsiųsk sugadintą JSON arba praleisk privalomą lauką → būsena 400, ne 500.',
       'Išsiųsk tą patį sugadintą requestą ir perskaityk klaidos pranešimą → jis nurodo, kas tiksliai negerai (kuris laukas, koks formatas).',
       'Peržiūrėk visą klaidos atsakymą → jame nėra stack trace, failų kelių ar SQL.',
     ],
@@ -257,7 +260,7 @@ export default {
       'Atidaryk neegzistuojantį puslapį su atidarytu Network skirtuku → būsena tikrai 404, o ne 200 („soft 404“).',
     ],
     405: [
-      'Postman išsiųsk DELETE (arba PUT) į endpointą, kuris tik skaito duomenis (pvz., viešą sąrašą) → būsena 405, niekas neištrinama.',
+      'Išsiųsk DELETE į endpointą, kuris tik skaito duomenis (pvz., viešas sąrašas) → būsena 405, niekas neištrinama.',
       'Pažiūrėk į to 405 atsakymo antraštes → yra Allow antraštė su leidžiamų metodų sąrašu.',
       'Išbandyk endpointe kiekvieną nepalaikomą metodą → visada 405, niekada 404 ar 500.',
     ],
@@ -276,7 +279,7 @@ export default {
       'Įkelk aiškiai per didelį failą → aiškus pranešimas su leistinu dydžiu, o ne nutrūkęs ryšys ar nesibaigiantis įkėlimas.',
     ],
     415: [
-      'Postman išsiųsk teisingą JSON turinį su Content-Type: text/plain (arba be Content-Type) → būsena 415, o ne 500.',
+      'Išsiųsk teisingą JSON su Content-Type: text/plain → būsena 415, ne 500.',
       'Išsiųsk tuos pačius duomenis kaip XML arba form-data į endpointą, kuris priima tik JSON → būsena 415 su pranešimu, koks formatas laukiamas.',
     ],
     418: [
@@ -295,7 +298,7 @@ export default {
     ],
     500: [
       "DevTools (Elements skirtuke) pašalink iš lauko maxlength, required ar pattern ir pateik formą su netikėtais duomenimis: emoji, tekstas vienu simboliu ilgesnis už backend ar duomenų bazės ribą, <script>, ' OR 1=1 → jokios 500: arba įprastas rezultatas, arba validacijos klaida.",
-      'Jei forma tikrina duomenis JavaScript, nukopijuok requestą Network (Copy as fetch) arba atidaryk jį Postman, įrašyk tuos pačius duomenis ir išsiųsk → vėl jokios 500.',
+      'Jei forma tikrina duomenis JavaScript, išsiųsk tuos pačius duomenis tiesiai į serverį, aplenkiant formą → vėl jokio 500.',
       'Jei 500 vis dėlto įvyksta, pažiūrėk į puslapį → pranešimas naudotojui be techninės informacijos (pvz., „Kažkas nepavyko, bandyk dar kartą“).',
       'Po 500 patikrink žurnalus ar stebėseną → klaida ten yra su laiku, URL ir requesto detalėmis.',
     ],
@@ -457,8 +460,25 @@ export default {
     kinds: { new: 'Nauja', improved: 'Patobulinta', fixed: 'Ištaisyta' },
     bug: 'Matai klaidą? Pranešk zoologijos sodui', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
-    reported: 'Pranešė lankytojas', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Svečių ekspozicija',
+        line: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu, dabar gyvena zoologijos sode.',
+        items: [
+          'SPIES, SFDIPOT ir SPIFFy, kiekviena su paaiškinimu, autoriumi ir nuoroda į pirminį šaltinį.',
+          'Prie kiekvienos yra išbandytas promptas arba paruoštas įgūdis DI asistentui, išbandytas pačiame Mnemozoo.',
+        ],
+      },
+      playground: {
+        title: 'Žaidimų aikštelė',
+        line: 'Nauja zoologijos sodo žaidimų zona, mūsų „smėlio dėžė“. Pradedame nuo curl.',
+        items: [
+          'curl karuselė: nukopijuok requestą iš naršyklės, pakeisk jį terminale ir gauk 11 skirtingų serverio atsakymų, nuo 301 iki 429.',
+          'Kortelėse punktai „Ką testuoti“, kuriuos galima išbandyti, dabar turi nuorodą „Išbandyk“ į karuselę.',
+          'Nuoroda į DevTools kortelėse veda į būtent tavo naršyklės dokumentaciją.',
+        ],
+      },
       breadcrumbs: {
         title: 'Naršymo kelias',
         line: 'Visada matai, kur esi svetainėje, ir gali grįžti žingsniu atgal.',
@@ -537,12 +557,15 @@ export default {
   lab: {
     title: 'Laboratorija · Mnemozoo',
     description: 'Mano pačios mnemonikos ir schemos testuotojams: testavimo rūšys viename produkto apskritime ir kt.',
-    sign: 'Laboratorija · savi metodai',
+    sign: 'Savi metodai',
     h1: 'Laboratorija',
     name: 'Laboratorija',
+    toGuests: 'Kitų autorių mnemonikos yra svečių ekspozicijoje.',
+    toGuestsGo: 'Į svečių ekspoziciją →',
     geometry: {
       title: 'Testavimo geometrija · Laboratorija · Mnemozoo',
       name: 'Testavimo geometrija',
+      short: 'Geometrija', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testavimo rūšys kaip figūros: kurią produkto dalį tikriname ir kaip giliai.',
     },
     circles: {
@@ -609,7 +632,321 @@ export default {
         'ISTQB žodyne sanity test yra smoke test sinonimas. Praktikoje juos dažnai skiria: smoke — plačiai ir paviršutiniškai, sanity — siaurai ir giliai. Šiame puslapyje parodyta praktinė reikšmė. Pakartotinį testą ISTQB vadina confirmation testing.',
     },
   },
+  // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
+  sandbox: {
+    title: 'Žaidimų aikštelė · Mnemozoo',
+    description: 'Praktika testuotojams: čia galima saugiai klysti ir mokytis.',
+    sign: 'Smagūs eksperimentai',
+    h1: 'Žaidimų aikštelė',
+    name: 'Žaidimų aikštelė',
+    curl: {
+      title: 'curl karuselė · Žaidimų aikštelė · Mnemozoo',
+      description:
+        'Nukopijuok requestą iš Chrome DevTools kaip cURL, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris: nuo 301 iki 429.',
+      name: 'curl karuselė',
+      crumb: 'curl karuselė',
+      card: 'Nukopijuok requestą iš naršyklės, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris: nuo 301 iki 429.',
+      go: 'Į karuselę →',
+      art: 'Apvali karuselė. Joje važiuoja curl vėliavėlės: i, L, v ir pora riestinių skliaustų, kiekvienas mojuoja mažyte vėliavėle.',
+      lead: 'Forma puslapyje tikrina duomenis dar naršyklėje, bet serveris turi juos tikrinti ir pats. Čia apeiname formą: nukopijuok requestą iš DevTools, pakeisk jį terminale ir pažiūrėk, ką atsakys serveris.',
+      note: 'Tai treniruočių pasivažinėjimas. Kopijavimas tikras: komanda patenka į iškarpinę ir veikia ir tikrame terminale. Naršyklė, DevTools, terminalas ir serveris čia netikri: joks requestas neišeina iš puslapio.',
+      presetsLabel: 'Ką tikriname',
+      prevPreset: 'Ankstesnis pavyzdys',
+      nextPreset: 'Kitas pavyzdys',
+      count: (n, total) => `${n} / ${total}`,
+      steps: ['Išsiųsk formą', 'Copy as cURL', 'Pakeisk ir paleisk'],
+      browser: 'Naršyklės langas su DevTools',
+      folded: 'Naršyklė ir DevTools suskleisti. Requestas yra iškarpinėje.',
+      unfolded: 'Naršyklė ir DevTools',
+      show: 'Rodyti naršyklę',
+      hide: 'Suskleisti naršyklę',
+      empty: 'Requestų dar nėra. Pasinaudok puslapiu viršuje, ir requestas atsiras čia.',
+      row: (name, status) =>
+        `Requestas ${name}, būsena ${status}. Dešinysis pelės mygtukas, Shift+F10 arba mygtukas ⋮ atidaro jo meniu.`,
+      more: 'Requesto meniu',
+      next: 'Toliau: dešiniuoju pelės mygtuku ant requesto → Copy → Copy as cURL (bash)',
+      closePane: 'Uždaryti requesto skydelį',
+      step2Title: '2 žingsnis: rask requestą Network',
+      step2:
+        'Spustelėk requestą, kad pamatytum Headers ir Payload. Tada dešiniuoju pelės mygtuku ant jo (arba ⋮, arba Shift+F10) → Copy → Copy as cURL (bash).',
+      step3Title: '3 žingsnis: įklijuok komandą į terminalą',
+      pasteOk:
+        'Komanda yra iškarpinėje. Spustelėk terminale ir įklijuok ją: Cmd+V Mac kompiuteryje, Ctrl+V Windows ir Linux. Arba spausk Įklijuoti.',
+      pasteFail: 'Naršyklė nedavė puslapiui prieigos prie iškarpinės. Spausk Įklijuoti, ir komanda atsiras terminale.',
+      changeTitle: '3 žingsnis: pakeisk komandą ir paleisk ją',
+      noClip: 'Dar nieko nenukopijuota: pirmiausia nukopijuok requestą Network (Copy → Copy as cURL (bash)).',
+      urlOnly: 'Nukopijuotas tik adresas. Terminalui reikia viso requesto: Copy → Copy as cURL (bash).',
+      urlFail:
+        'Naršyklė nedavė puslapiui prieigos prie iškarpinės, todėl nieko nenukopijuota. Terminalui vis tiek reikia viso requesto: Copy → Copy as cURL (bash).',
+      cmd: 'Copy as cURL (cmd) skirtas Windows komandų eilutei. Šis terminalas veikia kaip Mac kompiuteryje: rinkis Copy as cURL (bash).',
+      newPage:
+        'Tai jau naujas adresas, jis iškart atsako 200. Šiai užduočiai nukopijuok pirmą requestą, seną nuorodą su būsena 301.',
+      terminal: 'Terminalas',
+      command: 'curl komanda',
+      placeholder: 'Įklijuok čia nukopijuotą komandą: Cmd+V arba Ctrl+V',
+      run: 'Paleisti (Enter)',
+      newline: 'Shift+Enter: nauja eilutė, ↑: paskutinė komanda',
+      paste: 'Įklijuoti',
+      wait: 'Praėjo 60 sekundžių',
+      waited: 'Netikras laikrodis pasisuko 60 sekundžių į priekį.',
+      noStatus: '# Būsena nerodoma. Pridėk -i iškart po curl.',
+      errors: {
+        empty: 'Pirmiausia įrašyk arba įklijuok komandą.',
+        quote: 'Komandoje yra kabutė, kuri neužsidaro. Patikrink --data-raw pabaigą.',
+        command: (w) => `zsh: command not found: ${w}`,
+        url: 'curl: no URL specified',
+        emulator: 'Tai emuliatorius, ir šito jis nemoka. Toliau savo terminale 🙂',
+      },
+      creature: (name) => `Padaro kortelė: ${name} →`,
+      done: (code) => `Atlikta: serveris atsakė ${code}, ne 500. Taip ir turi būti.`,
+      still: (code) => `Serveris atsakė ${code}: requestas vis dar teisingas. Pakeisk jį taip, kaip sako užduotis.`,
+      other: (code) =>
+        `Serveris atsakė ${code}. Ne 500, gerai, bet užduotis buvo apie kai ką kita. Pabandyk dar kartą.`,
+      blind: 'Atsakymas atėjo, bet be -i būsenos nesimato. Pridėk -i iškart po curl.',
+      real: {
+        title: 'Dabar tikroje svetainėje',
+        lead: 'Kur kopijuoti, priklauso nuo naršyklės, o kur įklijuoti, priklauso nuo terminalo.',
+        tabs: 'Naršyklė',
+        steps: 'Žingsniai',
+        docs: 'Dokumentacija',
+        browsers: {
+          chrome: {
+            name: 'Chrome ir Edge',
+            steps: [
+              'Atidaryk DevTools: F12 arba Ctrl+Shift+I (Mac kompiuteryje Cmd+Option+I), tada skirtuką Network.',
+              'Atlik veiksmą puslapyje. Requestas atsiras sąraše; filtras Fetch/XHR palieka tik API kvietimus.',
+              'Dešiniuoju pelės mygtuku ant requesto → Copy → Copy as cURL. Windows yra du: Copy as cURL (bash) ir Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Atidaryk Network Monitor: Ctrl+Shift+E (Mac kompiuteryje Cmd+Option+E) arba F12, tada Network.',
+              'Atlik veiksmą puslapyje. Requestas atsiras sąraše; filtras XHR palieka tik API kvietimus.',
+              'Dešiniuoju pelės mygtuku ant requesto → Copy Value → Copy as cURL. Windows yra du: Copy as cURL (POSIX) ir Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Vieną kartą: Safari → Settings → Advanced → pažymėk „Show features for web developers“.',
+              'Atidaryk Web Inspector: Cmd+Option+I, tada skirtuką Network, ir atlik veiksmą puslapyje.',
+              'Dešiniuoju pelės mygtuku ant requesto → Copy as cURL. Safari neturi Copy submeniu.',
+            ],
+          },
+        },
+        pasteTitle: 'Kur įklijuoti',
+        terminals: [
+          'macOS ir Linux: Terminal. Mac kompiuteryje naršyklė duoda vieną variantą, Linux rinkis bash (Chrome, Edge) arba POSIX (Firefox).',
+          'Windows, komandų eilutė: rinkis cmd (Chrome, Edge) arba Windows (Firefox).',
+          'Windows, Git Bash arba WSL: rinkis bash (Chrome, Edge) arba POSIX (Firefox).',
+          'Windows PowerShell: nukopijuota komanda neįsiklijuoja tokia, kokia yra, o žodis curl ten gali būti kita komanda (Invoke-WebRequest). Naudok komandų eilutę arba Git Bash.',
+        ],
+      },
+      flags: {
+        title: 'Karuselės vėliavėlės',
+        lead: 'curl parinktys vadinamos vėliavėlėmis. Karuselė žino šias: išbandyk jas su bet kuriuo pavyzdžiu.',
+        items: [
+          'rodo būseną ir atsakymo antraštes',
+          'seka peradresavimą (301, 302) į naują adresą',
+          'siunčia kitą metodą',
+          'prideda arba pakeičia antraštę',
+          'siunčia turinį (metodas tampa POST)',
+          'tik antraštės: metodas HEAD, be turinio',
+          'visas apsikeitimas: kas išėjo (>) ir kas grįžo (<)',
+          'tik būsenos kodas: patogu skriptuose ir greituose patikrinimuose',
+        ],
+      },
+      pages: {
+        add: {
+          h: 'Naujas padaras',
+          name: 'Vardas',
+          code: 'HTTP kodas',
+          send: 'Pridėti padarą',
+          sent: 'Padaras pridėtas. Dabar pažiūrėk žemyn, į Network.',
+          check: 'Forma: kodas turi būti nuo 100 iki 599. (Tai JavaScript patikrinimas naršyklėje.)',
+        },
+        list: {
+          h: 'Padarai aptvaruose',
+          send: 'Atnaujinti sąrašą',
+          sent: 'Sąrašas atnaujintas. Pažiūrėk žemyn, į Network.',
+        },
+        one: { h: 'Padaro kortelė', send: 'Atidaryti Teapot', sent: 'Kortelė atidaryta. Pažiūrėk žemyn, į Network.' },
+        me: {
+          h: 'Mano profilis',
+          send: 'Atidaryti mano profilį',
+          sent: 'Profilis atidarytas (prisijungta kaip Anna). Pažiūrėk žemyn, į Network.',
+        },
+        admin: {
+          h: 'Administratoriaus puslapis',
+          token: 'Anna, paprasta naudotoja, turi tokeną anna-7f3c.',
+          send: 'Ištrinti Owl',
+          sent: 'Owl ištrintas (tai administratoriaus paskyra). Pažiūrėk žemyn, į Network.',
+        },
+        register: {
+          h: 'Registracija',
+          email: 'El. paštas',
+          password: 'Slaptažodis',
+          send: 'Sukurti paskyrą',
+          sent: 'Paskyra sukurta. Pažiūrėk žemyn, į Network.',
+          taken: 'anna@zoo.example jau turi paskyrą.',
+        },
+        login: {
+          h: 'Prisijungimas',
+          user: 'Naudotojo vardas',
+          password: 'Slaptažodis',
+          send: 'Prisijungti',
+          sent: 'Prisijungta. Pažiūrėk žemyn, į Network.',
+        },
+        old: {
+          h: 'Sena nuoroda',
+          link: 'Teapot (senas žymeklis)',
+          sent: 'Senas adresas nuvedė į naują puslapį. Pažiūrėk žemyn, į Network: filtras Doc.',
+        },
+      },
+      presets: {
+        301: {
+          chip: '301 sena nuoroda',
+          title: 'Senas adresas: 301, o -L seka toliau',
+          now: 'Network nukopijuok requestą su būsena 301, o ne naują puslapį. Pridėk -i iškart po curl ir paleisk: matai 301 ir Location. Tada pridėk dar -L ir paleisk vėl: curl nueina į naują puslapį.',
+        },
+        304: {
+          chip: '304 nepasikeitė',
+          title: 'Niekas nepasikeitė: 304 vietoj viso sąrašo',
+          now: 'Atidaryk skirtuką Headers ir rask etag skiltyje Response Headers. Iškart po curl įrašyk visą gabalą -i -H \'if-none-match: "v7"\' ir nepamiršk tarpo prieš adresą. Po paleidimo: 304 ir tuščias turinys.',
+        },
+        400: {
+          chip: '400 sugadintas JSON',
+          title: 'Sugadintas JSON: 400, ne 500',
+          now: '--data-raw ištrink uždarantį } (arba pašalink "name"), pridėk -i iškart po curl ir spausk Enter.',
+        },
+        401: {
+          chip: '401 neprisijungus',
+          title: 'Be prisijungimo: 401 ir jokių duomenų',
+          now: 'Ištrink eilutę su authorization (-H ir jo kabutes), pridėk -i po curl ir spausk Enter.',
+        },
+        403: {
+          chip: '403 neleidžiama',
+          title: 'Administratoriaus veiksmas su paprasta paskyra: 403',
+          now: 'Komandoje yra administratoriaus tokenas. Pakeisk admin-91d2 į Annos tokeną anna-7f3c, pridėk -i po curl ir spausk Enter.',
+        },
+        404: {
+          chip: '404 tokio id nėra',
+          title: 'Neegzistuojantis id: 404, ne 500',
+          now: 'Adrese pakeisk 42 į 999999, pridėk -i po curl ir spausk Enter.',
+        },
+        405: {
+          chip: '405 netinkamas metodas',
+          title: 'Sąrašas tik skaitymui: 405 metodui DELETE',
+          now: 'Pridėk -i -X DELETE iškart po curl ir spausk Enter.',
+        },
+        409: {
+          chip: '409 jau yra',
+          title: 'El. paštas, kuris jau turi paskyrą: 409',
+          now: '--data-raw pakeisk el. paštą į anna@zoo.example, pridėk -i po curl ir spausk Enter.',
+        },
+        415: {
+          chip: '415 netinkamas tipas',
+          title: 'Netinkamas turinio tipas: 415, ne 500',
+          now: 'Pakeisk application/json į text/plain (arba ištrink tą -H eilutę), pridėk -i po curl ir spausk Enter.',
+        },
+        422: {
+          chip: '422 aplenkiant formą',
+          title: 'Aplenk formos patikrinimą: 422, niekada 500',
+          now: 'Forma nepraleidžia 999, o curl praleidžia. --data-raw pakeisk 418 į 999, pridėk -i po curl ir spausk Enter.',
+        },
+        429: {
+          chip: '429 per daug',
+          title: 'Per daug bandymų: 429 ir Retry-After',
+          now: 'Pridėk -i po curl ir paleisk komandą 6 kartus (↑ ją sugrąžina). Šeštas gauna 429. Spausk „Praėjo 60 sekundžių“, ir vėl veikia; "user":"bob" turi savo limitą.',
+        },
+      },
+    },
+  },
   // Pagrindinis puslapis /<lang>/ (RSP-156).
+  guests: {
+    title: 'Svečių ekspozicija · Mnemozoo',
+    description:
+      'Kitų autorių mnemonikos ir euristikos testuotojams: SPIES, SFDIPOT ir SPIFFy su paaiškinimais ir nuorodomis į šaltinius.',
+    sign: 'Mėgstamiausių radinių kolekcija',
+    h1: 'Svečių ekspozicija',
+    name: 'Svečių ekspozicija',
+    lead: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu. Atsidaryk kortelę: ten paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
+    kinds: { i18n: 'Internacionalizacija', exploratory: 'Tiriamasis testavimas', automation: 'Automatizavimas' },
+    back: 'Į svečių ekspoziciją',
+    tileBy: 'aut.',
+    tileByFull: 'autorystė:',
+    say: 'Tariama kaip',
+    by: { mnemonic: 'Autorystė', heuristic: 'Autorystė' },
+    prompt: 'Promptas DI asistentui',
+    promptNote: {
+      mnemonic:
+        'Bandymas automatizuoti patikrą pagal šią mnemoniką, išbandytas pačiame Mnemozoo. Prieš siunčiant užpildyk kampinius skliaustus.',
+      heuristic:
+        'Bandymas automatizuoti patikrą pagal šią euristiką, išbandytas pačiame Mnemozoo. Prieš siunčiant užpildyk kampinius skliaustus.',
+    },
+    skill: 'Paruoštas įgūdis (skill) DI asistentui',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a} sukurtas įgūdis, kuriame tarp kitų yra ir ši mnemonika. Išbandėme jį pačiame Mnemozoo, ir rezultatas mums patiko.`,
+      heuristic: (a) =>
+        `${a} sukurtas įgūdis, kuriame tarp kitų yra ir ši euristika. Išbandėme jį pačiame Mnemozoo, ir rezultatas mums patiko.`,
+    },
+    skillCharter: 'Mūsų užduoties aprašas (charter) paleidimui. Prieš siunčiant užpildyk kampinius skliaustus.',
+    when: 'Kada taikyti',
+    author: 'Šaltinis',
+    noAuthor: 'Autoriaus kol kas neradome.',
+    noAuthorAsk: 'Žinai, kas tai? Parašyk mums.',
+    newTab: '(atsidaro naujame skirtuke)',
+    toLab: 'DIY mnemonikos gyvena Laboratorijoje.',
+    toLabGo: 'Į Laboratoriją →',
+    cards: {
+      spies: {
+        alt: 'Žodis SPIES didelėmis raidėmis po lempa; už siauros raidės I slepiasi šnipas su skrybėle, o P angoje šviečia antra akių pora.',
+        when: 'Prieš išleidžiant produktą nauja kalba arba naujoje rinkoje.',
+        letters: [
+          [
+            'Specialieji simboliai',
+            'Išplėstinė lotynų abėcėlė (ä, ł, ė), kirilica, CJK, jaustukai, kabutės: ar jie išlieka laukuose, paieškoje, rikiavime ir nuorodose?',
+          ],
+          [
+            'Puslapiai ir turinys',
+            'Ar viskas išversta, ar telpa ilgesnis tekstas, ar neužstrigo tekstas kode ar paveikslėliuose?',
+          ],
+          ['Integracijos', 'Ar laiškai, PDF, mokėjimai ir kitos paslaugos išlaiko kalbą ir raides?'],
+          ['Klaidos ir įspėjimai', 'Pranešimai irgi išversti, suprantami ir su teisingomis daugiskaitos formomis.'],
+          [
+            'Specialūs formatai',
+            'Datos, laikas, skaičiai, valiutos, adresai, telefonai ir matavimo vienetai pagal vietos taisykles.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Raidės SFDIPOT kaip lyninio tramvajaus vagonėliai kyla į kalną pro plačius didelio plytinio depo vartus; pro O langą žvelgia konduktoriaus kepurė, ant T skamba varpelis, toli rūke stovi tiltas.',
+        when: 'Tiriamojo testavimo sesijos pradžioje arba planuojant nepažįstamo produkto testus: ji parodo, kas praleista.',
+        letters: [
+          ['Struktūra', 'Iš ko sudarytas produktas: kodas, failai, paslaugos, dokumentai.'],
+          ['Funkcijos', 'Ką produktas daro, įskaitant klaidų apdorojimą.'],
+          ['Duomenys', 'Kas įeina ir išeina, kas saugoma, kas gali būti neteisinga.'],
+          ['Sąsajos', 'Visi keliai į vidų ir į išorę: ekranai, API, importas ir eksportas.'],
+          ['Platforma', 'Nuo ko priklauso iš išorės: sistema, naršyklė, kitos paslaugos.'],
+          ['Naudojimas', 'Kas ir kaip naudoja: įprasta, reta ir kraštutinė.'],
+          ['Laikas', 'Greitai ar lėtai, vienu metu ar paeiliui, skirtingose laiko juostose.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Žodis SPIFFy elegantišku kursyvu: peteliškė ant I, nosinaitė F kišenėje, y uodega baigiasi auksine lazdos rankena, prie S žiba žvaigždutė.',
+        when: 'Kai rašai ar peržiūri vienetų testus: patikrink kiekvieną pagal penkias savybes.',
+        letters: [
+          ['Mažas', 'Tikrina vieną mažą dalyką ir lengvai skaitomas.'],
+          ['Tikslus', 'Kai nepavyksta, tiksliai žinai, kas sugedo.'],
+          ['Izoliuotas', 'Nereikia kito testo, tinklo, duomenų bazės ar vykdymo tvarkos.'],
+          ['Greitas', 'Veikia milisekundes, todėl paleisti nieko nekainuoja.'],
+          ['Dažnai paleidžiamas', 'Po kiekvieno pakeitimo, o ne kartą per savaitę.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: čia niekas negyvena · Mnemozoo',
     h1: 'Šiuo adresu niekas negyvena',
@@ -645,9 +982,15 @@ export default {
     labName: 'DIY mnemonikos',
     labText: 'Taip pat vizualizacijos ir vertimai.',
     labEnter: 'Užeik į laboratoriją →',
-    guestSign: 'Svečių ekspozicija · netrukus',
+    guestSign: 'Svečių ekspozicija · atidaryta',
     guestName: 'Mėgstamų radinių kolekcija',
     guestText: 'Geriausios kitų autorių mnemonikos ir euristikos',
+    guestEnter: 'Į ekspoziciją →',
+    // the Playground on the zoo map (RSP-26)
+    sandboxSign: 'Žaidimų aikštelė · atidaryta',
+    sandboxName: 'Smagūs eksperimentai',
+    sandboxText: 'Saugi praktika: pakeisk requestą ir pažiūrėk, ką atsakys serveris.',
+    sandboxEnter: 'Į žaidimų aikštelę →',
     howTitle: 'Kaip tai veikia',
     steps: [
       ['Susipažink', 'Padaro kortelė: ką reiškia kodas, kur su juo susiduri ir ką testuoti.'],
@@ -664,7 +1007,7 @@ export default {
     gitLogo: 'Git logotipas:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: Network skydelis', 'Firefox: Edit and Resend', 'Postman: užklausos siuntimas'],
+  tools: ['Chrome DevTools: Network skydelis', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

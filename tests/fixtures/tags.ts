@@ -14,6 +14,7 @@ export const TAG = {
   a11y: '@a11y', // automated accessibility checks: landmarks, alt text, later axe (RSP-138, RSP-162)
   performance: '@performance', // what the HTML asks the browser to fetch early: preloads (RSP-188)
   git: '@git', // the git rubric: card pages, later the advent wall (RSP-115)
+  sandbox: '@sandbox', // the Playground and its attractions, first the curl carousel (RSP-26)
   smoke: '@smoke', // the short production check in the release flow
   external: '@external', // asks a site outside ours (git-scm.com): opt-in, `npm run test:external`; never in the default run
 } as const;

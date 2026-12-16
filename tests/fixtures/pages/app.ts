@@ -168,6 +168,27 @@ export class App {
     return this.answers.evaluateAll((els) => els.map((el) => Number(el.getAttribute('data-testid')?.slice(7))));
   }
 
+  /** RSP-19, RSP-22: the question picture, the live region of Practice's result and the Traps announcement. */
+  get questionArt(): Locator {
+    return this.view('practice').getByTestId(TID.question).locator('img');
+  }
+  get practiceResult(): Locator {
+    return this.view('practice').getByTestId('practice-result');
+  }
+  get nextButton(): Locator {
+    return this.feedback.locator('button');
+  }
+  get trapsStatus(): Locator {
+    return this.view('traps').getByTestId('traps-status');
+  }
+  /** RSP-21: the pair titles on Traps (h2 under the page's h1) and any h3 there. */
+  get trapTitles(): Locator {
+    return this.view('traps').locator('.pair > h2');
+  }
+  get trapH3s(): Locator {
+    return this.view('traps').locator('h3');
+  }
+
   /** One situation in Traps (pair index, line index) and its code buttons. */
   situation(pair: number, line: number): Locator {
     return this.view('traps').getByTestId(TID.situation(pair, line));

@@ -33,6 +33,12 @@ const PATHS = (lang: Lang, t: Texts): [string, string, Level[]][] => [
       { name: t.lab.circles.crumb },
     ],
   ],
+  ['Playground', `/${lang}/sandbox/`, [{ name: t.sandbox.name }]], // RSP-26
+  [
+    'Playground › curl carousel',
+    `/${lang}/sandbox/curl/`,
+    [{ name: t.sandbox.name, href: `/${lang}/sandbox/` }, { name: t.sandbox.curl.crumb }],
+  ],
 ];
 
 /** The eye's 24px (RSP-220 AC5) and the rounding of line boxes and font metrics; a wrong margin is off by 4px or more. */

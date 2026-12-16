@@ -3,7 +3,7 @@
 // It also checks that en.js covers every card, class, trap and tool in site/data/http/, and that the git data
 // in site/data/git/ is consistent (RSP-117).
 // Run from the repo root: node scripts/check-locales.mjs   (exit code 1 on any problem; a candidate for CI)
-import { readdirSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
 
@@ -27,7 +27,7 @@ const problems = [];
 const PENDING = new Set([]);
 const pending = [];
 // new interface texts that wait the same way (RSP-226: the day row under a git card)
-const PENDING_UI = []; // RSP-239 hero: uk/en approved 2026-12-01, pl/da/lt/et 2026-12-02
+const PENDING_UI = []; // RSP-165: guests, lab.toGuests and ui.peek translated 2026-12-15 after Maryna approved uk/en
 const isPending = (path) => {
   if (PENDING_UI.some((p) => path === p || path.startsWith(p + '.'))) return true;
   const m = /^git\.cards\.([^.[]+)/.exec(path);
@@ -122,6 +122,36 @@ for (const f of files) {
 }
 for (const l of Object.keys(LOCALES))
   if (!files.includes(l + '.js')) problems.push(`index.js lists ${l}, but i18n/${l}.js doesn't exist`);
+
+// RSP-26: the carousel's cheat sheet has one text per flag the emulator knows (js/curl-emu.js FLAGS)
+const { FLAGS } = await load('js/curl-emu.js');
+if (en.sandbox.curl.flags.items.length !== FLAGS.length)
+  problems.push(
+    `en: sandbox.curl.flags.items has ${en.sandbox.curl.flags.items.length} texts, js/curl-emu.js FLAGS has ${FLAGS.length}`,
+  );
+
+// RSP-176: no Postman on the site (its desktop app installed agent instructions without asking, 2026-11). Every file in
+// site/ is searched. Locale files whose four rewritten "What to test" items and tool label wait for Maryna's approval of
+// uk/en are a warning until translated; then take the language out of POSTMAN_PENDING (empty before the release).
+const POSTMAN_PENDING = new Set([]);
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? walk(join(dir, e.name))
+      : /\.(js|mjs|html|css|json|md|txt)$/.test(e.name)
+        ? [join(dir, e.name)]
+        : [],
+  );
+const postmanWaits = [];
+for (const file of walk(SITE)) {
+  if (!/postman/i.test(readFileSync(file, 'utf8'))) continue;
+  const rel = file.slice(SITE.length + 1);
+  const m = /^i18n\/([a-z]{2})\.js$/.exec(rel);
+  if (m && POSTMAN_PENDING.has(m[1])) postmanWaits.push(rel);
+  else problems.push(`${rel}: mentions Postman (RSP-176: use curl / Copy as cURL)`);
+}
+if (postmanWaits.length)
+  console.warn(`⚠ Postman still in ${postmanWaits.join(', ')}: waits for translation (RSP-176, POSTMAN_PENDING)`);
 
 if (pending.length)
   console.warn(

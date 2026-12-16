@@ -2,7 +2,7 @@
 // and the page build (scripts/build-pages.mjs) make the same HTML from the same data.
 import { CLS, clsSym } from '../data/http/classes.js';
 import { BY } from '../data/http/cards.js';
-import { TOOLS, REF, MORE } from '../data/http/links.js';
+import { TOOLS, REF, MORE, DEVTOOLS } from '../data/http/links.js';
 import { cls, art, contactHref, esc } from './util.js';
 import { GLOBE, CHEVRON, CHECK, EXTERNAL } from './icons.js';
 
@@ -29,7 +29,21 @@ export function cardLinks(c, lang, toolLabels) {
   const more = (MORE[c] || []).map((x) => ({ label: x.label[lang] || x.label.en, u: x.u }));
   return out.concat(
     more,
-    TOOLS.map((x, i) => ({ label: toolLabels[i], u: x.u })),
+    TOOLS.map((x, i) => ({
+      label: toolLabels[i],
+      u: x.u,
+      ...(x.devtools && { devtools: devtoolsFor(toolLabels[i]) }),
+    })),
+  );
+}
+
+/** The DevTools link's other browsers: { firefox: { u, label }, safari: { u, label } }, the label's browser swapped. */
+function devtoolsFor(label) {
+  const rest = label.slice(DEVTOOLS.chrome.name.length);
+  return Object.fromEntries(
+    Object.entries(DEVTOOLS)
+      .filter(([b]) => b !== 'chrome')
+      .map(([b, d]) => [b, { u: d.u, label: d.name + rest }]),
   );
 }
 
@@ -140,6 +154,6 @@ export function siteFooter(lang, site, copy, pageUrl) {
         <li><a href="${esc(contactHref(subject, site.page, pageUrl))}" data-subject="${esc(subject)}" data-page="${esc(site.page)}" data-testid="foot-contact"><span class="foot-contact-text">${esc(site.contact)}</span><span class="sr-only foot-mail"> (${esc(site.mail)})</span></a></li>
         <li><a href="/.well-known/security.txt" data-testid="foot-security">security.txt</a></li>
       </ul>
-      <p class="foot-note"><span data-testid="foot-copy">${esc(copy)}</span><span data-testid="foot-credits">${esc(site.foot)}</span></p>
+      <p class="foot-note"><span data-testid="foot-copy">${esc(copy)}</span> <span data-testid="foot-credits">${esc(site.foot)}</span></p>
     </footer>`;
 }

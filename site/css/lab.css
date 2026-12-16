@@ -274,3 +274,28 @@
   stroke: var(--ink);
   stroke-width: 1;
 }
+
+/* The way between the Lab and the guest exhibition (RSP-165): text left, link right; on a phone the link under the
+   text (alignment standard 4, RSP-165 comment 10546). */
+.lab-way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 20px 24px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.lab-way a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .lab-way {
+    flex-direction: column;
+  }
+}

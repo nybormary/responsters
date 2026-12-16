@@ -1,7 +1,8 @@
 // Page build (RSP-90, URL scheme RSP-138, home page RSP-156): copies site/ to dist/ and writes, per language,
 // the home page at /<lang>/, the app at /<lang>/http/, one static page per creature at /<lang>/http/<code>/ and one per
 // git card at /<lang>/git/<id>/ (RSP-199), and the Lab at /<lang>/lab/, /<lang>/lab/geometry/,
-// /<lang>/lab/geometry/circles/ (RSP-209, RSP-211). Language-less URLs (/, /http/, /http/<code>/, /git/<id>/) show the English
+// /<lang>/lab/geometry/circles/ (RSP-209, RSP-211), and the Playground at /<lang>/sandbox/ with the curl carousel at
+// /<lang>/sandbox/curl/ (RSP-26). Language-less URLs (/, /http/, /http/<code>/, /git/<id>/) show the English
 // page itself, with a hint to open the visitor's language (RSP-216): no redirect at all, so nothing flashes. The same
 // file on Netlify and in a local run; no server-side language redirect (RSP-183).
 // Netlify runs the build before every deploy (netlify.toml) and publishes dist/.
@@ -18,7 +19,10 @@ import path from 'node:path';
 import { D, BY } from '../site/data/http/cards.js';
 import { CLS } from '../site/data/http/classes.js';
 import { CONF, PAIRS } from '../site/data/http/traps.js';
+import { TRY } from '../site/data/http/links.js';
 import { NEWS } from '../site/data/news.js';
+import { GUESTS } from '../site/data/guests.js';
+import { PROMPTS, SKILLS } from '../site/data/guest-prompts.js';
 import { GIT, EGG, WALL, TILT } from '../site/data/git/cards.js';
 import { GROUPS } from '../site/data/git/groups.js';
 import { gitCardBody, gitDocs, gitMain, gitSide, groupIcon, inline } from '../site/js/gitcard.js';
@@ -38,6 +42,7 @@ import {
 } from '../site/js/render.js';
 import { cls, art, addDays, dayMonth, contactHref } from '../site/js/util.js';
 import { PANELS, circleSvg, circleDefs, SWATCH, LEGEND, TEASER } from './lab-circle.mjs';
+import { CODES as CURL_CODES, FLAGS as CURL_FLAGS } from '../site/js/curl-emu.js';
 
 // The Git trademark line (git-scm.com/about/trademark, checked 2026-11-21): as the policy words it, in English on every
 // page, under the logo credit in "About"; the intro above the advent wall marks the first prominent "Git™".
@@ -87,7 +92,10 @@ const PAGE_FONTS = [
 // The app before its script: the site header and footer, and the rubric name "Responsters".
 const APP_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800'];
 const NEWS_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 700', 'bitter latin 800'];
+const CURL_FONTS = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800']; // RSP-26
 const ATKINSON_EXT = ['atkinson latin-ext 400', 'atkinson latin-ext 700']; // ą ę ł ś ž ė ų … in body text (pl, lt)
+// a guest mnemonic's page in Ukrainian (RSP-165): Latin name in Bitter 800, Cyrillic sign in Bitter 700
+const GUEST_UK = ['atkinson latin 400', 'atkinson latin 700', 'bitter latin 800', 'bitter cyrillic 700'];
 const FIRST_SCREEN_FONTS = {
   home: {
     uk: [...PAGE_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
@@ -110,7 +118,8 @@ const FIRST_SCREEN_FONTS = {
   // Bitter latin-ext 700. Re-check with the preload test in every language when a new entry goes on top.
   news: {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
-    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    // pl: the guests entry title «Ekspozycja gościnna» (Bitter 700) has an ś
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
   },
   // Lab pages (RSP-209, RSP-211): like "What's new", no codes; headings in Bitter 800 (h1, h2) and 700 (signs).
@@ -118,6 +127,44 @@ const FIRST_SCREEN_FONTS = {
     uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
     pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
+  },
+  // The Playground (RSP-26): the Lab's look; the carousel's terminal and DevTools come with the script. pl «Plac
+  // zabaw» and «Zabawne eksperymenty» need no Bitter latin-ext; lt «Žaidimų aikštelė» (h1, 800) and «Smagūs
+  // eksperimentai» (sign, 700) do.
+  sandbox: {
+    uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
+  },
+  // The curl carousel: no sign, so no Bitter 700 (its headings are 800).
+  'sandbox-curl': {
+    uk: [...CURL_FONTS, 'bitter cyrillic 800'],
+    // the carousel's own texts (lead, note) need Atkinson latin-ext in both weights; lt «curl karuselė» (h1) Bitter too
+    pl: [...CURL_FONTS, ...ATKINSON_EXT],
+    lt: [...CURL_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
+  },
+  // The guest exhibition (RSP-165): the Lab's look; Bitter 800 (h1, card names), 700 (signs). pl «Ekspozycja
+  // gościnna» (h1) and the lead need latin-ext; lt «Svečių ekspozicija» (h1) and «Mėgstamiausių radinių kolekcija»
+  // (sign) too. da/et texts stay within Latin-1.
+  guests: {
+    uk: [...NEWS_FONTS, 'bitter cyrillic 700', 'bitter cyrillic 800'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700', 'bitter latin-ext 800'],
+  },
+  // One mnemonic's page: its name (h1, Bitter 800) is Latin in every language; the sign (Bitter 700) is translated.
+  guest: {
+    uk: GUEST_UK,
+    pl: [...NEWS_FONTS, 'atkinson latin-ext 700'],
+    lt: [...NEWS_FONTS, 'atkinson latin-ext 700'],
+  },
+  // A mnemonic whose texts have letters beyond Latin-1 (SPIES: «ä, ł, ė», review 1) also needs Atkinson latin-ext 400.
+  'guest-ext': {
+    en: [...NEWS_FONTS, 'atkinson latin-ext 400'],
+    uk: [...GUEST_UK, 'atkinson latin-ext 400'],
+    pl: [...NEWS_FONTS, ...ATKINSON_EXT],
+    da: [...NEWS_FONTS, 'atkinson latin-ext 400'],
+    lt: [...NEWS_FONTS, ...ATKINSON_EXT],
+    et: [...NEWS_FONTS, 'atkinson latin-ext 400'],
   },
   'not-found': {
     uk: [...PAGE_FONTS, 'bitter cyrillic 800'],
@@ -128,11 +175,25 @@ const FIRST_SCREEN_FONTS = {
 // One card page needs more than its language's list: the Estonian 503 text has a š in the first screen's body text
 // (wider screens only; the page loads the file on every screen).
 const CARD_FONTS = { et: { 503: ['atkinson latin-ext 400'] } };
+// The same for one guest mnemonic (RSP-165): the uk sign «Дослідницьке тестування» has a space, which Bitter takes
+// from its latin file.
+const GUEST_FONTS = { uk: { sfdipot: ['bitter latin 700'] } };
 // Every page type × language not listed above uses its type's common set.
 const firstScreenFonts = (type, lang, code) =>
   [
-    ...(FIRST_SCREEN_FONTS[type][lang] || { app: APP_FONTS, news: NEWS_FONTS, lab: NEWS_FONTS }[type] || PAGE_FONTS),
+    ...(FIRST_SCREEN_FONTS[type][lang] ||
+      {
+        app: APP_FONTS,
+        news: NEWS_FONTS,
+        lab: NEWS_FONTS,
+        sandbox: NEWS_FONTS,
+        guests: NEWS_FONTS,
+        guest: NEWS_FONTS,
+        'sandbox-curl': CURL_FONTS,
+      }[type] ||
+      PAGE_FONTS),
     ...((type === 'creature' && CARD_FONTS[lang]?.[code]) || []),
+    ...((type.startsWith('guest') && GUEST_FONTS[lang]?.[code]) || []),
   ].map(fontFile);
 
 /**
@@ -157,14 +218,18 @@ async function moduleGraph(entry) {
   }
   return [...found].sort();
 }
-const MODULES = { app: await moduleGraph('/js/app.js'), site: await moduleGraph('/js/site.js') };
+const MODULES = {
+  app: await moduleGraph('/js/app.js'),
+  site: await moduleGraph('/js/site.js'),
+  '/js/sandbox-curl.js': await moduleGraph('/js/sandbox-curl.js'), // the curl carousel (RSP-26)
+};
 
 /**
  * The preload links of one page. The app also loads its language file (state.js imports it on start, after
  * all the modules above have run), so that one is preloaded too; the other pages load no language file.
  */
-function preloads(type, lang, code) {
-  const modules = type === 'app' ? [...new Set([...MODULES.app, `/i18n/${lang}.js`])] : MODULES.site;
+function preloads(type, lang, code, script = '/js/site.js') {
+  const modules = type === 'app' ? [...new Set([...MODULES.app, `/i18n/${lang}.js`])] : MODULES[script] || MODULES.site;
   return firstScreenFonts(type, lang, code)
     .map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`)
     .concat(modules.map((m) => `<link rel="modulepreload" href="${m}" />`))
@@ -183,6 +248,8 @@ const STYLES = {
   'not-found': ['fonts', 'base', 'site', 'card'],
   news: ['fonts', 'base', 'site', 'news'],
   lab: ['fonts', 'base', 'site', 'lab'],
+  sandbox: ['fonts', 'base', 'site', 'lab', 'sandbox'],
+  guests: ['fonts', 'base', 'site', 'lab', 'guests'],
   git: ['fonts', 'base', 'site', 'card', 'detail', 'git'],
   wall: ['fonts', 'base', 'site', 'advent'],
 };
@@ -277,6 +344,16 @@ const labGeometryUrl = (lang) => `${labUrl(lang)}geometry/`;
 const labCirclesUrl = (lang) => `${labGeometryUrl(lang)}circles/`;
 /** The Lab pages, in the order of the breadcrumbs. */
 const LAB_URLS = [labUrl, labGeometryUrl, labCirclesUrl];
+/** The Playground (RSP-26): sandboxUrl('uk') → '/uk/sandbox/'; the curl carousel → '/uk/sandbox/curl/'. */
+const sandboxUrl = (lang) => (lang ? `/${lang}` : '') + '/sandbox/';
+const sandboxCurlUrl = (lang) => `${sandboxUrl(lang)}curl/`;
+const SANDBOX_URLS = [sandboxUrl, sandboxCurlUrl];
+/** The guest exhibition (RSP-165): guestsUrl('uk') → '/uk/guests/'. */
+const guestsUrl = (lang) => (lang ? `/${lang}` : '') + '/guests/';
+/** One mnemonic of the guest exhibition: guestUrl('uk', 'spies') → '/uk/guests/spies/'. */
+const guestUrl = (lang, id) => `${guestsUrl(lang)}${id}/`;
+/** The guest exhibition's pages: the tiles, then one page per mnemonic. */
+const GUEST_URLS = [guestsUrl, ...GUESTS.map((g) => (lang) => guestUrl(lang, g.id))];
 /** Path of a creature page, e.g. creatureUrl('uk', 401) → '/uk/http/401/'. */
 const creatureUrl = (lang, c) => `${appUrl(lang)}${c}/`;
 /** Path of the git rubric (the advent wall, RSP-195), e.g. gitHome('uk') → '/uk/git/'. */
@@ -344,9 +421,26 @@ function creaturePage(lang, tx, d) {
   const title = `${c} ${d.s}: ${d.n}`;
   // Language menu: the same pill and list as in the app (RSP-109), built on <details> so it works without JS.
   const menu = langMenu(lang, (l) => creatureUrl(l, c), LANG_NAMES, ui.lang);
-  const qa = (tx.qa[c] || []).map((x) => `<li>${esc(x)}</li>`).join('');
+  // RSP-176: an item the curl carousel practises ends with a "Try it" link to its preset.
+  const qa = (tx.qa[c] || [])
+    .map((x, i) => {
+      const t = TRY[c]?.[0] === i ? TRY[c][1] : null;
+      const go = t
+        ? ` <a class="qa-try" href="${sandboxCurlUrl(lang)}?code=${t}" aria-label="${esc(ui.tryItLabel(t))}" data-testid="qa-try">${esc(ui.tryIt)}</a>`
+        : '';
+      return `<li>${esc(x)}${go}</li>`;
+    })
+    .join('');
   const links = cardLinks(c, lang, tx.tools)
-    .map((x) => `<li><a href="${x.u}" target="_blank" rel="noopener">${esc(x.label)} ↗</a></li>`)
+    .map((x) => {
+      // the DevTools link carries the other browsers' docs; js/site.js shows the visitor's (review 12)
+      const dt = x.devtools
+        ? ` data-testid="devtools-link"${Object.entries(x.devtools)
+            .map(([b, d]) => ` data-${b}-href="${d.u}" data-${b}-label="${esc(d.label)}"`)
+            .join('')}`
+        : '';
+      return `<li><a href="${x.u}" target="_blank" rel="noopener"${dt}>${esc(x.label)} ↗</a></li>`;
+    })
     .join('');
   const conf = (CONF[c] || []).map((x) => `<a href="${creatureUrl(lang, x)}">${x} ${BY[x].n}</a>`).join('');
 
@@ -732,10 +826,21 @@ function homePage(lang, tx) {
               <span class="enclosure-go">${esc(h.labEnter)}</span>
             </a>
           </li>
-          <li class="enclosure enclosure-soon" style="--stripe: var(--guest)" data-testid="enclosure-guest">
-            <span class="enclosure-top"><span class="sign sign-notice" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
-            <span class="enclosure-name">${esc(h.guestName)}</span>
-            <span>${esc(h.guestText)}</span>
+          <li class="enclosure" style="--stripe: var(--c4)" data-testid="enclosure-sandbox">
+            <a href="${sandboxUrl(lang)}" data-testid="enclosure-sandbox-link">
+              <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-sandbox">${esc(h.sandboxSign)}</span></span>
+              <span class="enclosure-name">${esc(h.sandboxName)}</span>
+              <span>${esc(h.sandboxText)}</span>
+              <span class="enclosure-go">${esc(h.sandboxEnter)}</span>
+            </a>
+          </li>
+          <li class="enclosure" style="--stripe: var(--guest)" data-testid="enclosure-guest">
+            <a href="${guestsUrl(lang)}" data-testid="enclosure-guest-link">
+              <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-guest">${esc(h.guestSign)}</span></span>
+              <span class="enclosure-name">${esc(h.guestName)}</span>
+              <span>${esc(h.guestText)}</span>
+              <span class="enclosure-go">${esc(h.guestEnter)}</span>
+            </a>
           </li>
         </ul>
         <div class="pavilions">
@@ -853,7 +958,12 @@ function newsPage(lang, tx) {
  * The head and frame of one Lab page (RSP-209): title, description, canonical, hreflang, the site header with the
  * language menu to the same Lab page, and the footer. `url` is one of LAB_URLS.
  */
-function labPage(lang, tx, url, { title, description, testid, body }) {
+function labPage(
+  lang,
+  tx,
+  url,
+  { title, description, testid, body, type = 'lab', fonts = type, main = 'lab', script = '/js/site.js', code },
+) {
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -865,14 +975,14 @@ function labPage(lang, tx, url, { title, description, testid, body }) {
     <link rel="canonical" href="${ORIGIN}${url(lang)}" />
     ${alternates(url)}
     ${ICONS}
-    ${styles('lab')}
-    ${preloads('lab', lang)}
-    <script type="module" src="/js/site.js"></script>
+    ${styles(type)}
+    ${preloads(fonts, lang, code, script)}
+    <script type="module" src="${script}"></script>
   </head>
   <body>
     <div class="wrap">
     ${siteHeader(lang, tx.site, langMenu(lang, url, LANG_NAMES, tx.ui.lang))}
-    <main class="lab" data-testid="${testid}">
+    <main class="${main}" data-testid="${testid}">
       ${body}
     </main>
     ${siteFooter(lang, tx.site, COPY, `${ORIGIN}${url(lang)}`)}
@@ -923,9 +1033,10 @@ function labSectionPage(lang, tx) {
         <h1 id="lab-title">${esc(t.h1)}</h1>
       </section>
       <section class="lab-section" aria-labelledby="lab-geometry" data-testid="lab-rubric-geometry">
-        <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.name)}</a></h2>
+        <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.short)}</a></h2>
         ${circlesCard(lang, t)}
-      </section>`,
+      </section>
+      <p class="lab-way" data-testid="lab-to-guests"><span>${esc(t.toGuests)}</span> <a href="${guestsUrl(lang)}" data-testid="lab-guests-link">${esc(t.toGuestsGo)}</a></p>`,
   });
 }
 
@@ -1106,12 +1217,317 @@ function redirects() {
   return `# Generated by scripts/build-pages.mjs (RSP-138, RSP-148, RSP-183): never edit dist/, change the build.\n${rules.join('\n')}\n`;
 }
 
+// ── The Playground (RSP-26) ─────────────────────────────────────────────────────────────────────────────────────
+// A rubric of its own on the zoo map: hands-on practice, safe to break. /<lang>/sandbox/ lists the attractions as
+// cards (room for more); the first one is the curl carousel /<lang>/sandbox/curl/ ("curl", so a round ride).
+
+/** Breadcrumbs of a Playground page: Playground › curl carousel. */
+function sandboxCrumbs(lang, tx, depth) {
+  const t = tx.sandbox;
+  const names = [t.name, t.curl.crumb];
+  return crumbs(
+    lang,
+    tx.site,
+    SANDBOX_URLS.slice(0, depth + 1).map((url, i) =>
+      i === depth ? { name: names[i] } : { name: names[i], href: url(lang) },
+    ),
+  );
+}
+
+// The carousel picture (RSP-26 review 4, made by Maryna with Gemini 2026-12-13): riders are curl flags -i, -L, -v and
+// { }, each with a little flag. 640×712, transparent; it sits on card paper so the dark lines show in the dark theme.
+const CAROUSEL_IMG = '/img/sandbox/carousel.webp';
+const CAROUSEL = `<img class="lab-teaser sbx-teaser" src="${CAROUSEL_IMG}" width="150" height="167" alt="" loading="lazy" decoding="async" />`;
+
+// "Now on a real site" (RSP-26 review 2): one tab per browser, each with its own documentation.
+const REAL_BROWSERS = ['chrome', 'firefox', 'safari'];
+const REAL_DOCS = {
+  chrome: 'https://developer.chrome.com/docs/devtools/network/reference#copy',
+  firefox: 'https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_list/index.html#context-menu',
+  safari: 'https://support.apple.com/guide/safari-developer/devcb5007d06/mac',
+};
+
+/** The card of the curl carousel on the Playground page. */
+const curlCard = (lang, t) => `<div class="lab-card" data-testid="sandbox-card-curl">
+          <div class="lab-card-text">
+            <h2 class="sbx-card-title"><a href="${sandboxCurlUrl(lang)}" data-testid="sandbox-link-curl">${esc(t.curl.name)}</a></h2>
+            <p>${esc(t.curl.card)}</p>
+            <span class="lab-go" aria-hidden="true">${esc(t.curl.go)}</span>
+          </div>
+          ${CAROUSEL}
+        </div>`;
+
+/** The Playground /<lang>/sandbox/ (RSP-26): its sign, title and the attraction cards. */
+function sandboxPage(lang, tx) {
+  const t = tx.sandbox;
+  return labPage(lang, tx, sandboxUrl, {
+    title: t.title,
+    description: t.description,
+    testid: 'sandbox-page',
+    type: 'sandbox',
+    body: `<section class="lab-intro" aria-labelledby="sandbox-title">
+        ${sandboxCrumbs(lang, tx, 0)}
+        <p class="sign sign-open" data-testid="sandbox-sign">${esc(t.sign)}</p>
+        <h1 id="sandbox-title">${esc(t.h1)}</h1>
+        <p class="lab-lead">${esc(t.description)}</p>
+      </section>
+      <section class="lab-section sbx-rides" aria-labelledby="sandbox-title" data-testid="sandbox-rides">
+        ${curlCard(lang, t)}
+      </section>`,
+  });
+}
+
 /**
- * sitemap.xml: the home page, the app, "What's new", the Lab pages (RSP-209), every creature page and every git card page whose advent day
+ * The texts the carousel's script needs, as JSON in the page (the built pages load no language file). A function
+ * text becomes a template: row(name, status) → "Request {0}, status {1}…"; the script fills {0} and {1}.
+ */
+function curlTexts(c) {
+  const tmpl = (v) => (typeof v === 'function' ? v('{0}', '{1}') : v);
+  const walk = (o) =>
+    Object.fromEntries(
+      Object.entries(o).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? walk(v) : tmpl(v)]),
+    );
+  return JSON.stringify(walk(c)).replace(/</g, '\\u003c');
+}
+
+/**
+ * The curl carousel /<lang>/sandbox/curl/ (RSP-26): the page shell; js/sandbox-curl.js draws the pretend page, Chrome
+ * DevTools and the terminal for the preset in ?code= (default 400) and answers with the pretend API (js/curl-emu.js).
+ * Without the script the page still reads: the intro, the presets, how to do it on a real site.
+ */
+function sandboxCurlPage(lang, tx) {
+  const c = tx.sandbox.curl;
+  const chips = CURL_CODES.map(
+    (code) =>
+      `<li><a class="sbx-chip" href="?code=${code}" data-code="${code}" data-testid="sbx-preset-${code}"><b>${code}</b> <span>${esc(c.presets[code].chip.replace(/^\d{3}\s*/, ''))}</span></a></li>`,
+  ).join('\n          ');
+  const steps = c.steps
+    .map((s, i) => `<li data-testid="sbx-step-${i + 1}">${i + 1}. ${esc(s)}</li>`)
+    .join('\n          ');
+  return labPage(lang, tx, sandboxCurlUrl, {
+    title: c.title,
+    description: c.description,
+    testid: 'sbx-page',
+    type: 'sandbox',
+    fonts: 'sandbox-curl',
+    main: 'lab sbx',
+    script: '/js/sandbox-curl.js',
+    body: `<section class="lab-intro" aria-labelledby="sbx-title">
+        ${sandboxCrumbs(lang, tx, 1)}
+        <div class="sbx-head">
+          <div class="sbx-head-text">
+            <h1 id="sbx-title">${esc(c.name)}</h1>
+            <p class="lab-lead" data-testid="sbx-lead">${esc(c.lead)}</p>
+            <p class="sbx-note" data-testid="sbx-note">${esc(c.note)}</p>
+          </div>
+          <img class="sbx-hero" src="${CAROUSEL_IMG}" width="300" height="334" alt="${esc(c.art)}" data-testid="sbx-hero" />
+        </div>
+      </section>
+      <nav class="sbx-presets" aria-label="${esc(c.presetsLabel)}" data-testid="sbx-presets">
+        <a class="sbx-arrow" data-testid="sbx-prev" aria-label="${esc(c.prevPreset)}" hidden>‹</a>
+        <ul role="list">
+          ${chips}
+        </ul>
+        <a class="sbx-arrow" data-testid="sbx-next" aria-label="${esc(c.nextPreset)}" hidden>›</a>
+        <p class="sbx-count" data-testid="sbx-count" hidden></p>
+      </nav>
+      <div class="sbx-run" data-testid="sbx-app" hidden>
+        <ol class="sbx-steps" role="list" data-testid="sbx-steps">
+          ${steps}
+        </ol>
+        <div class="sbx-task" data-testid="sbx-task" aria-live="polite">
+          <h2 class="sbx-task-title" data-testid="sbx-task-title"></h2>
+          <p data-testid="sbx-task-text"></p>
+          <p class="sbx-creature"><a data-testid="sbx-creature-link" href="${creatureUrl(lang, 400)}"></a></p>
+        </div>
+        <button type="button" class="sbx-fold" data-testid="sbx-fold" aria-expanded="true" aria-controls="sbx-window" hidden>
+          <span data-testid="sbx-fold-text"></span><b></b>
+        </button>
+        <section class="sbx-window" id="sbx-window" aria-label="${esc(c.browser)}" data-testid="sbx-window"></section>
+        <section class="sbx-term" aria-label="${esc(c.terminal)}" data-testid="sbx-terminal">
+          <div class="sbx-bar"><span class="sbx-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(c.terminal)}</span></div>
+          <label class="sr-only" for="sbx-cmd">${esc(c.command)}</label>
+          <textarea class="sbx-cmd" id="sbx-cmd" data-testid="sbx-command" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(c.placeholder)}"></textarea>
+          <div class="sbx-keys">
+            <button type="button" data-testid="sbx-run">${esc(c.run)}</button>
+            <button type="button" data-testid="sbx-paste">${esc(c.paste)}</button>
+            <button type="button" data-testid="sbx-wait" hidden>${esc(c.wait)}</button>
+            <span>${esc(c.newline)}</span>
+          </div>
+          <pre class="sbx-out" data-testid="sbx-output" aria-live="polite"></pre>
+        </section>
+        <p class="sbx-result" data-testid="sbx-result" aria-live="polite" hidden></p>
+      </div>
+      <section class="lab-section sbx-flags" aria-labelledby="sbx-flags-title" data-testid="sbx-flags">
+        <h2 id="sbx-flags-title">${esc(c.flags.title)}</h2>
+        <p>${esc(c.flags.lead)}</p>
+        <dl class="sbx-flag-list">
+          ${CURL_FLAGS.map((f, i) => `<dt data-testid="sbx-flag"><code>curl ${esc(f)}</code></dt><dd>${esc(c.flags.items[i])}</dd>`).join('\n          ')}
+        </dl>
+      </section>
+      <section class="lab-section sbx-real" aria-labelledby="sbx-real-title" data-testid="sbx-real">
+        <h2 id="sbx-real-title">${esc(c.real.title)}</h2>
+        <p>${esc(c.real.lead)}</p>
+        <div class="sbx-tabs" role="tablist" aria-label="${esc(c.real.tabs)}" data-testid="sbx-browser-tabs" hidden>
+          ${REAL_BROWSERS.map(
+            (b) =>
+              `<button type="button" role="tab" id="sbx-tab-${b}" aria-controls="sbx-panel-${b}" aria-selected="false" tabindex="-1" data-testid="sbx-browser-tab-${b}">${esc(c.real.browsers[b].name)}</button>`,
+          ).join('\n          ')}
+        </div>
+        ${REAL_BROWSERS.map(
+          (
+            b,
+          ) => `<div class="sbx-panel" id="sbx-panel-${b}" role="tabpanel" aria-labelledby="sbx-tab-${b}" data-testid="sbx-browser-panel-${b}">
+          <h3 class="sbx-panel-title">${esc(c.real.browsers[b].name)}</h3>
+          <ol>${c.real.browsers[b].steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+          <p><a href="${REAL_DOCS[b]}" target="_blank" rel="noopener">${esc(c.real.docs)}: ${esc(c.real.browsers[b].name)} ↗</a></p>
+        </div>`,
+        ).join('\n        ')}
+        <h3>${esc(c.real.pasteTitle)}</h3>
+        <ul class="sbx-terminals" data-testid="sbx-terminals">${c.real.terminals.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      </section>
+      <script type="application/json" id="sbx-texts">${curlTexts(c)}</script>
+      <script type="application/json" id="sbx-cards">${JSON.stringify(
+        Object.fromEntries(CURL_CODES.map((k) => [k, { name: `${k} ${BY[k].s}`, url: creatureUrl(lang, k) }])),
+      )}</script>`,
+  });
+}
+
+// ── The guest exhibition (RSP-165) ──────────────────────────────────────────────────────────────────────────────
+// Other people's mnemonics, credited and linked (data/guests.js). /<lang>/guests/ shows them as tiles (picture, name,
+// area, author; the whole tile is the link), each mnemonic has its own page /<lang>/guests/<id>/ like our other cards:
+// the picture beside the decoding, when to use it and the source (review 2–4, Maryna 2026-12-15: no turning over).
+// Both pages end with the way to the Lab, where our own mnemonics live (RSP-165 comment 10541).
+
+/** The author's name for a tile, or "not found yet". */
+const guestAuthor = (g, t) => (g.author ? g.author.name : t.noAuthor);
+
+/** One letter of the decoding: the big letter (decoration: the term starts with it), the term, its translation, a line. */
+const guestLetter = ([letter, term], [tr, line], lang) => `<li>
+              <span class="g-letter" aria-hidden="true">${esc(letter)}</span>
+              <span class="g-term"><b lang="en">${esc(term)}</b>${lang !== 'en' && tr !== term ? ` · ${esc(tr)}` : ''}</span>
+              <span class="g-line">${esc(line)}</span>
+            </li>`;
+
+/** The source line: author, work and year, a link to the author's own page (new tab); or "author not found yet". */
+function guestSource(g, t, lang, site) {
+  const a = g.author;
+  if (!a) {
+    const subject = `Mnemozoo: ${g.word}`;
+    return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> ${esc(t.noAuthor)} <a href="${esc(contactHref(subject, site.page, `${ORIGIN}${guestUrl(lang, g.id)}`))}" data-testid="guest-ask">${esc(t.noAuthorAsk)}</a></p>`;
+  }
+  return `<p class="g-src" data-testid="guest-source"><b>${esc(t.author)}:</b> <a href="${esc(a.url)}" target="_blank" rel="noopener" data-testid="guest-source-link">${esc(a.name)}, <span lang="en">${esc(a.work)}</span> (${a.year}) ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>`;
+}
+
+/** "by" before the author on a tile (Maryna 2026-12-15); uk shows «авт.», read in full by screen readers. */
+const guestTileBy = (g, t) =>
+  !g.author
+    ? ''
+    : t.tileBy === t.tileByFull
+      ? `<span class="g-by">${esc(t.tileBy)}</span> `
+      : `<span class="g-by" aria-hidden="true">${esc(t.tileBy)}</span><span class="sr-only">${esc(t.tileByFull)}</span> `;
+
+/** One tile on /<lang>/guests/: the area's sign first (CSS order, Maryna 2026-12-15), the picture, the name and "by"
+ *  the author; the name is the link over the tile. The sign comes last in the markup, so it is read after the name. */
+const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
+          <img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" />
+          <div class="g-tile-text">
+            <h2 class="g-word"><a href="${guestUrl(lang, g.id)}" lang="en" data-testid="guest-link">${esc(g.word)}</a></h2>
+            <p class="g-author" data-testid="guest-author">${guestTileBy(g, t)}${esc(guestAuthor(g, t))}</p>
+          </div>
+          <p class="sign g-tile-sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+        </li>`;
+
+/** A prompt we tried, built on the mnemonic (review 6): collapsed, in English; none for the others. */
+const guestPrompt = (g, t) =>
+  PROMPTS[g.id]
+    ? `<details class="g-prompt" data-testid="guest-prompt">
+            <summary>${esc(t.prompt)}</summary>
+            <p>${esc(t.promptNote[g.term])}</p>
+            <pre lang="en"><code>${esc(PROMPTS[g.id])}</code></pre>
+          </details>`
+    : '';
+
+/** A ready-made skill by another author that we tried (SFDIPOT): collapsed like our prompt, with the author's link and
+ *  the charter we ran it with. */
+const guestSkill = (g, t) => {
+  const k = SKILLS[g.id];
+  if (!k) return '';
+  return `<details class="g-prompt" data-testid="guest-skill">
+            <summary>${esc(t.skill)}</summary>
+            <p>${esc(t.skillNote[g.term](k.author))}</p>
+            <p><a href="${esc(k.url)}" target="_blank" rel="noopener" data-testid="guest-skill-link">${esc(k.author)}, <span lang="en">${esc(k.name)}</span> ↗<span class="sr-only"> ${esc(t.newTab)}</span></a></p>
+            <p>${esc(t.skillCharter)}</p>
+            <pre lang="en"><code>${esc(k.charter)}</code></pre>
+          </details>`;
+};
+
+/** The way to the Lab, at the end of the exhibition pages. */
+const toLab = (lang, t) =>
+  `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
+
+/** The guest exhibition /<lang>/guests/ (RSP-165): breadcrumbs, sign, title, lead, the tiles, the way to the Lab. */
+function guestsPage(lang, tx) {
+  const t = tx.guests;
+  return labPage(lang, tx, guestsUrl, {
+    title: t.title,
+    description: t.description,
+    testid: 'guests-page',
+    type: 'guests',
+    body: `<section class="lab-intro" aria-labelledby="guests-title">
+        ${crumbs(lang, tx.site, [{ name: t.name }])}
+        <p class="sign sign-open" data-testid="guests-sign">${esc(t.sign)}</p>
+        <h1 id="guests-title">${esc(t.h1)}</h1>
+        <p class="lab-lead">${esc(t.lead)}</p>
+      </section>
+      <ul class="g-tiles" data-testid="guest-tiles">
+        ${GUESTS.map((g) => guestTile(g, t, lang)).join('\n        ')}
+      </ul>
+      ${toLab(lang, t)}`,
+  });
+}
+
+/** One mnemonic /<lang>/guests/<id>/: breadcrumbs, area, name, author; the picture beside the decoding. */
+function guestPage(lang, tx, g) {
+  const t = tx.guests;
+  const c = t.cards[g.id];
+  const terms = g.letters.map(([, term]) => term).join(', ');
+  return labPage(lang, tx, (l) => guestUrl(l, g.id), {
+    title: `${g.word}: ${t.kinds[g.kind]} · ${t.name} · Mnemozoo`,
+    description: `${g.word}: ${terms}. ${c.when}`,
+    testid: 'guest-page',
+    type: 'guests',
+    fonts: /[\u0100-\u024f]/.test(JSON.stringify(c)) ? 'guest-ext' : 'guest',
+    code: g.id,
+    body: `<section class="lab-intro" aria-labelledby="guest-title">
+        ${crumbs(lang, tx.site, [{ name: t.name, href: guestsUrl(lang) }, { name: g.word }])}
+        <p class="sign sign-open" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+        <h1 id="guest-title" lang="en">${esc(g.word)}</h1>
+        <p class="lab-lead g-author" data-testid="guest-author">${esc(t.by[g.term])}: ${esc(guestAuthor(g, t))}</p>
+      </section>
+      <article class="g-sheet" aria-labelledby="guest-title" data-testid="guest-sheet">
+        <img class="g-art" src="${g.art}" width="720" height="720" alt="${esc(c.alt)}" decoding="async" data-testid="guest-art" />
+        <div class="g-text">
+          ${g.say ? `<p class="g-say">${esc(t.say)}: <span lang="en">${esc(g.say)}</span></p>` : ''}
+          <ol class="g-letters" data-testid="guest-letters">
+            ${g.letters.map((l, i) => guestLetter(l, c.letters[i], lang)).join('\n            ')}
+          </ol>
+          <p class="g-when"><b>${esc(t.when)}:</b> ${esc(c.when)}</p>
+          ${guestSource(g, t, lang, tx.site)}
+          ${guestPrompt(g, t)}${guestSkill(g, t)}
+        </div>
+      </article>
+      <p class="g-back-link"><a class="back" href="${guestsUrl(lang)}" data-testid="guest-back">← ${esc(t.back)}</a></p>
+      ${toLab(lang, t)}`,
+  });
+}
+
+/**
+ * sitemap.xml: the home page, the app, "What's new", the Lab pages (RSP-209), the Playground (RSP-26), every creature page and every git card page whose advent day
  * has come (gitIndexed: by INDEX_UNTIL, RSP-199, RSP-232) in every language, each with its hreflang alternates.
  */
 function sitemap(today) {
-  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS]
+  const groups = [homeOrRoot, appUrl, newsUrl, ...LAB_URLS, ...SANDBOX_URLS, ...GUEST_URLS]
     .concat(D.map((d) => (l) => creatureUrl(l, d.c)))
     .concat(wallIndexed ? [gitHome] : [])
     .concat(GIT.filter(gitIndexed).map((g) => (l) => gitUrl(l, g.id)));
@@ -1164,6 +1580,8 @@ async function checkBeacons() {
     `${gitHome(l).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(l, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(l).slice(1)}index.html`),
+    ...SANDBOX_URLS.map((url) => `${url(l).slice(1)}index.html`),
+    ...GUEST_URLS.map((url) => `${url(l).slice(1)}index.html`),
   ]).concat('404.html');
   const bare = [
     'index.html',
@@ -1173,6 +1591,8 @@ async function checkBeacons() {
     `${gitHome(null).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(null, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(null).slice(1)}index.html`),
+    ...SANDBOX_URLS.map((url) => `${url(null).slice(1)}index.html`),
+    ...GUEST_URLS.map((url) => `${url(null).slice(1)}index.html`),
   ];
   for (const file of stay.concat(bare))
     if ((await count(file)) !== 1)
@@ -1284,6 +1704,10 @@ async function build() {
     await page(labUrl(lang), labSectionPage(lang, tx));
     await page(labGeometryUrl(lang), labGeometryPage(lang, tx));
     await page(labCirclesUrl(lang), labCirclesPage(lang, tx));
+    await page(sandboxUrl(lang), sandboxPage(lang, tx));
+    await page(sandboxCurlUrl(lang), sandboxCurlPage(lang, tx));
+    await page(guestsUrl(lang), guestsPage(lang, tx));
+    for (const g of GUESTS) await page(guestUrl(lang, g.id), guestPage(lang, tx, g));
     for (const d of D) {
       await page(creatureUrl(lang, d.c), creaturePage(lang, tx, d));
       pages++;
@@ -1294,7 +1718,15 @@ async function build() {
       gitPages++;
     }
   }
-  for (const rest of ['/', appUrl(null), newsUrl(null), gitHome(null), ...LAB_URLS.map((url) => url(null))]
+  for (const rest of [
+    '/',
+    appUrl(null),
+    newsUrl(null),
+    gitHome(null),
+    ...LAB_URLS.map((url) => url(null)),
+    ...SANDBOX_URLS.map((url) => url(null)),
+    ...GUEST_URLS.map((url) => url(null)),
+  ]
     .concat(D.map((d) => creatureUrl(null, d.c)))
     .concat(GIT.map((g) => gitUrl(null, g.id))))
     await page(rest, barePage(await readFile(path.join(DIST, 'en', rest, 'index.html'), 'utf8'), hints));
@@ -1303,7 +1735,7 @@ async function build() {
   await checkBeacons();
   const pictures = await stampPictures();
   console.log(
-    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
+    `build-pages: ${pictures.stamped} picture URLs versioned ?v=${pictures.v} (RSP-228); ${LANGS.length} home pages + ${LANGS.length} app pages + ${LANGS.length} news pages + ${LANGS.length * LAB_URLS.length} Lab pages + ${LANGS.length * SANDBOX_URLS.length} Playground pages + ${LANGS.length * GUEST_URLS.length} guest exhibition pages + ${pages} creature pages (${LANGS.length} languages × ${D.length} cards) + ${gitPages} git card pages (${GIT.filter(gitOpen).length} of ${GIT.length} cards open on ${BUILD_DATE}, ${GIT.filter(gitIndexed).length} indexed until ${INDEX_UNTIL}, advent start ${ADVENT_START}, ${ADVENT_DAYS} days) + the advent wall, the English pages at the language-less paths, _redirects → dist/`,
   );
 }
 

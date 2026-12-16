@@ -22,6 +22,7 @@ export default {
     qArt: 'Mis kood see on?',
     qCode: 'Kes see on?',
     qHard: 'Mis on selle oleku nimi?',
+    peek: 'Piilud DevToolsi? Jah, pildi failinimi ongi vastus. See pole sohk, see on uuriv testimine 😉',
     hint: 'Vihje',
     hintIs: (n) => `See on ${n}`,
     hintUsed: 'Vihjega: läheb punktide sisse, aga mitte ✓ jaoks.',
@@ -33,6 +34,8 @@ export default {
     when: 'Kus sa sellega kokku puutud',
     conf: 'Aetakse sageli segi',
     qa: 'Mida testida',
+    tryIt: 'Proovi', // RSP-176
+    tryItLabel: (code) => `Proovi curli karussellil: ${code}`,
     links: 'Tööriistad ja lisalugemine',
     traps: 'Koodipaarid, mida aetakse kõige sagedamini segi. Loe reeglit ja sorteeri olukorrad.',
     lang: 'Keel',
@@ -234,7 +237,7 @@ export default {
       "Pärast deploy'd ava sait brauseris, mis on seal varem käinud, vahemälu tühjendamata → sait töötab vigadeta (vanad ja uued failid ei segune) ja uus versioon ilmub kohe või lubatud vahemäluaja jooksul.",
     ],
     400: [
-      'Saada Postmanis (või DevToolsis) katkise JSON-iga või kohustusliku väljata request → olek 400, mitte 500.',
+      'Saada katkine JSON või jäta kohustuslik väli välja → olek 400, mitte 500.',
       'Saada sama katkine request ja loe veateadet → see ütleb, mis täpselt valesti on (milline väli, milline vorming).',
       "Vaata kogu veavastust → seal pole stack trace'i, failiteid ega SQL-i.",
     ],
@@ -254,7 +257,7 @@ export default {
       'Ava olematu leht avatud Network vahekaardiga → olek on päriselt 404, mitte 200 („soft 404“).',
     ],
     405: [
-      'Saada Postmanis DELETE (või PUT) endpointi, mis ainult loeb andmeid (nt avalik loend) → olek 405, midagi ei kustutata.',
+      'Saada DELETE endpointi, mis ainult loeb andmeid (nt avalik nimekiri) → olek 405, midagi ei kustutata.',
       'Vaata selle 405 vastuse päiseid → seal on Allow päis lubatud meetodite loendiga.',
       'Proovi endpointil iga toetamata meetodit → alati 405, mitte kunagi 404 ega 500.',
     ],
@@ -273,7 +276,7 @@ export default {
       'Lae üles selgelt liiga suur fail → selge teade lubatud suurusega, mitte katkenud ühendus ega lõputu üleslaadimine.',
     ],
     415: [
-      "Saada Postmanis korrektne JSON-sisu päisega Content-Type: text/plain (või ilma Content-Type'ita) → olek 415, mitte 500.",
+      'Saada korrektne JSON päisega Content-Type: text/plain → olek 415, mitte 500.',
       "Saada samad andmed XML-i või form-data'na endpointi, mis võtab ainult JSON-it → olek 415 ja teade, millist vormingut oodatakse.",
     ],
     418: [
@@ -292,7 +295,7 @@ export default {
     ],
     500: [
       "Eemalda DevToolsis (Elements vahekaart) väljalt maxlength, required või pattern ja saada vorm ootamatute andmetega: emoji, tekst ühe märgi võrra üle backendi või andmebaasi piiri, <script>, ' OR 1=1 → 500 ei tule: kas tavaline tulemus või valideerimisviga.",
-      "Kui vorm valideerib JavaScriptiga, kopeeri request Network'is (Copy as fetch) või ava see Postmanis, pane samad andmed ja saada → jälle 500 ei tule.",
+      'Kui vorm kontrollib andmeid JavaScriptiga, saada samad andmed vormist mööda otse serverisse → jälle pole 500.',
       'Kui 500 siiski juhtub, vaata lehte → kasutajale mõeldud teade ilma tehnilise infota (nt „Midagi läks valesti, proovi uuesti“).',
       'Pärast 500 vaata logisid või monitooringut → viga on seal koos aja, URL-i ja requesti üksikasjadega.',
     ],
@@ -454,8 +457,25 @@ export default {
     kinds: { new: 'Uus', improved: 'Täiustatud', fixed: 'Parandatud' },
     bug: 'Näed viga? Kirjuta loomatalitajale', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
-    reported: 'Leidis külastaja', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Külalisnäitus',
+        line: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan, elavad nüüd loomaaias.',
+        items: [
+          'SPIES, SFDIPOT ja SPIFFy, igaüks koos lahtiseletuse, autori ja lingiga algallikale.',
+          'Igaühega on kaasas testitud prompt või valmis oskus tehisintellekti assistendile, proovitud Mnemozoo enda peal.',
+        ],
+      },
+      playground: {
+        title: 'Mänguväljak',
+        line: 'Loomaaia uus mänguala, meie „liivakast“. Alustame curlist.',
+        items: [
+          'curli karussell: kopeeri request brauserist, muuda seda terminalis ja saa serverilt 11 erinevat vastust, 301-st 429-ni.',
+          'Kaartidel on „Mida testida“ punktidel, mida saab harjutada, nüüd link „Proovi“ karusselli juurde.',
+          'DevToolsi link kaartidel viib just sinu brauseri dokumentatsioonini.',
+        ],
+      },
       breadcrumbs: {
         title: 'Leivapururada',
         line: 'Alati on näha, kus sa saidil oled, ja saad astuda sammu tagasi.',
@@ -534,12 +554,15 @@ export default {
   lab: {
     title: 'Labor · Mnemozoo',
     description: 'Minu enda mnemoonikad ja skeemid testijatele: testiliigid ühel tooteringil ja muud.',
-    sign: 'Labor · omad meetodid',
+    sign: 'Omad meetodid',
     h1: 'Labor',
     name: 'Labor',
+    toGuests: 'Teiste autorite mnemoonikad on külalisnäitusel.',
+    toGuestsGo: 'Külalisnäitusele →',
     geometry: {
       title: 'Testimise geomeetria · Labor · Mnemozoo',
       name: 'Testimise geomeetria',
+      short: 'Geomeetria', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testiliigid kujunditena: millist osa tootest me kontrollime ja kui sügavalt.',
     },
     circles: {
@@ -605,7 +628,319 @@ export default {
         'ISTQB sõnastikus on sanity test smoke testi sünonüüm. Praktikas eristatakse neid sageli: smoke on lai ja pinnapealne, sanity kitsas ja sügav. Sellel lehel on näidatud praktiline tähendus. Korduvtesti nimetab ISTQB confirmation testing.',
     },
   },
+  // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
+  sandbox: {
+    title: 'Mänguväljak · Mnemozoo',
+    description: 'Harjutus testijatele: siin võib turvaliselt eksida ja õppida.',
+    sign: 'Lõbusad katsed',
+    h1: 'Mänguväljak',
+    name: 'Mänguväljak',
+    curl: {
+      title: 'curli karussell · Mänguväljak · Mnemozoo',
+      description:
+        'Kopeeri request Chrome DevToolsist cURL-ina, muuda seda terminalis ja vaata, mida server vastab: 301-st 429-ni.',
+      name: 'curli karussell',
+      crumb: 'curli karussell',
+      card: 'Kopeeri request brauserist, muuda seda terminalis ja vaata, mida server vastab: 301-st 429-ni.',
+      go: 'Karussellile →',
+      art: 'Ümmargune karussell. Sellel sõidavad curli lipud: i, L, v ja paar looksulge, igaüks lehvitab väikest lippu.',
+      lead: 'Vorm lehel kontrollib andmeid juba brauseris, aga server peab neid ka ise kontrollima. Siin läheme vormist mööda: kopeeri request DevToolsist, muuda seda terminalis ja vaata, mida server vastab.',
+      note: 'See on harjutussõit. Kopeerimine on päris: käsk jõuab lõikelauale ja töötab ka päris terminalis. Brauser, DevTools, terminal ja server on siin näilised: ükski request ei lahku lehelt.',
+      presetsLabel: 'Mida kontrollime',
+      prevPreset: 'Eelmine näide',
+      nextPreset: 'Järgmine näide',
+      count: (n, total) => `${n} / ${total}`,
+      steps: ['Saada vorm', 'Copy as cURL', 'Muuda ja käivita'],
+      browser: 'Brauseri aken koos DevToolsiga',
+      folded: 'Brauser ja DevTools kokku volditud. Request on lõikelaual.',
+      unfolded: 'Brauser ja DevTools',
+      show: 'Näita brauserit',
+      hide: 'Voldi brauser kokku',
+      empty: 'Requeste veel pole. Kasuta ülal olevat lehte ja request ilmub siia.',
+      row: (name, status) => `Request ${name}, olek ${status}. Paremklõps, Shift+F10 või nupp ⋮ avab selle menüü.`,
+      more: 'Requesti menüü',
+      next: 'Edasi: paremklõps requestil → Copy → Copy as cURL (bash)',
+      closePane: 'Sulge requesti paneel',
+      step2Title: '2. samm: leia request Networkist',
+      step2:
+        'Klõpsa requestil, et näha Headers ja Payload. Siis paremklõps sellel (või ⋮, või Shift+F10) → Copy → Copy as cURL (bash).',
+      step3Title: '3. samm: kleebi käsk terminali',
+      pasteOk:
+        'Käsk on lõikelaual. Klõpsa terminalis ja kleebi see: Macis Cmd+V, Windowsis ja Linuxis Ctrl+V. Või vajuta Kleebi.',
+      pasteFail: 'Brauser ei andnud lehele ligipääsu lõikelauale. Vajuta Kleebi ja käsk ilmub terminali.',
+      changeTitle: '3. samm: muuda käsku ja käivita see',
+      noClip: 'Midagi pole veel kopeeritud: kopeeri esmalt request Networkis (Copy → Copy as cURL (bash)).',
+      urlOnly: 'Kopeeriti ainult aadress. Terminal vajab kogu requesti: Copy → Copy as cURL (bash).',
+      urlFail:
+        'Brauser ei andnud lehele ligipääsu lõikelauale, nii et midagi ei kopeeritud. Terminal vajab niikuinii kogu requesti: Copy → Copy as cURL (bash).',
+      cmd: 'Copy as cURL (cmd) on Windowsi käsuviiba jaoks. See terminal töötab nagu Macis: vali Copy as cURL (bash).',
+      newPage:
+        'See on juba uus aadress, see vastab kohe 200. Selle ülesande jaoks kopeeri esimene request, vana link olekuga 301.',
+      terminal: 'Terminal',
+      command: 'curli käsk',
+      placeholder: 'Kleebi kopeeritud käsk siia: Cmd+V või Ctrl+V',
+      run: 'Käivita (Enter)',
+      newline: 'Shift+Enter: uus rida, ↑: viimane käsk',
+      paste: 'Kleebi',
+      wait: '60 sekundit möödas',
+      waited: 'Näiline kell liikus 60 sekundit edasi.',
+      noStatus: '# Olekut ei näidata. Lisa -i kohe curli järele.',
+      errors: {
+        empty: 'Kirjuta või kleebi esmalt käsk.',
+        quote: 'Käsus on jutumärk, mis ei sulgu. Kontrolli --data-raw lõppu.',
+        command: (w) => `zsh: command not found: ${w}`,
+        url: 'curl: no URL specified',
+        emulator: 'See on emulaator ja seda ta ei oska. Jätka oma terminalis 🙂',
+      },
+      creature: (name) => `Olendi kaart: ${name} →`,
+      done: (code) => `Tehtud: server vastas ${code}, mitte 500. Nii peabki olema.`,
+      still: (code) => `Server vastas ${code}: request on ikka korrektne. Muuda seda nii, nagu ülesanne ütleb.`,
+      other: (code) => `Server vastas ${code}. Mitte 500, hea, aga ülesanne oli millestki muust. Proovi uuesti.`,
+      blind: 'Vastus tuli, aga ilma -i-ta pole olekut näha. Lisa -i kohe curli järele.',
+      real: {
+        title: 'Nüüd päris saidil',
+        lead: 'Kus kopeerida, sõltub brauserist; kuhu kleepida, sõltub terminalist.',
+        tabs: 'Brauser',
+        steps: 'Sammud',
+        docs: 'Dokumentatsioon',
+        browsers: {
+          chrome: {
+            name: 'Chrome ja Edge',
+            steps: [
+              'Ava DevTools: F12 või Ctrl+Shift+I (Macis Cmd+Option+I), siis vahekaart Network.',
+              'Tee lehel toiming. Request ilmub nimekirja; filter Fetch/XHR jätab alles ainult API-kutsed.',
+              'Paremklõps requestil → Copy → Copy as cURL. Windowsis on neid kaks: Copy as cURL (bash) ja Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Ava Network Monitor: Ctrl+Shift+E (Macis Cmd+Option+E) või F12 ja siis Network.',
+              'Tee lehel toiming. Request ilmub nimekirja; filter XHR jätab alles ainult API-kutsed.',
+              'Paremklõps requestil → Copy Value → Copy as cURL. Windowsis on neid kaks: Copy as cURL (POSIX) ja Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Üks kord: Safari → Settings → Advanced → märgi „Show features for web developers“.',
+              'Ava Web Inspector: Cmd+Option+I, siis vahekaart Network, ja tee lehel toiming.',
+              'Paremklõps requestil → Copy as cURL. Safaril pole Copy alammenüüd.',
+            ],
+          },
+        },
+        pasteTitle: 'Kuhu kleepida',
+        terminals: [
+          'macOS ja Linux: Terminal. Macis annab brauser ühe variandi, Linuxis võta bash (Chrome, Edge) või POSIX (Firefox).',
+          'Windows, käsuviip: võta cmd (Chrome, Edge) või Windows (Firefox).',
+          'Windows, Git Bash või WSL: võta bash (Chrome, Edge) või POSIX (Firefox).',
+          'Windows PowerShell: kopeeritud käsk ei kleepu nii, nagu on, ja sõna curl võib seal olla teine käsk (Invoke-WebRequest). Kasuta käsuviipa või Git Bashi.',
+        ],
+      },
+      flags: {
+        title: 'Karusselli lipud',
+        lead: 'curli valikuid nimetatakse lippudeks. Karussell tunneb neid: proovi neid mis tahes näitega.',
+        items: [
+          'näitab olekut ja vastuse päiseid',
+          'järgib ümbersuunamist (301, 302) uuele aadressile',
+          'saadab teise meetodi',
+          'lisab või muudab päist',
+          'saadab sisu (meetodiks saab POST)',
+          'ainult päised: meetod HEAD, sisu pole',
+          'kogu vahetus: mis läks välja (>) ja mis tuli tagasi (<)',
+          'ainult olekukood: mugav skriptides ja kiiretes kontrollides',
+        ],
+      },
+      pages: {
+        add: {
+          h: 'Uus olend',
+          name: 'Nimi',
+          code: 'HTTP-kood',
+          send: 'Lisa olend',
+          sent: 'Olend lisatud. Nüüd vaata alla, Networki.',
+          check: 'Vorm: kood peab olema 100 kuni 599. (See on JavaScripti kontroll brauseris.)',
+        },
+        list: {
+          h: 'Olendid aedikutes',
+          send: 'Värskenda nimekirja',
+          sent: 'Nimekiri värskendatud. Vaata alla, Networki.',
+        },
+        one: { h: 'Olendi kaart', send: 'Ava Teapot', sent: 'Kaart avatud. Vaata alla, Networki.' },
+        me: {
+          h: 'Minu profiil',
+          send: 'Ava minu profiil',
+          sent: 'Profiil avatud (oled sisse logitud kui Anna). Vaata alla, Networki.',
+        },
+        admin: {
+          h: 'Admini leht',
+          token: 'Annal, tavakasutajal, on token anna-7f3c.',
+          send: 'Kustuta Owl',
+          sent: 'Owl kustutatud (oled admin). Vaata alla, Networki.',
+        },
+        register: {
+          h: 'Registreerumine',
+          email: 'E-post',
+          password: 'Parool',
+          send: 'Loo konto',
+          sent: 'Konto loodud. Vaata alla, Networki.',
+          taken: 'Aadressil anna@zoo.example on juba konto.',
+        },
+        login: {
+          h: 'Sisselogimine',
+          user: 'Kasutajanimi',
+          password: 'Parool',
+          send: 'Logi sisse',
+          sent: 'Sisse logitud. Vaata alla, Networki.',
+        },
+        old: {
+          h: 'Vana link',
+          link: 'Teapot (vana järjehoidja)',
+          sent: 'Vana aadress viis sind uuele lehele. Vaata alla, Networki: filter Doc.',
+        },
+      },
+      presets: {
+        301: {
+          chip: '301 vana link',
+          title: 'Vana aadress: 301 ja -L järgib seda',
+          now: 'Kopeeri Networkis request olekuga 301, mitte uus leht. Lisa -i kohe curli järele ja käivita: näed 301 ja Location. Siis lisa ka -L ja käivita uuesti: curl liigub uuele lehele.',
+        },
+        304: {
+          chip: '304 muutmata',
+          title: 'Midagi ei muutunud: 304 kogu nimekirja asemel',
+          now: 'Ava vahekaart Headers ja leia etag jaotisest Response Headers. Lisa kohe curli järele terve tükk -i -H \'if-none-match: "v7"\' ja ära unusta tühikut aadressi ees. Pärast käivitamist: 304 ja tühi sisu.',
+        },
+        400: {
+          chip: '400 katkine JSON',
+          title: 'Katkine JSON: 400, mitte 500',
+          now: 'Kustuta --data-raw lõpust sulgev } (või eemalda "name"), lisa -i kohe curli järele ja vajuta Enter.',
+        },
+        401: {
+          chip: '401 sisse logimata',
+          title: 'Ilma sisselogimiseta: 401 ja andmeid pole',
+          now: 'Kustuta authorization-rida (-H ja selle jutumärgid), lisa -i curli järele ja vajuta Enter.',
+        },
+        403: {
+          chip: '403 pole lubatud',
+          title: 'Admini toiming tavakasutajana: 403',
+          now: 'Käsk kannab admini tokenit. Vaheta admin-91d2 Anna tokeni anna-7f3c vastu, lisa -i curli järele ja vajuta Enter.',
+        },
+        404: {
+          chip: '404 sellist id-d pole',
+          title: 'Id, mida pole olemas: 404, mitte 500',
+          now: 'Muuda aadressis 42 väärtuseks 999999, lisa -i curli järele ja vajuta Enter.',
+        },
+        405: {
+          chip: '405 vale meetod',
+          title: 'Ainult lugemiseks nimekiri: DELETE-le 405',
+          now: 'Lisa -i -X DELETE kohe curli järele ja vajuta Enter.',
+        },
+        409: {
+          chip: '409 juba olemas',
+          title: 'E-post, millel on juba konto: 409',
+          now: 'Muuda --data-raw-s e-post väärtuseks anna@zoo.example, lisa -i curli järele ja vajuta Enter.',
+        },
+        415: {
+          chip: '415 vale tüüp',
+          title: 'Vale sisutüüp: 415, mitte 500',
+          now: 'Muuda application/json väärtuseks text/plain (või kustuta see -H-rida), lisa -i curli järele ja vajuta Enter.',
+        },
+        422: {
+          chip: '422 vormist mööda',
+          title: 'Mine vormi kontrollist mööda: 422, mitte kunagi 500',
+          now: 'Vorm ei lase 999 läbi, curl laseb. Muuda --data-raw-s 418 väärtuseks 999, lisa -i curli järele ja vajuta Enter.',
+        },
+        429: {
+          chip: '429 liiga palju',
+          title: 'Liiga palju katseid: 429 ja Retry-After',
+          now: 'Lisa -i curli järele ja käivita käsk 6 korda (↑ toob selle tagasi). Kuues saab 429. Vajuta „60 sekundit möödas“ ja see töötab jälle; kasutajal "user":"bob" on oma limiit.',
+        },
+      },
+    },
+  },
   // Avaleht /<lang>/ (RSP-156).
+  guests: {
+    title: 'Külalisnäitus · Mnemozoo',
+    description:
+      'Teiste autorite mnemoonikad ja heuristikad testijatele: SPIES, SFDIPOT ja SPIFFy koos lahtiseletuse ja linkidega allikatele.',
+    sign: 'Lemmikleidude kogu',
+    h1: 'Külalisnäitus',
+    name: 'Külalisnäitus',
+    lead: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan. Ava kaart: seal on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
+    kinds: { i18n: 'Rahvusvahelistamine', exploratory: 'Uuriv testimine', automation: 'Automatiseerimine' },
+    back: 'Külalisnäitusele',
+    tileBy: 'aut.',
+    tileByFull: 'autor:',
+    say: 'Hääldatakse',
+    by: { mnemonic: 'Mnemoonika autor', heuristic: 'Heuristika autor' },
+    prompt: 'Prompt tehisintellekti assistendile',
+    promptNote: {
+      mnemonic:
+        'Katse automatiseerida kontrolli selle mnemoonika järgi, proovitud Mnemozoo enda peal. Täida enne saatmist noolsulud.',
+      heuristic:
+        'Katse automatiseerida kontrolli selle heuristika järgi, proovitud Mnemozoo enda peal. Täida enne saatmist noolsulud.',
+    },
+    skill: 'Valmis oskus (skill) tehisintellekti assistendile',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a} oskus, mis kasutab teiste seas ka seda mnemoonikat. Proovisime seda Mnemozoo enda peal ja tulemus meeldis meile.`,
+      heuristic: (a) =>
+        `${a} oskus, mis kasutab teiste seas ka seda heuristikat. Proovisime seda Mnemozoo enda peal ja tulemus meeldis meile.`,
+    },
+    skillCharter: 'Meie ülesande kirjeldus (charter) käivitamiseks. Täida enne saatmist noolsulud.',
+    when: 'Millal kasutada',
+    author: 'Allikas',
+    noAuthor: 'Autorit me veel ei leidnud.',
+    noAuthorAsk: 'Tead, kes see on? Kirjuta meile.',
+    newTab: '(avaneb uuel vahelehel)',
+    toLab: 'DIY mnemoonikad elavad Laboris.',
+    toLabGo: 'Laborisse →',
+    cards: {
+      spies: {
+        alt: 'Sõna SPIES suurte tähtedega lambi all; kitsa I taga peidab end kübaraga spioon ja P avas helgib teine silmapaar.',
+        when: 'Enne kui toode jõuab uues keeles või uuele turule.',
+        letters: [
+          [
+            'Erimärgid',
+            'Laiendatud ladina (ä, ł, ė), kirillitsa, CJK, emoji, jutumärgid: kas need püsivad väljades, otsingus, sortimisel ja linkides?',
+          ],
+          [
+            'Lehed ja sisu',
+            'Kas kõik on tõlgitud, kas pikem tekst mahub, kas mõni tekst on jäänud koodi või piltidele kinni?',
+          ],
+          ['Integratsioonid', 'Kas e-kirjad, PDF-id, maksed ja muud teenused säilitavad keele ja tähed?'],
+          ['Vead ja hoiatused', 'Teated on samuti tõlgitud, arusaadavad ja õigete mitmuse vormidega.'],
+          [
+            'Erivormingud',
+            'Kuupäevad, kellaajad, arvud, valuutad, aadressid, telefoninumbrid ja ühikud kohalike reeglite järgi.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Tähed SFDIPOT köistrammi vagunitena sõitmas mäest üles suure telliskividepoo laiast väravast; O aknast piilub konduktorimüts, T helistab kella, kaugel udus seisab sild.',
+        when: 'Uuriva sessiooni alguses või kui plaanid testida veel tundmatut toodet: see näitab, mis on vahele jäänud.',
+        letters: [
+          ['Struktuur', 'Millest toode koosneb: kood, failid, teenused, dokumendid.'],
+          ['Funktsioon', 'Mida toode teeb, kaasa arvatud vigade käsitlemine.'],
+          ['Andmed', 'Mis läheb sisse ja välja, mida salvestatakse, mis võib olla vale.'],
+          ['Liidesed', 'Kõik teed sisse ja välja: ekraanid, API-d, import ja eksport.'],
+          ['Platvorm', 'Millest see väljastpoolt sõltub: süsteem, brauser, muud teenused.'],
+          ['Kasutus', 'Kes ja kuidas seda kasutab: tavaline, harv ja äärmuslik.'],
+          ['Aeg', 'Kiiresti või aeglaselt, korraga või järjest, eri ajavööndites.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Sõna SPIFFy elegantses kursiivis: kikilips I peal, taskurätik F-is, y saba lõpeb kuldse jalutuskepi käepidemega, S juures sädeleb täheke.',
+        when: 'Kui kirjutad või vaatad üle ühikteste: lase igaüks viiest omadusest läbi.',
+        letters: [
+          ['Väike', 'Kontrollib üht väikest asja ja on kergesti loetav.'],
+          ['Täpne', 'Kui see kukub läbi, tead täpselt, mis katki läks.'],
+          ['Isoleeritud', 'Ei vaja teist testi, võrku, andmebaasi ega käivitamise järjekorda.'],
+          ['Kiire', 'Jookseb millisekunditega, nii et käivitamine ei maksa midagi.'],
+          ['Sageli käivitatud', 'Pärast iga muudatust, mitte kord nädalas.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: siin ei ela kedagi · Mnemozoo',
     h1: 'Sellel aadressil ei ela kedagi',
@@ -642,9 +977,15 @@ export default {
     labName: 'DIY mnemoonikad',
     labText: 'Samuti visualiseeringud ja tõlked.',
     labEnter: 'Astu laborisse →',
-    guestSign: 'Külalisnäitus · varsti',
+    guestSign: 'Külalisnäitus · avatud',
     guestName: 'Lemmikleidude kogu',
     guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
+    guestEnter: 'Näitusele →',
+    // the Playground on the zoo map (RSP-26)
+    sandboxSign: 'Mänguväljak · avatud',
+    sandboxName: 'Lõbusad katsed',
+    sandboxText: 'Turvaline harjutus: muuda requesti ja vaata, mida server vastab.',
+    sandboxEnter: 'Mänguväljakule →',
     howTitle: 'Kuidas see töötab',
     steps: [
       ['Tutvu', 'Olendi kaart: mida kood tähendab, kus sellega kokku puutud ja mida testida.'],
@@ -661,7 +1002,7 @@ export default {
     gitLogo: 'Giti logo:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: Network paneel', 'Firefox: Edit and Resend', 'Postman: päringu saatmine'],
+  tools: ['Chrome DevTools: Network paneel', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

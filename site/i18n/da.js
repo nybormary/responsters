@@ -22,6 +22,7 @@ export default {
     qArt: 'Hvilken kode er det?',
     qCode: 'Hvem er det?',
     qHard: 'Hvad hedder denne status?',
+    peek: 'Kigger du i DevTools? Ja, billedets filnavn er svaret. Det er ikke snyd, det er udforskende test 😉',
     hint: 'Hint',
     hintIs: (n) => `Det er ${n}`,
     hintUsed: 'Med hint: tæller med i scoren, men ikke til ✓.',
@@ -33,6 +34,8 @@ export default {
     when: 'Hvor du møder den',
     conf: 'Forveksles ofte med',
     qa: 'Hvad skal testes',
+    tryIt: 'Prøv det', // RSP-176
+    tryItLabel: (code) => `Prøv det i curl-karrusellen: ${code}`,
     links: 'Værktøjer og læs mere',
     traps: 'Par af koder, som folk oftest forveksler. Læs reglen, og sortér så situationerne.',
     lang: 'Sprog',
@@ -234,7 +237,7 @@ export default {
       'Efter en deploy, åbn sitet i en browser, der har besøgt det før, uden at rydde cachen → sitet virker uden fejl (ingen blanding af gamle og nye filer), og den nye version vises med det samme eller inden for den angivne cachetid.',
     ],
     400: [
-      'Send i Postman (eller DevTools) en request med ødelagt JSON eller uden et obligatorisk felt → status 400, ikke 500.',
+      'Send ødelagt JSON eller udelad et påkrævet felt → status 400, ikke 500.',
       'Send den samme ødelagte request, og læs fejlbeskeden → den siger, hvad der præcis er galt (hvilket felt, hvilket format).',
       'Se hele fejlsvaret igennem → ingen stack trace, filstier eller SQL indeni.',
     ],
@@ -254,7 +257,7 @@ export default {
       'Åbn en manglende side med Network-fanen åben → status er virkelig 404, ikke 200 (en „soft 404“).',
     ],
     405: [
-      'Send i Postman DELETE (eller PUT) til et endpoint, der kun læser data (fx en offentlig liste) → status 405, intet bliver slettet.',
+      'Send DELETE til et endpoint, der kun læser data (fx en offentlig liste) → status 405, intet bliver slettet.',
       'Se på headerne i det 405-svar → der er en Allow-header med de metoder, du kan bruge.',
       'Prøv hver ikke-understøttet metode på endpointet → altid 405, aldrig 404 eller 500.',
     ],
@@ -273,7 +276,7 @@ export default {
       'Upload en fil, der tydeligt er for stor → en klar besked med den tilladte størrelse, ikke en afbrudt forbindelse eller en upload, der aldrig slutter.',
     ],
     415: [
-      'Send i Postman en gyldig JSON-body med Content-Type: text/plain (eller uden Content-Type) → status 415, ikke 500.',
+      'Send gyldig JSON med Content-Type: text/plain → status 415, ikke 500.',
       'Send de samme data som XML eller form-data til et endpoint, der kun tager JSON → status 415 med en besked om, hvilket format der forventes.',
     ],
     418: [
@@ -292,7 +295,7 @@ export default {
     ],
     500: [
       "Fjern maxlength, required eller pattern fra feltet i DevTools (Elements-fanen), og indsend formularen med uventede data: emoji, en tekst ét tegn over backendens eller databasens grænse, <script>, ' OR 1=1 → ingen 500: enten et normalt resultat eller en valideringsfejl.",
-      'Hvis formularen validerer med JavaScript, så kopiér requesten i Network (Copy as fetch) eller åbn den i Postman, indsæt de samme data, og send → igen ingen 500.',
+      'Hvis formularen tjekker data med JavaScript, så send de samme data uden om formularen, direkte til serveren → igen ingen 500.',
       'Hvis en 500 alligevel opstår, så se på siden → en besked til brugeren uden tekniske oplysninger (fx „Noget gik galt, prøv igen“).',
       'Efter en 500, tjek logs eller overvågning → fejlen står der med tidspunkt, URL og detaljer om requesten.',
     ],
@@ -454,8 +457,25 @@ export default {
     kinds: { new: 'Nyt', improved: 'Forbedret', fixed: 'Rettet' },
     bug: 'Ser du en bug? Skriv til dyrepasseren', // link under every entry: mail about a mistake in it (RSP-230, Maryna 2026-11-29)
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
-    reported: 'Fundet af en besøgende', // mark on a news item reported by a visitor (RSP-238)
+    reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      guests: {
+        title: 'Gæsteudstilling',
+        line: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af, bor nu i zooen.',
+        items: [
+          'SPIES, SFDIPOT og SPIFFy, hver med forklaring, ophav og link til den oprindelige kilde.',
+          'Til hver hører en testet prompt eller en færdig skill til en AI-assistent, afprøvet på selve Mnemozoo.',
+        ],
+      },
+      playground: {
+        title: 'Legepladsen',
+        line: 'Et nyt legeområde i zooen, vores “sandkasse”. Vi starter med curl.',
+        items: [
+          'curl-karrusellen: kopiér en request fra browseren, ret den i terminalen og få 11 forskellige svar fra serveren, fra 301 til 429.',
+          'På kortene har de punkter under “Hvad skal testes”, som du kan øve, nu et “Prøv det”-link til karrusellen.',
+          'DevTools-linket på kortene fører til dokumentationen for netop din browser.',
+        ],
+      },
       breadcrumbs: {
         title: 'Brødkrummer',
         line: 'Du kan altid se, hvor du er på sitet, og gå et skridt tilbage.',
@@ -534,12 +554,15 @@ export default {
   lab: {
     title: 'Laboratoriet · Mnemozoo',
     description: 'Mine egne huskeregler og skemaer for testere: testtyper på én produktcirkel og mere.',
-    sign: 'Laboratoriet · egne metoder',
+    sign: 'Egne metoder',
     h1: 'Laboratoriet',
     name: 'Laboratoriet',
+    toGuests: 'Huskeregler fra andre forfattere findes i gæsteudstillingen.',
+    toGuestsGo: 'Til gæsteudstillingen →',
     geometry: {
       title: 'Testgeometri · Laboratoriet · Mnemozoo',
       name: 'Testgeometri',
+      short: 'Geometri', // the rubric's heading on the Lab page (review 10); its own page keeps the full name
       description: 'Testtyper som figurer: hvilken del af produktet vi tjekker, og hvor dybt.',
     },
     circles: {
@@ -605,7 +628,320 @@ export default {
         'I ISTQB-ordlisten er sanity test et synonym for smoke test. I praksis skelner man ofte: smoke er bredt og overfladisk, sanity smalt og i dybden. Denne side viser den praktiske betydning. ISTQB kalder en retest confirmation testing.',
     },
   },
+  // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
+  sandbox: {
+    title: 'Legepladsen · Mnemozoo',
+    description: 'Øvelse for testere: et trygt sted at lave fejl og lære.',
+    sign: 'Sjove eksperimenter',
+    h1: 'Legepladsen',
+    name: 'Legepladsen',
+    curl: {
+      title: 'curl-karrusellen · Legepladsen · Mnemozoo',
+      description:
+        'Kopiér en request fra Chrome DevTools som cURL, ret den i terminalen og se, hvad serveren svarer: fra 301 til 429.',
+      name: 'curl-karrusellen',
+      crumb: 'curl-karrusellen',
+      card: 'Kopiér en request fra browseren, ret den i terminalen og se, hvad serveren svarer: fra 301 til 429.',
+      go: 'Tag en tur i karrusellen →',
+      art: 'En rund karrusel. Rytterne er curl-flag: i, L, v og et par krøllede parenteser, som hver vifter med et lille flag.',
+      lead: 'Formularen på siden tjekker data allerede i browseren, men serveren skal også selv tjekke dem. Her snyder vi formularen: kopiér en request fra DevTools, ret den i terminalen og se, hvad serveren svarer.',
+      note: 'En øvetur. Kopieringen er ægte: kommandoen havner i din udklipsholder og virker også i en rigtig terminal. Browseren, DevTools, terminalen og serveren her er på skrømt: ingen request forlader siden.',
+      presetsLabel: 'Det tjekker vi',
+      prevPreset: 'Forrige eksempel',
+      nextPreset: 'Næste eksempel',
+      count: (n, total) => `${n} / ${total}`,
+      steps: ['Send formularen', 'Copy as cURL', 'Ret og kør'],
+      browser: 'Browservindue med DevTools',
+      folded: 'Browser og DevTools foldet sammen. Requesten ligger i udklipsholderen.',
+      unfolded: 'Browser og DevTools',
+      show: 'Vis browseren',
+      hide: 'Fold browseren sammen',
+      empty: 'Ingen requests endnu. Brug siden ovenfor, så dukker requesten op her.',
+      row: (name, status) => `Request ${name}, status ${status}. Højreklik, Shift+F10 eller knappen ⋮ åbner dens menu.`,
+      more: 'Requestens menu',
+      next: 'Næste: højreklik på requesten → Copy → Copy as cURL (bash)',
+      closePane: 'Luk requestens panel',
+      step2Title: 'Trin 2: find requesten i Network',
+      step2:
+        'Klik på requesten for at se Headers og Payload. Højreklik så på den (eller ⋮, eller Shift+F10) → Copy → Copy as cURL (bash).',
+      step3Title: 'Trin 3: indsæt kommandoen i terminalen',
+      pasteOk:
+        'Kommandoen ligger i udklipsholderen. Klik i terminalen og indsæt den: Cmd+V på en Mac, Ctrl+V på Windows og Linux. Eller tryk på Indsæt.',
+      pasteFail:
+        'Browseren gav ikke siden adgang til udklipsholderen. Tryk på Indsæt, så dukker kommandoen op i terminalen.',
+      changeTitle: 'Trin 3: ret kommandoen og kør den',
+      noClip: 'Intet kopieret endnu: kopiér først requesten i Network (Copy → Copy as cURL (bash)).',
+      urlOnly: 'Det kopierede kun adressen. Terminalen skal bruge hele requesten: Copy → Copy as cURL (bash).',
+      urlFail:
+        'Browseren gav ikke siden adgang til udklipsholderen, så intet blev kopieret. Terminalen skal alligevel bruge hele requesten: Copy → Copy as cURL (bash).',
+      cmd: 'Copy as cURL (cmd) er til Windows’ Kommandoprompt. Denne terminal virker som den på en Mac: vælg Copy as cURL (bash).',
+      newPage:
+        'Det er allerede den nye adresse, den svarer 200 med det samme. Til denne opgave skal du kopiere den første request, det gamle link med status 301.',
+      terminal: 'Terminal',
+      command: 'curl-kommando',
+      placeholder: 'Indsæt den kopierede kommando her: Cmd+V eller Ctrl+V',
+      run: 'Kør (Enter)',
+      newline: 'Shift+Enter: ny linje, ↑: den sidste kommando',
+      paste: 'Indsæt',
+      wait: '60 sekunder er gået',
+      waited: 'Skrømte-uret gik 60 sekunder frem.',
+      noStatus: '# Ingen status vist. Tilføj -i lige efter curl.',
+      errors: {
+        empty: 'Skriv eller indsæt en kommando først.',
+        quote: 'Kommandoen har et anførselstegn, der aldrig lukkes. Tjek slutningen af --data-raw.',
+        command: (w) => `zsh: command not found: ${w}`,
+        url: 'curl: no URL specified',
+        emulator: 'Det her er en emulator, og den kan ikke det. Fortsæt i din egen terminal 🙂',
+      },
+      creature: (name) => `Væsenets kort: ${name} →`,
+      done: (code) => `Klaret: serveren svarede ${code}, ikke 500. Sådan skal det være.`,
+      still: (code) => `Serveren svarede ${code}: requesten er stadig korrekt. Ret den, som opgaven siger.`,
+      other: (code) => `Serveren svarede ${code}. Ikke 500, godt, men opgaven handlede om noget andet. Prøv igen.`,
+      blind: 'Svaret kom, men uden -i kan du ikke se status. Tilføj -i lige efter curl.',
+      real: {
+        title: 'Nu på et rigtigt site',
+        lead: 'Hvor du kopierer, afhænger af browseren; hvor du indsætter, afhænger af terminalen.',
+        tabs: 'Browser',
+        steps: 'Trin',
+        docs: 'Dokumentation',
+        browsers: {
+          chrome: {
+            name: 'Chrome og Edge',
+            steps: [
+              'Åbn DevTools: F12 eller Ctrl+Shift+I (på en Mac Cmd+Option+I), og derefter fanen Network.',
+              'Gør handlingen på siden. Requesten dukker op på listen; filteret Fetch/XHR viser kun API-kald.',
+              'Højreklik på requesten → Copy → Copy as cURL. På Windows er der to: Copy as cURL (bash) og Copy as cURL (cmd).',
+            ],
+          },
+          firefox: {
+            name: 'Firefox',
+            steps: [
+              'Åbn Network Monitor: Ctrl+Shift+E (på en Mac Cmd+Option+E), eller F12 og derefter Network.',
+              'Gør handlingen på siden. Requesten dukker op på listen; filteret XHR viser kun API-kald.',
+              'Højreklik på requesten → Copy Value → Copy as cURL. På Windows er der to: Copy as cURL (POSIX) og Copy as cURL (Windows).',
+            ],
+          },
+          safari: {
+            name: 'Safari',
+            steps: [
+              'Én gang: Safari → Settings → Advanced → sæt flueben ved “Show features for web developers”.',
+              'Åbn Web Inspector: Cmd+Option+I, derefter fanen Network, og gør handlingen på siden.',
+              'Højreklik på requesten → Copy as cURL. Safari har ingen Copy-undermenu.',
+            ],
+          },
+        },
+        pasteTitle: 'Hvor du indsætter',
+        terminals: [
+          'macOS og Linux: Terminal. På en Mac giver browseren én variant; på Linux tager du bash (Chrome, Edge) eller POSIX (Firefox).',
+          'Windows, Kommandoprompt: tag cmd (Chrome, Edge) eller Windows (Firefox).',
+          'Windows, Git Bash eller WSL: tag bash (Chrome, Edge) eller POSIX (Firefox).',
+          'Windows PowerShell: den kopierede kommando kan ikke indsættes, som den er, og ordet curl kan være en anden kommando der (Invoke-WebRequest). Brug Kommandoprompt eller Git Bash.',
+        ],
+      },
+      flags: {
+        title: 'Karrusellens flag',
+        lead: 'curls valgmuligheder kaldes flag. Karrusellen kender disse: prøv dem med et hvilket som helst eksempel.',
+        items: [
+          'viser status og svarets headers',
+          'følger en omdirigering (301, 302) til den nye adresse',
+          'sender en anden metode',
+          'tilføjer eller ændrer en header',
+          'sender en body (metoden bliver POST)',
+          'kun headers: metoden HEAD, ingen body',
+          'hele udvekslingen: hvad der gik ud (>) og hvad der kom tilbage (<)',
+          'kun statuskoden: praktisk i scripts og hurtige tjek',
+        ],
+      },
+      pages: {
+        add: {
+          h: 'Nyt væsen',
+          name: 'Navn',
+          code: 'HTTP-kode',
+          send: 'Tilføj væsenet',
+          sent: 'Væsenet er tilføjet. Kig nu ned på Network.',
+          check: 'Formularen: koden skal være fra 100 til 599. (Det er et JavaScript-tjek i browseren.)',
+        },
+        list: {
+          h: 'Væsener i indhegningerne',
+          send: 'Opdatér listen',
+          sent: 'Listen er opdateret. Kig ned på Network.',
+        },
+        one: { h: 'Væsenets kort', send: 'Åbn Teapot', sent: 'Kortet er åbnet. Kig ned på Network.' },
+        me: {
+          h: 'Min profil',
+          send: 'Åbn min profil',
+          sent: 'Profilen er åbnet (du er logget ind som Anna). Kig ned på Network.',
+        },
+        admin: {
+          h: 'Admin-side',
+          token: 'Anna, en almindelig bruger, har tokenet anna-7f3c.',
+          send: 'Slet Owl',
+          sent: 'Owl er slettet (du er admin). Kig ned på Network.',
+        },
+        register: {
+          h: 'Opret konto',
+          email: 'E-mail',
+          password: 'Adgangskode',
+          send: 'Opret en konto',
+          sent: 'Kontoen er oprettet. Kig ned på Network.',
+          taken: 'anna@zoo.example har allerede en konto.',
+        },
+        login: {
+          h: 'Log ind',
+          user: 'Brugernavn',
+          password: 'Adgangskode',
+          send: 'Log ind',
+          sent: 'Logget ind. Kig ned på Network.',
+        },
+        old: {
+          h: 'Et gammelt link',
+          link: 'Teapot (et gammelt bogmærke)',
+          sent: 'Den gamle adresse førte dig til den nye side. Kig ned på Network: filteret Doc.',
+        },
+      },
+      presets: {
+        301: {
+          chip: '301 gammelt link',
+          title: 'Gammel adresse: 301, og -L følger med',
+          now: 'Kopiér i Network requesten med status 301, ikke den nye side. Tilføj -i lige efter curl og kør: du ser 301 og Location. Tilføj så også -L og kør igen: curl følger med til den nye side.',
+        },
+        304: {
+          chip: '304 uændret',
+          title: 'Intet ændret: 304 i stedet for hele listen',
+          now: 'Åbn fanen Headers og find etag under Response Headers. Lige efter curl tilføjer du hele stykket -i -H \'if-none-match: "v7"\', og glem ikke mellemrummet før adressen. Efter kørslen: 304 og en tom body.',
+        },
+        400: {
+          chip: '400 ødelagt JSON',
+          title: 'Ødelagt JSON: 400, ikke 500',
+          now: 'Slet den afsluttende } i --data-raw (eller fjern "name"), tilføj -i lige efter curl og tryk Enter.',
+        },
+        401: {
+          chip: '401 ikke logget ind',
+          title: 'Uden login: 401 og ingen data',
+          now: 'Slet linjen med authorization (-H og dens anførselstegn), tilføj -i efter curl og tryk Enter.',
+        },
+        403: {
+          chip: '403 ikke tilladt',
+          title: 'En admin-handling som almindelig bruger: 403',
+          now: 'Kommandoen bærer admin-tokenet. Skift admin-91d2 ud med Annas token anna-7f3c, tilføj -i efter curl og tryk Enter.',
+        },
+        404: {
+          chip: '404 intet sådant id',
+          title: 'Et id, der ikke findes: 404, ikke 500',
+          now: 'Ret 42 til 999999 i adressen, tilføj -i efter curl og tryk Enter.',
+        },
+        405: {
+          chip: '405 forkert metode',
+          title: 'En liste, der kun kan læses: 405 for DELETE',
+          now: 'Tilføj -i -X DELETE lige efter curl og tryk Enter.',
+        },
+        409: {
+          chip: '409 findes allerede',
+          title: 'En e-mail, der allerede har en konto: 409',
+          now: 'Ret e-mailen i --data-raw til anna@zoo.example, tilføj -i efter curl og tryk Enter.',
+        },
+        415: {
+          chip: '415 forkert type',
+          title: 'Forkert indholdstype: 415, ikke 500',
+          now: 'Ret application/json til text/plain (eller slet den -H-linje), tilføj -i efter curl og tryk Enter.',
+        },
+        422: {
+          chip: '422 uden om formularen',
+          title: 'Gå uden om formularens tjek: 422, aldrig 500',
+          now: 'Formularen lukker ikke 999 igennem, det gør curl. Ret 418 til 999 i --data-raw, tilføj -i efter curl og tryk Enter.',
+        },
+        429: {
+          chip: '429 for mange',
+          title: 'For mange forsøg: 429 og Retry-After',
+          now: 'Tilføj -i efter curl og kør kommandoen 6 gange (↑ henter den tilbage). Den sjette får 429. Tryk “60 sekunder er gået”, så virker det igen; "user":"bob" har sin egen grænse.',
+        },
+      },
+    },
+  },
   // Forside /<lang>/ (RSP-156).
+  guests: {
+    title: 'Gæsteudstilling · Mnemozoo',
+    description:
+      'Huskeregler og heuristikker for testere fra andre forfattere: SPIES, SFDIPOT og SPIFFy, forklaret og med links til kilderne.',
+    sign: 'En samling af yndlingsfund',
+    h1: 'Gæsteudstilling',
+    name: 'Gæsteudstilling',
+    lead: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af. Åbn et kort: der står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
+    kinds: { i18n: 'Internationalisering', exploratory: 'Udforskende test', automation: 'Automatisering' },
+    back: 'Til gæsteudstillingen',
+    tileBy: 'af',
+    tileByFull: 'af',
+    say: 'Udtales som',
+    by: { mnemonic: 'Huskereglens ophav', heuristic: 'Heuristikkens ophav' },
+    prompt: 'Prompt til en AI-assistent',
+    promptNote: {
+      mnemonic:
+        'Et forsøg på at automatisere tjekket med denne huskeregel, afprøvet på selve Mnemozoo. Udfyld vinkelparenteserne, før du sender den.',
+      heuristic:
+        'Et forsøg på at automatisere tjekket med denne heuristik, afprøvet på selve Mnemozoo. Udfyld vinkelparenteserne, før du sender den.',
+    },
+    skill: 'Færdig skill til en AI-assistent',
+    skillNote: {
+      mnemonic: (a) =>
+        `${a}s skill, der blandt andet bruger denne huskeregel. Vi har afprøvet den på selve Mnemozoo og kunne lide resultatet.`,
+      heuristic: (a) =>
+        `${a}s skill, der blandt andet bruger denne heuristik. Vi har afprøvet den på selve Mnemozoo og kunne lide resultatet.`,
+    },
+    skillCharter: 'Vores charter til kørslen. Udfyld vinkelparenteserne, før du sender den.',
+    when: 'Hvornår den bruges',
+    author: 'Kilde',
+    noAuthor: 'Vi har ikke fundet forfatteren endnu.',
+    noAuthorAsk: 'Ved du, hvem det er? Skriv til os.',
+    newTab: '(åbner i en ny fane)',
+    toLab: 'DIY-huskeregler bor i Laboratoriet.',
+    toLabGo: 'Til Laboratoriet →',
+    cards: {
+      spies: {
+        alt: 'Ordet SPIES med store bogstaver under en lampe; bag det smalle I gemmer en spion med hat sig, og i hullet i P lyser et andet par øjne.',
+        when: 'Før et produkt udkommer på et nyt sprog eller på et nyt marked.',
+        letters: [
+          [
+            'Specialtegn',
+            'Udvidet latin (ä, ł, ė), kyrillisk, CJK, emoji, anførselstegn: overlever de i felter, søgning, sortering og links?',
+          ],
+          [
+            'Sider og indhold',
+            'Er alt oversat, kan længere tekst være der, og sidder der tekst fast i koden eller på billeder?',
+          ],
+          ['Integrationer', 'Bevarer mails, PDF’er, betalinger og andre tjenester sproget og bogstaverne?'],
+          ['Fejl og advarsler', 'Beskederne er også oversat, giver mening og bruger de rigtige flertalsformer.'],
+          [
+            'Særlige formater',
+            'Datoer, klokkeslæt, tal, valuta, adresser, telefonnumre og enheder følger de lokale regler.',
+          ],
+        ],
+      },
+      sfdipot: {
+        alt: 'Bogstaverne SFDIPOT som kabelsporvogne, der kører op ad en bakke ud af den brede port i et stort murstensdepot; en konduktørkasket kigger ud af O, T ringer med sin klokke, og langt væk står en bro i tågen.',
+        when: 'I starten af en udforskende session, eller når du planlægger test af et produkt, du ikke kender endnu: den viser, hvad du har overset.',
+        letters: [
+          ['Struktur', 'Hvad produktet består af: kode, filer, tjenester, dokumenter.'],
+          ['Funktion', 'Hvad produktet gør, fejlhåndtering medregnet.'],
+          ['Data', 'Hvad der går ind og ud, hvad der gemmes, hvad der kan være forkert.'],
+          ['Grænseflader', 'Alle veje ind og ud: skærme, API’er, import og eksport.'],
+          ['Platform', 'Hvad det afhænger af udefra: systemet, browseren, andre tjenester.'],
+          ['Drift', 'Hvem der bruger det og hvordan: det almindelige, det sjældne og det ekstreme.'],
+          ['Tid', 'Hurtigt eller langsomt, samtidig eller efter tur, på tværs af tidszoner.'],
+        ],
+      },
+      spiffy: {
+        alt: 'Ordet SPIFFy i elegant kursiv: en butterfly på I, et lommetørklæde i F, halen på y ender i et gyldent stokkehåndtag, og et glimt ved S.',
+        when: 'Når du skriver eller gennemgår unittests: lad hver test passere de fem egenskaber.',
+        letters: [
+          ['Lille', 'Tjekker én lille ting og er let at læse.'],
+          ['Præcis', 'Når den fejler, ved du præcis, hvad der gik i stykker.'],
+          ['Isoleret', 'Har ikke brug for andre tests, netværk, database eller en bestemt rækkefølge.'],
+          ['Hurtig', 'Kører på millisekunder, så det koster intet at køre den.'],
+          ['Kørt ofte', 'Kører efter hver ændring, ikke en gang om ugen.'],
+        ],
+      },
+    },
+  },
   notFound: {
     title: '404: her bor ingen · Mnemozoo',
     h1: 'Der bor ingen på denne adresse',
@@ -641,9 +977,15 @@ export default {
     labName: 'DIY-huskeregler',
     labText: 'Og også visualiseringer og oversættelser.',
     labEnter: 'Gå ind i laboratoriet →',
-    guestSign: 'Gæsteudstilling · snart',
+    guestSign: 'Gæsteudstilling · åben',
     guestName: 'En samling af yndlingsfund',
     guestText: 'De bedste huskeregler og heuristikker fra andre forfattere',
+    guestEnter: 'Til udstillingen →',
+    // the Playground on the zoo map (RSP-26)
+    sandboxSign: 'Legepladsen · åben',
+    sandboxName: 'Sjove eksperimenter',
+    sandboxText: 'Tryg øvelse: ret en request og se, hvad serveren svarer.',
+    sandboxEnter: 'Til legepladsen →',
     howTitle: 'Sådan virker det',
     steps: [
       ['Mød væsenet', 'Væsenets kort: hvad koden betyder, hvor du møder den, og hvad du skal teste.'],
@@ -660,7 +1002,7 @@ export default {
     gitLogo: 'Git-logo:',
   },
   // "Tools and Read more": labels for data/http/links.js TOOLS, in the same order.
-  tools: ['Chrome DevTools: Network-panelet', 'Firefox: Edit and Resend', 'Postman: send en forespørgsel'],
+  tools: ['Chrome DevTools: Network-panelet', 'curl Tutorial'],
   // Git rubric (RSP-199, RSP-200): labels of the git card page, the household names of the git groups (data/git/groups.js),
   // and the card texts git.cards.<id> (scene title, caption, "$" line, page sections), added card by card with RSP-200.
   git: {

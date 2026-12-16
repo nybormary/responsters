@@ -168,7 +168,8 @@ test(
       ['HTTP enclosure', homePage.sign('http'), texts.home.httpSign, 'open'],
       [git[0], homePage.sign('git'), git[1], git[2]],
       ['Lab enclosure', homePage.sign('lab'), texts.home.labSign, 'open'], // RSP-233
-      ['guest exhibition (soon, no date)', homePage.sign('guest'), texts.home.guestSign, 'notice'], // RSP-233
+      ['Playground', homePage.sign('sandbox'), texts.home.sandboxSign, 'open'], // RSP-26
+      ['guest exhibition', homePage.sign('guest'), texts.home.guestSign, 'open'], // RSP-233, open since RSP-165
       ['pavilion', homePage.sign('pavilion'), texts.home.pavilionSign, 'plain'],
     ] as const;
 
@@ -190,9 +191,10 @@ test(
       });
     }
 
-    await test.step(`the Lab leads to /${lang}/lab/; the guest exhibition has no link yet (RSP-233)`, async () => {
+    await test.step(`the Lab leads to /${lang}/lab/, the Playground to /${lang}/sandbox/, the guest exhibition to /${lang}/guests/ (RSP-233, RSP-26, RSP-165)`, async () => {
       await expect(homePage.labLink).toHaveAttribute('href', `/${lang}/lab/`);
-      await expect(homePage.guestLinks).toHaveCount(0);
+      await expect(homePage.sandboxLink).toHaveAttribute('href', `/${lang}/sandbox/`);
+      await expect(homePage.guestLink).toHaveAttribute('href', `/${lang}/guests/`);
     });
 
     await test.step('"About the project" is a normal heading', async () => {

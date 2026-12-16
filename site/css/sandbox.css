@@ -1,0 +1,995 @@
+/* The Playground (RSP-26): /<lang>/sandbox/ with its attraction cards, and the curl carousel /<lang>/sandbox/curl/:
+   a pretend browser with pretend Chrome DevTools (Network), its right-click menu, and a pretend terminal. The
+   DevTools parts copy Chrome's own small type on purpose, so the learner recognises the panel: those sizes are
+   exempt from the site's scale. */
+:root {
+  --term: #1e1a17;
+  --term-ink: #f4ede1;
+  --term-line: #40372d;
+  --term-soft: #cfc5b4;
+  --dt: light-dark(#ffffff, #202124);
+  --dt-ink: light-dark(#1f1f1f, #e3e3e3);
+  --dt-line: light-dark(#d6d6d6, #3c3c3c);
+  --dt-sel: light-dark(#d3e3fd, #004a77);
+  --dt-bar: light-dark(#f1f3f4, #292a2d);
+  --dt-blue: light-dark(#1a73e8, #7cacf8);
+  --dt-red: light-dark(#d93025, #f28b82);
+}
+
+/* ── the Playground page: the carousel on its card ──────────────────────────────────────────────────────────── */
+.sbx-card-title {
+  margin: 0;
+  font: 800 var(--fs-h3) / 1.2 var(--display);
+}
+.sbx-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.sbx-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.sbx-rides .lab-card {
+  position: relative;
+}
+.sbx-canopy {
+  fill: var(--c4);
+}
+.sbx-stripe {
+  fill: var(--surface);
+}
+.sbx-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sbx-seat,
+.sbx-base {
+  fill: var(--soft);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.sbx-flag {
+  fill: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sbx-teaser .sbx-seat {
+    transform-origin: 75px 40px;
+    transition: transform 0.6s ease;
+  }
+  .lab-card:hover .sbx-seat:first-of-type {
+    transform: translateX(8px);
+  }
+  .lab-card:hover .sbx-seat:last-of-type {
+    transform: translateX(-8px);
+  }
+}
+
+/* ── the curl carousel ──────────────────────────────────────────────────────────────────────────────────────── */
+.sbx-note {
+  margin: 0;
+  max-width: 46em;
+  font-size: var(--fs-min);
+  color: var(--muted);
+}
+.sbx-presets ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sbx-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: var(--outline);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-2);
+  text-decoration: none;
+}
+.sbx-chip:hover {
+  background: var(--soft);
+}
+.sbx-chip[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.sbx-run {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sbx-run[hidden] {
+  display: none;
+}
+.sbx-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sbx-steps li {
+  padding-top: 8px;
+  border-top: 6px solid var(--line);
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.sbx-steps li.now {
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+.sbx-steps li.done {
+  border-color: var(--good);
+  color: var(--ink);
+}
+.sbx-task {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-task-title {
+  margin: 0;
+  font: 800 var(--fs-h4) / 1.25 var(--display);
+}
+.sbx-task p {
+  margin: 0;
+}
+.sbx-fold {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 18px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-2);
+  text-align: start;
+  cursor: pointer;
+}
+.sbx-fold[hidden] {
+  display: none;
+}
+.sbx-fold b {
+  white-space: nowrap;
+}
+
+/* the pretend browser window and its page */
+.sbx-window {
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-window[hidden] {
+  display: none;
+}
+.sbx-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+  font-size: var(--fs-min);
+}
+.sbx-dots {
+  display: flex;
+  gap: 6px;
+}
+.sbx-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.sbx-url {
+  flex: 1;
+  overflow: hidden;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sbx-demo {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+.sbx-demo h2 {
+  margin: 0;
+  font: 800 var(--fs-h3) / 1.2 var(--display);
+}
+.sbx-demo p {
+  margin: 0;
+}
+.sbx-demo form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+.sbx-demo label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+  font-size: var(--fs-2);
+}
+.sbx-demo input {
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-s);
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--fs-2) var(--body);
+}
+.sbx-go {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--accent);
+  color: var(--bg);
+  font: 700 var(--fs-2) var(--body);
+  cursor: pointer;
+}
+a.sbx-go {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.sbx-msg {
+  font-size: var(--fs-2);
+}
+.sbx-msg.bad {
+  color: var(--bad);
+}
+.sbx-msg.good {
+  color: var(--good);
+}
+
+/* pretend Chrome DevTools: Chrome's own system font and small sizes */
+.sbx-dt {
+  border-top: 2px solid var(--ink);
+  background: var(--dt);
+  color: var(--dt-ink);
+  font:
+    13px/1.4 system-ui,
+    sans-serif; /* fs-exempt: copies Chrome DevTools, so it is recognised */
+}
+.sbx-dt-top,
+.sbx-dt-tools,
+.sbx-dt-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--dt-line);
+  white-space: nowrap;
+}
+.sbx-dt-top > *,
+.sbx-dt-tools > *,
+.sbx-dt-filter > *,
+.sbx-pane-tabs > * {
+  flex: none;
+}
+.sbx-dt-top {
+  background: var(--dt-bar);
+}
+.sbx-dt svg {
+  width: 16px;
+  height: 16px;
+  margin: 0 4px;
+  fill: currentColor;
+  opacity: 0.8;
+}
+.sbx-tab {
+  padding: 7px 9px;
+  border-bottom: 2px solid transparent;
+}
+.sbx-tab.on {
+  border-color: var(--dt-blue);
+  color: var(--dt-blue);
+}
+.sbx-grow {
+  flex: 1 !important;
+}
+.sbx-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--dt-line);
+}
+.sbx-dt-tools,
+.sbx-dt-filter {
+  padding-block: 4px;
+}
+.sbx-rec {
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: var(--dt-red);
+}
+.sbx-ck {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 6px;
+}
+.sbx-ck i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--dt-ink);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.sbx-dt-filter {
+  gap: 2px;
+}
+.sbx-dt-filter span {
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+.sbx-dt-filter .on {
+  background: var(--dt-sel);
+}
+.sbx-fbox {
+  min-width: 120px;
+  margin-inline-end: 6px;
+  border: 1px solid var(--dt-line);
+  border-radius: 10px !important;
+  opacity: 0.6;
+}
+.sbx-dt-body {
+  display: flex;
+  min-height: 150px;
+}
+.sbx-dt-table {
+  flex: 1 1 0;
+  overflow-x: auto;
+}
+.sbx-reqs {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sbx-reqs th,
+.sbx-reqs td {
+  padding: 5px 8px;
+  border-right: 1px solid var(--dt-line);
+  border-bottom: 1px solid var(--dt-line);
+  text-align: start;
+  white-space: nowrap;
+}
+.sbx-reqs th {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.sbx-req {
+  cursor: context-menu;
+}
+.sbx-req.sel {
+  background: var(--dt-sel);
+}
+.sbx-req:focus-visible {
+  outline: 2px solid var(--dt-blue);
+  outline-offset: -2px;
+}
+.sbx-nm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sbx-ic {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #8e9cad;
+}
+.sbx-st.bad {
+  color: var(--dt-red);
+}
+.sbx-wf {
+  width: 30%;
+  min-width: 120px;
+}
+.sbx-bar2 {
+  display: flex;
+  height: 8px;
+}
+.sbx-bar2 i {
+  display: block;
+  width: 12%;
+  height: 8px;
+}
+.sbx-bar2 .w {
+  background: #bfbfbf;
+}
+.sbx-bar2 .t {
+  width: 30%;
+  background: #1a73e8;
+}
+.sbx-bar2 .c {
+  background: #0a9e5c;
+}
+.sbx-more {
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--fs-2);
+  line-height: 1;
+  cursor: pointer;
+}
+.sbx-empty {
+  margin: 0;
+  padding: 14px 8px;
+  opacity: 0.75;
+}
+.sbx-empty[hidden] {
+  display: none;
+}
+.sbx-dt-status {
+  overflow: hidden;
+  padding: 4px 8px;
+  border-top: 1px solid var(--dt-line);
+  background: var(--dt-bar);
+  opacity: 0.85;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sbx-pane {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  border-left: 1px solid var(--dt-line);
+}
+.sbx-pane[hidden] {
+  display: none;
+}
+.sbx-next {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--notice);
+  color: var(--notice-ink);
+  font: 700 var(--fs-min) / 1.4 var(--body);
+}
+.sbx-pane-tabs {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--dt-line);
+  white-space: nowrap;
+}
+.sbx-pane-tablist {
+  display: flex; /* the tabs in a row of their own, beside the close button (Copilot C2) */
+}
+.sbx-pane-tabs button {
+  min-height: 30px;
+  padding: 6px 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sbx-pane-tabs [aria-selected='true'] {
+  border-color: var(--dt-blue);
+  color: var(--dt-blue);
+}
+.sbx-pane-body {
+  overflow: auto;
+  max-height: 360px;
+}
+.sbx-pane-body pre {
+  margin: 0;
+  padding: 8px;
+  font: 13px/1.5 var(--mono); /* fs-exempt: copies Chrome DevTools */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sbx-sec {
+  border-bottom: 1px solid var(--dt-line);
+}
+.sbx-sec h3 {
+  margin: 0;
+  padding: 5px 8px;
+  background: var(--dt-bar);
+  font:
+    700 13px system-ui,
+    sans-serif; /* fs-exempt: copies Chrome DevTools */
+}
+.sbx-soft {
+  margin-inline-start: 8px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.sbx-kv {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0;
+  padding: 6px 8px 8px 20px;
+}
+.sbx-kv dt {
+  opacity: 0.75;
+}
+.sbx-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sbx-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: #0a9e5c;
+}
+.sbx-dot.bad {
+  background: var(--dt-red);
+}
+
+/* the right-click menu and its Copy submenu */
+.sbx-menu {
+  position: fixed;
+  z-index: 20;
+  min-width: 210px;
+  margin: 0;
+  padding: 4px 0;
+  border: 1px solid var(--dt-line);
+  border-radius: 6px;
+  background: var(--dt);
+  color: var(--dt-ink);
+  box-shadow: 0 6px 24px #0004;
+  font:
+    14px system-ui,
+    sans-serif; /* fs-exempt: copies Chrome's context menu */
+  list-style: none;
+}
+.sbx-menu[hidden] {
+  display: none;
+}
+.sbx-menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sbx-menu button:hover,
+.sbx-menu button:focus {
+  background: var(--dt-sel);
+  outline: 0;
+}
+.sbx-menu button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.sbx-menu hr {
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--dt-line);
+}
+.sbx-arr {
+  opacity: 0.7;
+}
+
+/* the pretend terminal: dark in both themes, as a terminal usually is */
+.sbx-term {
+  overflow: hidden;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--term);
+  color: var(--term-ink);
+}
+.sbx-term.sbx-locked {
+  opacity: 0.45;
+}
+.sbx-term .sbx-bar {
+  border-color: var(--term-line);
+  background: #2e2820;
+  color: var(--term-soft);
+}
+.sbx-term .sbx-dots i {
+  background: #5e5258;
+}
+.sbx-cmd {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 0;
+  background: transparent;
+  color: var(--term-ink);
+  font: var(--fs-code) / 1.6 var(--mono);
+  white-space: pre;
+  resize: vertical;
+}
+.sbx-cmd::placeholder {
+  color: var(--term-soft);
+  opacity: 0.8;
+}
+.sbx-cmd:focus-visible {
+  outline: 3px solid var(--notice);
+  outline-offset: -3px;
+}
+.sbx-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--term-line);
+  color: var(--term-soft);
+  font-size: var(--fs-min);
+}
+.sbx-keys button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--term-ink);
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--term-ink);
+  font: 700 var(--fs-2) var(--body);
+  cursor: pointer;
+}
+.sbx-keys button[hidden] {
+  display: none;
+}
+.sbx-keys button:focus-visible {
+  outline: 3px solid var(--notice);
+}
+.sbx-out {
+  min-height: 3em;
+  margin: 0;
+  padding: 14px 16px;
+  border-top: 1px solid var(--term-line);
+  font: var(--fs-code) / 1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sbx-prompt {
+  color: var(--term-soft);
+}
+.sbx-sl {
+  color: #f2c230;
+  font-weight: 700;
+}
+.sbx-err {
+  color: #f07f74;
+}
+.sbx-result {
+  margin: 0;
+  padding: 14px 18px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  font-weight: 700;
+}
+.sbx-result[hidden] {
+  display: none;
+}
+.sbx-result.good {
+  background: color-mix(in srgb, var(--good) 18%, var(--surface));
+}
+.sbx-real {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.sbx-real p {
+  margin: 0;
+  max-width: 46em;
+}
+
+@media (max-width: 900px) {
+  .sbx-mid,
+  .sbx-wide {
+    display: none;
+  }
+  .sbx-dt-body {
+    flex-direction: column;
+  }
+  .sbx-dt-table,
+  .sbx-pane {
+    flex: none;
+  }
+  .sbx-pane {
+    border-top: 1px solid var(--dt-line);
+    border-left: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .sbx-wide {
+    display: none;
+  }
+}
+
+/* -v: what curl sent (> lines), quieter than the answer */
+.sbx-sent {
+  color: var(--term-soft);
+}
+
+/* The carousel's flags (RSP-26, Maryna 2026-12-12): the short cheat sheet under the terminal */
+/* One step scale for the lower sections (review 8, box to box): h2 → lead 12, lead → tabs or box 16, tabs → panel 8,
+   panel → h3 24, h3 → list 8. Nothing flush ("його важко читати"). */
+.sbx-flags,
+.sbx-real {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sbx-flags > h2 + p,
+.sbx-real > h2 + p {
+  margin-top: 12px;
+}
+.sbx-flags > p + .sbx-flag-list,
+.sbx-real > p + .sbx-tabs,
+.sbx-real > .sbx-panel {
+  margin-top: 16px; /* without the script: every browser's panel in a row, 16 apart */
+}
+.sbx-real.sbx-tabbed > .sbx-panel {
+  margin-top: 8px;
+}
+.sbx-real > .sbx-panel ~ h3 {
+  margin-top: 24px;
+}
+.sbx-real > h3 + ul {
+  margin-top: 8px;
+}
+.sbx-flags p {
+  margin: 0;
+  max-width: 46em;
+}
+.sbx-flag-list {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  padding: 16px 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-flag-list dt {
+  font: var(--fs-code) / 1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.sbx-flag-list code {
+  font-size: inherit;
+}
+.sbx-flag-list dd {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .sbx-flag-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .sbx-flag-list dd {
+    margin-bottom: 10px;
+  }
+}
+.sbx-real a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* review 6: the creature card of the preset's code */
+.sbx-creature {
+  font-size: var(--fs-2);
+}
+.sbx-creature a,
+.sbx-result a {
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* "Now on a real site": a tab per browser (review 2); without the script every browser shows with its own title */
+.sbx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sbx-tabs[hidden],
+.sbx-panel[hidden] {
+  display: none;
+}
+.sbx-tabs button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: var(--outline);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 var(--fs-2) var(--body);
+  cursor: pointer;
+}
+.sbx-tabs [aria-selected='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.sbx-panel {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.sbx-tabbed .sbx-panel-title {
+  display: none;
+}
+.sbx-real h3 {
+  margin: 0;
+  font: 800 var(--fs-h4) / 1.25 var(--display);
+}
+.sbx-panel ol,
+.sbx-terminals {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 22px;
+  max-width: 46em;
+}
+
+/* The carousel picture (review 4): on card paper, so its dark lines show in the dark theme too */
+.sbx-teaser,
+.sbx-hero {
+  background: var(--card-paper);
+  border-radius: var(--r-l);
+}
+.sbx-teaser {
+  padding: 6px;
+}
+/* The head is one rectangle (review 7b): the text takes all the free width, the picture stands at the content's right
+   edge, on one line with the › arrow and the language button. Steps (7c): h1 → lead 16, lead → note 24. */
+.sbx .lab-intro {
+  max-width: none;
+}
+.sbx-head {
+  display: grid;
+  align-items: center;
+  gap: 24px 32px;
+}
+@media (min-width: 52em) {
+  .sbx-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sbx-head .sbx-hero {
+    justify-self: end;
+  }
+  .sbx-head {
+    /* beside the text the picture is the top of the head: its paper edge keeps the eye's 24 px under the crumbs'
+       baseline (RSP-234 AC5), like the h1's caps do on a phone */
+    margin-top: 5.5px;
+  }
+}
+.sbx-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sbx-head-text .sbx-note {
+  margin-top: 8px;
+}
+.sbx-hero {
+  justify-self: center; /* on a phone, under the text */
+  width: min(300px, 55vw);
+  height: auto;
+  padding: 10px;
+}
+
+/* The presets as a carousel (review 1): ‹ row of seats › and a counter under it */
+.sbx-carousel {
+  margin-top: -10px; /* the row's room for the scaled seat doesn't add to the page's 48 px step (review 7c) */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.sbx-carousel ul {
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 0; /* the ring fills both sides (review 7a); 10 px room for the scaled current seat */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+.sbx-carousel ul::-webkit-scrollbar {
+  display: none;
+}
+.sbx-carousel li {
+  flex: none;
+  scroll-snap-align: center;
+}
+.sbx-carousel .sbx-chip {
+  flex-direction: column;
+  justify-content: center;
+  width: 136px;
+  min-height: 84px;
+  padding: 8px 10px;
+  border-radius: var(--r-l);
+  text-align: center;
+  line-height: 1.2;
+}
+.sbx-carousel .sbx-chip b {
+  font: 800 var(--fs-h3) / 1.1 var(--display);
+}
+.sbx-carousel .sbx-chip span {
+  font-weight: 400;
+  font-size: var(--fs-min);
+}
+.sbx-carousel .sbx-chip[aria-current='page'] {
+  transform: scale(1.1);
+}
+.sbx-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 800 var(--fs-h3) / 1 var(--display);
+  text-decoration: none;
+}
+.sbx-arrow:hover {
+  background: var(--soft);
+}
+.sbx-arrow[hidden],
+.sbx-count[hidden] {
+  display: none;
+}
+.sbx-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  justify-self: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sbx-carousel ul {
+    scroll-behavior: smooth;
+  }
+}

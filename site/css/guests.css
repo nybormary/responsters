@@ -1,0 +1,182 @@
+/* The guest exhibition (RSP-165): the tiles on /<lang>/guests/ and the page of one mnemonic /<lang>/guests/<id>/.
+   Alignment standards (RSP-165 comment 10546, 2026-11-22): the home page's width; tiles 3 in a row wide, 2 on a
+   tablet, 1 on a phone; at 130 % and 150 % text nothing overlaps. Review 2–4 (2026-12-15): tiles of equal height
+   with no empty space, the whole tile is the link, the author on the tile; a page per mnemonic like our other cards.
+   The way to the Lab is .lab-way in lab.css. */
+.g-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.g-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-l) - 6px);
+}
+.g-tile-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.g-tile-text .g-word {
+  flex: 1 1 auto;
+}
+.g-tile-text .g-author {
+  flex-basis: 100%;
+}
+.g-by {
+  font-size: var(--fs-min);
+}
+/* the area's sign first in the tile, above the picture, like the signs on the home page's zoo map, light (Maryna
+   2026-12-15, variant C): tiles of equal height however long the name. It comes last in the markup, so a screen reader
+   reads the name first; a click on it still opens the card. */
+.g-tile-sign {
+  order: -1;
+  margin: 0;
+  pointer-events: none;
+}
+.lab .g-word {
+  font-size: var(--fs-h3);
+  letter-spacing: 0.04em;
+}
+.g-word a {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* the name's link covers the whole tile */
+.g-word a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-l);
+}
+.g-word a:focus-visible {
+  outline: none;
+}
+.g-tile:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.g-tile:hover .g-word a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.g-author {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* One mnemonic: the picture beside the decoding; on a phone one under the other. */
+.g-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 32px;
+  padding: 24px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+@media (max-width: 760px) {
+  .g-sheet {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+}
+.g-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r-l) - 6px);
+}
+.g-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.g-text p {
+  margin: 0;
+}
+.g-letters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-letters li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  column-gap: 12px;
+}
+.g-letter {
+  grid-row: span 2;
+  font: 800 var(--fs-h2) / 1.05 var(--display);
+  color: var(--accent);
+}
+.g-term b {
+  font-weight: 700;
+}
+.g-line {
+  color: var(--muted);
+}
+.g-src a,
+.g-prompt a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.g-back-link {
+  margin: 0;
+}
+.g-back-link a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.g-back-link a:hover {
+  color: var(--accent);
+}
+
+/* A prompt we tried (review 6): collapsed; the prompt keeps its lines and wraps inside the card. */
+.g-prompt {
+  border: 1px dashed var(--muted);
+  border-radius: var(--r-s);
+  padding: 10px 14px;
+}
+.g-prompt summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.g-prompt[open] summary {
+  margin-bottom: 10px;
+}
+.g-prompt p {
+  margin: 0 0 10px;
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.g-prompt pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--fs-min) / 1.5 var(--mono);
+}

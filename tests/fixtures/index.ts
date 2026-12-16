@@ -43,6 +43,7 @@ import { NotFoundPage } from './pages/not-found-page';
 import { NewsPage } from './pages/news-page';
 import { Axe } from './pages/axe';
 import { Network } from './pages/network';
+import { SandboxCurlPage } from './pages/sandbox-curl-page';
 import { Preloads } from './pages/preloads';
 import { D } from '../../site/data/http/cards.js';
 import { GIT, EGG, ABOUT } from '../../site/data/git/cards.js';
@@ -85,6 +86,7 @@ type Fixtures = {
   axe: Axe;
   network: Network;
   preloads: Preloads;
+  curlCarousel: SandboxCurlPage;
 };
 
 export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
@@ -235,6 +237,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   // Records requests from the moment a test asks for it: ask for it before the first navigation.
   network: async ({ page }, use) => {
     await use(new Network(page));
+  },
+  curlCarousel: async ({ page }, use) => {
+    await use(new SandboxCurlPage(page));
   },
   preloads: async ({ page }, use) => {
     await use(new Preloads(page));

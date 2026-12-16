@@ -30,6 +30,16 @@ export const dayMonth = (lang, iso) =>
 // Footer mail link (RSP-139, RSP-147): the subject in the page language and, when known, the page the visitor writes
 // from, so a bug report says where the bug is. The build writes the address it knows; a click puts in the address
 // actually open (the app's tab, a missing page's path). No form, no service: the visitor's own mail program.
+/**
+ * The visitor's browser family for browser-specific help (RSP-26): 'firefox', 'safari' or 'chrome' (Chrome, Edge and
+ * the rest of Chromium). iOS browsers all say "Safari": CriOS / EdgiOS are Chrome and Edge, FxiOS is Firefox.
+ */
+export function myBrowser(ua = navigator.userAgent) {
+  if (/Firefox\/|FxiOS\//.test(ua)) return 'firefox';
+  if (/Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\/|CriOS\/|EdgiOS\//.test(ua)) return 'safari';
+  return 'chrome';
+}
+
 export const CONTACT = 'clapsy@mnemozoo.com';
 export const contactHref = (subject, label, url) =>
   `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}` +

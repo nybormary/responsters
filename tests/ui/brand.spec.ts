@@ -12,6 +12,8 @@ const PAGE_TYPES = (lang: string) => [
   ['git card', `/${lang}/git/init/`],
   ["What's new", `/${lang}/news/`],
   ['Lab', `/${lang}/lab/`],
+  ['Playground', `/${lang}/sandbox/`], // RSP-26
+  ['curl carousel', `/${lang}/sandbox/curl/`],
 ];
 
 test(

@@ -3,7 +3,7 @@ import { D, BY } from '../data/http/cards.js';
 import { CONF } from '../data/http/traps.js';
 import { store } from './store.js';
 import { state, t, tx } from './state.js';
-import { $, cls, art } from './util.js';
+import { $, cls, art, esc } from './util.js';
 import { clsSym } from '../data/http/classes.js';
 
 // Weighted random pick; never the same code twice in a row.
@@ -48,6 +48,11 @@ export function nextRound() {
   }
   p.focus({ preventScroll: true });
 }
+// Easter egg (Maryna 2026-12-15, after the SFDIPOT run found it): picture files are named by code (img/429-art.jpg), so
+// DevTools give the answer away. We keep it and say so in two places (not the Console): Elements (a comment beside the
+// quiz picture) and Network (an X-Psst header on pictures, site/_headers).
+// An HTML comment, for whoever opens the picture in Elements; "--" would end the comment early.
+const peekComment = () => `<!-- ${esc(t().peek).replace(/--/g, '-')} -->`;
 export function renderPractice() {
   if (!state.cur) return newRound();
   $('score').textContent = t().score(state.stats.r, state.stats.t, state.stats.s);
@@ -60,9 +65,10 @@ export function renderPractice() {
   // Nerd mode (RSP-100): plain HTTP, no pictures and no creature names. The question is the meaning, the answer is code + status.
   // RSP-124: picture modes show the class symbol on the art, because the art's background colour hints the class
   // to people who see colour; the symbol gives the same hint without colour.
+  // RSP-19: the picture has the card's scene description as alt, the same scene a sighted player sees.
   p.innerHTML =
     state.mode === 'art'
-      ? `<div class="q">${t().qArt}</div><span class="artwrap"><img class="art" src="${art(d.c)}" alt=""><i class="pr-sym">${clsSym(cls(d.c))}</i></span>`
+      ? `<div class="q">${t().qArt}</div><span class="artwrap">${peekComment()}<img class="art" src="${art(d.c)}" alt="${esc(L.art)}"><i class="pr-sym">${clsSym(cls(d.c))}</i></span>`
       : nerd
         ? `<div class="q">${t().qArt}</div><p class="nerdq">${L.mean}</p>`
         : // Hardcore (RSP-101): the bare code; the creature name only on request, and not after the answer (the reveal has it).
@@ -75,7 +81,7 @@ export function renderPractice() {
   p.setAttribute(
     'aria-label',
     state.mode === 'art'
-      ? t().qArt
+      ? `${t().qArt} ${L.art}` // RSP-19: the picture, said in words
       : nerd
         ? `${t().qArt} ${L.mean}`
         : hard

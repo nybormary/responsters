@@ -76,13 +76,14 @@
           <div class="stage" id="stage">
             <div class="prompt" id="prompt" data-testid="question"></div>
             <div class="opts" id="opts"></div>
-            <div id="result"></div>
+            <div id="result" aria-live="polite" data-testid="practice-result"></div>
           </div>
         </section>
 
         <section class="view" id="view-traps" data-testid="view-traps" hidden>
           <p id="traps-lede" style="margin: 0 0 18px; color: var(--muted); max-width: 65ch"></p>
           <div id="pairs"></div>
+          <p class="sr-only" id="traps-status" role="status" aria-live="polite" data-testid="traps-status"></p>
         </section>
 
         <button class="linkbtn to-top" id="to-top" data-testid="to-top" type="button"></button>

@@ -1,9 +1,17 @@
 // "Tools and Read more" on the card detail (RSP-105): general tools, per-code RFC sections, extra links.
+// The first tool is the visitor's browser's Network docs (RSP-26 review 12): the page is built with Chrome's, and
+// js/site.js swaps in Firefox's or Safari's for those browsers (one link instead of one per browser).
+export const DEVTOOLS = {
+  chrome: { u: 'https://developer.chrome.com/docs/devtools/network/reference', name: 'Chrome DevTools' },
+  firefox: { u: 'https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/', name: 'Firefox DevTools' },
+  safari: { u: 'https://support.apple.com/guide/safari-developer/devcb5007d06/mac', name: 'Safari Web Inspector' },
+};
 export const TOOLS = [
-  { u: 'https://developer.chrome.com/docs/devtools/network/reference' },
-  { u: 'https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/request_list/index.html#context-menu' },
-  { u: 'https://learning.postman.com/docs/sending-requests/create-requests/request-basics/' },
-]; // labels: i18n/<lang>.js tools, same order
+  { u: DEVTOOLS.chrome.u, devtools: true },
+  { u: 'https://curl.se/docs/tutorial.html' }, // RSP-176: curl (open source, from Sweden) with DevTools Copy as cURL
+]; // labels: i18n/<lang>.js tools, same order; the DevTools label starts with "Chrome DevTools", swapped per browser
+// RSP-176: "What to test" items the curl carousel practises (RSP-26): code → [item index, preset of /<lang>/sandbox/curl/].
+export const TRY = { 400: [0, '400'], 405: [0, '405'], 415: [0, '415'], 500: [1, '422'] };
 // RSP-105: per-code official sources. [RFC number, section]; MDN uses the code itself.
 export const REF = {
   102: ['2518', '10.1'],
