@@ -95,7 +95,7 @@ export const TID = {
   sbxPaneBody: 'sbx-pane-body',
   sbxMenu: 'sbx-menu',
   sbxSubmenu: 'sbx-submenu',
-  sbxMenuItem: (act: 'copy' | 'url' | 'cmd' | 'bash') => `sbx-menu-${act}`,
+  sbxMenuItem: (act: 'copy' | 'url' | 'cmd' | 'bash' | 'x') => `sbx-menu-${act}`,
   sbxTerminal: 'sbx-terminal',
   sbxCommand: 'sbx-command',
   sbxRun: 'sbx-run',

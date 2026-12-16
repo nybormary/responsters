@@ -22,6 +22,7 @@ export function scAnswer(key, v) {
   box.querySelectorAll('button').forEach((b) => {
     const c = +b.dataset.v;
     b.setAttribute('aria-disabled', 'true');
+    if (c !== v) b.tabIndex = -1; // Copilot C20: only the pressed button stays in the Tab order, the rest do nothing now
     if (c === ans) b.classList.add('right');
     else if (c === v) b.classList.add('wrong');
   });

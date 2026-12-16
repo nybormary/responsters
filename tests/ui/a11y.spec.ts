@@ -411,6 +411,10 @@ test(
       await pressed.click();
       await expect(pressed).toBeFocused();
       await expect(pressed).toHaveAttribute('aria-disabled', 'true');
+      // Copilot C20: the other answers do nothing now, so Tab skips them
+      const others = app.situationAnswers(0, 0);
+      for (let i = 1; i < (await others.count()); i++) await expect(others.nth(i)).toHaveAttribute('tabindex', '-1');
+      await expect(pressed).not.toHaveAttribute('tabindex', '-1');
       await expect(app.trapsStatus).toHaveAttribute('role', 'status');
       await expect(app.trapsStatus).toContainText(t.cards[PAIRS[0].s[0] as keyof typeof t.cards].mean);
     });

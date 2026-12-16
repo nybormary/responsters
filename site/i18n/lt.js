@@ -695,6 +695,7 @@ export default {
         quote: 'Komandoje yra kabutė, kuri neužsidaro. Patikrink --data-raw pabaigą.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'Tai emuliatorius, ir šito jis nemoka. Toliau savo terminale 🙂',
       },
       creature: (name) => `Padaro kortelė: ${name} →`,
       done: (code) => `Atlikta: serveris atsakė ${code}, ne 500. Taip ir turi būti.`,

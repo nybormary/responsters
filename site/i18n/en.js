@@ -702,6 +702,7 @@ export default {
         quote: 'The command has a quote that never closes. Check the end of --data-raw.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'This is an emulator, and it can’t do that. Carry on in your own terminal 🙂',
       },
       // RSP-26 review 6: the creature card of the preset's code, under the task and in the Done message
       creature: (name) => `Creature card: ${name} →`,

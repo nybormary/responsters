@@ -691,6 +691,7 @@ export default {
         quote: 'Kommandoen har et anførselstegn, der aldrig lukkes. Tjek slutningen af --data-raw.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'Det her er en emulator, og den kan ikke det. Fortsæt i din egen terminal 🙂',
       },
       creature: (name) => `Væsenets kort: ${name} →`,
       done: (code) => `Klaret: serveren svarede ${code}, ikke 500. Sådan skal det være.`,

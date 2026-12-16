@@ -195,6 +195,15 @@ test(
       await expect(c.taskText).toHaveText(cc.urlOnly);
       expect(await c.clipboard()).toBe('https://zoo.example/api/creatures');
     });
+    await test.step('the pointer leaves Copy for another item: the submenu closes and Copy says it is collapsed (Copilot C21)', async () => {
+      await c.requests.first().click({ button: 'right' });
+      await c.menuItem('copy').hover();
+      await expect(c.menuItem('copy')).toHaveAttribute('aria-expanded', 'true');
+      await c.menuItem('x').first().hover();
+      await expect(c.submenu).toBeHidden();
+      await expect(c.menuItem('copy')).toHaveAttribute('aria-expanded', 'false');
+      await c.page.keyboard.press('Escape');
+    });
     await test.step('Copy as cURL (cmd) says this terminal wants bash', async () => {
       await c.requests.first().click({ button: 'right' });
       await c.menuItem('copy').hover();
@@ -633,7 +642,7 @@ test(
 );
 
 test(
-  'curl carousel terminal: an empty run hides the result, an unknown option is refused, -f prints error 22 (nothing with -fs) @T75e6722b',
+  "curl carousel terminal: an empty run hides the result, what the emulator can't do sends you to your own terminal, -f prints error 22 (nothing with -fs) @T75e6722b",
   { tag: [TAG.sandbox] },
   async ({ curlCarousel: c, lang, texts: t }) => {
     const cc = t.sandbox.curl;
@@ -651,9 +660,21 @@ test(
       await expect(c.result).toBeHidden();
       await expect(c.output).toContainText(cc.errors.empty);
     });
-    await test.step('an unknown option: curl refuses it (Copilot C8)', async () => {
-      await c.runCommand('curl --nonsense -i https://zoo.example/api/creatures');
-      await expect(c.error).toContainText('curl: option --nonsense: is unknown');
+    await test.step('outside the emulator: one answer, carry on in your own terminal (Copilot C8, C25, C26)', async () => {
+      for (const cmd of [
+        'curl --nonsense -i https://zoo.example/api/creatures',
+        'curl --retry 3 https://zoo.example/api/creatures',
+        'curl https://zoo.example/api/creatures -X',
+        'curl -fi https://zoo.example/api/creatures/999999',
+      ]) {
+        await c.runCommand(cmd);
+        await expect(c.error, cmd).toHaveText(cc.errors.emulator);
+        await expect(c.statusLines).toHaveCount(0);
+      }
+    });
+    await test.step('a backslash in "…" stays unless bash takes it (\\ \" $ `) (Copilot C27)', async () => {
+      await c.runCommand('curl -v -H "X-Note: a\\b \\"q\\"" https://zoo.example/api/creatures');
+      await expect(c.output).toContainText('x-note: a\\b "q"');
     });
     await test.step('-f on an error: no body, error 22; with -fs nothing at all (Copilot C11)', async () => {
       await c.runCommand('curl -f https://zoo.example/api/creatures/999999');
@@ -704,12 +725,15 @@ test(
       await expect(cardPage.devtoolsLink).toHaveAttribute('href', DEVTOOLS.chrome.u);
       await expect(cardPage.devtoolsLink).toContainText(chromeLabel);
     });
+    // One override whose value each browser step changes: init scripts stay for later navigations and run in no set
+    // order, so a second addInitScript would leave both user agents in place (Copilot C23).
+    await page.addInitScript(() => {
+      const ua = sessionStorage.getItem('test-ua');
+      if (ua) Object.defineProperty(navigator, 'userAgent', { get: () => ua, configurable: true });
+    });
     for (const b of ['firefox', 'safari'] as const) {
       await test.step(`in ${b}: its own Network documentation and name`, async () => {
-        await page.addInitScript(
-          (ua) => Object.defineProperty(navigator, 'userAgent', { get: () => ua, configurable: true }),
-          BROWSER_UA[b],
-        );
+        await page.evaluate((ua) => sessionStorage.setItem('test-ua', ua), BROWSER_UA[b]);
         await cardPage.open(lang, 400);
         await expect(cardPage.devtoolsLink).toHaveCount(1);
         await expect(cardPage.devtoolsLink).toHaveAttribute('href', DEVTOOLS[b].u);

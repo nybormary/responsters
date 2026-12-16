@@ -690,6 +690,7 @@ export default {
         quote: 'Käsus on jutumärk, mis ei sulgu. Kontrolli --data-raw lõppu.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'See on emulaator ja seda ta ei oska. Jätka oma terminalis 🙂',
       },
       creature: (name) => `Olendi kaart: ${name} →`,
       done: (code) => `Tehtud: server vastas ${code}, mitte 500. Nii peabki olema.`,

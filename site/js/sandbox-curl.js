@@ -447,7 +447,10 @@ function openMenu(row, x, y) {
   menu.onmouseover = (e) => {
     const b = e.target.closest('button');
     if (b?.dataset.act === 'copy') openSub(false);
-    else if (b) sub.hidden = true;
+    else if (b && !sub.hidden) {
+      sub.hidden = true; // Copilot C21: the closed submenu no longer says it is expanded
+      menu.querySelector('[data-act=copy]').setAttribute('aria-expanded', 'false');
+    }
   };
 }
 function openSub(focus) {

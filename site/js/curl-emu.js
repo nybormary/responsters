@@ -98,15 +98,30 @@ export const FLAGS = [
 ];
 
 // Options that browsers put into Copy as cURL, or that change nothing here: accepted and ignored (Copilot C8), so a
-// command pasted from a real browser still runs. Any other option is refused, as real curl does. Not the whole curl.
+// command pasted from a real browser still runs. Not the whole curl: whatever lies outside this list gets one answer,
+// "this is an emulator, carry on in your own terminal" (Maryna 2026-12-16, Copilot C25-C27), not an imitation of curl.
 const SKIP = new Set(['--compressed', '--insecure', '--globoff', '-g', '--http1.1', '--http2', '--http3']);
 const SKIP_VALUE = new Set(['-b', '--cookie', '-A', '--user-agent', '-e', '--referer', '-m', '--max-time']);
-const unknown = (a) => `curl: option ${a}: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information`;
+const VALUE = new Set([
+  '-o',
+  '--output',
+  '-w',
+  '--write-out',
+  '-X',
+  '--request',
+  '-H',
+  '--header',
+  '-d',
+  '--data',
+  '--data-raw',
+  '--data-binary',
+]);
 
 /**
  * Read a curl command: quotes, backslash line ends, -i, -L, -X, -H, --data-raw / -d, -I, -v, -s, -S, -o, -w, and
  * short flags together (-iL, -sS). Returns { error } for what a
- * shell or curl would refuse (an open quote, a command that isn't curl, no URL).
+ * shell or curl would refuse (an open quote, a command that isn't curl, no URL), and { error: 'emulator' } for a
+ * command the emulator doesn't know (an unknown option, an option without its value, -f with -i/-I/-v/-w).
  */
 export function parseCurl(src) {
   const s = String(src)
@@ -153,7 +168,7 @@ export function parseCurl(src) {
         let j = i + 1;
         while (j < s.length && s[j] !== '"') j += s[j] === '\\' ? 2 : 1;
         if (j >= s.length) return { error: 'quote' };
-        w += s.slice(i + 1, j).replace(/\\(.)/g, '$1');
+        w += s.slice(i + 1, j).replace(/\\([\\"$`])/g, '$1'); // bash keeps any other backslash in "…" (Copilot C27)
         i = j + 1;
       } else w += s[i++];
     }
@@ -195,6 +210,7 @@ export function parseCurl(src) {
   };
   for (let k = 1; k < words.length; k++) {
     const a = words[k];
+    if ((SKIP_VALUE.has(a) || VALUE.has(a)) && k + 1 >= words.length) return { error: 'emulator' }; // C26: -X at the end
     if (LONG[a]) q[LONG[a]] = true;
     else if (/^-[iLIvsSkf]+$/.test(a)) for (const f of a.slice(1)) q[SHORT[f]] = true;
     else if (SKIP.has(a)) continue;
@@ -207,10 +223,12 @@ export function parseCurl(src) {
       const c = h.indexOf(':');
       if (c > 0) q.headers[h.slice(0, c).trim().toLowerCase()] = h.slice(c + 1).trim();
     } else if (/^(--data-raw|--data|--data-binary|-d)$/.test(a)) q.data = words[++k] ?? '';
-    else if (a.startsWith('-')) return { error: 'curl', message: unknown(a) };
+    else if (a.startsWith('-'))
+      return { error: 'emulator' }; // --retry is real curl, just not ours
     else if (!q.url) q.url = a;
   }
   if (!q.url) return { error: 'url' };
+  if (q.fail && (q.include || q.head || q.verbose || q.writeOut != null)) return { error: 'emulator' }; // Copilot C25
   q.method ||= q.head ? 'HEAD' : q.data != null ? 'POST' : 'GET';
   return q;
 }

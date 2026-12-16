@@ -1580,6 +1580,7 @@ async function checkBeacons() {
     `${gitHome(l).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(l, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(l).slice(1)}index.html`),
+    ...SANDBOX_URLS.map((url) => `${url(l).slice(1)}index.html`),
     ...GUEST_URLS.map((url) => `${url(l).slice(1)}index.html`),
   ]).concat('404.html');
   const bare = [
@@ -1590,6 +1591,7 @@ async function checkBeacons() {
     `${gitHome(null).slice(1)}index.html`,
     ...GIT.map((g) => `${gitUrl(null, g.id).slice(1)}index.html`),
     ...LAB_URLS.map((url) => `${url(null).slice(1)}index.html`),
+    ...SANDBOX_URLS.map((url) => `${url(null).slice(1)}index.html`),
     ...GUEST_URLS.map((url) => `${url(null).slice(1)}index.html`),
   ];
   for (const file of stay.concat(bare))

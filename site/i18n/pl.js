@@ -695,6 +695,7 @@ export default {
         quote: 'W poleceniu jest cudzysłów, który się nie zamyka. Sprawdź koniec --data-raw.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'To emulator i tego nie potrafi. Dalej w swoim terminalu 🙂',
       },
       creature: (name) => `Karta stworka: ${name} →`,
       done: (code) => `Gotowe: serwer odpowiedział ${code}, a nie 500. Tak właśnie powinno być.`,

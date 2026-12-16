@@ -694,6 +694,7 @@ export default {
         quote: 'У команді є лапка, яка не закривається. Перевір кінець --data-raw.',
         command: (w) => `zsh: command not found: ${w}`,
         url: 'curl: no URL specified',
+        emulator: 'Це емулятор: такого він не вміє. Далі у своєму терміналі 🙂',
       },
       creature: (name) => `Картка істоти ${name} →`,
       done: (code) => `Вийшло: сервер відповів ${code}, а не 500. Так і має бути.`,

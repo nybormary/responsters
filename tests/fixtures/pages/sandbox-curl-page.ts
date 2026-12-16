@@ -120,7 +120,7 @@ export class SandboxCurlPage {
   get submenu(): Locator {
     return this.page.getByTestId(TID.sbxSubmenu);
   }
-  menuItem(act: 'copy' | 'url' | 'cmd' | 'bash'): Locator {
+  menuItem(act: 'copy' | 'url' | 'cmd' | 'bash' | 'x'): Locator {
     return this.page.getByTestId(TID.sbxMenuItem(act));
   }
 
