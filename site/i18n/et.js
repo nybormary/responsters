@@ -910,7 +910,7 @@ export default {
           ['Vead ja hoiatused', 'Teated on samuti tõlgitud, arusaadavad ja õigete mitmuse vormidega.'],
           [
             'Erivormingud',
-            'Kuupäevad, kellaajad, arvud, rahasummad, aadressid, telefoninumbrid ja ühikud kohalike reeglite järgi.',
+            'Kuupäevad, kellaajad, arvud, valuutad, aadressid, telefoninumbrid ja ühikud kohalike reeglite järgi.',
           ],
         ],
       },

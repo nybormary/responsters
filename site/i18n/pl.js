@@ -919,7 +919,7 @@ export default {
           ],
           [
             'Formaty specjalne',
-            'Daty, godziny, liczby, kwoty, adresy, numery telefonów i jednostki według lokalnych zasad.',
+            'Daty, godziny, liczby, waluty, adresy, numery telefonów i jednostki według lokalnych zasad.',
           ],
         ],
       },

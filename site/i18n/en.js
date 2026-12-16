@@ -932,7 +932,7 @@ export default {
           ['Error & Warning Messages', 'Messages are translated too, make sense and use the right plural forms.'],
           [
             'Special Formats',
-            'Dates, times, numbers, money, addresses, phone numbers and units follow the local rules.',
+            'Dates, times, numbers, currencies, addresses, phone numbers and units follow the local rules.',
           ],
         ],
       },

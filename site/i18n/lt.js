@@ -916,7 +916,7 @@ export default {
           ['Klaidos ir įspėjimai', 'Pranešimai irgi išversti, suprantami ir su teisingomis daugiskaitos formomis.'],
           [
             'Specialūs formatai',
-            'Datos, laikas, skaičiai, pinigai, adresai, telefonai ir matavimo vienetai pagal vietos taisykles.',
+            'Datos, laikas, skaičiai, valiutos, adresai, telefonai ir matavimo vienetai pagal vietos taisykles.',
           ],
         ],
       },

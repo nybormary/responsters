@@ -911,7 +911,7 @@ export default {
           ['Fejl og advarsler', 'Beskederne er også oversat, giver mening og bruger de rigtige flertalsformer.'],
           [
             'Særlige formater',
-            'Datoer, klokkeslæt, tal, beløb, adresser, telefonnumre og enheder følger de lokale regler.',
+            'Datoer, klokkeslæt, tal, valuta, adresser, telefonnumre og enheder følger de lokale regler.',
           ],
         ],
       },
