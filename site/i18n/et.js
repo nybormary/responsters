@@ -572,7 +572,7 @@ export default {
       crumb: 'Ringiratast',
       card: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil.',
       go: 'Vaata ringi →',
-      lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on väga lihtsustatud ega püüa näidata kõiki liike. Aga kontrolli, kas see klapib sinu kogemusega.',
+      lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on lihtsustatud: sellel on kuus liiki, mitte kõik. Aga kontrolli, kas see klapib sinu kogemusega.',
       howTitle: 'Kuidas ringi lugeda',
       legend: {
         core: 'kriitiline funktsionaalsus',
@@ -619,11 +619,11 @@ export default {
         tuesday: {
           name: 'Tavaline teisipäev',
           caption: 'kõik koos',
-          line: 'Build on viirutatud, uus täidetud kuni kriitilise funktsionaalsuseni, vana triibuline, lisaks korduvtesti rõngas: nii näeb väljalasketsükkel tavaliselt välja.',
+          line: 'Build on viirutatud, uus täidetud kuni kriitilise funktsionaalsuseni, vana triibuline, lisaks korduvtesti rõngas: nii näeb välja uue funktsionaalsuse ja parandatud veaga väljalaske testimine.',
           alt: 'Viirutatud keskpunkt, uus sektor täidetud kuni keskpunktini, ülejäänu triibuline, täidetud rõngas vea ümber.',
         },
       },
-      istqbTitle: 'Ausalt terminitest',
+      istqbTitle: 'Kuidas ISTQB seda nimetab',
       istqb:
         'ISTQB sõnastikus on sanity test smoke testi sünonüüm. Praktikas eristatakse neid sageli: smoke on lai ja pinnapealne, sanity kitsas ja sügav. Sellel lehel on näidatud praktiline tähendus. Korduvtesti nimetab ISTQB confirmation testing.',
     },
@@ -1014,7 +1014,7 @@ export default {
     sign: 'Lemmikleidude kogu',
     h1: 'Külalisnäitus',
     name: 'Külalisnäitus',
-    lead: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan. Ava kaart: seal on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
+    lead: 'Adeelia pingviinid ja eeslipingviinid toovad siledaid kivikesi sellele, kellega nad pesa ehitavad. Sealt pärineb sõna [pebbling](#pebbling): neurodivergentsetes kogukondades tähendab see väikest kingitust ilma pikemate sõnadeta, näiteks meemi, artiklit või ilusat kivi, mis ütleb „see tuletas mulle sind meelde“. Vaata, need on minu kivikesed: parimad mnemoonikad ja heuristikad. Igal kaardil on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
     kinds: { i18n: 'Rahvusvahelistamine', exploratory: 'Uuriv testimine', automation: 'Automatiseerimine' },
     back: 'Külalisnäitusele',
     tileBy: 'aut.',
@@ -1128,7 +1128,7 @@ export default {
     labEnter: 'Astu laborisse →',
     guestSign: 'Külalisnäitus · avatud',
     guestName: 'Lemmikleidude kogu',
-    guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
+    guestText: 'Vaata, minu kivikesed: pebbling',
     guestEnter: 'Näitusele →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Mänguväljak · avatud',
@@ -1144,7 +1144,7 @@ export default {
     whyTitle: 'Milleks treenida mälu, kui on AI?',
     why: [
       'See vastab küsimustele. Aga küsida saad ainult selle kohta, millest tead. Kui logides vilksatab 429 ja sa tead, miks just see olek tekib, säästad paar küsimust ja tokenit 😉',
-      'Mnemozoo treenib just äratundmist. See sait on tehtud AI-ga, kuid AI ei mõtle sinu eest.',
+      'Mnemozoo treenib just äratundmist. Ka see sait on tehtud AI-ga, aga 429 logides pead ikkagi ise ära tundma.',
     ],
     aboutTitle: 'Projektist',
     aboutText: 'Maryna Bortnyki sõltumatu QA-projekt.',

@@ -1659,6 +1659,18 @@ const guestSkill = (g, t) => {
 const toLab = (lang, t) =>
   `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
 
+/**
+ * The exhibition's lead tells where "pebbling" comes from (Maryna 2026-12-18): its word, written [word](#pebbling) in
+ * the locale, links to the English Wikipedia article in a new tab, like the sources on the guest pages.
+ */
+const PEBBLING = 'https://en.wikipedia.org/wiki/Pebbling';
+const guestsLead = (t) =>
+  esc(t.lead).replace(
+    /\[([^\]]+)\]\(#pebbling\)/,
+    (_, word) =>
+      `<a href="${PEBBLING}" target="_blank" rel="noopener" hreflang="en" data-testid="guests-pebbling-link">${word}&nbsp;↗<span class="sr-only"> ${esc(t.newTab)}</span></a>`,
+  );
+
 /** The guest exhibition /<lang>/guests/ (RSP-165): breadcrumbs, sign, title, lead, the tiles, the way to the Lab. */
 function guestsPage(lang, tx) {
   const t = tx.guests;
@@ -1671,7 +1683,7 @@ function guestsPage(lang, tx) {
         ${crumbs(lang, tx.site, [{ name: t.name }])}
         <p class="sign sign-open" data-testid="guests-sign">${esc(t.sign)}</p>
         <h1 id="guests-title">${esc(t.h1)}</h1>
-        <p class="lab-lead">${esc(t.lead)}</p>
+        <p class="lab-lead" data-testid="guests-lead">${guestsLead(t)}</p>
       </section>
       <ul class="g-tiles" data-testid="guest-tiles">
         ${GUESTS.map((g) => guestTile(g, t, lang)).join('\n        ')}

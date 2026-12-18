@@ -138,8 +138,10 @@
 .g-line {
   color: var(--muted);
 }
+/* The source links and the "pebbling" link in the exhibition's lead: accent colour, like every link in text. */
 .g-src a,
-.g-prompt a {
+.g-prompt a,
+.lab-lead a {
   color: var(--accent);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;

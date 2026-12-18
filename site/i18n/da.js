@@ -572,7 +572,7 @@ export default {
       crumb: 'I ring',
       card: 'BVT, smoke, sanity, regression, retest og en helt almindelig tirsdag på én produktcirkel.',
       go: 'Se cirklen →',
-      lead: 'Lad os prøve at vise forskellen mellem testtyper på cirkler. Diagrammet er meget forenklet og prøver ikke at vise alle typer. Men tjek selv, om det passer med din erfaring.',
+      lead: 'Lad os prøve at vise forskellen mellem testtyper på cirkler. Diagrammet er forenklet: det viser seks typer, ikke dem alle. Men tjek selv, om det passer med din erfaring.',
       howTitle: 'Sådan læser du cirklen',
       legend: {
         core: 'kritisk funktionalitet',
@@ -619,11 +619,11 @@ export default {
         tuesday: {
           name: 'En helt almindelig tirsdag',
           caption: 'det hele på én gang',
-          line: 'Buildet er skraveret, det nye fuldt helt ind til den kritiske funktionalitet, det gamle stribet, plus retest-ringen: sådan ser en releasecyklus som regel ud.',
+          line: 'Buildet er skraveret, det nye fuldt helt ind til den kritiske funktionalitet, det gamle stribet, plus retest-ringen: sådan ser test af en release med ny funktionalitet og en rettet fejl ud.',
           alt: 'En skraveret midte, den nye sektor fuld helt ind til midten, resten stribet, en fuld ring om fejlen.',
         },
       },
-      istqbTitle: 'Ærligt om begreberne',
+      istqbTitle: 'Hvad ISTQB kalder det',
       istqb:
         'I ISTQB-ordlisten er sanity test et synonym for smoke test. I praksis skelner man ofte: smoke er bredt og overfladisk, sanity smalt og i dybden. Denne side viser den praktiske betydning. ISTQB kalder en retest confirmation testing.',
     },
@@ -1016,7 +1016,7 @@ export default {
     sign: 'En samling af yndlingsfund',
     h1: 'Gæsteudstilling',
     name: 'Gæsteudstilling',
-    lead: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af. Åbn et kort: der står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
+    lead: 'Adélie- og æselpingviner bringer glatte sten til den, de bygger rede med. Derfra kommer ordet [pebbling](#pebbling): i neurodivergente fællesskaber betyder det en lille gave uden mange ord, fx et meme, en artikel eller en pæn sten, der siger „det her fik mig til at tænke på dig“. Se, det er mine småsten: de bedste huskeregler og heuristikker. På hvert kort står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
     kinds: { i18n: 'Internationalisering', exploratory: 'Udforskende test', automation: 'Automatisering' },
     back: 'Til gæsteudstillingen',
     tileBy: 'af',
@@ -1129,7 +1129,7 @@ export default {
     labEnter: 'Gå ind i laboratoriet →',
     guestSign: 'Gæsteudstilling · åben',
     guestName: 'En samling af yndlingsfund',
-    guestText: 'De bedste huskeregler og heuristikker fra andre forfattere',
+    guestText: 'Se, mine småsten: pebbling',
     guestEnter: 'Til udstillingen →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Legepladsen · åben',
@@ -1145,7 +1145,7 @@ export default {
     whyTitle: 'Hvorfor træne hukommelsen, når der er AI?',
     why: [
       'Den svarer på spørgsmål. Men du kan kun spørge om det, du ved findes. Hvis en 429 glimter forbi i logfilerne, og du ved, hvorfor netop denne status opstår, sparer du et par spørgsmål og tokens 😉',
-      'Mnemozoo træner netop genkendelsen. Siden er lavet med AI, men AI tænker ikke for dig.',
+      'Mnemozoo træner netop genkendelsen. Siden er også lavet med AI, men det er stadig dig, der skal genkende en 429 i loggen.',
     ],
     aboutTitle: 'Om projektet',
     aboutText: 'Et selvstændigt QA-projekt af Maryna Bortnyk.',

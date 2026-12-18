@@ -575,7 +575,7 @@ export default {
       crumb: 'W kółko',
       card: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu.',
       go: 'Zobacz koło →',
-      lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest bardzo uproszczony i nie próbuje zilustrować wszystkich rodzajów. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
+      lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest uproszczony: pokazuje sześć rodzajów, a nie wszystkie. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
       howTitle: 'Jak czytać koło',
       legend: {
         core: 'funkcjonalność krytyczna',
@@ -622,11 +622,11 @@ export default {
         tuesday: {
           name: 'Zwykły wtorek',
           caption: 'wszystko razem',
-          line: 'Build zakreskowany, nowe — pełne aż do funkcjonalności krytycznej, stare — w paski, do tego pierścień retestu: tak zwykle wygląda cykl wydania.',
+          line: 'Build zakreskowany, nowe — pełne aż do funkcjonalności krytycznej, stare — w paski, do tego pierścień retestu: tak wygląda testowanie wydania z nową funkcjonalnością i poprawionym błędem.',
           alt: 'Zakreskowany środek, nowy sektor pełny aż do środka, reszta w paski, pełny pierścień wokół błędu.',
         },
       },
-      istqbTitle: 'Uczciwie o terminach',
+      istqbTitle: 'Jak to nazywa ISTQB',
       istqb:
         'W glosariuszu ISTQB sanity test to synonim smoke test. W praktyce często się je rozróżnia: smoke — szeroko i płytko, sanity — wąsko i głęboko. Ta strona pokazuje znaczenie praktyczne. Retest w ISTQB to confirmation testing.',
     },
@@ -1021,7 +1021,7 @@ export default {
     sign: 'Kolekcja ulubionych znalezisk',
     h1: 'Ekspozycja gościnna',
     name: 'Ekspozycja gościnna',
-    lead: 'Mnemoniki i heurystyki innych autorów, które lubię. Otwórz kartę: jest tam rozszyfrowanie, kiedy stosować, a czasem przetestowany prompt.',
+    lead: 'Pingwiny białookie i białobrewe przynoszą gładkie kamyki temu, z kim budują gniazdo. Od nich pochodzi słowo [pebbling](#pebbling): wśród osób neuroatypowych tak nazywa się mały prezent bez zbędnych słów, na przykład mem, artykuł albo ładny kamyk, który mówi „to mi o tobie przypomniało”. Patrz, to moje kamyczki: najlepsze mnemoniki i heurystyki. Na każdej karcie jest rozszyfrowanie, kiedy stosować, a czasem przetestowany prompt.',
     kinds: { i18n: 'Internacjonalizacja', exploratory: 'Testowanie eksploracyjne', automation: 'Automatyzacja' },
     back: 'Do ekspozycji gościnnej',
     tileBy: 'aut.',
@@ -1137,7 +1137,7 @@ export default {
     labEnter: 'Wejdź do laboratorium →',
     guestSign: 'Ekspozycja gościnna · otwarta',
     guestName: 'Kolekcja ulubionych znalezisk',
-    guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
+    guestText: 'Patrz, moje kamyczki: pebbling',
     guestEnter: 'Do ekspozycji →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Plac zabaw · otwarty',
@@ -1153,7 +1153,7 @@ export default {
     whyTitle: 'Po co ćwiczyć pamięć, skoro jest AI?',
     why: [
       'Odpowiada na pytania. Ale zapytać można tylko o to, o czym wiesz, że istnieje. Jeśli w logach mignie 429, a ty wiesz, dlaczego pojawia się właśnie ten status, oszczędzisz kilka pytań i tokenów 😉',
-      'Mnemozoo ćwiczy właśnie rozpoznawanie. Ta strona powstała z pomocą AI, ale AI nie będzie myśleć za ciebie.',
+      'Mnemozoo ćwiczy właśnie rozpoznawanie. Ta strona też powstała z pomocą AI, ale rozpoznanie 429 w logach i tak należy do ciebie.',
     ],
     aboutTitle: 'O projekcie',
     aboutText: 'Niezależny projekt QA Maryny Bortnyk.',

@@ -579,7 +579,7 @@ export default {
       crumb: 'In circles',
       card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       go: 'See the circle →',
-      lead: "Let's try to show the difference between test types on circles. The diagram is very simplified and doesn't claim to cover every type. But check whether it matches your own experience.",
+      lead: "Let's try to show the difference between test types on circles. The diagram is simplified: it shows six types, not all of them. But check whether it matches your own experience.",
       howTitle: 'How to read the circle',
       legend: {
         core: 'critical functionality',
@@ -626,11 +626,11 @@ export default {
         tuesday: {
           name: 'A usual Tuesday',
           caption: 'all together',
-          line: 'The build is hatched, the new part solid down to the critical functionality, the old part striped, plus the retest ring: what a release cycle usually looks like.',
+          line: 'The build is hatched, the new part solid down to the critical functionality, the old part striped, plus the retest ring: this is what testing a release with new functionality and a fixed bug looks like.',
           alt: 'A hatched centre, the new sector solid down to the centre, the rest striped, a solid ring around the bug.',
         },
       },
-      istqbTitle: 'Honestly about the terms',
+      istqbTitle: 'What ISTQB calls it',
       istqb:
         'In the ISTQB glossary, sanity test is a synonym of smoke test. In practice the two are often told apart: smoke is wide and shallow, sanity narrow and deep. This page shows the practical meaning. ISTQB calls a retest confirmation testing.',
     },
@@ -1035,7 +1035,7 @@ export default {
     sign: 'A collection of favourite finds',
     h1: 'Guest exhibition',
     name: 'Guest exhibition',
-    lead: 'Mnemonics and heuristics by other authors that I love. Open a card for the decoding, when to use it and, now and then, a tested prompt.',
+    lead: 'Adélie and gentoo penguins bring smooth pebbles to the one they build a nest with. That’s where the word [pebbling](#pebbling) comes from: in neurodivergent communities it means a small gift without many words, like a meme, an article or a nice stone, that says “this reminded me of you”. Look, these are my pebbles: the best mnemonics and heuristics. Each card has the decoding, when to use it and, now and then, a tested prompt.',
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
     back: 'To the guest exhibition',
     tileBy: 'by', // before the author on a tile
@@ -1153,7 +1153,7 @@ export default {
     labEnter: 'Enter the Lab →',
     guestSign: 'Guest exhibition · open',
     guestName: 'A collection of favourite finds',
-    guestText: 'The best mnemonics and heuristics by other authors',
+    guestText: 'Look, my pebbles: pebbling',
     guestEnter: 'Visit the exhibition →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Playground · open',
@@ -1169,7 +1169,7 @@ export default {
     whyTitle: 'Why train your memory when there is AI?',
     why: [
       'It answers questions. But you can only ask about what you know exists. If a 429 flashes by in the logs and you know why exactly this status appears, you save a few questions and tokens 😉',
-      'Mnemozoo trains exactly that: recognition. This site was made with AI, but AI won’t do the thinking for you.',
+      'Mnemozoo trains exactly that: recognition. This site was made with AI too, but spotting a 429 in the logs is still up to you.',
     ],
     aboutTitle: 'About the project',
     aboutText: 'An independent QA project by Maryna Bortnyk.',

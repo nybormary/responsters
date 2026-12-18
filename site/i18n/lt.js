@@ -576,7 +576,7 @@ export default {
       crumb: 'Ratu',
       card: 'BVT, smoke, sanity, regresija, pakartotinis testas ir įprastas antradienis viename produkto apskritime.',
       go: 'Žiūrėti apskritimą →',
-      lead: 'Pabandykime apskritimais parodyti skirtumą tarp testavimo rūšių. Diagrama labai supaprastinta ir nesiekia parodyti visų rūšių. Bet patikrink, ar ji sutampa su tavo patirtimi.',
+      lead: 'Pabandykime apskritimais parodyti skirtumą tarp testavimo rūšių. Diagrama supaprastinta: joje šešios rūšys, o ne visos. Bet patikrink, ar ji sutampa su tavo patirtimi.',
       howTitle: 'Kaip skaityti apskritimą',
       legend: {
         core: 'kritinis funkcionalumas',
@@ -623,11 +623,11 @@ export default {
         tuesday: {
           name: 'Įprastas antradienis',
           caption: 'viskas kartu',
-          line: 'Build brūkšniuotas, nauja — vientisai iki pat kritinio funkcionalumo, sena — juostomis, ir pakartotinio testo žiedas: taip paprastai atrodo leidimo ciklas.',
+          line: 'Build brūkšniuotas, nauja — vientisai iki pat kritinio funkcionalumo, sena — juostomis, ir pakartotinio testo žiedas: taip atrodo leidimo su nauju funkcionalumu ir ištaisyta klaida testavimas.',
           alt: 'Brūkšniuotas centras, naujas sektorius vientisas iki centro, likusi dalis juostuota, vientisas žiedas aplink klaidą.',
         },
       },
-      istqbTitle: 'Sąžiningai apie terminus',
+      istqbTitle: 'Kaip tai vadina ISTQB',
       istqb:
         'ISTQB žodyne sanity test yra smoke test sinonimas. Praktikoje juos dažnai skiria: smoke — plačiai ir paviršutiniškai, sanity — siaurai ir giliai. Šiame puslapyje parodyta praktinė reikšmė. Pakartotinį testą ISTQB vadina confirmation testing.',
     },
@@ -1022,7 +1022,7 @@ export default {
     sign: 'Mėgstamiausių radinių kolekcija',
     h1: 'Svečių ekspozicija',
     name: 'Svečių ekspozicija',
-    lead: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu. Atsidaryk kortelę: ten paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
+    lead: 'Adelės ir asiliškieji pingvinai neša lygius akmenukus tam, su kuo suka lizdą. Iš čia kilo žodis [pebbling](#pebbling): neuroįvairiose bendruomenėse taip vadinama maža dovana be didelių žodžių, pavyzdžiui, memas, straipsnis ar gražus akmenukas, kuris sako „tai man priminė tave“. Žiūrėk, tai mano akmenukai: geriausios mnemonikos ir euristikos. Kiekvienoje kortelėje paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
     kinds: { i18n: 'Internacionalizacija', exploratory: 'Tiriamasis testavimas', automation: 'Automatizavimas' },
     back: 'Į svečių ekspoziciją',
     tileBy: 'aut.',
@@ -1135,7 +1135,7 @@ export default {
     labEnter: 'Užeik į laboratoriją →',
     guestSign: 'Svečių ekspozicija · atidaryta',
     guestName: 'Mėgstamų radinių kolekcija',
-    guestText: 'Geriausios kitų autorių mnemonikos ir euristikos',
+    guestText: 'Žiūrėk, mano akmenukai: pebbling',
     guestEnter: 'Į ekspoziciją →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Žaidimų aikštelė · atidaryta',
@@ -1151,7 +1151,7 @@ export default {
     whyTitle: 'Kam treniruoti atmintį, jei yra AI?',
     why: [
       'Jis atsako į klausimus. Bet paklausti gali tik apie tai, apie ką žinai. Jei žurnale šmėstelėjo 429 ir tu žinai, kodėl atsiranda būtent ši būsena, sutaupysi kelis klausimus ir žetonus 😉',
-      'Mnemozoo treniruoja būtent atpažinimą. Ši svetainė sukurta su AI, bet AI už tave negalvos.',
+      'Mnemozoo treniruoja būtent atpažinimą. Ši svetainė irgi sukurta su AI, bet atpažinti 429 loguose vis tiek teks tau.',
     ],
     aboutTitle: 'Apie projektą',
     aboutText: 'Nepriklausomas Marynos Bortnyk QA projektas.',
