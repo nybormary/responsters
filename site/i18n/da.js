@@ -627,6 +627,156 @@ export default {
       istqb:
         'I ISTQB-ordlisten er sanity test et synonym for smoke test. I praksis skelner man ofte: smoke er bredt og overfladisk, sanity smalt og i dybden. Denne side viser den praktiske betydning. ISTQB kalder en retest confirmation testing.',
     },
+    algebra: {
+      title: 'Testalgebra · Laboratoriet · Mnemozoo',
+      name: 'Testalgebra',
+      short: 'Algebra',
+      description: 'Test som tekstopgaver: fra punkt A til punkt B, med ubekendte, der skal løses.',
+    },
+    bus: {
+      title: 'Bussen, der aldrig kom: testniveauer · Laboratoriet · Mnemozoo',
+      description:
+        'Testniveauer på én rigtig rejse: hvad enhedstest, integrationstest, systemtest og accepttest tjekker, og hvilket niveau man bruger til hvad.',
+      name: 'Bussen, der aldrig kom',
+      crumb: 'Bussen, der aldrig kom',
+      card: 'Enhedstest, integrationstest, systemtest og accepttest på én rigtig rejse: løs niveauerne A–D.',
+      go: 'Løs niveauerne →',
+      lead: 'Lørdag, Høje Taastrup. Appen lover: toget ankommer kl. 12:25, 5 minutters gang, bussen afgår kl. 12:28, 27 minutter i alt. Lyder godt, så længe man ikke regner efter.\nPå skærmen er der fire ukendte testniveauer: A, B, C og D.\nFind ud af, hvilket der er hvilket.',
+      art: {
+        screenAlt:
+          'Appens ruteskærm: tog RE til Høje Taastrup kl. 12:25, 5 minutters gang, bus 115 kl. 12:28 efter køreplan, også kl. 13:28; 27 minutter, ankomst 12:35. A omkranser hele skærmen, C de enkelte tider, D forbinder togets ankomst med bussens afgang.',
+        stopAlt: 'B omkranser stoppestedet: en person venter under 115-skiltet, og den rigtige bus kommer kl. 12:44.',
+        train: 'tog RE, 2 stop',
+        min: 'min',
+        walk: 'gå, 300 m',
+        scheduled: 'Efter køreplan',
+        also: 'Også kl. 13:28',
+        arrival: 'ankomst 12:35',
+      },
+      quizLabel: 'De ukendte niveauer A–D',
+      question: (letter) => `Niveau ${letter} = ?`,
+      options: (letter) => `Niveau ${letter}`,
+      answers: 'Svar',
+      right: (name) => `Ja: ${name}.`,
+      wrong: (name) => `Nej, ikke ${name}. Prøv igen.`,
+      showAll: 'Vis alle svar',
+      hideAll: 'Skjul svarene',
+      more: 'Gennemgangen: testniveauer, hvad hvert niveau ser, og hvordan man vælger',
+      levels: {
+        unit: 'Enhedstest',
+        integration: 'Integrationstest',
+        system: 'Systemtest',
+        acceptance: 'Accepttest',
+      },
+      why: {
+        A: 'Hele ruten fra forespørgsel til svar: 27 minutter, ankomst 12:35, mærket »Efter køreplan«. Produktet som helhed tjekkes mod kravene.',
+        B: 'En person ved stoppestedet, og bussen kommer kl. 12:44. Nåede personen frem til tiden? Nej: bussen kom 16 minutter for sent.',
+        C: 'Hvert tal for sig: 12:25, 5 min, 12:28. Og hvert tal er rigtigt.',
+        D: 'Sømmen mellem toget og bussen: 12:25 + 5 min = 12:30, men bussen kører kl. 12:28. Et skift på minus to minutter.',
+      },
+      misses: 'Ser ikke:',
+      sections: {
+        unit: {
+          h: 'Enhedstest (unit testing): hvert tal for sig',
+          p: 'Vi tjekker én funktion isoleret.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['hvad der sker, når funktionerne mødes.'],
+        },
+        integration: {
+          h: 'Integrationstest (integration testing): tallene sammen',
+          p: 'Vi tjekker, hvordan delene giver deres resultat videre til hinanden.',
+          items: ['ankomst 12:25 + 5 min gang = 12:30', 'bus kl. 12:28'],
+          after: [
+            'Et skift på minus to minutter. En test, der ville fange det: »ingen rute tilbydes, hvis ankomst + skift + buffer > afgang«.',
+          ],
+          misses: ['om hele ruten vises rigtigt: rejsetid, ankomst, mærker.'],
+        },
+        system: {
+          h: 'Systemtest (system testing): hele ruten',
+          p: 'Vi tjekker hele appen, fra forespørgsel til svar, mod kravene.',
+          items: [
+            'ruten vises i sin helhed: 27 min, ankomst 12:35',
+            'ved bussen står »Efter køreplan«: der er ingen live-data, og appen siger det',
+          ],
+          after: ['Test: »uden live-data markeres tiderne som efter køreplan«.'],
+          misses: ['om kravene tager højde for, at bussen kan komme for sent.'],
+        },
+        acceptance: {
+          h: 'Accepttest (acceptance testing): en person ved stoppestedet',
+          p: 'Vi tjekker, om produktet løser personens problem, ikke kun om det opfylder specifikationen.',
+          items: [],
+          after: [
+            'Acceptkriteriet »en passager, der følger ruten, kommer frem til tiden« er ikke opfyldt: bussen kom 16 minutter for sent. Forsinkelsen afhænger ikke af appen, så den ses kun i overvågning, der sammenligner planlagte afgange med de faktiske.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Testniveauer: hvor man skal kigge, og hvilket niveau til hvad',
+      decideRows: {
+        question: 'Hvad jeg vil tjekke',
+        object: 'Under test',
+        basis: 'Tjekkes mod',
+        who: 'Hvem',
+        when: 'Hvornår: SDLC-fase',
+        trip: 'På vores tur',
+      },
+      decide: {
+        unit: {
+          question:
+            'Virker *én* regel eller beregning rigtigt for sig selv? (For eksempel: hvor mange minutter det tager at gå 300 m.)',
+          object: 'én funktion eller klasse, resten erstattet af stubs',
+          basis: 'koden og udviklerens hensigt: hvad funktionen returnerer for et givet input',
+          who: 'udviklere, mens de skriver koden',
+          when: 'Udvikling. Udvikleren skriver testen sammen med koden og kører den lokalt og i CI ved hvert push. Resultat på sekunder.',
+          trip: '12:25, 5 min og 12:28 hver for sig: hvert tal er rigtigt, testene er grønne',
+        },
+        integration: {
+          question: 'Giver *delene hinanden* de rigtige data: format, enheder, tid?',
+          object: 'en søm: hvordan én del giver sit resultat videre til en anden, også til en ekstern leverandør',
+          basis: 'aftalen (kontrakten) mellem delene: format, enheder, tid, regler',
+          who: 'udviklere sammen med QA',
+          when: 'Udvikling og build, derefter test. Sømme mellem moduler tjekkes i CI på pull requesten, før merge. På testmiljøet (internal test) kører integrationstest side om side med systemtest: her tjekkes de sømme, man kun kan se i det samlede produkt, mellem egne services og med andres systemer, som køreplansfeedet.',
+          trip: '12:25 + 5 min = 12:30, og bussen kører kl. 12:28: et skift på minus to minutter',
+        },
+        system: {
+          question: 'Gør hele appen, fra forespørgsel til svar, det, der står i *kravene*?',
+          object: 'hele appen fra forespørgsel til svar, sådan som brugeren ser den',
+          basis: 'produktets krav og specifikation',
+          who: 'QA (testere)',
+          when: 'Testfase. En ny feature deployes til et testmiljø (internal test, staging) sammen med hele produktet. Testeren tjekker selve featuren mod kravene, og at den ikke har ødelagt noget omkring sig. Før release køres hele produktet igennem igen (regression).',
+          trip: 'ruten vises i sin helhed: 27 min, ankomst 12:35 og mærket »Efter køreplan«',
+        },
+        acceptance: {
+          question: 'Kommer personen faktisk til at *nå sit mål i den virkelige verden*?',
+          object: 'om produktet løser en persons problem i den virkelige verden',
+          basis: 'acceptkriteriet: »den, der følger ruten, kommer frem til tiden«',
+          who: 'produkt og brugere; efter release overvågning',
+          when: 'Accepttest før release (UAT, en beta med rigtige mennesker), derefter vedligeholdelse: overvågning og feedback fra produktion.',
+          trip: 'en person ved stoppestedet, og bussen kommer kl. 12:44',
+        },
+      },
+      moral:
+        'Grønne enhedstest betyder endnu ikke »produktet virker«, og »det virker« betyder endnu ikke »det virker, som det skal«.',
+      bonusTitle: 'En bonus til filologer',
+      bonus: {
+        unit: ['Stavekontrol', 'hvert ord for sig er stavet rigtigt.'],
+        integration: ['Korrektur', 'ordene sammen: bøjning, tegnsætning, overgangene mellem sætninger.'],
+        system: ['Redaktion', 'hele teksten mod forfatterens hensigt.'],
+        acceptance: [
+          'Læsning',
+          'forstår læseren teksten og bruger den til dens erklærede formål: afslapning, læring og så videre.',
+        ],
+      },
+      istqbTitle: 'Hvad ISTQB kalder det',
+      istqbLink: 'ISTQB Foundation Level-pensum v4.0, afsnit 2.2.1 Test levels (PDF, engelsk)',
+      istqb:
+        'ISTQB (Foundation Level v4) nævner fem testniveauer: komponenttest, komponentintegrationstest, systemtest, systemintegrationstest og accepttest. Her deler de to integrationer ét bogstav: sømmen med køreplansleverandøren er netop systemintegration. »Enhedstest« (unit) er det udbredte navn for komponenttest.',
+    },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
   sandbox: {

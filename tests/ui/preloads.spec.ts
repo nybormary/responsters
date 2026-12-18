@@ -19,6 +19,8 @@ const pagesOf = (lang: Lang) => {
     // RSP-165: the guest exhibition and one mnemonic's page
     { name: 'guest exhibition', path: `/${lang}/guests/` },
     { name: 'guest mnemonic', path: `/${lang}/guests/spies/` },
+    // RSP-251: the bus page loads its own script (js/lab-bus.js) and draws its pictures with the site's fonts
+    { name: 'Lab bus page', path: `/${lang}/lab/algebra/bus/` },
     // A missing address shows this file (with status 404 on Netlify; a local run shows the English one, dist/404.html).
     { name: '404 page', path: `/${lang}/no-such-page/` },
   ];

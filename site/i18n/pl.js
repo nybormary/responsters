@@ -630,6 +630,156 @@ export default {
       istqb:
         'W glosariuszu ISTQB sanity test to synonim smoke test. W praktyce często się je rozróżnia: smoke — szeroko i płytko, sanity — wąsko i głęboko. Ta strona pokazuje znaczenie praktyczne. Retest w ISTQB to confirmation testing.',
     },
+    algebra: {
+      title: 'Algebra testowania · Laboratorium · Mnemozoo',
+      name: 'Algebra testowania',
+      short: 'Algebra',
+      description: 'Testowanie jako zadania z treścią: z punktu A do punktu B, z niewiadomymi do rozwiązania.',
+    },
+    bus: {
+      title: 'Autobus, którego nie było: poziomy testowania · Laboratorium · Mnemozoo',
+      description:
+        'Poziomy testowania na jednej prawdziwej podróży: co sprawdzają testy jednostkowe, integracyjne, systemowe i akceptacyjne i którego poziomu użyć do czego.',
+      name: 'Autobus, którego nie było',
+      crumb: 'Autobus, którego nie było',
+      card: 'Testy jednostkowe, integracyjne, systemowe i akceptacyjne na jednej prawdziwej podróży: rozwiąż poziomy A–D.',
+      go: 'Rozwiąż poziomy →',
+      lead: 'Sobota, Høje Taastrup. Aplikacja obiecuje: pociąg przyjeżdża o 12:25, 5 minut pieszo, autobus odjeżdża o 12:28, w drodze 27 minut. Brzmi świetnie, dopóki nie zaczniesz liczyć.\nNa ekranie są cztery niewiadome poziomy testowania: A, B, C i D.\nRozwiąż, który jest który.',
+      art: {
+        screenAlt:
+          'Ekran trasy w aplikacji: pociąg RE do Høje Taastrup o 12:25, 5 minut pieszo, autobus 115 o 12:28 według rozkładu, także o 13:28; 27 minut, przyjazd 12:35. A obejmuje cały ekran, C pojedyncze godziny, D łączy przyjazd pociągu z odjazdem autobusu.',
+        stopAlt: 'B obejmuje przystanek: człowiek czeka pod tabliczką 115, a prawdziwy autobus przyjeżdża o 12:44.',
+        train: 'pociąg RE, 2 stacje',
+        min: 'min',
+        walk: 'pieszo, 300 m',
+        scheduled: 'Według rozkładu',
+        also: 'Także o 13:28',
+        arrival: 'przyjazd 12:35',
+      },
+      quizLabel: 'Niewiadome poziomy A–D',
+      question: (letter) => `Poziom ${letter} = ?`,
+      options: (letter) => `Poziom ${letter}`,
+      answers: 'Odpowiedzi',
+      right: (name) => `Tak: ${name}.`,
+      wrong: (name) => `Nie, to nie ${name}. Spróbuj jeszcze raz.`,
+      showAll: 'Pokaż wszystkie odpowiedzi',
+      hideAll: 'Ukryj odpowiedzi',
+      more: 'Omówienie: poziomy testowania, co widzi każdy z nich i jak wybrać',
+      levels: {
+        unit: 'Jednostkowe',
+        integration: 'Integracyjne',
+        system: 'Systemowe',
+        acceptance: 'Akceptacyjne',
+      },
+      why: {
+        A: 'Cała trasa od zapytania do odpowiedzi: 27 minut, przyjazd 12:35, oznaczenie „Według rozkładu”. Cały produkt sprawdza się względem wymagań.',
+        B: 'Człowiek na przystanku, a autobus przyjeżdża o 12:44. Czy zdążył na czas? Nie: autobus przyjechał 16 minut później.',
+        C: 'Każda liczba osobno: 12:25, 5 min, 12:28. I każda jest poprawna.',
+        D: 'Połączenie między pociągiem a autobusem: 12:25 + 5 min = 12:30, a autobus odjeżdża o 12:28. Przesiadka na minus dwie minuty.',
+      },
+      misses: 'Czego nie widzi:',
+      sections: {
+        unit: {
+          h: 'Jednostkowe (unit testing): każda liczba osobno',
+          p: 'Sprawdzamy jedną funkcję w izolacji.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['co się stanie, gdy te funkcje się spotkają.'],
+        },
+        integration: {
+          h: 'Integracyjne (integration testing): liczby razem',
+          p: 'Sprawdzamy, jak części przekazują sobie wynik.',
+          items: ['przyjazd 12:25 + 5 min pieszo = 12:30', 'autobus o 12:28'],
+          after: [
+            'Przesiadka na minus dwie minuty. Test, który by to złapał: „trasa nie jest proponowana, jeśli przyjazd + przejście + zapas > odjazd”.',
+          ],
+          misses: ['czy cała trasa jest pokazana poprawnie: czas podróży, przyjazd, oznaczenia.'],
+        },
+        system: {
+          h: 'Systemowe (system testing): cała trasa',
+          p: 'Sprawdzamy całą aplikację, od zapytania do odpowiedzi, względem wymagań.',
+          items: [
+            'trasa pokazana w całości: 27 min, przyjazd 12:35',
+            'przy autobusie jest „Według rozkładu”: danych na żywo nie ma i aplikacja o tym informuje',
+          ],
+          after: ['Test: „bez danych na żywo godziny są oznaczone jako według rozkładu”.'],
+          misses: ['czy wymagania uwzględniają, że autobus może się spóźnić.'],
+        },
+        acceptance: {
+          h: 'Akceptacyjne (acceptance testing): człowiek na przystanku',
+          p: 'Sprawdzamy, czy produkt rozwiązuje problem człowieka, a nie tylko czy spełnia specyfikację.',
+          items: [],
+          after: [
+            'Kryterium akceptacji „pasażer, który jedzie według trasy, dociera na czas” nie jest spełnione: autobus przyjechał 16 minut później. Spóźnienie nie zależy od aplikacji, więc widać je tylko w monitoringu, który porównuje planowane odjazdy z rzeczywistymi.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Poziomy testowania: gdzie patrzeć i którego użyć do czego',
+      decideRows: {
+        question: 'Co chcę sprawdzić',
+        object: 'Co jest testowane',
+        basis: 'Względem czego',
+        who: 'Kto',
+        when: 'Kiedy: faza SDLC',
+        trip: 'W naszej podróży',
+      },
+      decide: {
+        unit: {
+          question:
+            'Czy *jedna* reguła lub obliczenie działa poprawnie samo w sobie? (Na przykład: ile minut zajmuje przejście 300 m.)',
+          object: 'jedna funkcja lub klasa, reszta zastąpiona zaślepkami',
+          basis: 'kod i zamiar programisty: co funkcja zwraca dla danego wejścia',
+          who: 'programiści, w trakcie pisania kodu',
+          when: 'Implementacja (development). Programista pisze test razem z kodem i uruchamia go lokalnie oraz w CI przy każdym pushu. Wynik w kilka sekund.',
+          trip: '12:25, 5 min i 12:28 osobno: każda liczba jest poprawna, testy są zielone',
+        },
+        integration: {
+          question: 'Czy *części przekazują sobie* właściwe dane: format, jednostki, czas?',
+          object: 'punkt styku: jak jedna część przekazuje wynik drugiej, także zewnętrznemu dostawcy',
+          basis: 'umowa (kontrakt) między częściami: format, jednostki, czas, reguły',
+          who: 'programiści razem z QA',
+          when: 'Implementacja i build, potem testowanie. Połączenia między modułami sprawdza się w CI na pull requeście, przed scaleniem. Na środowisku testowym (internal test) testy integracyjne idą obok systemowych: sprawdza się tam połączenia widoczne dopiero w zbudowanym produkcie, między własnymi serwisami i z zewnętrznymi systemami, jak feed rozkładu.',
+          trip: '12:25 + 5 min = 12:30, a autobus odjeżdża o 12:28: przesiadka na minus dwie minuty',
+        },
+        system: {
+          question: 'Czy cała aplikacja, od zapytania do odpowiedzi, robi to, co zapisano w *wymaganiach*?',
+          object: 'cała aplikacja od zapytania do odpowiedzi, tak jak widzi ją użytkownik',
+          basis: 'wymagania i specyfikacja produktu',
+          who: 'QA (testerzy)',
+          when: 'Faza testowania. Nową funkcję wdraża się na środowisko testowe (internal test, staging) razem z całym produktem. Tester sprawdza względem wymagań samą funkcję i to, czy niczego obok nie zepsuła. Przed wydaniem cały produkt przechodzi się jeszcze raz (regresja).',
+          trip: 'trasa pokazana w całości: 27 min, przyjazd 12:35 i oznaczenie „Według rozkładu”',
+        },
+        acceptance: {
+          question: 'Czy człowiek naprawdę *osiąga swój cel w prawdziwym świecie*?',
+          object: 'czy produkt rozwiązuje problem człowieka w prawdziwym świecie',
+          basis: 'kryterium akceptacji: „kto jedzie według trasy, dociera na czas”',
+          who: 'produkt i użytkownicy; po wydaniu monitoring',
+          when: 'Akceptacja przed wydaniem (UAT, beta z prawdziwymi ludźmi), potem utrzymanie: monitoring i opinie z produkcji.',
+          trip: 'człowiek na przystanku, a autobus przyjeżdża o 12:44',
+        },
+      },
+      moral:
+        'Zielone testy jednostkowe nie znaczą jeszcze „produkt działa”, a „działa” nie znaczy jeszcze „działa tak, jak trzeba”.',
+      bonusTitle: 'Bonus dla filologów',
+      bonus: {
+        unit: ['Sprawdzanie pisowni', 'każde słowo z osobna jest napisane poprawnie.'],
+        integration: ['Korekta', 'słowa razem — odmiana, interpunkcja, przejścia między zdaniami.'],
+        system: ['Redakcja', 'cały tekst względem zamysłu autora.'],
+        acceptance: [
+          'Czytanie',
+          'czy czytelnik rozumie tekst i używa go do celu, w jakim po niego sięga: odpoczynku, nauki itd.',
+        ],
+      },
+      istqbTitle: 'Jak to nazywa ISTQB',
+      istqbLink: 'Sylabus ISTQB Foundation Level v4.0, rozdział 2.2.1 „Test levels” (PDF, ang.)',
+      istqb:
+        'ISTQB (Foundation Level v4) wymienia pięć poziomów testowania: testy modułowe (komponentów), integracyjne komponentów, systemowe, integracyjne systemów i akceptacyjne. Tutaj obie integracje mają jedną literę: połączenie z dostawcą rozkładu to właśnie integracja systemów. „Jednostkowe” (unit) to popularna nazwa testów modułowych.',
+    },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
   sandbox: {

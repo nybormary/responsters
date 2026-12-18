@@ -634,6 +634,157 @@ export default {
       istqb:
         'In the ISTQB glossary, sanity test is a synonym of smoke test. In practice the two are often told apart: smoke is wide and shallow, sanity narrow and deep. This page shows the practical meaning. ISTQB calls a retest confirmation testing.',
     },
+    // Lab › Test algebra (RSP-251): the classic school word problem "from point A to point B"; the test levels are the
+    // unknowns A–D to solve. Its first page: "The bus that never was" /<lang>/lab/algebra/bus/.
+    algebra: {
+      title: 'Test algebra · Lab · Mnemozoo',
+      name: 'Test algebra',
+      short: 'Algebra', // the rubric's heading on the Lab page; its own page keeps the full name
+      description: 'Testing as word problems: from point A to point B, with unknowns to solve.',
+    },
+    bus: {
+      title: 'The bus that never was: levels of testing · Lab · Mnemozoo',
+      description:
+        'Levels of testing on one real journey: what unit, integration, system and acceptance testing check, and which level to use for what.',
+      name: 'The bus that never was',
+      crumb: 'The bus that never was',
+      card: 'Unit, integration, system and acceptance testing on one real journey: solve the levels A–D.',
+      go: 'Solve the levels →',
+      lead: "Saturday, Høje Taastrup. The app promises: the train arrives at 12:25, a 5-minute walk, the bus departs at 12:28, 27 minutes in total. Sounds great, as long as you don't do the maths.\nThere are four unknown test levels on the screen: A, B, C and D.\nSolve which is which.",
+      art: {
+        screenAlt:
+          "The app's route screen: train RE to Høje Taastrup at 12:25, a 5-minute walk, bus 115 at 12:28, scheduled, also at 13:28; 27 minutes, arriving 12:35. A circles the whole screen, C circles the single times, D joins the train's arrival and the bus's departure.",
+        stopAlt: 'B circles the bus stop: a person waits under the 115 sign, and the real bus comes at 12:44.',
+        train: 'train RE, 2 stops',
+        min: 'min',
+        walk: 'walk, 300 m',
+        scheduled: 'Scheduled',
+        also: 'Also at 13:28',
+        arrival: 'arriving 12:35',
+      },
+      quizLabel: 'The unknown levels A–D',
+      question: (letter) => `Level ${letter} = ?`,
+      options: (letter) => `Level ${letter}`,
+      answers: 'Answers',
+      right: (name) => `Yes: ${name}.`,
+      wrong: (name) => `No, not ${name}. Try again.`,
+      showAll: 'Show all answers',
+      hideAll: 'Hide the answers',
+      more: 'The breakdown: levels of testing, what each one sees and how to choose',
+      levels: {
+        unit: 'Unit',
+        integration: 'Integration',
+        system: 'System',
+        acceptance: 'Acceptance',
+      },
+      why: {
+        A: 'The whole route from request to answer: 27 minutes, arriving 12:35, the "Scheduled" mark. The product as a whole is checked against the requirements.',
+        B: 'A person at the stop, and the bus comes at 12:44. Did they get there on time? No: the bus came 16 minutes late.',
+        C: 'Each number on its own: 12:25, 5 min, 12:28. And each one is right.',
+        D: 'The seam between the train and the bus: 12:25 + 5 min = 12:30, but the bus leaves at 12:28. A transfer of minus two minutes.',
+      },
+      misses: "Doesn't see:",
+      sections: {
+        unit: {
+          h: 'Unit testing: each number on its own',
+          p: 'We check one function in isolation.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['what happens when these functions meet.'],
+        },
+        integration: {
+          h: 'Integration testing: the numbers together',
+          p: 'We check how the parts hand their results to each other.',
+          items: ['arrival 12:25 + 5 min walk = 12:30', 'bus at 12:28'],
+          after: [
+            'A transfer of minus two minutes. A test that would catch it: "no route is offered if arrival + transfer + buffer > departure".',
+          ],
+          misses: ['whether the whole route is shown right: travel time, arrival, marks.'],
+        },
+        system: {
+          h: 'System testing: the whole route',
+          p: 'We check the whole app, from request to answer, against the requirements.',
+          items: [
+            'the route is shown in full: 27 min, arriving 12:35',
+            'the bus says "Scheduled": there is no live data, and the app says so',
+          ],
+          after: ['Test: "without live data, times are marked as scheduled".'],
+          misses: ['whether the requirements allow for a late bus.'],
+        },
+        acceptance: {
+          h: 'Acceptance testing: a person at the stop',
+          p: "We check whether the product solves the person's problem, not just whether it meets the spec.",
+          items: [],
+          after: [
+            'The acceptance criterion "a passenger who follows the route arrives on time" is not met: the bus came 16 minutes late. The delay doesn\'t depend on the app, so only monitoring that compares planned departures with actual ones shows it.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Levels of testing: where to look and which one for what',
+      decideRows: {
+        question: 'What I want to check',
+        object: 'Under test',
+        basis: 'Checked against',
+        who: 'Who',
+        when: 'When: SDLC phase',
+        trip: 'In our trip',
+      },
+      decide: {
+        unit: {
+          question: 'Does *one* rule or calculation work on its own? (For example: how long is a 300 m walk.)',
+          object: 'one function or class, everything else replaced by stubs',
+          basis: "the code and the developer's intent: what the function returns for a given input",
+          who: 'developers, while writing the code',
+          when: 'Development. The developer writes the test along with the code and runs it locally and in CI on every push. Results in seconds.',
+          trip: '12:25, 5 min and 12:28 one by one: each number is right, the tests are green',
+        },
+        integration: {
+          question: 'Do the *parts hand each other* the right data: format, units, time?',
+          object: 'a seam: how one part hands its result to another, an outside provider included',
+          basis: 'the agreement (contract) between the parts: format, units, time, rules',
+          who: 'developers with QA',
+          when: 'Development and build, then testing. Joins between modules are checked in CI on the pull request, before the merge. On the test environment (internal test), integration tests run next to the system tests: they check the joins you can only see on the built product, between your own services and with other systems, like the timetable feed.',
+          trip: '12:25 + 5 min = 12:30, and the bus leaves at 12:28: a transfer of minus two minutes',
+        },
+        system: {
+          question: 'Does the whole app, from request to answer, do what the *requirements* say?',
+          object: 'the whole app from request to answer, as the user sees it',
+          basis: "the product's requirements and specification",
+          who: 'QA (testers)',
+          when: "Testing phase. A new feature is deployed to a test environment (internal test, staging) together with the whole product. The tester checks the feature against the requirements, and that it hasn't broken anything around it. Before the release, the whole product is run through again (regression).",
+          trip: 'the route is shown in full: 27 min, arriving 12:35, and a "Scheduled" mark',
+        },
+        acceptance: {
+          question: 'Does the person actually *reach their goal in the real world*?',
+          object: "whether the product solves a person's problem in the real world",
+          basis: 'the acceptance criterion: "whoever follows the route arrives on time"',
+          who: 'product and users; after the release, monitoring',
+          when: 'Acceptance before the release (UAT, a beta with real people), then maintenance: monitoring and feedback in production.',
+          trip: 'a person at the stop, and the bus comes at 12:44',
+        },
+      },
+      moral:
+        'Green unit tests don\'t yet mean "the product works", and "it works" doesn\'t yet mean "it works the way it should".',
+      bonusTitle: 'A bonus for philologists',
+      bonus: {
+        unit: ['Spell-checker', 'each word on its own is spelled right.'],
+        integration: ['Proofreading', 'the words together: agreement, punctuation, the joins between sentences.'],
+        system: ['Editing', "the whole text against the author's intent."],
+        acceptance: [
+          'Reading',
+          'does the reader understand the text and use it for its stated purpose: relaxing, learning and so on.',
+        ],
+      },
+      istqbTitle: 'What ISTQB calls it',
+      istqbLink: 'ISTQB Foundation Level syllabus v4.0, section 2.2.1 Test levels (PDF)',
+      istqb:
+        'ISTQB (Foundation Level v4) names five test levels: component, component integration, system, system integration and acceptance. Here both integrations share one letter: the seam with the timetable provider is system integration. "Unit" is the common name for component testing.',
+    },
   },
   // The Playground /<lang>/sandbox/ (RSP-26): hands-on practice, safe to break; its first attraction is the curl
   // carousel /<lang>/sandbox/curl/. The Chrome DevTools labels on the carousel stay in English, as Chrome shows them.
