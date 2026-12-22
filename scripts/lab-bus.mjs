@@ -12,6 +12,15 @@ export const BUS_LEVELS = [
   { letter: 'D', level: 'integration' },
 ];
 
+/** Round 2 "Shall we debug?" (RSP-274): the same trip with one new bug each, and the level that finds it. No letters
+ * (they belong to round 1): each case has a short name (lab.bus.debug.<id>). */
+export const BUS_DEBUG = [
+  { id: 'walk', level: 'unit' },
+  { id: 'tz', level: 'integration' },
+  { id: 'label', level: 'system' },
+  { id: 'live', level: 'acceptance' },
+];
+
 /** The line style of each letter: long dashes, dash-dot, fine dots, a thick solid line. */
 export const BUS_LINES = {
   A: 'stroke-width="3" stroke-dasharray="16 7"',

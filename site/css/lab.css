@@ -814,6 +814,42 @@
   margin-bottom: 8px;
 }
 
+/* Round 2 "Shall we debug?" (RSP-274): the same cards, buttons and answer field as the quiz, under its own title (the
+   breakdown's title size); no picture, so each card names its case and states it. */
+.bus-debug {
+  gap: 12px;
+}
+.bus-debug > h2 {
+  margin: 0;
+  font: 800 var(--fs-h2) / 1.15 var(--display);
+}
+.bus-intro,
+.bus-cond {
+  margin: 0;
+}
+.bus-debug .bus-side {
+  margin-top: 12px;
+}
+.bus-next {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+.bus-next[hidden] {
+  display: none;
+}
+.bus-next a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* "And now, a bit more seriously" (RSP-274): folded like the breakdown; short parts, so closer together. */
+.bus-serious .bus-more-body {
+  gap: 24px;
+}
+.bus-serious .lab-section {
+  gap: 8px;
+}
+
 /* "A bonus for philologists" (Maryna, 2026-12-18): the same four levels on a book, one line each, the level icon in
    its colour in a 20px slot, so the four lines start on one edge. */
 .bus-bonus {
@@ -853,7 +889,7 @@
    breadcrumbs. The text spans the same width as the pictures, the quiz and the table (no narrow reading column: the
    key point gets its own line instead), and the title keeps its size on a tablet instead of shrinking with the
    screen. */
-.bus-page :is(.lab-intro, .lab-section > p, .bus-moral, .bus-bonus, .lab-note) {
+.bus-page :is(.lab-intro, .lab-section > p, .bus-moral, .bus-bonus, .lab-note, .bus-intro) {
   max-width: none;
 }
 .bus-page h1 {

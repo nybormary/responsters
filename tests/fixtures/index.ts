@@ -291,7 +291,7 @@ export type { SiteChrome } from './pages/site-chrome';
 export type { NotFoundPage } from './pages/not-found-page';
 export { THEMES, type Axe, type Theme } from './pages/axe';
 export type { Network } from './pages/network';
-export { BUS_LEVELS, type LabBusPage } from './pages/lab-bus-page';
+export { BUS_LEVELS, BUS_DEBUG, type LabBusPage } from './pages/lab-bus-page';
 export type { Preloads, FontPreload, ScriptLoad } from './pages/preloads';
 export type { PathSteps, MarkerLook } from './pages/path-steps';
 export {

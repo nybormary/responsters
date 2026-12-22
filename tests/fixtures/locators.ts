@@ -173,6 +173,11 @@ export const TID = {
   busNote: 'lab-istqb', // the ISTQB note
   busBonus: 'bus-bonus', // "A bonus for philologists": the four levels on a book
   busIstqbLink: 'bus-istqb-link', // the ISTQB syllabus link in the note
+  busNext: 'bus-next', // round 1's link to round 2, once all four are solved (RSP-274)
+  busDebug: 'bus-debug', // round 2 "Shall we debug?": the same cards, buttons and answer field, no picture
+  busDebugKey: 'bus-debug-key',
+  busDebugShowAll: 'bus-debug-show-all',
+  busSerious: 'bus-serious', // "And now, a bit more seriously": folded, after the bonus (RSP-274)
   labCardBus: 'lab-card-bus',
   labLinkAlgebra: 'lab-link-algebra',
 

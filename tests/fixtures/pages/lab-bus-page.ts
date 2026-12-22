@@ -4,9 +4,9 @@
 // and add the answer to the field.
 import type { Page, Locator } from '@playwright/test';
 import { TID } from '../locators';
-import { BUS_LEVELS } from '../../../scripts/lab-bus.mjs';
+import { BUS_LEVELS, BUS_DEBUG } from '../../../scripts/lab-bus.mjs';
 
-export { BUS_LEVELS };
+export { BUS_LEVELS, BUS_DEBUG };
 
 /** How a letter's marks are drawn: the dash pattern and width of its first mark, and its stroke colour. */
 export type MarkLook = { dash: string; width: string; color: string };
@@ -83,7 +83,9 @@ export class LabBusPage {
       questions: this.page.getByTestId(TID.busQuestionList),
       breakdown: this.more,
       moral: this.page.getByTestId(TID.busMoral),
+      debug: this.debug,
       bonus: this.bonus,
+      serious: this.serious,
       note: this.page.getByTestId(TID.busNote),
     };
   }
@@ -110,6 +112,24 @@ export class LabBusPage {
   }
   get showAll(): Locator {
     return this.page.getByTestId(TID.busShowAll);
+  }
+  /** Round 1's link to round 2 (RSP-274). */
+  get next(): Locator {
+    return this.page.getByTestId(TID.busNext);
+  }
+  /** Round 2 "Shall we debug?": its cards use question(id), options(id), status(id), answer(id) like round 1. */
+  get debug(): Locator {
+    return this.page.getByTestId(TID.busDebug);
+  }
+  get debugKey(): Locator {
+    return this.page.getByTestId(TID.busDebugKey);
+  }
+  get debugShowAll(): Locator {
+    return this.page.getByTestId(TID.busDebugShowAll);
+  }
+  /** The folded "And now, a bit more seriously" (a <details>). */
+  get serious(): Locator {
+    return this.page.getByTestId(TID.busSerious);
   }
   get algebraLink(): Locator {
     return this.page.getByTestId(TID.labLinkAlgebra);

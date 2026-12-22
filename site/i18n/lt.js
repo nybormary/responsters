@@ -725,6 +725,7 @@ export default {
       decideRows: {
         question: 'Ką noriu patikrinti',
         object: 'Kas testuojama',
+        real: 'Tikrovė / Dekoracijos (stubai, mockai)',
         basis: 'Pagal ką tikrinama',
         who: 'Kas',
         when: 'Kada: SDLC fazė',
@@ -735,6 +736,7 @@ export default {
           question:
             'Ar *viena* taisyklė ar skaičiavimas veikia teisingai pats savaime? (Pavyzdžiui: kiek minučių eiti 300 m.)',
           object: 'viena funkcija ar klasė, visa kita pakeista stubais',
+          real: 'Tikra viena funkcija. Dekoracijos: visa kita, taip pat tvarkaraštis.',
           basis: 'kodas ir programuotojo ketinimas: ką funkcija grąžina duotam įėjimui',
           who: 'programuotojai, rašydami kodą',
           when: 'Kūrimas. Programuotojas rašo testą kartu su kodu ir paleidžia jį lokaliai bei CI po kiekvieno pusho. Rezultatas per kelias sekundes.',
@@ -743,6 +745,7 @@ export default {
         integration: {
           question: 'Ar *dalys perduoda viena kitai* teisingus duomenis: formatą, vienetus, laiką?',
           object: 'sandūra: kaip viena dalis perduoda rezultatą kitai, taip pat išoriniam tiekėjui',
+          real: 'Tikri traukinys ir autobusas kartu. Dekoracijos: tvarkaraščio tiekėjas (įrašytas atsakymas).',
           basis: 'susitarimas (kontraktas) tarp dalių: formatas, vienetai, laikas, taisyklės',
           who: 'programuotojai kartu su QA',
           when: 'Kūrimas ir build, paskui testavimas. Sandūros tarp modulių tikrinamos CI per pull request, prieš sujungimą. Testinėje aplinkoje (internal test) integraciniai testai eina greta sisteminių: ten tikrinamos sandūros, matomos tik surinktame produkte, tarp savų servisų ir su svetimomis sistemomis, kaip tvarkaraščio duomenų srautas.',
@@ -751,6 +754,7 @@ export default {
         system: {
           question: 'Ar visa programėlė, nuo užklausos iki atsakymo, daro tai, kas parašyta *reikalavimuose*?',
           object: 'visa programėlė nuo užklausos iki atsakymo, kaip ją mato naudotojas',
+          real: 'Tikra visa programėlė. Dekoracijos: tik tiesioginiai duomenys.',
           basis: 'produkto reikalavimai ir specifikacija',
           who: 'QA (testuotojai)',
           when: 'Testavimo fazė. Nauja funkcija diegiama į testinę aplinką (internal test, staging) kartu su visu produktu. Testuotojas tikrina pačią funkciją pagal reikalavimus ir tai, ar ji nieko šalia nesugadino. Prieš išleidimą visas produktas patikrinamas dar kartą (regresija).',
@@ -759,6 +763,7 @@ export default {
         acceptance: {
           question: 'Ar žmogus iš tikrųjų *pasiekia savo tikslą tikrame pasaulyje*?',
           object: 'ar produktas išsprendžia žmogaus problemą tikrame pasaulyje',
+          real: 'Tikra viskas, taip pat autobusas kelyje. Dekoracijų nėra.',
           basis: 'priėmimo kriterijus: „kas važiuoja pagal maršrutą, atvyksta laiku“',
           who: 'produktas ir naudotojai; po išleidimo stebėsena',
           when: 'Priėmimas prieš išleidimą (UAT, beta su tikrais žmonėmis), paskui priežiūra: stebėsena ir atsiliepimai iš produkcijos.',
@@ -767,6 +772,59 @@ export default {
       },
       moral:
         'Žali vienetų testai dar nereiškia „produktas veikia“, o „veikia“ dar nereiškia „veikia taip, kaip reikia“.',
+      debugTitle: 'Padebuginsim?',
+      debugIntro: 'Ta pati kelionė, keturios naujos klaidos. Kuriame lygyje bus rasta kiekviena?',
+      debugLabel: 'Keturios naujos klaidos',
+      debugNext: '4 iš 4. Padebuginsim? ↓',
+      debug: {
+        walk: [
+          'Pėsčiomis',
+          '`walkTime(300 m)` grąžina 50 minučių.',
+          'Klaida vienos funkcijos viduje: dalija iš 6, o ne iš 60.',
+        ],
+        tz: [
+          'Laiko juostos',
+          'Traukinio atvykimas ateina UTC, autobuso išvykimas – vietos laiku. Programėlė skaičiuoja 11:25 + 5 = 11:30 ir siūlo 12:28 autobusą kaip patogų persėdimą.',
+          'Kiekviena dalis teisi, o sandūroje susimaišo laiko vienetai.',
+        ],
+        label: [
+          'Žyma',
+          'Visi laikai teisingi, bet žymos „Pagal tvarkaraštį“ nėra, nors tiesioginių duomenų irgi nėra.',
+          'Neatitikimas reikalavimui, matomas tik visame produkte.',
+        ],
+        live: [
+          'Tiesiogiai',
+          'Programėlė rodo autobusą tiesiogiai 12:31, o jis atvažiuoja 12:44.',
+          'Kodas teisus pagal gautus duomenis, o žmogus vis tiek nespėja laiku. Verta patikrinti ir kontraktą: tiesioginių duomenų šviežumą.',
+        ],
+      },
+      seriousTitle: 'O dabar truputį rimčiau',
+      serious: [
+        [
+          'Taisyklė, kurios niekas neužrašė',
+          'Mažiausias persėdimo laikas yra verslo taisyklė. Mūsų programėlėje ji niekur neužrašyta. Todėl visi vienetų testai žali, ir testai, kuriuos šiam kodui sugeneruotų AI, irgi būtų žali: jie tikrina kodą pagal patį kodą, o ne pagal taisyklę. Taisyklės, kuri yra tik kažkieno galvoje, nepagaus joks lygis. Pirmiausia ją reikia užrašyti: *atvykimas + persėdimas + atsarga ≤ išvykimas*. Kiek minučių atsargos, sprendžia produktas, o ne testas.',
+        ],
+        [
+          'Invariantas vietoj pavyzdžio',
+          'Pavyzdžio testas tikrina vieną persėdimą: 12:25 + 5 > 12:28. Invariantas tikrina kiekvieną. Property-based testas sugeneruoja tūkstančius maršrutų, ir kiekvienam pasiūlytam turi galioti *atvykimas + persėdimas + atsarga ≤ išvykimas*. Jei ne, generatorius parodys mažiausią maršrutą, kuriame taisyklė lūžta.',
+        ],
+        [
+          'Viena klaida, du lygiai: palik pigesnį',
+          'Minus dvi minutes matyti ir viso maršruto sisteminiame teste. Bet ten testas lėtesnis, priklauso nuo duomenų ir, kai nepavyksta, nepasako, kur tiksliai klaida. Viena integracinė taisyklė pagauna tą patį per milisekundes. Aukštesnį lygį verta palikti tik tada, kai jis saugo žinomą sandūrą, pavyzdžiui, tikrą tvarkaraščio formatą. Ir atvirkščiai: jei klaida rasta aukštai, patikrink, kokio testo trūksta žemiau.',
+        ],
+        [
+          'Dekoracijos sensta: kontraktas su tiekėju',
+          'Integraciniuose testuose tvarkaraštis yra įrašytas atsakymas. Tiekėjas pakeis formatą, įrašas liks senas, o testai liks žali. Kontrakto testas tikrina patį susitarimą: formatą, šviežumą, duomenų galiojimo laiką. Tvarkaraštis ir tiesioginiai duomenys yra du skirtingi kontraktai. Žyma „Pagal tvarkaraštį“ rodo, iš kur šis laikas: iš tvarkaraščio, o ne iš tiesioginių duomenų.',
+        ],
+        [
+          '12:44: lygio iki išleidimo nėra',
+          'Autobuso vėlavimas nepriklauso nuo kodo, todėl joks testas iki išleidimo jo nepagaus. Priėmimas tęsiasi produkcijoje: stebėsena skaičiuoja, kokia dalis išvykimų iš šios stotelės nukrypo nuo tvarkaraščio daugiau nei 5 minutėmis. Jei ši dalis auga, tiekėjo tvarkaraštis nebeatitinka tikrovės, ir apie tai reikia pranešti tiekėjui.',
+        ],
+        [
+          'Lygio nenulemia įrankis',
+          'Lygis priklauso nuo dviejų klausimų: kas teste tikra ir su kuo lyginame rezultatą. Minus dvi minutės yra integracinė klaida, nesvarbu, ar ją pagavo Vitest, ar Playwright. Naršyklės testas su pakeistu tvarkaraščiu nėra priėmimo testas. E2E yra sisteminio testavimo forma, o ne atskiras lygis. Priėmimas nereiškia „klaidų nėra“. Jis reiškia, kad žmogus pasiekia tikslą, todėl produktą su žinomomis smulkiomis klaidomis irgi galima priimti.',
+        ],
+      ],
       bonusTitle: 'Premija filologams',
       bonus: {
         unit: ['Rašybos tikrintuvas', 'kiekvienas žodis atskirai parašytas teisingai.'],

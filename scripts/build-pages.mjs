@@ -48,6 +48,7 @@ import {
   busStopSvg,
   busLineSample,
   busLevelIcon,
+  BUS_DEBUG,
   BUS_TEASER,
   ISTQB_SYLLABUS,
 } from './lab-bus.mjs';
@@ -1130,6 +1131,12 @@ function labAlgebraPage(lang, tx) {
  * four; js/lab-bus.js turns the questions into buttons (they wait in the page, hidden), checks a pick, colours the
  * letter's marks in the picture and shows only the solved answers in the field.
  */
+/** Locale text with `code` and *emphasis* (formulas), escaped first. */
+const md = (s) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
 function labBusPage(lang, tx) {
   const t = tx.lab;
   const b = t.bus;
@@ -1150,6 +1157,31 @@ function labBusPage(lang, tx) {
           <p class="bus-status" aria-live="polite" data-testid="bus-status-${letter}"></p>
         </li>`,
   ).join('\n        ');
+  // Round 2 "Shall we debug?" (RSP-274): the same cards, buttons and answer field as round 1 (Maryna, 2026-12-18: one
+  // set of rules), without a picture; each card has a short name and its condition instead of a letter.
+  const levelButtons = (
+    label,
+    id,
+  ) => `<div class="bus-opts" role="group" aria-label="${esc(label)}" data-testid="bus-opts-${id}" hidden>
+            ${Object.entries(b.levels)
+              .map(
+                ([k, name]) =>
+                  `<button type="button" class="bus-opt" data-level="${k}" data-name="${esc(name)}" data-testid="bus-opt">${busLevelIcon(k)}${esc(name)}</button>`,
+              )
+              .join('\n            ')}
+          </div>`;
+  const debugCards = BUS_DEBUG.map(
+    ({ id, level }) => `<li class="bus-q bus-case" data-letter="${id}" data-level="${level}" data-testid="bus-q-${id}">
+          <h3 class="bus-q-head">${esc(b.debug[id][0])}</h3>
+          <p class="bus-cond">${md(b.debug[id][1])}</p>
+          ${levelButtons(b.debug[id][0], id)}
+          <p class="bus-status" aria-live="polite" data-testid="bus-status-${id}"></p>
+        </li>`,
+  ).join('\n        ');
+  const debugAnswers = BUS_DEBUG.map(
+    ({ id, level }) =>
+      `<li class="bus-answer" data-letter="${id}" data-level="${level}" data-testid="bus-answer-${id}"><span><strong>${esc(b.debug[id][0])}:</strong> ${busLevelIcon(level)}<strong>${esc(b.levels[level])}.</strong> ${esc(b.debug[id][2])}</span></li>`,
+  ).join('\n              ');
   const answers = BUS_LEVELS.map(
     ({ letter, level }) =>
       `<li class="bus-answer" data-letter="${letter}" data-level="${level}" data-testid="bus-answer-${letter}"><span class="bus-badge">${letter}</span> <span>${busLevelIcon(level)}<strong>${esc(b.levels[level])}.</strong> ${esc(b.why[letter])}</span></li>`,
@@ -1191,7 +1223,7 @@ function labBusPage(lang, tx) {
         <h1 id="lab-title">${esc(b.name)}</h1>
         <p class="lab-lead" data-testid="bus-lead">${esc(b.lead).replace(/\n/g, '<br />')}</p>
       </section>
-      <div class="bus-quiz" data-testid="bus-quiz">
+      <div class="bus-quiz bus-round" data-more="bus-more" data-testid="bus-quiz">
         <div class="bus-pictures" data-testid="bus-pictures">
           <div class="bus-pair">
             ${busScreenSvg(b.art, esc)}
@@ -1207,6 +1239,7 @@ function labBusPage(lang, tx) {
             <ul class="bus-key-list" role="list">
               ${answers}
             </ul>
+            <p class="bus-next" data-testid="bus-next"><a href="#bus-debug">${esc(b.debugNext)}</a></p>
           </details>
           <button type="button" class="bus-all" data-testid="bus-show-all" hidden>${esc(b.showAll)}</button>
         </div>
@@ -1235,12 +1268,34 @@ function labBusPage(lang, tx) {
         </div>
       </details>
       <p class="bus-moral" data-testid="bus-moral">${esc(b.moral)}</p>
+      <section class="bus-quiz bus-round bus-debug" id="bus-debug" aria-labelledby="bus-debug-title" data-testid="bus-debug">
+        <h2 id="bus-debug-title">${esc(b.debugTitle)}</h2>
+        <p class="bus-intro">${esc(b.debugIntro)}</p>
+        <div class="bus-side">
+          <ol class="bus-qs" role="list" aria-label="${esc(b.debugLabel)}" data-testid="bus-debug-questions">
+        ${debugCards}
+          </ol>
+          <details class="bus-key" data-testid="bus-debug-key">
+            <summary>${esc(b.answers)}</summary>
+            <ul class="bus-key-list" role="list">
+              ${debugAnswers}
+            </ul>
+          </details>
+          <button type="button" class="bus-all" data-testid="bus-debug-show-all" hidden>${esc(b.showAll)}</button>
+        </div>
+      </section>
       <section class="bus-bonus" aria-labelledby="bus-bonus-title" data-testid="bus-bonus">
         <h2 id="bus-bonus-title">${esc(b.bonusTitle)}</h2>
         <ul role="list">
           ${DECIDE_LEVELS.map((id) => `<li data-level="${id}">${busLevelIcon(id)}<span><strong>${esc(b.levels[id])} = ${esc(b.bonus[id][0])}:</strong> ${esc(b.bonus[id][1])}</span></li>`).join('\n          ')}
         </ul>
       </section>
+      <details class="bus-more bus-serious" data-testid="bus-serious">
+        <summary>${esc(b.seriousTitle)}</summary>
+        <div class="bus-more-body">
+          ${b.serious.map(([h, p]) => `<section class="lab-section"><h2>${esc(h)}</h2><p>${md(p)}</p></section>`).join('\n          ')}
+        </div>
+      </details>
       <section class="lab-note" aria-labelledby="lab-note-title" data-testid="lab-istqb">
         <h2 id="lab-note-title">${esc(b.istqbTitle)}</h2>
         <p>${esc(b.istqb)}</p>

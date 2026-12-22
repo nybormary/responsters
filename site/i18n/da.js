@@ -720,6 +720,7 @@ export default {
       decideRows: {
         question: 'Hvad jeg vil tjekke',
         object: 'Under test',
+        real: 'Virkelighed / Kulisse (stubs, mocks)',
         basis: 'Tjekkes mod',
         who: 'Hvem',
         when: 'Hvornår: SDLC-fase',
@@ -730,6 +731,7 @@ export default {
           question:
             'Virker *én* regel eller beregning rigtigt for sig selv? (For eksempel: hvor mange minutter det tager at gå 300 m.)',
           object: 'én funktion eller klasse, resten erstattet af stubs',
+          real: 'Ægte: én funktion. Kulisse: alt andet, også køreplanen.',
           basis: 'koden og udviklerens hensigt: hvad funktionen returnerer for et givet input',
           who: 'udviklere, mens de skriver koden',
           when: 'Udvikling. Udvikleren skriver testen sammen med koden og kører den lokalt og i CI ved hvert push. Resultat på sekunder.',
@@ -738,6 +740,7 @@ export default {
         integration: {
           question: 'Giver *delene hinanden* de rigtige data: format, enheder, tid?',
           object: 'en søm: hvordan én del giver sit resultat videre til en anden, også til en ekstern leverandør',
+          real: 'Ægte: tog og bus sammen. Kulisse: køreplanens leverandør (et optaget svar).',
           basis: 'aftalen (kontrakten) mellem delene: format, enheder, tid, regler',
           who: 'udviklere sammen med QA',
           when: 'Udvikling og build, derefter test. Sømme mellem moduler tjekkes i CI på pull requesten, før merge. På testmiljøet (internal test) kører integrationstest side om side med systemtest: her tjekkes de sømme, man kun kan se i det samlede produkt, mellem egne services og med andres systemer, som køreplansfeedet.',
@@ -746,6 +749,7 @@ export default {
         system: {
           question: 'Gør hele appen, fra forespørgsel til svar, det, der står i *kravene*?',
           object: 'hele appen fra forespørgsel til svar, sådan som brugeren ser den',
+          real: 'Ægte: hele appen. Kulisse: kun live-data.',
           basis: 'produktets krav og specifikation',
           who: 'QA (testere)',
           when: 'Testfase. En ny feature deployes til et testmiljø (internal test, staging) sammen med hele produktet. Testeren tjekker selve featuren mod kravene, og at den ikke har ødelagt noget omkring sig. Før release køres hele produktet igennem igen (regression).',
@@ -754,6 +758,7 @@ export default {
         acceptance: {
           question: 'Kommer personen faktisk til at *nå sit mål i den virkelige verden*?',
           object: 'om produktet løser en persons problem i den virkelige verden',
+          real: 'Ægte: alt, også bussen på vejen. Ingen kulisse.',
           basis: 'acceptkriteriet: »den, der følger ruten, kommer frem til tiden«',
           who: 'produkt og brugere; efter release overvågning',
           when: 'Accepttest før release (UAT, en beta med rigtige mennesker), derefter vedligeholdelse: overvågning og feedback fra produktion.',
@@ -762,6 +767,59 @@ export default {
       },
       moral:
         'Grønne enhedstest betyder endnu ikke »produktet virker«, og »det virker« betyder endnu ikke »det virker, som det skal«.',
+      debugTitle: 'Skal vi debugge?',
+      debugIntro: 'Samme tur, fire nye bugs. På hvilket niveau bliver hver af dem fundet?',
+      debugLabel: 'Fire nye bugs',
+      debugNext: '4 af 4. Skal vi debugge? ↓',
+      debug: {
+        walk: [
+          'Til fods',
+          '`walkTime(300 m)` returnerer 50 minutter.',
+          'En fejl inde i én funktion: den dividerer med 6 i stedet for 60.',
+        ],
+        tz: [
+          'Tidszoner',
+          'Togets ankomst kommer i UTC, bussens afgang i lokal tid. Appen regner 11:25 + 5 = 11:30 og foreslår bussen kl. 12:28 som et nemt skift.',
+          'Hver del har ret, og i sømmen blandes tidsenhederne.',
+        ],
+        label: [
+          'Mærkatet',
+          'Alle tider er rigtige, men mærkatet „Efter køreplan“ mangler, selvom der heller ikke er live-data.',
+          'En afvigelse fra et krav, som kun ses i hele produktet.',
+        ],
+        live: [
+          'Live',
+          'Appen viser bussen live kl. 12:31, og den kommer kl. 12:44.',
+          'Koden har ret ud fra de data, den fik, og personen kommer alligevel ikke frem til tiden. Kontrakten er også værd at tjekke: hvor friske live-data er.',
+        ],
+      },
+      seriousTitle: 'Og nu lidt mere seriøst',
+      serious: [
+        [
+          'En regel, ingen skrev ned',
+          'Den mindste skiftetid er en forretningsregel. I vores app står den ingen steder. Derfor er alle unit-tests grønne, og det samme er de tests, en AI ville generere til koden: de tjekker koden mod sig selv, ikke mod reglen. En regel, der kun findes i nogens hoved, fanger intet niveau. Skriv den ned først: *ankomst + skift + buffer ≤ afgang*. Hvor mange minutters buffer er en produktbeslutning, ikke en testbeslutning.',
+        ],
+        [
+          'En invariant i stedet for et eksempel',
+          'En eksempeltest tjekker ét skift: 12:25 + 5 > 12:28. En invariant tjekker dem alle. En property-based test genererer tusindvis af ruter, og for hver foreslået rute skal *ankomst + skift + buffer ≤ afgang* holde. Hvis ikke, viser generatoren den mindste rute, der bryder reglen.',
+        ],
+        [
+          'Én bug, to niveauer: behold det billigste',
+          'Minus to minutter ses også i en systemtest af hele ruten. Men der er testen langsommere, afhænger af data og siger ikke, hvor fejlen er, når den fejler. Én integrationsregel fanger det samme på millisekunder. Behold kun det højere niveau, hvis det vogter en kendt søm, for eksempel køreplanens rigtige format. Og omvendt: hvis en bug blev fundet højt oppe, så tjek, hvilken test der mangler længere nede.',
+        ],
+        [
+          'Kulisser bliver gamle: kontrakten med leverandøren',
+          'I integrationstests er køreplanen et optaget svar. Leverandøren ændrer formatet, optagelsen forbliver gammel, og testene er stadig grønne. En kontrakttest tjekker selve aftalen: format, friskhed, hvor længe data gælder. Køreplanen og live-data er to forskellige kontrakter. Mærkatet „Efter køreplan“ viser, hvor tiden kommer fra: køreplanen, ikke live-data.',
+        ],
+        [
+          '12:44: der er intet niveau før release',
+          'At bussen er forsinket, afhænger ikke af koden, så ingen test før release kan fange det. Accepten fortsætter i produktion: overvågningen tæller, hvor stor en andel af afgangene fra stoppestedet der afveg mere end 5 minutter fra køreplanen. Hvis andelen vokser, er leverandørens køreplan kommet ud af trit med virkeligheden, og leverandøren skal have besked.',
+        ],
+        [
+          'Værktøjet bestemmer ikke niveauet',
+          'Niveauet afhænger af to spørgsmål: hvad er ægte i testen, og hvad sammenligner du resultatet med? Minus to minutter er en integrationsbug, uanset om Vitest eller Playwright fangede den. En browsertest med en udskiftet køreplan er ikke en accepttest. E2E er en form for systemtest, ikke et særskilt niveau. Accept betyder ikke „ingen bugs“. Det betyder, at personen når sit mål, så et produkt med kendte små bugs kan stadig accepteres.',
+        ],
+      ],
       bonusTitle: 'En bonus til filologer',
       bonus: {
         unit: ['Stavekontrol', 'hvert ord for sig er stavet rigtigt.'],

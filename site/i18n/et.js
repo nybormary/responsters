@@ -720,6 +720,7 @@ export default {
       decideRows: {
         question: 'Mida tahan kontrollida',
         object: 'Mida testitakse',
+        real: 'Päris / Dekoratsioon (stubid, mockid)',
         basis: 'Mille vastu kontrollitakse',
         who: 'Kes',
         when: 'Millal: SDLC faas',
@@ -730,6 +731,7 @@ export default {
           question:
             'Kas *üks* reegel või arvutus töötab iseenesest õigesti? (Näiteks: mitu minutit kulub 300 m kõndimiseks.)',
           object: 'üks funktsioon või klass, kõik muu asendatud stubidega',
+          real: 'Päris on üks funktsioon. Dekoratsioon: kõik muu, ka sõiduplaan.',
           basis: 'kood ja arendaja kavatsus: mida funktsioon antud sisendi korral tagastab',
           who: 'arendajad, koodi kirjutamise ajal',
           when: 'Arendus. Arendaja kirjutab testi koos koodiga ja käivitab selle lokaalselt ning CI-s iga pushi järel. Tulemus sekunditega.',
@@ -738,6 +740,7 @@ export default {
         integration: {
           question: 'Kas *osad annavad üksteisele* õiged andmed: vormingu, ühikud, aja?',
           object: 'liitekoht: kuidas üks osa annab oma tulemuse teisele, ka välisele teenusepakkujale',
+          real: 'Päris on rong ja buss koos. Dekoratsioon: sõiduplaani pakkuja (salvestatud vastus).',
           basis: 'kokkulepe (leping) osade vahel: vorming, ühikud, aeg, reeglid',
           who: 'arendajad koos QA-ga',
           when: 'Arendus ja build, seejärel testimine. Moodulite liitekohti kontrollitakse CI-s pull requesti juures, enne liitmist. Testkeskkonnas (internal test) jooksevad integratsioonitestid süsteemitestide kõrval: seal kontrollitakse liitekohti, mis paistavad alles kokkupandud tootes, oma teenuste vahel ja võõraste süsteemidega, nagu sõiduplaani andmevoog.',
@@ -746,6 +749,7 @@ export default {
         system: {
           question: 'Kas kogu äpp, päringust vastuseni, teeb seda, mis on kirjas *nõuetes*?',
           object: 'kogu äpp päringust vastuseni, nii nagu kasutaja seda näeb',
+          real: 'Päris on kogu äpp. Dekoratsioon: ainult reaalajas andmed.',
           basis: 'toote nõuded ja spetsifikatsioon',
           who: 'QA (testijad)',
           when: 'Testimisfaas. Uus funktsioon paigaldatakse testkeskkonda (internal test, staging) koos kogu tootega. Testija kontrollib funktsiooni nõuete vastu ja seda, et see ei lõhkunud midagi enda ümber. Enne väljalaset käiakse kogu toode uuesti läbi (regressioon).',
@@ -754,6 +758,7 @@ export default {
         acceptance: {
           question: 'Kas inimene tegelikult *jõuab oma eesmärgini päris maailmas*?',
           object: 'kas toode lahendab inimese probleemi päris maailmas',
+          real: 'Päris on kõik, ka buss teel. Dekoratsiooni pole.',
           basis: 'vastuvõtukriteerium: „kes sõidab marsruudi järgi, jõuab õigeks ajaks“',
           who: 'toode ja kasutajad; pärast väljalaset seire',
           when: 'Vastuvõtt enne väljalaset (UAT, beeta päris inimestega), seejärel hooldus: seire ja tagasiside tootmiskeskkonnast.',
@@ -761,6 +766,59 @@ export default {
         },
       },
       moral: 'Rohelised ühiktestid ei tähenda veel „toode töötab“ ja „töötab“ ei tähenda veel „töötab nii, nagu peab“.',
+      debugTitle: 'Debugime?',
+      debugIntro: 'Sama sõit, neli uut viga. Millisel tasemel leitakse igaüks neist?',
+      debugLabel: 'Neli uut viga',
+      debugNext: '4/4. Debugime? ↓',
+      debug: {
+        walk: [
+          'Jalgsi',
+          '`walkTime(300 m)` tagastab 50 minutit.',
+          'Viga ühe funktsiooni sees: jagatakse 6-ga, mitte 60-ga.',
+        ],
+        tz: [
+          'Ajavööndid',
+          'Rongi saabumine tuleb UTC-s, bussi väljumine kohaliku aja järgi. Äpp arvutab 11:25 + 5 = 11:30 ja pakub kella 12:28 bussi mugava ümberistumisena.',
+          'Iga osa on õige, aga liitekohas segunevad ajaühikud.',
+        ],
+        label: [
+          'Märge',
+          'Kõik ajad on õiged, aga märget „Sõiduplaani järgi“ pole, kuigi ka reaalajas andmeid pole.',
+          'Lahknevus nõudest, mis paistab välja ainult kogu tootes.',
+        ],
+        live: [
+          'Reaalajas',
+          'Äpp näitab bussi reaalajas kell 12:31, aga see tuleb kell 12:44.',
+          'Kood on saadud andmete suhtes õige, aga inimene ei jõua ikkagi õigel ajal kohale. Tasub kontrollida ka lepingut: kui värsked on reaalajas andmed.',
+        ],
+      },
+      seriousTitle: 'Ja nüüd natuke tõsisemalt',
+      serious: [
+        [
+          'Reegel, mida keegi kirja ei pannud',
+          'Minimaalne ümberistumisaeg on ärireegel. Meie äpis pole see kuskil kirjas. Seepärast on kõik ühiktestid rohelised, ja ka testid, mille AI sellele koodile genereeriks, on rohelised: need kontrollivad koodi koodi enda, mitte reegli vastu. Reeglit, mis on ainult kellegi peas, ei püüa kinni ükski tase. Kõigepealt tuleb see kirja panna: *saabumine + ümberistumine + varu ≤ väljumine*. Mitu minutit varu, otsustab toode, mitte test.',
+        ],
+        [
+          'Invariant näite asemel',
+          'Näitepõhine test kontrollib üht ümberistumist: 12:25 + 5 > 12:28. Invariant kontrollib igaüht. Property-based test genereerib tuhandeid marsruute ja iga pakutud marsruudi puhul peab kehtima *saabumine + ümberistumine + varu ≤ väljumine*. Kui ei kehti, näitab generaator väikseimat marsruuti, millel reegel puruneb.',
+        ],
+        [
+          'Üks viga, kaks taset: jäta odavam',
+          'Miinus kaks minutit paistab ka kogu marsruudi süsteemitestis. Aga seal on test aeglasem, sõltub andmetest ega ütle ebaõnnestudes, kus viga täpselt on. Üks integratsioonireegel püüab sama kinni millisekunditega. Kõrgem tase tasub alles jätta ainult siis, kui see valvab teadaolevat liitekohta, näiteks sõiduplaani päris vormingut. Ja vastupidi: kui viga leiti kõrgelt, kontrolli, milline test madalamal puudub.',
+        ],
+        [
+          'Dekoratsioonid vananevad: leping pakkujaga',
+          'Integratsioonitestides on sõiduplaan salvestatud vastus. Pakkuja muudab vormingut, salvestus jääb vanaks ja testid on endiselt rohelised. Lepingutest kontrollib kokkulepet ennast: vormingut, värskust, andmete kehtivusaega. Sõiduplaan ja reaalajas andmed on kaks eri lepingut. Märge „Sõiduplaani järgi“ näitab, kust see aeg tuleb: sõiduplaanist, mitte reaalajas andmetest.',
+        ],
+        [
+          '12:44: enne väljalaset sellist taset pole',
+          'Bussi hilinemine ei sõltu koodist, nii et ükski test enne väljalaset seda kinni ei püüa. Vastuvõtt jätkub tootmises: seire loeb, kui suur osa selle peatuse väljumistest erines sõiduplaanist rohkem kui 5 minutit. Kui see osa kasvab, on pakkuja sõiduplaan tegelikkusest lahku läinud ja pakkujale tuleb sellest teada anda.',
+        ],
+        [
+          'Taset ei määra tööriist',
+          'Tase sõltub kahest küsimusest: mis on testis päris ja millega tulemust võrdleme. Miinus kaks minutit on integratsiooniviga, ükskõik kas selle püüdis kinni Vitest või Playwright. Brauseritest asendatud sõiduplaaniga pole vastuvõtutest. E2E on süsteemitestimise vorm, mitte eraldi tase. Vastuvõtt ei tähenda „vigu pole“. See tähendab, et inimene jõuab oma eesmärgini, nii et teadaolevate väikeste vigadega toote võib samuti vastu võtta.',
+        ],
+      ],
       bonusTitle: 'Boonus filoloogidele',
       bonus: {
         unit: ['Õigekirjakontroll', 'iga sõna eraldi on õigesti kirjutatud.'],

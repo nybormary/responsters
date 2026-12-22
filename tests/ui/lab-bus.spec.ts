@@ -4,7 +4,7 @@
 // that field is a <details> with all answers.
 // testomat.io: Lab @lab › Test algebra: The bus that never was (RSP-251).
 import type { Locator } from '@playwright/test';
-import { test, expect, TAG, BUS_LEVELS, THEMES } from '../fixtures';
+import { test, expect, TAG, BUS_LEVELS, BUS_DEBUG, THEMES } from '../fixtures';
 
 const LETTERS = BUS_LEVELS.map((l) => l.letter);
 
@@ -184,6 +184,64 @@ test(
         const off = circle.y + circle.height / 2 - (name.y + name.height / 2);
         expect(Math.abs(off), `${letter}: ${off.toFixed(1)}px off the first line`).toBeLessThanOrEqual(1.5);
       }
+    });
+  },
+);
+
+test(
+  'RSP-274: once round 1 is solved, its answer field links to round 2 "Shall we debug?", which plays by the same rules (struck wrong pick, answer field in card order, Show all / Hide); the decide table has the Real / Stage set row; "And now, a bit more seriously" waits folded with its six parts',
+  { tag: [TAG.lab] },
+  async ({ page, busPage: bus, lang, texts: t }) => {
+    const b = t.lab.bus;
+    type Level = keyof typeof b.levels;
+    await bus.open(lang);
+    await test.step('round 1 solved: the link to round 2 shows', async () => {
+      await expect(bus.next).toBeHidden();
+      await bus.showAll.click();
+      await expect(bus.next).toBeVisible();
+      await expect(bus.next.locator('a')).toHaveText(b.debugNext);
+      await expect(bus.next.locator('a')).toHaveAttribute('href', '#bus-debug');
+      await bus.next.locator('a').click();
+      await expect(page).toHaveURL(/#bus-debug$/);
+      await bus.showAll.click();
+      await expect(bus.next, 'Hide the answers starts round 1 over, link included').toBeHidden();
+    });
+    const [first] = BUS_DEBUG;
+    const wrongLevel = (Object.keys(b.levels) as Level[]).find((k) => k !== first.level)!;
+    await test.step(`round 2, ${first.id}: a wrong pick, then the right one`, async () => {
+      await expect(bus.debug.getByRole('heading', { level: 2 })).toHaveText(b.debugTitle);
+      await expect(bus.debugKey).toBeHidden();
+      const wrong = bus.option(first.id, wrongLevel);
+      await wrong.click();
+      expect(await bus.optionLook(wrong)).toEqual({ line: 'line-through', marker: '"✗ "' });
+      await expect(bus.status(first.id)).toHaveText(b.wrong(b.levels[wrongLevel]));
+      await bus.option(first.id, first.level).click();
+      await expect(bus.status(first.id)).toHaveText(b.right(b.levels[first.level as Level]));
+      await expect(bus.answer(first.id)).toBeVisible();
+      await expect(bus.answer(first.id)).toContainText(b.debug[first.id as keyof typeof b.debug][2]);
+      await expect(bus.debugKey.getByTestId(/^bus-answer-/).filter({ visible: true })).toHaveCount(1);
+    });
+    await test.step('round 2: Show all answers, then Hide them', async () => {
+      await bus.debugShowAll.click();
+      for (const { id } of BUS_DEBUG) await expect(bus.answer(id)).toBeVisible();
+      await expect(bus.debugShowAll).toHaveText(b.hideAll);
+      await bus.debugShowAll.click();
+      await expect(bus.debugKey).toBeHidden();
+      await expect(bus.debugShowAll).toHaveText(b.showAll);
+      expect(await bus.moreOpen(), 'round 2 never opens the breakdown').toBe(false);
+    });
+    await test.step('the decide table: Real / Stage set, one cell per level', async () => {
+      const row = bus.decideTable
+        .locator('tbody tr')
+        .filter({ has: page.locator('th', { hasText: b.decideRows.real }) });
+      await expect(row.locator('td')).toHaveCount(4);
+    });
+    await test.step('And now, a bit more seriously: folded, six parts, the formula in italics', async () => {
+      expect(await bus.serious.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
+      await expect(bus.serious.locator('> summary')).toHaveText(b.seriousTitle);
+      await bus.serious.locator('> summary').click();
+      await expect(bus.serious.getByRole('heading', { level: 2 })).toHaveCount(b.serious.length);
+      await expect(bus.serious.locator('em').first()).toBeVisible();
     });
   },
 );

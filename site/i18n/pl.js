@@ -723,6 +723,7 @@ export default {
       decideRows: {
         question: 'Co chcę sprawdzić',
         object: 'Co jest testowane',
+        real: 'Rzeczywistość / Dekoracje (zaślepki, mocki)',
         basis: 'Względem czego',
         who: 'Kto',
         when: 'Kiedy: faza SDLC',
@@ -733,6 +734,7 @@ export default {
           question:
             'Czy *jedna* reguła lub obliczenie działa poprawnie samo w sobie? (Na przykład: ile minut zajmuje przejście 300 m.)',
           object: 'jedna funkcja lub klasa, reszta zastąpiona zaślepkami',
+          real: 'Prawdziwa jest jedna funkcja. Dekoracje: cała reszta, w tym rozkład.',
           basis: 'kod i zamiar programisty: co funkcja zwraca dla danego wejścia',
           who: 'programiści, w trakcie pisania kodu',
           when: 'Implementacja (development). Programista pisze test razem z kodem i uruchamia go lokalnie oraz w CI przy każdym pushu. Wynik w kilka sekund.',
@@ -741,6 +743,7 @@ export default {
         integration: {
           question: 'Czy *części przekazują sobie* właściwe dane: format, jednostki, czas?',
           object: 'punkt styku: jak jedna część przekazuje wynik drugiej, także zewnętrznemu dostawcy',
+          real: 'Prawdziwe są pociąg i autobus razem. Dekoracje: dostawca rozkładu (nagrana odpowiedź).',
           basis: 'umowa (kontrakt) między częściami: format, jednostki, czas, reguły',
           who: 'programiści razem z QA',
           when: 'Implementacja i build, potem testowanie. Połączenia między modułami sprawdza się w CI na pull requeście, przed scaleniem. Na środowisku testowym (internal test) testy integracyjne idą obok systemowych: sprawdza się tam połączenia widoczne dopiero w zbudowanym produkcie, między własnymi serwisami i z zewnętrznymi systemami, jak feed rozkładu.',
@@ -749,6 +752,7 @@ export default {
         system: {
           question: 'Czy cała aplikacja, od zapytania do odpowiedzi, robi to, co zapisano w *wymaganiach*?',
           object: 'cała aplikacja od zapytania do odpowiedzi, tak jak widzi ją użytkownik',
+          real: 'Prawdziwa jest cała aplikacja. Dekoracje: tylko dane na żywo.',
           basis: 'wymagania i specyfikacja produktu',
           who: 'QA (testerzy)',
           when: 'Faza testowania. Nową funkcję wdraża się na środowisko testowe (internal test, staging) razem z całym produktem. Tester sprawdza względem wymagań samą funkcję i to, czy niczego obok nie zepsuła. Przed wydaniem cały produkt przechodzi się jeszcze raz (regresja).',
@@ -757,6 +761,7 @@ export default {
         acceptance: {
           question: 'Czy człowiek naprawdę *osiąga swój cel w prawdziwym świecie*?',
           object: 'czy produkt rozwiązuje problem człowieka w prawdziwym świecie',
+          real: 'Prawdziwe jest wszystko, łącznie z autobusem na drodze. Dekoracji brak.',
           basis: 'kryterium akceptacji: „kto jedzie według trasy, dociera na czas”',
           who: 'produkt i użytkownicy; po wydaniu monitoring',
           when: 'Akceptacja przed wydaniem (UAT, beta z prawdziwymi ludźmi), potem utrzymanie: monitoring i opinie z produkcji.',
@@ -765,6 +770,59 @@ export default {
       },
       moral:
         'Zielone testy jednostkowe nie znaczą jeszcze „produkt działa”, a „działa” nie znaczy jeszcze „działa tak, jak trzeba”.',
+      debugTitle: 'Podebugujemy?',
+      debugIntro: 'Ta sama podróż, cztery nowe bugi. Na którym poziomie zostanie znaleziony każdy z nich?',
+      debugLabel: 'Cztery nowe bugi',
+      debugNext: '4 z 4. Podebugujemy? ↓',
+      debug: {
+        walk: [
+          'Pieszo',
+          '`walkTime(300 m)` zwraca 50 minut.',
+          'Błąd wewnątrz jednej funkcji: dzieli przez 6 zamiast przez 60.',
+        ],
+        tz: [
+          'Strefy czasowe',
+          'Przyjazd pociągu przychodzi w UTC, odjazd autobusu w czasie lokalnym. Aplikacja liczy 11:25 + 5 = 11:30 i proponuje autobus o 12:28 jako wygodną przesiadkę.',
+          'Każda część ma rację, a na styku mieszają się jednostki czasu.',
+        ],
+        label: [
+          'Oznaczenie',
+          'Wszystkie godziny są poprawne, ale brakuje oznaczenia „Według rozkładu”, choć danych na żywo też nie ma.',
+          'Rozbieżność z wymaganiem, widoczna dopiero w całym produkcie.',
+        ],
+        live: [
+          'Na żywo',
+          'Aplikacja pokazuje autobus na żywo o 12:31, a on przyjeżdża o 12:44.',
+          'Kod ma rację co do danych, które dostał, a człowiek i tak nie dojechał na czas. Warto sprawdzić też kontrakt: świeżość danych na żywo.',
+        ],
+      },
+      seriousTitle: 'A teraz trochę poważniej',
+      serious: [
+        [
+          'Reguła, której nikt nie zapisał',
+          'Minimalny czas na przesiadkę to reguła biznesowa. W naszej aplikacji nie jest nigdzie zapisana. Dlatego wszystkie testy jednostkowe są zielone, i testy, które AI wygeneruje do tego kodu, też będą zielone: sprawdzają kod względem samego kodu, a nie względem reguły. Reguły, która istnieje tylko w czyjejś głowie, nie złapie żaden poziom. Najpierw trzeba ją zapisać: *przyjazd + przejście + zapas ≤ odjazd*. Ile minut zapasu, decyduje produkt, a nie test.',
+        ],
+        [
+          'Niezmiennik zamiast przykładu',
+          'Test na przykładzie sprawdza jedną przesiadkę: 12:25 + 5 > 12:28. Niezmiennik sprawdza każdą. Test property-based generuje tysiące tras i dla każdej proponowanej musi zachodzić *przyjazd + przejście + zapas ≤ odjazd*. Jeśli nie, generator pokaże najmniejszą trasę, na której reguła się łamie.',
+        ],
+        [
+          'Jeden bug, dwa poziomy: zostaw tańszy',
+          'Minus dwie minuty widać też w teście systemowym całej trasy. Ale tam test jest wolniejszy, zależy od danych i, gdy pada, nie mówi, gdzie dokładnie jest błąd. Jedna reguła integracyjna łapie to samo w milisekundy. Wyższy poziom warto zostawić tylko wtedy, gdy pilnuje znanego styku, na przykład prawdziwego formatu rozkładu. I odwrotnie: jeśli bug znaleziono wysoko, sprawdź, jakiego testu brakuje niżej.',
+        ],
+        [
+          'Dekoracje się starzeją: kontrakt z dostawcą',
+          'W testach integracyjnych rozkład to nagrana odpowiedź. Dostawca zmieni format, nagranie zostanie stare, a testy dalej będą zielone. Test kontraktowy sprawdza samą umowę: format, świeżość, termin ważności danych. Rozkład i dane na żywo to dwa różne kontrakty. Oznaczenie „Według rozkładu” pokazuje, skąd jest ta godzina: z rozkładu, a nie z danych na żywo.',
+        ],
+        [
+          '12:44: przed wydaniem nie ma takiego poziomu',
+          'Spóźnienie autobusu nie zależy od kodu, więc żaden test przed wydaniem go nie złapie. Akceptacja trwa dalej na produkcji: monitoring liczy, jaka część odjazdów z tego przystanku odbiegła od rozkładu o więcej niż 5 minut. Jeśli ta część rośnie, rozkład dostawcy rozjeżdża się z rzeczywistością i trzeba o tym powiadomić dostawcę.',
+        ],
+        [
+          'Poziomu nie wyznacza narzędzie',
+          'Poziom zależy od dwóch pytań: co w teście jest prawdziwe i z czym porównujemy wynik. Minus dwie minuty to bug integracyjny, niezależnie od tego, czy złapał go Vitest, czy Playwright. Test w przeglądarce z podmienionym rozkładem nie jest testem akceptacyjnym. E2E to forma testów systemowych, a nie osobny poziom. Akceptacja nie oznacza „braku bugów”. Oznacza, że człowiek osiąga cel, więc produkt ze znanymi drobnymi bugami też można przyjąć.',
+        ],
+      ],
       bonusTitle: 'Bonus dla filologów',
       bonus: {
         unit: ['Sprawdzanie pisowni', 'każde słowo z osobna jest napisane poprawnie.'],

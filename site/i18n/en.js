@@ -729,6 +729,7 @@ export default {
       decideRows: {
         question: 'What I want to check',
         object: 'Under test',
+        real: 'Real / Stage set (stubs, mocks)',
         basis: 'Checked against',
         who: 'Who',
         when: 'When: SDLC phase',
@@ -738,6 +739,7 @@ export default {
         unit: {
           question: 'Does *one* rule or calculation work on its own? (For example: how long is a 300 m walk.)',
           object: 'one function or class, everything else replaced by stubs',
+          real: 'Real: one function. Stage set: everything else, including the timetable.',
           basis: "the code and the developer's intent: what the function returns for a given input",
           who: 'developers, while writing the code',
           when: 'Development. The developer writes the test along with the code and runs it locally and in CI on every push. Results in seconds.',
@@ -746,6 +748,7 @@ export default {
         integration: {
           question: 'Do the *parts hand each other* the right data: format, units, time?',
           object: 'a seam: how one part hands its result to another, an outside provider included',
+          real: 'Real: train and bus together. Stage set: the timetable provider (a recorded response).',
           basis: 'the agreement (contract) between the parts: format, units, time, rules',
           who: 'developers with QA',
           when: 'Development and build, then testing. Joins between modules are checked in CI on the pull request, before the merge. On the test environment (internal test), integration tests run next to the system tests: they check the joins you can only see on the built product, between your own services and with other systems, like the timetable feed.',
@@ -754,6 +757,7 @@ export default {
         system: {
           question: 'Does the whole app, from request to answer, do what the *requirements* say?',
           object: 'the whole app from request to answer, as the user sees it',
+          real: 'Real: the whole app. Stage set: only the live data.',
           basis: "the product's requirements and specification",
           who: 'QA (testers)',
           when: "Testing phase. A new feature is deployed to a test environment (internal test, staging) together with the whole product. The tester checks the feature against the requirements, and that it hasn't broken anything around it. Before the release, the whole product is run through again (regression).",
@@ -762,6 +766,7 @@ export default {
         acceptance: {
           question: 'Does the person actually *reach their goal in the real world*?',
           object: "whether the product solves a person's problem in the real world",
+          real: 'Real: everything, including the bus on the road. No stage set.',
           basis: 'the acceptance criterion: "whoever follows the route arrives on time"',
           who: 'product and users; after the release, monitoring',
           when: 'Acceptance before the release (UAT, a beta with real people), then maintenance: monitoring and feedback in production.',
@@ -770,6 +775,59 @@ export default {
       },
       moral:
         'Green unit tests don\'t yet mean "the product works", and "it works" doesn\'t yet mean "it works the way it should".',
+      debugTitle: 'Shall we debug?',
+      debugIntro: 'Same trip, four new bugs. At which level would each be found?',
+      debugLabel: 'Four new bugs',
+      debugNext: '4 of 4. Shall we debug? ↓',
+      debug: {
+        walk: [
+          'On foot',
+          '`walkTime(300 m)` returns 50 minutes.',
+          'A mistake inside one function: it divides by 6 instead of 60.',
+        ],
+        tz: [
+          'Time zones',
+          'The train arrival comes in UTC, the bus departure in local time. The app computes 11:25 + 5 = 11:30 and offers the 12:28 bus as an easy transfer.',
+          'Each part is right, and the seam mixes units of time.',
+        ],
+        label: [
+          'The label',
+          'All times are right, but there is no "Scheduled" label, although there is no live data either.',
+          'A gap against a requirement, visible only in the whole product.',
+        ],
+        live: [
+          'Live',
+          'The app shows the bus live at 12:31, and it comes at 12:44.',
+          "The code is right about the data it got, and the person still isn't on time. The contract is worth a check too: how fresh the live data is.",
+        ],
+      },
+      seriousTitle: 'And now, a bit more seriously',
+      serious: [
+        [
+          'A rule nobody wrote down',
+          "The minimum transfer time is a business rule. Our app has it written nowhere. So every unit test is green, and so are the tests an AI would generate for this code: they check the code against itself, not against the rule. No level catches a rule that exists only in someone's head. Write it down first: *arrival + transfer + buffer ≤ departure*. How many minutes of buffer is a product decision, not a test decision.",
+        ],
+        [
+          'An invariant instead of an example',
+          "An example test checks one transfer: 12:25 + 5 > 12:28. An invariant checks every one. A property-based test generates thousands of routes, and for each route offered, *arrival + transfer + buffer ≤ departure* must hold. If it doesn't, the generator shows the smallest route that breaks the rule.",
+        ],
+        [
+          'One bug, two levels: keep the cheaper one',
+          "The minus two minutes also shows up in a system test of the whole route. But there the test is slower, depends on data and, when it fails, doesn't say where the mistake is. One integration rule catches the same thing in milliseconds. Keep the higher level only if it guards a known seam, such as the real timetable format. And the other way round: if a bug was found high up, check which test is missing lower down.",
+        ],
+        [
+          'Stage sets age: the contract with the provider',
+          'In integration tests the timetable is a recorded response. The provider changes the format, the recording stays old, and the tests stay green. A contract test checks the agreement itself: format, freshness, how long the data is valid. The timetable and the live data are two different contracts. The "Scheduled" label shows where the time comes from: the timetable, not live data.',
+        ],
+        [
+          '12:44: there is no pre-release level',
+          "The bus being late doesn't depend on the code, so no test before release can catch it. Acceptance continues in production: monitoring counts what share of departures from this stop were more than 5 minutes off the timetable. If the share grows, the provider's timetable has drifted from reality, and the provider needs to be told.",
+        ],
+        [
+          "The tool doesn't decide the level",
+          'The level depends on two questions: what is real in the test, and what you compare the result with. The minus two minutes is an integration bug whether Vitest or Playwright caught it. A browser test with a stubbed timetable is not an acceptance test. E2E is a form of system testing, not a separate level. Acceptance doesn\'t mean "no bugs". It means the person reaches their goal, so a product with known minor bugs can still be accepted.',
+        ],
+      ],
       bonusTitle: 'A bonus for philologists',
       bonus: {
         unit: ['Spell-checker', 'each word on its own is spelled right.'],
