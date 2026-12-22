@@ -3,10 +3,15 @@
    tablet, 1 on a phone; at 130 % and 150 % text nothing overlaps. Review 2–4 (2026-12-15): tiles of equal height
    with no empty space, the whole tile is the link, the author on the tile; a page per mnemonic like our other cards.
    The way to the Lab is .lab-way in lab.css. */
+/* Pebbles (Maryna 2026-12-22, prototype in the thread of 2026-12-18): pebbling, a small "this reminded me of you" gift,
+   so each mnemonic is a pebble with its picture painted on it. Not a gravestone and not a bar of soap: the stones are
+   irregular, wider than tall, matte and grainy, sand and dark brown, lying (shadow below, a slight tilt), each a
+   different shape. Every stone sits in a slot of the same height, so the captions stand in one row; they are centred
+   under their stones (Maryna: "центрування саме тут прикольно", an exception to the shared left edge). */
 .g-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 24px;
+  gap: 32px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15,40 +20,103 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border: var(--outline);
-  border-radius: var(--r-l);
-  background: var(--surface);
+  align-items: center;
+  gap: 8px;
+  text-align: center;
 }
-.g-tile img {
+.g-slot {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: calc(var(--r-l) - 6px);
+  aspect-ratio: 5 / 4;
+}
+.g-stone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  translate: -50% -50%;
+  background: radial-gradient(120% 90% at 30% 22%, rgb(255 250 240 / 55%), rgb(255 250 240 / 0%) 55%), #d9c3a3;
+  box-shadow:
+    inset -10px -14px 22px rgb(70 40 15 / 28%),
+    inset 8px 8px 16px rgb(255 248 235 / 35%),
+    0 14px 18px -10px rgb(60 35 15 / 45%);
+}
+/* three shapes, in turn: none of them has a straight edge */
+.g-tile:nth-child(3n + 1) .g-stone {
+  width: 94%;
+  aspect-ratio: 5 / 4;
+  border-radius: 60% 40% 48% 52% / 55% 50% 50% 45%;
+  rotate: -6deg;
+}
+.g-tile:nth-child(3n + 2) .g-stone {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 45% 55% 60% 40% / 52% 62% 38% 48%;
+  rotate: 4deg;
+}
+.g-tile:nth-child(3n) .g-stone {
+  width: 82%;
+  aspect-ratio: 9 / 8;
+  border-radius: 50% 50% 42% 58% / 44% 56% 50% 50%;
+  rotate: -2deg;
+}
+/* the picture: its light background multiplies into the sand; its edges fade, so no square shows on the stone */
+.g-stone img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--fit, 0.9)) translateX(var(--dx, 0%));
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(to right, transparent, #000 4%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+/* light from the top left, the stone's grain over the picture */
+.g-stone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 30% 22%, rgb(255 250 240 / 28%), rgb(255 250 240 / 0%) 50%),
+    radial-gradient(90% 80% at 75% 85%, rgb(60 30 10 / 22%), rgb(60 30 10 / 0%) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+/* a picture on a dark background: the stone takes that colour, the picture keeps its own light letters */
+.g-stone-dark {
+  background: #351911;
+}
+.g-stone-dark img {
+  mix-blend-mode: normal;
+}
+.g-stone-dark::after {
+  mix-blend-mode: soft-light;
+  opacity: 1;
 }
 .g-tile-text {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 6px 12px;
+  gap: 2px;
 }
-.g-tile-text .g-word {
-  flex: 1 1 auto;
-}
-.g-tile-text .g-author {
-  flex-basis: 100%;
+.g-tile-kind {
+  margin: 0;
+  font-size: var(--fs-min);
+  color: var(--muted);
 }
 .g-by {
   font-size: var(--fs-min);
-}
-/* the area's sign first in the tile, above the picture, like the signs on the home page's zoo map, light (Maryna
-   2026-12-15, variant C): tiles of equal height however long the name. It comes last in the markup, so a screen reader
-   reads the name first; a click on it still opens the card. */
-.g-tile-sign {
-  order: -1;
-  margin: 0;
-  pointer-events: none;
 }
 .lab .g-word {
   font-size: var(--fs-h3);
@@ -58,19 +126,21 @@
   color: var(--ink);
   text-decoration: none;
 }
-/* the name's link covers the whole tile */
+/* the name's link covers the whole tile; the focus ring goes round the stone */
+.g-word {
+  margin: 0;
+}
 .g-word a::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--r-l);
 }
 .g-word a:focus-visible {
   outline: none;
 }
-.g-tile:focus-within {
+.g-tile:focus-within .g-stone {
   outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 .g-tile:hover .g-word a {
   color: var(--accent);

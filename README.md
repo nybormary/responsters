@@ -51,7 +51,7 @@ The language is always the first part of the path, then the rubric. URLs end wit
 | `/<lang>/git/<command>/` | One git card, e.g. `/en/git/stash/` |
 | `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle) |
 | `/<lang>/sandbox/` | The Playground; `/<lang>/sandbox/curl/` (the curl carousel) |
-| `/<lang>/guests/` | The guest exhibition: tiles; `/<lang>/guests/<id>/` one mnemonic, e.g. `/en/guests/spies/` |
+| `/<lang>/guests/` | The guest exhibition: pebbles; `/<lang>/guests/<id>/` one mnemonic, e.g. `/en/guests/spies/` |
 | `/<lang>/news/` | What's new |
 | `/`, `/http/`, `/http/<code>/`, and the same for every page above | No language: sends you to your language with the same hash. Use these in shared links and QR codes. |
 | Any missing address | The 404 page in your language (status 404): the path's language, otherwise your saved or browser language |

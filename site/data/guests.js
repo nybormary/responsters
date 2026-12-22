@@ -10,6 +10,9 @@
 //   kind: the testing area, shown as the card's sign (i18n guests.kinds.<kind>)
 //   say: how to say it, if the word isn't one (shown as is)
 //   author: { name, work, year, url } of the first source, checked 2026-12-15
+//   stone: how the picture lies on its pebble on /<lang>/guests/ (Maryna 2026-12-22): fit = the picture's size on the
+//     stone (its letters must stay inside the outline), dx = a shift in % of the picture to keep a letter off the edge,
+//     tone 'dark' for a picture with a dark background (the stone takes that colour; light ones take the sand colour)
 export const GUESTS = [
   {
     id: 'spies',
@@ -17,6 +20,7 @@ export const GUESTS = [
     term: 'mnemonic', // what the author calls it (Maryna 2026-12-15): Kelln: "SPIES, a mnemonic for testing internationalization"
     kind: 'i18n',
     art: '/img/guests/spies.webp',
+    stone: { tone: 'dark', fit: 0.8, dx: 0 },
     letters: [
       ['S', 'Special Characters'],
       ['P', 'Pages & Content'],
@@ -37,6 +41,7 @@ export const GUESTS = [
     term: 'heuristic', // the source, HTSM v6.3, is "a set of guideword heuristics"
     kind: 'exploratory',
     art: '/img/guests/sfdipot.webp',
+    stone: { fit: 0.8, dx: -2 }, // the T is at the picture's right edge
     say: 'San Francisco Depot',
     letters: [
       ['S', 'Structure'],
@@ -60,6 +65,7 @@ export const GUESTS = [
     term: 'mnemonic', // Keith Ray's comment gives no name for it; a word made of first letters, so a mnemonic
     kind: 'automation',
     art: '/img/guests/spiffy.webp',
+    stone: { fit: 0.92, dx: 0 },
     letters: [
       ['S', 'Small'],
       ['P', 'Precise'],

@@ -1675,16 +1675,20 @@ const guestTileBy = (g, t) =>
       ? `<span class="g-by">${esc(t.tileBy)}</span> `
       : `<span class="g-by" aria-hidden="true">${esc(t.tileBy)}</span><span class="sr-only">${esc(t.tileByFull)}</span> `;
 
-/** One tile on /<lang>/guests/: the area's sign first (CSS order, Maryna 2026-12-15), the picture, the name and "by"
- *  the author; the name is the link over the tile. The sign comes last in the markup, so it is read after the name. */
-const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
-          <img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" />
+/** One tile on /<lang>/guests/, a pebble (pebbling, Maryna 2026-12-22): the picture painted on a stone, then the name,
+ *  "by" the author and the area as a quiet line, centred under the stone. The name is the link over the tile. */
+const guestTile = (g, t, lang) => {
+  const s = g.stone ?? {};
+  const look = `--fit: ${s.fit ?? 0.9}; --dx: ${s.dx ?? 0}%`;
+  return `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
+          <span class="g-slot"><span class="g-stone${s.tone === 'dark' ? ' g-stone-dark' : ''}" style="${look}"><img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" /></span></span>
           <div class="g-tile-text">
             <h2 class="g-word"><a href="${guestUrl(lang, g.id)}" lang="en" data-testid="guest-link">${esc(g.word)}</a></h2>
             <p class="g-author" data-testid="guest-author">${guestTileBy(g, t)}${esc(guestAuthor(g, t))}</p>
           </div>
-          <p class="sign g-tile-sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+          <p class="g-tile-kind" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
         </li>`;
+};
 
 /** A prompt we tried, built on the mnemonic (review 6): collapsed, in English; none for the others. */
 const guestPrompt = (g, t) =>
