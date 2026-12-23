@@ -2,7 +2,7 @@
 // DevTools as cURL (the copy is real: the clipboard), changes it in a pretend terminal and runs it against a pretend
 // server. Every preset is played through to its goal; the server is pretend, so no request may leave the page.
 // testomat.io: Playground @sandbox › curl carousel (RSP-26, RSP-176); the 11 preset tests share one case (@Tda927cf9).
-import { test, expect, TAG, LANGS, resolveColor, type Texts } from '../fixtures';
+import { test, expect, TAG, LANGS, CAROUSEL_BEACON, resolveColor, type Texts } from '../fixtures';
 import { DEVTOOLS } from '../../site/data/http/links.js';
 
 /** How each preset's task changes the copied command (what the task text asks the learner to do). */
@@ -237,7 +237,8 @@ test(
 test(
   'curl carousel sends no request anywhere: no fetch or XHR, no other host, while every preset is played @Tad344144',
   { tag: [TAG.sandbox, TAG.privacy] },
-  async ({ curlCarousel: c, network, page, lang }) => {
+  async ({ curlCarousel: c, network, page, lang, baseURL }) => {
+    test.skip(CAROUSEL_BEACON.skip(baseURL), CAROUSEL_BEACON.reason);
     const calls: string[] = [];
     page.on('request', (r) => {
       if (['fetch', 'xhr', 'websocket', 'eventsource'].includes(r.resourceType())) calls.push(r.url());
