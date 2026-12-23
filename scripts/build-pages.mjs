@@ -127,6 +127,8 @@ const FIRST_SCREEN_FONTS = {
     // pl: the guests entry title «Ekspozycja gościnna» (Bitter 700) has an ś
     pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 700'],
+    // et: the Bus & pebbles entry on top says «režiimi» (body text), and ž is in latin-ext
+    et: [...NEWS_FONTS, 'atkinson latin-ext 400'],
   },
   // Lab pages (RSP-209, RSP-211): like "What's new", no codes; headings in Bitter 800 (h1, h2) and 700 (signs).
   lab: {
