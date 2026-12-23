@@ -1,0 +1,9 @@
+{
+  "attribution": {
+    "sessionUrl": false
+  },
+  "permissions": {
+    "ask": ["Bash(git commit *)", "Bash(git push *)"],
+    "deny": ["Read(./.env)", "Bash(gh pr merge *)", "Bash(git push --force *)", "Bash(git push -f *)"]
+  }
+}
