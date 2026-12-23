@@ -44,6 +44,7 @@ import { NewsPage } from './pages/news-page';
 import { Axe } from './pages/axe';
 import { Network } from './pages/network';
 import { SandboxCurlPage } from './pages/sandbox-curl-page';
+import { LabBusPage } from './pages/lab-bus-page';
 import { Preloads } from './pages/preloads';
 import { D } from '../../site/data/http/cards.js';
 import { GIT, EGG, ABOUT } from '../../site/data/git/cards.js';
@@ -87,6 +88,7 @@ type Fixtures = {
   network: Network;
   preloads: Preloads;
   curlCarousel: SandboxCurlPage;
+  busPage: LabBusPage;
 };
 
 export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
@@ -241,6 +243,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   curlCarousel: async ({ page }, use) => {
     await use(new SandboxCurlPage(page));
   },
+  busPage: async ({ page }, use) => {
+    await use(new LabBusPage(page));
+  },
   preloads: async ({ page }, use) => {
     await use(new Preloads(page));
   },
@@ -286,6 +291,7 @@ export type { SiteChrome } from './pages/site-chrome';
 export type { NotFoundPage } from './pages/not-found-page';
 export { THEMES, type Axe, type Theme } from './pages/axe';
 export type { Network } from './pages/network';
+export { BUS_LEVELS, BUS_DEBUG, type LabBusPage } from './pages/lab-bus-page';
 export type { Preloads, FontPreload, ScriptLoad } from './pages/preloads';
 export type { PathSteps, MarkerLook } from './pages/path-steps';
 export {

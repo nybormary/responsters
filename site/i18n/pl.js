@@ -462,6 +462,19 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Algebra testowania',
+        line: 'Nowa rubryka w Laboratorium. Pierwsze zadanie: „Autobus, którego nie było”.',
+        items: ['Cztery poziomy testowania na jednej prawdziwej podróży. Rozwiąż, który jest który.'],
+      },
+      pebbles: {
+        title: 'Kamyki i poprawki',
+        items: [
+          'Wygląd gościnnych mnemonik.',
+          'Link „Wypróbuj” jest na wszystkich kartach, które można przećwiczyć na karuzeli curl.',
+          'Czytnik ekranu ogłasza zmianę trybu w Treningu.',
+        ],
+      },
       guests: {
         title: 'Ekspozycja gościnna',
         line: 'Mnemoniki i heurystyki innych autorów, które lubię, zamieszkały teraz w zoo.',
@@ -575,7 +588,7 @@ export default {
       crumb: 'W kółko',
       card: 'BVT, smoke, sanity, regresja, retest i zwykły wtorek na jednym kole produktu.',
       go: 'Zobacz koło →',
-      lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest bardzo uproszczony i nie próbuje zilustrować wszystkich rodzajów. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
+      lead: 'Spróbujmy pokazać na kołach różnicę między rodzajami testów. Diagram jest uproszczony: pokazuje sześć rodzajów, a nie wszystkie. Ale sprawdź, czy zgadza się z twoim doświadczeniem.',
       howTitle: 'Jak czytać koło',
       legend: {
         core: 'funkcjonalność krytyczna',
@@ -622,13 +635,221 @@ export default {
         tuesday: {
           name: 'Zwykły wtorek',
           caption: 'wszystko razem',
-          line: 'Build zakreskowany, nowe — pełne aż do funkcjonalności krytycznej, stare — w paski, do tego pierścień retestu: tak zwykle wygląda cykl wydania.',
+          line: 'Build zakreskowany, nowe — pełne aż do funkcjonalności krytycznej, stare — w paski, do tego pierścień retestu: tak wygląda testowanie wydania z nową funkcjonalnością i poprawionym błędem.',
           alt: 'Zakreskowany środek, nowy sektor pełny aż do środka, reszta w paski, pełny pierścień wokół błędu.',
         },
       },
-      istqbTitle: 'Uczciwie o terminach',
+      istqbTitle: 'Jak to nazywa ISTQB',
       istqb:
         'W glosariuszu ISTQB sanity test to synonim smoke test. W praktyce często się je rozróżnia: smoke — szeroko i płytko, sanity — wąsko i głęboko. Ta strona pokazuje znaczenie praktyczne. Retest w ISTQB to confirmation testing.',
+    },
+    algebra: {
+      title: 'Algebra testowania · Laboratorium · Mnemozoo',
+      name: 'Algebra testowania',
+      short: 'Algebra',
+      description: 'Testowanie jako zadania z treścią: z punktu A do punktu B, z niewiadomymi do rozwiązania.',
+    },
+    bus: {
+      title: 'Autobus, którego nie było: poziomy testowania · Laboratorium · Mnemozoo',
+      description:
+        'Poziomy testowania na jednej prawdziwej podróży: co sprawdzają testy jednostkowe, integracyjne, systemowe i akceptacyjne i którego poziomu użyć do czego.',
+      name: 'Autobus, którego nie było',
+      crumb: 'Autobus, którego nie było',
+      card: 'Testy jednostkowe, integracyjne, systemowe i akceptacyjne na jednej prawdziwej podróży: rozwiąż poziomy A–D.',
+      go: 'Rozwiąż poziomy →',
+      lead: 'Sobota, Høje Taastrup. Aplikacja obiecuje: pociąg przyjeżdża o 12:25, 5 minut pieszo, autobus odjeżdża o 12:28, w drodze 27 minut. Brzmi świetnie, dopóki nie zaczniesz liczyć.\nNa ekranie są cztery niewiadome poziomy testowania: A, B, C i D.\nRozwiąż, który jest który.',
+      art: {
+        screenAlt:
+          'Ekran trasy w aplikacji: pociąg RE do Høje Taastrup o 12:25, 5 minut pieszo, autobus 115 o 12:28 według rozkładu, także o 13:28; 27 minut, przyjazd 12:35. A obejmuje cały ekran, C pojedyncze godziny, D łączy przyjazd pociągu z odjazdem autobusu.',
+        stopAlt: 'B obejmuje przystanek: człowiek czeka pod tabliczką 115, a prawdziwy autobus przyjeżdża o 12:44.',
+        train: 'pociąg RE, 2 stacje',
+        min: 'min',
+        walk: 'pieszo, 300 m',
+        scheduled: 'Według rozkładu',
+        also: 'Także o 13:28',
+        arrival: 'przyjazd 12:35',
+      },
+      quizLabel: 'Niewiadome poziomy A–D',
+      question: (letter) => `Poziom ${letter} = ?`,
+      options: (letter) => `Poziom ${letter}`,
+      answers: 'Odpowiedzi',
+      right: (name) => `Tak: ${name}.`,
+      wrong: (name) => `Nie, to nie ${name}. Spróbuj jeszcze raz.`,
+      showAll: 'Pokaż wszystkie odpowiedzi',
+      hideAll: 'Ukryj odpowiedzi',
+      more: 'Omówienie: poziomy testowania, co widzi każdy z nich i jak wybrać',
+      levels: {
+        unit: 'Jednostkowe',
+        integration: 'Integracyjne',
+        system: 'Systemowe',
+        acceptance: 'Akceptacyjne',
+      },
+      why: {
+        A: 'Cała trasa od zapytania do odpowiedzi: 27 minut, przyjazd 12:35, oznaczenie „Według rozkładu”. Cały produkt sprawdza się względem wymagań.',
+        B: 'Człowiek na przystanku, a autobus przyjeżdża o 12:44. Czy zdążył na czas? Nie: autobus przyjechał 16 minut później.',
+        C: 'Każda liczba osobno: 12:25, 5 min, 12:28. I każda jest poprawna.',
+        D: 'Połączenie między pociągiem a autobusem: 12:25 + 5 min = 12:30, a autobus odjeżdża o 12:28. Przesiadka na minus dwie minuty.',
+      },
+      misses: 'Czego nie widzi:',
+      sections: {
+        unit: {
+          h: 'Jednostkowe (unit testing): każda liczba osobno',
+          p: 'Sprawdzamy jedną funkcję w izolacji.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['co się stanie, gdy te funkcje się spotkają.'],
+        },
+        integration: {
+          h: 'Integracyjne (integration testing): liczby razem',
+          p: 'Sprawdzamy, jak części przekazują sobie wynik.',
+          items: ['przyjazd 12:25 + 5 min pieszo = 12:30', 'autobus o 12:28'],
+          after: [
+            'Przesiadka na minus dwie minuty. Test, który by to złapał: „trasa nie jest proponowana, jeśli przyjazd + przejście + zapas > odjazd”.',
+          ],
+          misses: ['czy cała trasa jest pokazana poprawnie: czas podróży, przyjazd, oznaczenia.'],
+        },
+        system: {
+          h: 'Systemowe (system testing): cała trasa',
+          p: 'Sprawdzamy całą aplikację, od zapytania do odpowiedzi, względem wymagań.',
+          items: [
+            'trasa pokazana w całości: 27 min, przyjazd 12:35',
+            'przy autobusie jest „Według rozkładu”: danych na żywo nie ma i aplikacja o tym informuje',
+          ],
+          after: ['Test: „bez danych na żywo godziny są oznaczone jako według rozkładu”.'],
+          misses: ['czy wymagania uwzględniają, że autobus może się spóźnić.'],
+        },
+        acceptance: {
+          h: 'Akceptacyjne (acceptance testing): człowiek na przystanku',
+          p: 'Sprawdzamy, czy produkt rozwiązuje problem człowieka, a nie tylko czy spełnia specyfikację.',
+          items: [],
+          after: [
+            'Kryterium akceptacji „pasażer, który jedzie według trasy, dociera na czas” nie jest spełnione: autobus przyjechał 16 minut później. Spóźnienie nie zależy od aplikacji, więc widać je tylko w monitoringu, który porównuje planowane odjazdy z rzeczywistymi.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Poziomy testowania: gdzie patrzeć i którego użyć do czego',
+      decideRows: {
+        question: 'Co chcę sprawdzić',
+        object: 'Co jest testowane',
+        real: 'Rzeczywistość / Dekoracje (zaślepki, mocki)',
+        basis: 'Względem czego',
+        who: 'Kto',
+        when: 'Kiedy: faza SDLC',
+        trip: 'W naszej podróży',
+      },
+      decide: {
+        unit: {
+          question:
+            'Czy *jedna* reguła lub obliczenie działa poprawnie samo w sobie? (Na przykład: ile minut zajmuje przejście 300 m.)',
+          object: 'jedna funkcja lub klasa, reszta zastąpiona zaślepkami',
+          real: 'Prawdziwa jest jedna funkcja. Dekoracje: cała reszta, w tym rozkład.',
+          basis: 'kod i zamiar programisty: co funkcja zwraca dla danego wejścia',
+          who: 'programiści, w trakcie pisania kodu',
+          when: 'Implementacja (development). Programista pisze test razem z kodem i uruchamia go lokalnie oraz w CI przy każdym pushu. Wynik w kilka sekund.',
+          trip: '12:25, 5 min i 12:28 osobno: każda liczba jest poprawna, testy są zielone',
+        },
+        integration: {
+          question: 'Czy *części przekazują sobie* właściwe dane: format, jednostki, czas?',
+          object: 'punkt styku: jak jedna część przekazuje wynik drugiej, także zewnętrznemu dostawcy',
+          real: 'Prawdziwe są pociąg i autobus razem. Dekoracje: dostawca rozkładu (nagrana odpowiedź).',
+          basis: 'umowa (kontrakt) między częściami: format, jednostki, czas, reguły',
+          who: 'programiści razem z QA',
+          when: 'Implementacja i build, potem testowanie. Połączenia między modułami sprawdza się w CI na pull requeście, przed scaleniem. Na środowisku testowym (internal test) testy integracyjne idą obok systemowych: sprawdza się tam połączenia widoczne dopiero w zbudowanym produkcie, między własnymi serwisami i z zewnętrznymi systemami, jak feed rozkładu.',
+          trip: '12:25 + 5 min = 12:30, a autobus odjeżdża o 12:28: przesiadka na minus dwie minuty',
+        },
+        system: {
+          question: 'Czy cała aplikacja, od zapytania do odpowiedzi, robi to, co zapisano w *wymaganiach*?',
+          object: 'cała aplikacja od zapytania do odpowiedzi, tak jak widzi ją użytkownik',
+          real: 'Prawdziwa jest cała aplikacja. Dekoracje: tylko dane na żywo.',
+          basis: 'wymagania i specyfikacja produktu',
+          who: 'QA (testerzy)',
+          when: 'Faza testowania. Nową funkcję wdraża się na środowisko testowe (internal test, staging) razem z całym produktem. Tester sprawdza względem wymagań samą funkcję i to, czy niczego obok nie zepsuła. Przed wydaniem cały produkt przechodzi się jeszcze raz (regresja).',
+          trip: 'trasa pokazana w całości: 27 min, przyjazd 12:35 i oznaczenie „Według rozkładu”',
+        },
+        acceptance: {
+          question: 'Czy człowiek naprawdę *osiąga swój cel w prawdziwym świecie*?',
+          object: 'czy produkt rozwiązuje problem człowieka w prawdziwym świecie',
+          real: 'Prawdziwe jest wszystko, łącznie z autobusem na drodze. Dekoracji brak.',
+          basis: 'kryterium akceptacji: „kto jedzie według trasy, dociera na czas”',
+          who: 'produkt i użytkownicy; po wydaniu monitoring',
+          when: 'Akceptacja przed wydaniem (UAT, beta z prawdziwymi ludźmi), potem utrzymanie: monitoring i opinie z produkcji.',
+          trip: 'człowiek na przystanku, a autobus przyjeżdża o 12:44',
+        },
+      },
+      moral:
+        'Zielone testy jednostkowe nie znaczą jeszcze „produkt działa”, a „działa” nie znaczy jeszcze „działa tak, jak trzeba”.',
+      debugTitle: 'Podebugujemy?',
+      debugIntro: 'Ta sama podróż, cztery nowe bugi. Na którym poziomie zostanie znaleziony każdy z nich?',
+      debugLabel: 'Cztery nowe bugi',
+      debugNext: '4 z 4. Podebugujemy? ↓',
+      debug: {
+        walk: [
+          'Pieszo',
+          '`walkTime(300 m)` zwraca 50 minut.',
+          'Błąd wewnątrz jednej funkcji: dzieli przez 6 zamiast przez 60.',
+        ],
+        tz: [
+          'Strefy czasowe',
+          'Przyjazd pociągu przychodzi w UTC, odjazd autobusu w czasie lokalnym. Aplikacja liczy 11:25 + 5 = 11:30 i proponuje autobus o 12:28 jako wygodną przesiadkę.',
+          'Każda część ma rację, a na styku mieszają się jednostki czasu.',
+        ],
+        label: [
+          'Oznaczenie',
+          'Wszystkie godziny są poprawne, ale brakuje oznaczenia „Według rozkładu”, choć danych na żywo też nie ma.',
+          'Rozbieżność z wymaganiem, widoczna dopiero w całym produkcie.',
+        ],
+        live: [
+          'Na żywo',
+          'Aplikacja pokazuje autobus na żywo o 12:31, a on przyjeżdża o 12:44.',
+          'Kod ma rację co do danych, które dostał, a człowiek i tak nie dojechał na czas. Warto sprawdzić też kontrakt: świeżość danych na żywo.',
+        ],
+      },
+      seriousTitle: 'A teraz trochę poważniej',
+      serious: [
+        [
+          'Reguła, której nikt nie zapisał',
+          'Minimalny czas na przesiadkę to reguła biznesowa. W naszej aplikacji nie jest nigdzie zapisana. Dlatego wszystkie testy jednostkowe są zielone, i testy, które AI wygeneruje do tego kodu, też będą zielone: sprawdzają kod względem samego kodu, a nie względem reguły. Reguły, która istnieje tylko w czyjejś głowie, nie złapie żaden poziom. Najpierw trzeba ją zapisać: *przyjazd + przejście + zapas ≤ odjazd*. Ile minut zapasu, decyduje produkt, a nie test.',
+        ],
+        [
+          'Niezmiennik zamiast przykładu',
+          'Test na przykładzie sprawdza jedną przesiadkę: 12:25 + 5 > 12:28. Niezmiennik sprawdza każdą. Test property-based generuje tysiące tras i dla każdej proponowanej musi zachodzić *przyjazd + przejście + zapas ≤ odjazd*. Jeśli nie, generator pokaże najmniejszą trasę, na której reguła się łamie.',
+        ],
+        [
+          'Jeden bug, dwa poziomy: zostaw tańszy',
+          'Minus dwie minuty widać też w teście systemowym całej trasy. Ale tam test jest wolniejszy, zależy od danych i, gdy pada, nie mówi, gdzie dokładnie jest błąd. Jedna reguła integracyjna łapie to samo w milisekundy. Wyższy poziom warto zostawić tylko wtedy, gdy pilnuje znanego styku, na przykład prawdziwego formatu rozkładu. I odwrotnie: jeśli bug znaleziono wysoko, sprawdź, jakiego testu brakuje niżej.',
+        ],
+        [
+          'Dekoracje się starzeją: kontrakt z dostawcą',
+          'W testach integracyjnych rozkład to nagrana odpowiedź. Dostawca zmieni format, nagranie zostanie stare, a testy dalej będą zielone. Test kontraktowy sprawdza samą umowę: format, świeżość, termin ważności danych. Rozkład i dane na żywo to dwa różne kontrakty. Oznaczenie „Według rozkładu” pokazuje, skąd jest ta godzina: z rozkładu, a nie z danych na żywo.',
+        ],
+        [
+          '12:44: przed wydaniem nie ma takiego poziomu',
+          'Spóźnienie autobusu nie zależy od kodu, więc żaden test przed wydaniem go nie złapie. Akceptacja trwa dalej na produkcji: monitoring liczy, jaka część odjazdów z tego przystanku odbiegła od rozkładu o więcej niż 5 minut. Jeśli ta część rośnie, rozkład dostawcy rozjeżdża się z rzeczywistością i trzeba o tym powiadomić dostawcę.',
+        ],
+        [
+          'Poziomu nie wyznacza narzędzie',
+          'Poziom zależy od dwóch pytań: co w teście jest prawdziwe i z czym porównujemy wynik. Minus dwie minuty to bug integracyjny, niezależnie od tego, czy złapał go Vitest, czy Playwright. Test w przeglądarce z podmienionym rozkładem nie jest testem akceptacyjnym. E2E to forma testów systemowych, a nie osobny poziom. Akceptacja nie oznacza „braku bugów”. Oznacza, że człowiek osiąga cel, więc produkt ze znanymi drobnymi bugami też można przyjąć.',
+        ],
+      ],
+      bonusTitle: 'Bonus dla filologów',
+      bonus: {
+        unit: ['Sprawdzanie pisowni', 'każde słowo z osobna jest napisane poprawnie.'],
+        integration: ['Korekta', 'słowa razem — odmiana, interpunkcja, przejścia między zdaniami.'],
+        system: ['Redakcja', 'cały tekst względem zamysłu autora.'],
+        acceptance: [
+          'Czytanie',
+          'czy czytelnik rozumie tekst i używa go do celu, w jakim po niego sięga: odpoczynku, nauki itd.',
+        ],
+      },
+      istqbTitle: 'Jak to nazywa ISTQB',
+      istqbLink: 'Sylabus ISTQB Foundation Level v4.0, rozdział 2.2.1 „Test levels” (PDF, ang.)',
+      istqb:
+        'ISTQB (Foundation Level v4) wymienia pięć poziomów testowania: testy modułowe (komponentów), integracyjne komponentów, systemowe, integracyjne systemów i akceptacyjne. Tutaj obie integracje mają jedną literę: połączenie z dostawcą rozkładu to właśnie integracja systemów. „Jednostkowe” (unit) to popularna nazwa testów modułowych.',
     },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
@@ -871,7 +1092,7 @@ export default {
     sign: 'Kolekcja ulubionych znalezisk',
     h1: 'Ekspozycja gościnna',
     name: 'Ekspozycja gościnna',
-    lead: 'Mnemoniki i heurystyki innych autorów, które lubię. Otwórz kartę: jest tam rozszyfrowanie, kiedy stosować, a czasem przetestowany prompt.',
+    lead: 'Pingwiny białookie i białobrewe przynoszą gładkie kamyki temu, z kim budują gniazdo. Od nich pochodzi słowo [pebbling](#pebbling): wśród osób neuroatypowych tak nazywa się mały prezent bez zbędnych słów, na przykład mem, artykuł albo ładny kamyk, który mówi „to mi o tobie przypomniało”. Patrz, to moje kamyczki: najlepsze mnemoniki i heurystyki. Na każdej karcie jest rozszyfrowanie, kiedy stosować, a czasem przetestowany prompt.',
     kinds: { i18n: 'Internacjonalizacja', exploratory: 'Testowanie eksploracyjne', automation: 'Automatyzacja' },
     back: 'Do ekspozycji gościnnej',
     tileBy: 'aut.',
@@ -987,7 +1208,7 @@ export default {
     labEnter: 'Wejdź do laboratorium →',
     guestSign: 'Ekspozycja gościnna · otwarta',
     guestName: 'Kolekcja ulubionych znalezisk',
-    guestText: 'Najlepsze mnemoniki i heurystyki innych autorów',
+    guestText: 'Patrz, moje kamyczki: pebbling',
     guestEnter: 'Do ekspozycji →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Plac zabaw · otwarty',
@@ -1003,7 +1224,7 @@ export default {
     whyTitle: 'Po co ćwiczyć pamięć, skoro jest AI?',
     why: [
       'Odpowiada na pytania. Ale zapytać można tylko o to, o czym wiesz, że istnieje. Jeśli w logach mignie 429, a ty wiesz, dlaczego pojawia się właśnie ten status, oszczędzisz kilka pytań i tokenów 😉',
-      'Mnemozoo ćwiczy właśnie rozpoznawanie. Ta strona powstała z pomocą AI, ale AI nie będzie myśleć za ciebie.',
+      'Mnemozoo ćwiczy właśnie rozpoznawanie. Ta strona też powstała z pomocą AI, ale rozpoznanie 429 w logach i tak należy do ciebie.',
     ],
     aboutTitle: 'O projekcie',
     aboutText: 'Niezależny projekt QA Maryny Bortnyk.',

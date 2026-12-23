@@ -1,7 +1,8 @@
 // What a page asks the browser to fetch early (RSP-188): font preloads and module preloads in the HTML, and what the
 // page then really uses. The build writes the preloads (scripts/build-pages.mjs); tests/ui/preloads.spec.ts checks
 // that they match the page.
-import type { Browser, Page } from '@playwright/test';
+import type { Browser, Page, ViewportSize } from '@playwright/test';
+import { onceMoreOnReset } from '../connection-retry';
 import { serveAssetsFromRepo } from '../local-assets';
 import { resolveTarget } from '../../targets';
 
@@ -92,7 +93,12 @@ export class Preloads {
    * text wraps differently and a heading can move below the fold. On a deployed site they come from the repo, as in
    * every test (local-assets.ts, RSP-186).
    */
-  async firstScreenFontFiles(browser: Browser, path: string, viewport = this.page.viewportSize()): Promise<string[]> {
+  firstScreenFontFiles(browser: Browser, path: string, viewport = this.page.viewportSize()): Promise<string[]> {
+    // The second try gets a fresh page: Chrome is still leaving its error page in the first one.
+    return onceMoreOnReset(path, () => this.readFirstScreenFonts(browser, path, viewport));
+  }
+
+  private async readFirstScreenFonts(browser: Browser, path: string, viewport: ViewportSize | null): Promise<string[]> {
     const context = await browser.newContext({
       baseURL: new URL(this.page.url()).origin,
       viewport,

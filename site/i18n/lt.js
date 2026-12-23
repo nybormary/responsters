@@ -462,6 +462,19 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testavimo algebra',
+        line: 'Nauja rubrika Laboratorijoje. Pirmas uždavinys: „Autobusas, kurio nebuvo“.',
+        items: ['Keturi testavimo lygiai vienoje tikroje kelionėje. Išspręsk, kuris yra kuris.'],
+      },
+      pebbles: {
+        title: 'Akmenukai ir pataisymai',
+        items: [
+          'Svečių mnemonikų išvaizda.',
+          'Nuoroda „Išbandyk“ yra visose kortelėse, kurias galima išbandyti curl karuselėje.',
+          'Ekrano skaitytuvas praneša apie režimo pakeitimą Treniruotėje.',
+        ],
+      },
       guests: {
         title: 'Svečių ekspozicija',
         line: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu, dabar gyvena zoologijos sode.',
@@ -576,7 +589,7 @@ export default {
       crumb: 'Ratu',
       card: 'BVT, smoke, sanity, regresija, pakartotinis testas ir įprastas antradienis viename produkto apskritime.',
       go: 'Žiūrėti apskritimą →',
-      lead: 'Pabandykime apskritimais parodyti skirtumą tarp testavimo rūšių. Diagrama labai supaprastinta ir nesiekia parodyti visų rūšių. Bet patikrink, ar ji sutampa su tavo patirtimi.',
+      lead: 'Pabandykime apskritimais parodyti skirtumą tarp testavimo rūšių. Diagrama supaprastinta: joje šešios rūšys, o ne visos. Bet patikrink, ar ji sutampa su tavo patirtimi.',
       howTitle: 'Kaip skaityti apskritimą',
       legend: {
         core: 'kritinis funkcionalumas',
@@ -623,13 +636,222 @@ export default {
         tuesday: {
           name: 'Įprastas antradienis',
           caption: 'viskas kartu',
-          line: 'Build brūkšniuotas, nauja — vientisai iki pat kritinio funkcionalumo, sena — juostomis, ir pakartotinio testo žiedas: taip paprastai atrodo leidimo ciklas.',
+          line: 'Build brūkšniuotas, nauja — vientisai iki pat kritinio funkcionalumo, sena — juostomis, ir pakartotinio testo žiedas: taip atrodo leidimo su nauju funkcionalumu ir ištaisyta klaida testavimas.',
           alt: 'Brūkšniuotas centras, naujas sektorius vientisas iki centro, likusi dalis juostuota, vientisas žiedas aplink klaidą.',
         },
       },
-      istqbTitle: 'Sąžiningai apie terminus',
+      istqbTitle: 'Kaip tai vadina ISTQB',
       istqb:
         'ISTQB žodyne sanity test yra smoke test sinonimas. Praktikoje juos dažnai skiria: smoke — plačiai ir paviršutiniškai, sanity — siaurai ir giliai. Šiame puslapyje parodyta praktinė reikšmė. Pakartotinį testą ISTQB vadina confirmation testing.',
+    },
+    algebra: {
+      title: 'Testavimo algebra · Laboratorija · Mnemozoo',
+      name: 'Testavimo algebra',
+      short: 'Algebra',
+      description:
+        'Testavimas kaip tekstiniai uždaviniai: iš taško A į tašką B, su nežinomaisiais, kuriuos reikia išspręsti.',
+    },
+    bus: {
+      title: 'Autobusas, kurio nebuvo: testavimo lygiai · Laboratorija · Mnemozoo',
+      description:
+        'Testavimo lygiai vienoje tikroje kelionėje: ką tikrina vienetų, integracinis, sisteminis ir priėmimo testavimas ir kurį lygį kam naudoti.',
+      name: 'Autobusas, kurio nebuvo',
+      crumb: 'Autobusas, kurio nebuvo',
+      card: 'Vienetų, integracinis, sisteminis ir priėmimo testavimas vienoje tikroje kelionėje: išspręsk lygius A–D.',
+      go: 'Spręsti lygius →',
+      lead: 'Šeštadienis, Høje Taastrup. Programėlė žada: traukinys atvyksta 12:25, 5 minutės pėsčiomis, autobusas išvyksta 12:28, kelyje iš viso 27 minutės. Skamba puikiai, kol nepradedi skaičiuoti.\nEkrane yra keturi nežinomi testavimo lygiai: A, B, C ir D.\nIšspręsk, kuris yra kuris.',
+      art: {
+        screenAlt:
+          'Maršruto ekranas programėlėje: traukinys RE į Høje Taastrup 12:25, 5 minutės pėsčiomis, autobusas 115 12:28 pagal tvarkaraštį, taip pat 13:28; 27 minutės, atvykimas 12:35. A apibrėžia visą ekraną, C – atskirus laikus, D jungia traukinio atvykimą ir autobuso išvykimą.',
+        stopAlt: 'B apibrėžia stotelę: žmogus laukia po 115 ženklu, o tikras autobusas atvažiuoja 12:44.',
+        train: 'traukinys, 2 stotelės',
+        min: 'min',
+        walk: 'eiti 300 m',
+        scheduled: 'Pagal tvarkaraštį',
+        also: 'Taip pat 13:28',
+        arrival: 'atvyks 12:35',
+      },
+      quizLabel: 'Nežinomi lygiai A–D',
+      question: (letter) => `Lygis ${letter} = ?`,
+      options: (letter) => `Lygis ${letter}`,
+      answers: 'Atsakymai',
+      right: (name) => `Taip: ${name}.`,
+      wrong: (name) => `Ne, ne ${name}. Bandyk dar kartą.`,
+      showAll: 'Rodyti visus atsakymus',
+      hideAll: 'Slėpti atsakymus',
+      more: 'Aptarimas: testavimo lygiai, ką mato kiekvienas ir kaip pasirinkti',
+      levels: {
+        unit: 'Vienetų',
+        integration: 'Integracinis',
+        system: 'Sisteminis',
+        acceptance: 'Priėmimo',
+      },
+      why: {
+        A: 'Visas maršrutas nuo užklausos iki atsakymo: 27 minutės, atvykimas 12:35, žyma „Pagal tvarkaraštį“. Visas produktas tikrinamas pagal reikalavimus.',
+        B: 'Žmogus stotelėje, o autobusas atvažiuoja 12:44. Ar žmogus spėjo laiku? Ne: autobusas atvažiavo 16 minučių vėliau.',
+        C: 'Kiekvienas skaičius atskirai: 12:25, 5 min, 12:28. Ir kiekvienas teisingas.',
+        D: 'Sandūra tarp traukinio ir autobuso: 12:25 + 5 min = 12:30, o autobusas išvyksta 12:28. Persėdimas minus dvi minutės.',
+      },
+      misses: 'Ko nemato:',
+      sections: {
+        unit: {
+          h: 'Vienetų (unit testing): kiekvienas skaičius atskirai',
+          p: 'Tikriname vieną funkciją izoliuotai.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['kas nutiks, kai šios funkcijos susitiks.'],
+        },
+        integration: {
+          h: 'Integracinis (integration testing): skaičiai kartu',
+          p: 'Tikriname, kaip dalys perduoda rezultatą viena kitai.',
+          items: ['atvykimas 12:25 + 5 min pėsčiomis = 12:30', 'autobusas 12:28'],
+          after: [
+            'Persėdimas minus dvi minutės. Testas, kuris tai pagautų: „maršrutas nesiūlomas, jei atvykimas + persėdimas + atsarga > išvykimas“.',
+          ],
+          misses: ['ar visas maršrutas parodytas teisingai: kelionės laikas, atvykimas, žymos.'],
+        },
+        system: {
+          h: 'Sisteminis (system testing): visas maršrutas',
+          p: 'Tikriname visą programėlę, nuo užklausos iki atsakymo, pagal reikalavimus.',
+          items: [
+            'maršrutas parodytas visas: 27 min, atvykimas 12:35',
+            'prie autobuso parašyta „Pagal tvarkaraštį“: gyvų duomenų nėra, ir programėlė taip ir rašo',
+          ],
+          after: ['Testas: „be gyvų duomenų laikai pažymimi kaip pagal tvarkaraštį“.'],
+          misses: ['ar reikalavimai numato, kad autobusas gali vėluoti.'],
+        },
+        acceptance: {
+          h: 'Priėmimo (acceptance testing): žmogus stotelėje',
+          p: 'Tikriname, ar produktas išsprendžia žmogaus problemą, o ne tik ar atitinka specifikaciją.',
+          items: [],
+          after: [
+            'Priėmimo kriterijus „keleivis, kuris važiuoja pagal maršrutą, atvyksta laiku“ neįvykdytas: autobusas atvažiavo 16 minučių vėliau. Vėlavimas nepriklauso nuo programėlės, todėl jį matyti tik stebėsenoje, kuri lygina planuotus išvykimus su tikrais.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Testavimo lygiai: kur žiūrėti ir kurį lygį kam naudoti',
+      decideRows: {
+        question: 'Ką noriu patikrinti',
+        object: 'Kas testuojama',
+        real: 'Tikrovė / Dekoracijos (stubai, mockai)',
+        basis: 'Pagal ką tikrinama',
+        who: 'Kas',
+        when: 'Kada: SDLC fazė',
+        trip: 'Mūsų kelionėje',
+      },
+      decide: {
+        unit: {
+          question:
+            'Ar *viena* taisyklė ar skaičiavimas veikia teisingai pats savaime? (Pavyzdžiui: kiek minučių eiti 300 m.)',
+          object: 'viena funkcija ar klasė, visa kita pakeista stubais',
+          real: 'Tikra viena funkcija. Dekoracijos: visa kita, taip pat tvarkaraštis.',
+          basis: 'kodas ir programuotojo ketinimas: ką funkcija grąžina duotam įėjimui',
+          who: 'programuotojai, rašydami kodą',
+          when: 'Kūrimas. Programuotojas rašo testą kartu su kodu ir paleidžia jį lokaliai bei CI po kiekvieno pusho. Rezultatas per kelias sekundes.',
+          trip: '12:25, 5 min ir 12:28 atskirai: kiekvienas skaičius teisingas, testai žali',
+        },
+        integration: {
+          question: 'Ar *dalys perduoda viena kitai* teisingus duomenis: formatą, vienetus, laiką?',
+          object: 'sandūra: kaip viena dalis perduoda rezultatą kitai, taip pat išoriniam tiekėjui',
+          real: 'Tikri traukinys ir autobusas kartu. Dekoracijos: tvarkaraščio tiekėjas (įrašytas atsakymas).',
+          basis: 'susitarimas (kontraktas) tarp dalių: formatas, vienetai, laikas, taisyklės',
+          who: 'programuotojai kartu su QA',
+          when: 'Kūrimas ir build, paskui testavimas. Sandūros tarp modulių tikrinamos CI per pull request, prieš sujungimą. Testinėje aplinkoje (internal test) integraciniai testai eina greta sisteminių: ten tikrinamos sandūros, matomos tik surinktame produkte, tarp savų servisų ir su svetimomis sistemomis, kaip tvarkaraščio duomenų srautas.',
+          trip: '12:25 + 5 min = 12:30, o autobusas išvyksta 12:28: persėdimas minus dvi minutės',
+        },
+        system: {
+          question: 'Ar visa programėlė, nuo užklausos iki atsakymo, daro tai, kas parašyta *reikalavimuose*?',
+          object: 'visa programėlė nuo užklausos iki atsakymo, kaip ją mato naudotojas',
+          real: 'Tikra visa programėlė. Dekoracijos: tik tiesioginiai duomenys.',
+          basis: 'produkto reikalavimai ir specifikacija',
+          who: 'QA (testuotojai)',
+          when: 'Testavimo fazė. Nauja funkcija diegiama į testinę aplinką (internal test, staging) kartu su visu produktu. Testuotojas tikrina pačią funkciją pagal reikalavimus ir tai, ar ji nieko šalia nesugadino. Prieš išleidimą visas produktas patikrinamas dar kartą (regresija).',
+          trip: 'maršrutas parodytas visas: 27 min, atvykimas 12:35 ir žyma „Pagal tvarkaraštį“',
+        },
+        acceptance: {
+          question: 'Ar žmogus iš tikrųjų *pasiekia savo tikslą tikrame pasaulyje*?',
+          object: 'ar produktas išsprendžia žmogaus problemą tikrame pasaulyje',
+          real: 'Tikra viskas, taip pat autobusas kelyje. Dekoracijų nėra.',
+          basis: 'priėmimo kriterijus: „kas važiuoja pagal maršrutą, atvyksta laiku“',
+          who: 'produktas ir naudotojai; po išleidimo stebėsena',
+          when: 'Priėmimas prieš išleidimą (UAT, beta su tikrais žmonėmis), paskui priežiūra: stebėsena ir atsiliepimai iš produkcijos.',
+          trip: 'žmogus stotelėje, o autobusas atvažiuoja 12:44',
+        },
+      },
+      moral:
+        'Žali vienetų testai dar nereiškia „produktas veikia“, o „veikia“ dar nereiškia „veikia taip, kaip reikia“.',
+      debugTitle: 'Padebuginsim?',
+      debugIntro: 'Ta pati kelionė, keturios naujos klaidos. Kuriame lygyje bus rasta kiekviena?',
+      debugLabel: 'Keturios naujos klaidos',
+      debugNext: '4 iš 4. Padebuginsim? ↓',
+      debug: {
+        walk: [
+          'Pėsčiomis',
+          '`walkTime(300 m)` grąžina 50 minučių.',
+          'Klaida vienos funkcijos viduje: dalija iš 6, o ne iš 60.',
+        ],
+        tz: [
+          'Laiko juostos',
+          'Traukinio atvykimas ateina UTC, autobuso išvykimas – vietos laiku. Programėlė skaičiuoja 11:25 + 5 = 11:30 ir siūlo 12:28 autobusą kaip patogų persėdimą.',
+          'Kiekviena dalis teisi, o sandūroje susimaišo laiko vienetai.',
+        ],
+        label: [
+          'Žyma',
+          'Visi laikai teisingi, bet žymos „Pagal tvarkaraštį“ nėra, nors tiesioginių duomenų irgi nėra.',
+          'Neatitikimas reikalavimui, matomas tik visame produkte.',
+        ],
+        live: [
+          'Tiesiogiai',
+          'Programėlė rodo autobusą tiesiogiai 12:31, o jis atvažiuoja 12:44.',
+          'Kodas teisus pagal gautus duomenis, o žmogus vis tiek nespėja laiku. Verta patikrinti ir kontraktą: tiesioginių duomenų šviežumą.',
+        ],
+      },
+      seriousTitle: 'O dabar truputį rimčiau',
+      serious: [
+        [
+          'Taisyklė, kurios niekas neužrašė',
+          'Mažiausias persėdimo laikas yra verslo taisyklė. Mūsų programėlėje ji niekur neužrašyta. Todėl visi vienetų testai žali, ir testai, kuriuos šiam kodui sugeneruotų AI, irgi būtų žali: jie tikrina kodą pagal patį kodą, o ne pagal taisyklę. Taisyklės, kuri yra tik kažkieno galvoje, nepagaus joks lygis. Pirmiausia ją reikia užrašyti: *atvykimas + persėdimas + atsarga ≤ išvykimas*. Kiek minučių atsargos, sprendžia produktas, o ne testas.',
+        ],
+        [
+          'Invariantas vietoj pavyzdžio',
+          'Pavyzdžio testas tikrina vieną persėdimą: 12:25 + 5 > 12:28. Invariantas tikrina kiekvieną. Property-based testas sugeneruoja tūkstančius maršrutų, ir kiekvienam pasiūlytam turi galioti *atvykimas + persėdimas + atsarga ≤ išvykimas*. Jei ne, generatorius parodys mažiausią maršrutą, kuriame taisyklė lūžta.',
+        ],
+        [
+          'Viena klaida, du lygiai: palik pigesnį',
+          'Minus dvi minutes matyti ir viso maršruto sisteminiame teste. Bet ten testas lėtesnis, priklauso nuo duomenų ir, kai nepavyksta, nepasako, kur tiksliai klaida. Viena integracinė taisyklė pagauna tą patį per milisekundes. Aukštesnį lygį verta palikti tik tada, kai jis saugo žinomą sandūrą, pavyzdžiui, tikrą tvarkaraščio formatą. Ir atvirkščiai: jei klaida rasta aukštai, patikrink, kokio testo trūksta žemiau.',
+        ],
+        [
+          'Dekoracijos sensta: kontraktas su tiekėju',
+          'Integraciniuose testuose tvarkaraštis yra įrašytas atsakymas. Tiekėjas pakeis formatą, įrašas liks senas, o testai liks žali. Kontrakto testas tikrina patį susitarimą: formatą, šviežumą, duomenų galiojimo laiką. Tvarkaraštis ir tiesioginiai duomenys yra du skirtingi kontraktai. Žyma „Pagal tvarkaraštį“ rodo, iš kur šis laikas: iš tvarkaraščio, o ne iš tiesioginių duomenų.',
+        ],
+        [
+          '12:44: lygio iki išleidimo nėra',
+          'Autobuso vėlavimas nepriklauso nuo kodo, todėl joks testas iki išleidimo jo nepagaus. Priėmimas tęsiasi produkcijoje: stebėsena skaičiuoja, kokia dalis išvykimų iš šios stotelės nukrypo nuo tvarkaraščio daugiau nei 5 minutėmis. Jei ši dalis auga, tiekėjo tvarkaraštis nebeatitinka tikrovės, ir apie tai reikia pranešti tiekėjui.',
+        ],
+        [
+          'Lygio nenulemia įrankis',
+          'Lygis priklauso nuo dviejų klausimų: kas teste tikra ir su kuo lyginame rezultatą. Minus dvi minutės yra integracinė klaida, nesvarbu, ar ją pagavo Vitest, ar Playwright. Naršyklės testas su pakeistu tvarkaraščiu nėra priėmimo testas. E2E yra sisteminio testavimo forma, o ne atskiras lygis. Priėmimas nereiškia „klaidų nėra“. Jis reiškia, kad žmogus pasiekia tikslą, todėl produktą su žinomomis smulkiomis klaidomis irgi galima priimti.',
+        ],
+      ],
+      bonusTitle: 'Premija filologams',
+      bonus: {
+        unit: ['Rašybos tikrintuvas', 'kiekvienas žodis atskirai parašytas teisingai.'],
+        integration: ['Korektūra', 'žodžiai kartu: derinimas, skyryba, sakinių sandūros.'],
+        system: ['Redagavimas', 'visas tekstas pagal autoriaus sumanymą.'],
+        acceptance: [
+          'Skaitymas',
+          'ar skaitytojas supranta tekstą ir naudoja jį deklaruotam tikslui: poilsiui, mokymuisi ir pan.',
+        ],
+      },
+      istqbTitle: 'Kaip tai vadina ISTQB',
+      istqbLink: 'ISTQB Foundation Level programa v4.0, 2.2.1 skyrius „Test levels“ (PDF, angl.)',
+      istqb:
+        'ISTQB (Foundation Level v4) įvardija penkis testavimo lygius: komponentų, komponentų integracijos, sisteminį, sistemų integracijos ir priėmimo. Čia abi integracijos turi vieną raidę: sandūra su tvarkaraščio tiekėju ir yra sistemų integracija. „Vienetų“ (unit) – paplitęs komponentų testavimo pavadinimas.',
     },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
@@ -871,7 +1093,7 @@ export default {
     sign: 'Mėgstamiausių radinių kolekcija',
     h1: 'Svečių ekspozicija',
     name: 'Svečių ekspozicija',
-    lead: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu. Atsidaryk kortelę: ten paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
+    lead: 'Adelės ir asiliškieji pingvinai neša lygius akmenukus tam, su kuo suka lizdą. Iš čia kilo žodis [pebbling](#pebbling): neuroįvairiose bendruomenėse taip vadinama maža dovana be didelių žodžių, pavyzdžiui, memas, straipsnis ar gražus akmenukas, kuris sako „tai man priminė tave“. Žiūrėk, tai mano akmenukai: geriausios mnemonikos ir euristikos. Kiekvienoje kortelėje paaiškinimas, kada taikyti, o kartais ir išbandytas promptas.',
     kinds: { i18n: 'Internacionalizacija', exploratory: 'Tiriamasis testavimas', automation: 'Automatizavimas' },
     back: 'Į svečių ekspoziciją',
     tileBy: 'aut.',
@@ -984,7 +1206,7 @@ export default {
     labEnter: 'Užeik į laboratoriją →',
     guestSign: 'Svečių ekspozicija · atidaryta',
     guestName: 'Mėgstamų radinių kolekcija',
-    guestText: 'Geriausios kitų autorių mnemonikos ir euristikos',
+    guestText: 'Žiūrėk, mano akmenukai: pebbling',
     guestEnter: 'Į ekspoziciją →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Žaidimų aikštelė · atidaryta',
@@ -1000,7 +1222,7 @@ export default {
     whyTitle: 'Kam treniruoti atmintį, jei yra AI?',
     why: [
       'Jis atsako į klausimus. Bet paklausti gali tik apie tai, apie ką žinai. Jei žurnale šmėstelėjo 429 ir tu žinai, kodėl atsiranda būtent ši būsena, sutaupysi kelis klausimus ir žetonus 😉',
-      'Mnemozoo treniruoja būtent atpažinimą. Ši svetainė sukurta su AI, bet AI už tave negalvos.',
+      'Mnemozoo treniruoja būtent atpažinimą. Ši svetainė irgi sukurta su AI, bet atpažinti 429 loguose vis tiek teks tau.',
     ],
     aboutTitle: 'Apie projektą',
     aboutText: 'Nepriklausomas Marynos Bortnyk QA projektas.',

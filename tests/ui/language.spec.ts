@@ -1,6 +1,7 @@
 // Language: browser language, language menu (mouse and keyboard).
 // testomat.io folder "Language", suite "Language menu and locales". Tickets: RSP-97, RSP-109.
 import { test, expect, TAG, LANGS, textsFor, langName, type Lang, type App, type SiteChrome } from '../fixtures';
+import { buildOn } from '../fixtures/build';
 
 // These tests check how the language is chosen, so no random language is saved before they start.
 test.use({ randomLang: false });
@@ -240,5 +241,26 @@ test(
         await expect(langMenu.list).toBeHidden();
       });
     }
+  },
+);
+
+// RSP-256: the language button says "UA", but the pages live under /uk/. The redirect is a Netlify rule: a local run
+// (npx serve) doesn't read _redirects, so there only the built rule is checked; a deployed site must also answer with it.
+test(
+  '/ua/ addresses lead to the same page under /uk/',
+  { tag: [TAG.language] },
+  async ({ request, baseURL }, testInfo) => {
+    await test.step('the build writes the rule before the 404 rules', async () => {
+      const rules = await (await buildOn('2026-12-23', testInfo.outputPath('build'))).file('_redirects');
+      expect(rules).toMatch(/^\/ua\/\* +\/uk\/:splat +301!$/m);
+      expect(rules.indexOf('/ua/*'), 'first match wins on Netlify').toBeLessThan(rules.indexOf('404.html'));
+    });
+    if (new URL(baseURL!).hostname === 'localhost') return;
+    for (const rest of ['', 'http/404/'])
+      await test.step(`/ua/${rest} answers 301 to /uk/${rest}`, async () => {
+        const response = await request.get(`/ua/${rest}`, { maxRedirects: 0 });
+        expect(response.status()).toBe(301);
+        expect(new URL(response.headers().location, baseURL).pathname).toBe(`/uk/${rest}`);
+      });
   },
 );

@@ -1,13 +1,14 @@
 // Site header and footer on the app and the card pages (RSP-155; made for the home page in RSP-156).
 // testomat.io folder "Navigation", suite "Site header and footer (RSP-155)".
 import { test, expect, TAG, ORIGIN, LANGS, textsFor, langName, type App, type CardPage, type Lang } from '../fixtures';
+import { buildOn } from '../fixtures/build';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** The footer's years, as the page build writes them (scripts/build-pages.mjs, RSP-139). */
-const copyYears = () => {
-  const y = new Date().getFullYear();
-  return y > 2026 ? `2026–${y}` : '2026';
-};
+/**
+ * The footer's years as any build may have written them (RSP-139): "© 2026", later "© 2026–2027". The site under test can
+ * be built in another year than the test runs in (RSP-262), so the exact years are checked on builds with a pinned date.
+ */
+const COPY = /^© 2026(–20\d\d)? Mnemozoo$/;
 
 const CODES = [102, 404, 504] as const;
 
@@ -157,7 +158,7 @@ const mailParts = (href: string | null) => {
 test(
   "Footer links go to the map, About, What's new, LinkedIn, GitHub, the feedback mail and security.txt in the page language @T6add6dcb",
   { tag: [TAG.navigation] },
-  async ({ app, cardPage, homePage, notFoundPage, site, langMenu, page, lang }) => {
+  async ({ app, cardPage, homePage, notFoundPage, site, langMenu, page, lang }, testInfo) => {
     const pages = [
       { name: `home /${lang}/`, open: () => homePage.open(lang), path: `/${lang}/` },
       // The app draws its footer with its script: the body names the address actually open, from the start.
@@ -195,10 +196,20 @@ test(
         const where = p.path === 'open' ? page.url() : p.path && `${ORIGIN}${p.path}`;
         expect(parts.body).toBe(where ? `${t.site.page}: ${where}` : null);
         await expect(site.foot('security')).toHaveAttribute('href', '/.well-known/security.txt');
-        await expect(site.foot('copy')).toHaveText(`© ${copyYears()} Mnemozoo`);
+        await expect(site.foot('copy')).toHaveText(COPY);
         await expect(site.foot('credits')).toHaveText(t.site.foot);
       });
     }
+
+    await test.step('the years come from the build date: 2026 until New Year, 2026–2027 from 1 January (RSP-262)', async () => {
+      for (const [date, years] of [
+        ['2026-12-31', '2026'],
+        ['2027-01-01', '2026–2027'],
+      ]) {
+        const html = await (await buildOn(date, testInfo.outputPath(`build-${date}`))).file(`${lang}/index.html`);
+        expect(html, `the footer built on ${date}`).toContain(`© ${years} Mnemozoo`);
+      }
+    });
 
     await test.step('a click puts the address actually open into the mail: the app on Practice, the 404 path', async () => {
       for (const open of [() => app.open('practice'), () => notFoundPage.open(`/${lang}/no-such-page/`)]) {

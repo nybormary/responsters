@@ -299,3 +299,610 @@
     flex-direction: column;
   }
 }
+
+/* "The bus that never was" (RSP-251): the route screen and the stop with the unknown levels A–D across the full width,
+   the four questions under them in four columns (two by two on a medium screen, one under another on a phone), then
+   one answer field (Maryna, 2026-12-17); the screen and the stop stack on a phone (Maryna, 2026-12-14). Each
+   level has its own line style (lab-bus.mjs), so the picture reads without colour; the colour comes with the right
+   answer (.on). */
+.bus-quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+/* The screen and the stop: side by side (promise on the left, reality on the right) when the frame has room, else the
+   stop under the screen. Both drawings start their outline at x=6, so a shared left edge keeps them on one line
+   (Maryna, 2026-12-16: "кривенько"). */
+.bus-pictures {
+  container-type: inline-size;
+  padding: 16px;
+  border: var(--outline);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.bus-pair {
+  display: grid;
+  grid-template-columns: auto;
+  justify-content: center;
+  justify-items: start;
+  align-items: end;
+  gap: 16px 12px;
+}
+/* Side by side the pair grows with the frame, up to 640px (the questions still start on a laptop's first screen); the
+   drawn text only grows, so it never drops under the site's smallest size. */
+@container (min-width: 572px) {
+  .bus-pair {
+    grid-template-columns: minmax(0, 316fr) minmax(0, 240fr);
+    justify-content: stretch;
+    width: min(100%, 640px);
+    margin-inline: auto;
+  }
+  .bus-pair .bus-art {
+    width: 100%;
+  }
+}
+.bus-art {
+  display: block;
+  height: auto;
+}
+.bus-screen,
+.bus-stop {
+  max-width: 100%; /* stack rather than shrink: the drawn text keeps the site's smallest size */
+}
+.bus-t {
+  fill: var(--ink);
+  font: 400 var(--fs-2) var(--body);
+}
+.bus-b {
+  font-weight: 700;
+}
+.bus-l {
+  font-size: var(--fs-body);
+}
+.bus-m {
+  fill: var(--muted);
+}
+.bus-big {
+  font: 800 30px var(--display); /* fs-exempt: a number drawn in the picture */
+}
+.bus-late {
+  fill: var(--bad);
+  font: 800 24px var(--display); /* fs-exempt: a number drawn in the picture */
+}
+.bus-phone {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.bus-rule {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.bus-train {
+  fill: var(--c3);
+}
+.bus-busline {
+  fill: var(--c4);
+}
+.bus-dot {
+  fill: var(--line);
+}
+.bus-number {
+  fill: var(--notice);
+}
+.bus-number + .bus-t {
+  fill: var(--notice-ink);
+}
+.bus-sign {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.bus-pole {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.bus-clock {
+  fill: var(--surface);
+  stroke: var(--bad);
+  stroke-width: 3;
+}
+.bus-person {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+/* A letter's marks: ink until its question is solved, then the level's colour. */
+.bus-mark {
+  --z: var(--ink);
+}
+.bus-mark > :not(.bus-badge-letter) {
+  fill: none;
+  stroke: var(--z);
+}
+.bus-mark > .bus-badge-dot {
+  fill: var(--z);
+  stroke: none;
+}
+.bus-badge-letter {
+  fill: var(--surface);
+  font: 800 var(--fs-2) var(--display);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+[data-level='system'],
+.bus-mark[data-letter='A'] {
+  --zc: var(--c1-ink);
+}
+[data-level='acceptance'],
+.bus-mark[data-letter='B'] {
+  --zc: var(--c2-ink);
+}
+[data-level='unit'],
+.bus-mark[data-letter='C'] {
+  --zc: var(--c3-ink);
+}
+[data-level='integration'],
+.bus-mark[data-letter='D'] {
+  --zc: var(--c4-ink);
+}
+.bus-mark.on {
+  --z: var(--zc);
+}
+
+/* The questions: one card per letter. */
+.bus-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.bus-qs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .bus-qs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .bus-qs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.bus-q {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 2.5px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.bus-q[data-solved] {
+  border-color: var(--zc);
+}
+.bus-q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  white-space: nowrap;
+  margin: 0;
+  font: 700 var(--fs-h4) var(--display);
+}
+.bus-badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font: 800 var(--fs-2) var(--display);
+}
+.bus-q[data-solved] .bus-badge {
+  background: var(--zc);
+}
+.bus-line {
+  flex: none;
+  margin-left: auto;
+  stroke: var(--ink);
+}
+.bus-q[data-solved] .bus-line {
+  stroke: var(--zc);
+}
+/* In four columns the line sample moves under the heading and the level buttons stand one under another. */
+@media (min-width: 960px) {
+  .bus-q {
+    padding: 14px 16px;
+  }
+  .bus-q-head .bus-line {
+    order: 3;
+    margin-left: 44px;
+  }
+}
+.bus-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 960px) {
+  .bus-opts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.bus-opts[hidden],
+.bus-key[hidden],
+.bus-key summary[hidden],
+.bus-answer[hidden],
+.bus-all[hidden] {
+  display: none;
+}
+.bus-opt,
+.bus-all {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 var(--fs-2) var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bus-opt:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.bus-opt[data-state='wrong'] {
+  border-color: var(--bad);
+  color: var(--bad);
+  text-decoration: line-through;
+  opacity: 1;
+}
+.bus-opt[data-state='wrong']::before {
+  content: '✗ ';
+}
+.bus-opt[data-state='right'] {
+  border-color: var(--zc);
+  background: var(--zc);
+  color: var(--surface);
+}
+.bus-opt[data-state='right']::before {
+  content: '✓ ';
+}
+.bus-opt:focus-visible,
+.bus-all:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The live region stays in the page while empty (a region that appears with its first text is often not read out);
+   the negative margin takes back the gap an empty line would leave. */
+.bus-status:empty {
+  margin-bottom: -12px;
+}
+.bus-status {
+  margin: 0;
+}
+/* The answer field: the solved answers in A–D order, each with its letter in the level's colour. */
+.bus-key {
+  align-self: stretch;
+  padding: 16px 20px;
+  border: 2.5px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.bus-key summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.bus-key[open] summary {
+  margin-bottom: 12px;
+}
+.bus-key-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* An answer: the letter in its circle beside the text, the circle on the middle of the first line (like a list
+   marker); the level icon stands in the text, on its baseline (Maryna, 2026-12-17). */
+.bus-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.bus-answer .bus-badge {
+  width: 26px;
+  height: 26px;
+  margin-top: calc((var(--fs-body) * 1.5 - 26px) / 2); /* the text's first line: body size × body line-height */
+  background: var(--zc);
+}
+.bus-all {
+  border-color: var(--ink);
+  background: var(--notice);
+  color: var(--notice-ink);
+}
+
+/* The four levels, the table and the moral. */
+.bus-level ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+.bus-level code {
+  font: 600 var(--fs-code) var(--mono);
+}
+/* The decide table: the levels are columns, the questions rows (Maryna, 2026-12-17). Each level's head takes its
+   colour. Under 960px (four columns of sentences get too narrow) the table becomes one card per level: its cells line up after its head (order), each with its
+   row's label. */
+.bus-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.bus-table th,
+.bus-table td {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.bus-table thead th {
+  border-bottom: 4px solid var(--zc);
+  color: var(--zc);
+  font: 700 var(--fs-h4) var(--display);
+}
+.bus-table tbody th {
+  width: 9em;
+  font-weight: 700;
+}
+/* keyword of each level's question, underlined in the level colour */
+.bus-kw {
+  text-decoration: underline 3px var(--zc);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.bus-table [data-c='0'] {
+  --c: 0;
+}
+.bus-table [data-c='1'] {
+  --c: 1;
+}
+.bus-table [data-c='2'] {
+  --c: 2;
+}
+.bus-table [data-c='3'] {
+  --c: 3;
+}
+.bus-table [data-r='0'] {
+  --r: 0;
+}
+.bus-table [data-r='1'] {
+  --r: 1;
+}
+.bus-table [data-r='2'] {
+  --r: 2;
+}
+.bus-table [data-r='3'] {
+  --r: 3;
+}
+.bus-table [data-r='4'] {
+  --r: 4;
+}
+.bus-table [data-r='5'] {
+  --r: 5;
+}
+@media (max-width: 959px) {
+  .bus-table {
+    display: flex;
+    flex-direction: column;
+  }
+  .bus-table thead,
+  .bus-table tbody,
+  .bus-table tr {
+    display: contents;
+  }
+  .bus-table .bus-corner,
+  .bus-table tbody th {
+    display: none;
+  }
+  .bus-table thead th {
+    order: calc(var(--c) * 10);
+    padding: 24px 0 6px;
+  }
+  .bus-table td {
+    order: calc(var(--c) * 10 + var(--r) + 1);
+    padding: 8px 0;
+  }
+  .bus-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+  }
+}
+.bus-moral {
+  max-width: 46em;
+  margin: 0;
+  font: 700 var(--fs-lead) / 1.45 var(--display);
+}
+
+/* The level icons (lab-bus.mjs): beside every colour that names a level, so the level never rests on colour alone. */
+.bus-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: baseline;
+  margin-right: 8px; /* the same space to the text for every level (the box is cut to the drawing) */
+}
+.bus-table thead .bus-icon,
+.bus-level-head .bus-icon {
+  margin-right: 12px;
+}
+/* In the answer list the names line up: each icon is centred in the same 20px slot. */
+.bus-answer .bus-icon {
+  width: 20px;
+}
+/* The icon stands on the text's baseline (an inline svg's baseline is its bottom edge), not on its middle (Maryna,
+   2026-12-17). */
+.bus-opt {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+.bus-opt::before {
+  margin-right: 6px;
+}
+.bus-answer .bus-icon,
+.bus-level-head .bus-icon {
+  color: var(--zc);
+}
+/* A level heading: icon and text never part on a narrow screen; a long heading wraps beside the icon. */
+.bus-level-head {
+  display: flex;
+  align-items: baseline;
+}
+.bus-level-head .bus-icon {
+  flex: none;
+  width: auto;
+  height: 0.9em;
+}
+
+/* The breakdown (the four levels and the table) waits folded until the reader has played with the quiz (Maryna,
+   2026-12-17); js/lab-bus.js opens it once all four levels are solved. */
+.bus-more {
+  border-top: 2.5px solid var(--line);
+  border-bottom: 2.5px solid var(--line);
+}
+/* The summary is the block's title (h2 size); the four levels and the table inside are one step smaller, with the
+   page's gap between them (Maryna, 2026-12-17: the headings were too big and the parts too close). */
+.bus-more > summary {
+  padding: 16px 0;
+  font: 800 var(--fs-h2) var(--display);
+  cursor: pointer;
+}
+.bus-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-bottom: 32px;
+}
+.bus-more-body h2 {
+  margin: 0;
+  font: 700 var(--fs-h3) / 1.25 var(--display);
+}
+.bus-more > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.bus-more[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* Round 2 "Shall we debug?" (RSP-274): the same cards, buttons and answer field as the quiz, under its own title (the
+   breakdown's title size); no picture, so each card names its case and states it. */
+.bus-debug {
+  gap: 12px;
+}
+.bus-debug > h2 {
+  margin: 0;
+  font: 800 var(--fs-h2) / 1.15 var(--display);
+}
+.bus-intro,
+.bus-cond {
+  margin: 0;
+}
+.bus-debug .bus-side {
+  margin-top: 12px;
+}
+.bus-next {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+.bus-next[hidden] {
+  display: none;
+}
+.bus-next a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* "And now, a bit more seriously" (RSP-274): folded like the breakdown; short parts, so closer together. */
+.bus-serious .bus-more-body {
+  gap: 24px;
+}
+.bus-serious .lab-section {
+  gap: 8px;
+}
+
+/* "A bonus for philologists" (Maryna, 2026-12-18): the same four levels on a book, one line each, the level icon in
+   its colour in a 20px slot, so the four lines start on one edge. */
+.bus-bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 52em;
+}
+.bus-bonus h2 {
+  font-size: var(--fs-h3);
+}
+.bus-bonus ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bus-bonus li {
+  display: flex;
+  align-items: baseline;
+}
+.bus-bonus .bus-icon {
+  width: 20px; /* the same slot for every icon, so the lines start on one edge, as in the answer field */
+  margin-right: 12px;
+  color: var(--zc);
+}
+/* The source link in the note, in the site's link colour (as on the guest pages). */
+.lab-note a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* "The bus that never was" (Maryna, 2026-12-18, review 24): one left and one right edge for everything under the
+   breadcrumbs. The text spans the same width as the pictures, the quiz and the table (no narrow reading column: the
+   key point gets its own line instead), and the title keeps its size on a tablet instead of shrinking with the
+   screen. */
+.bus-page :is(.lab-intro, .lab-section > p, .bus-moral, .bus-bonus, .lab-note, .bus-intro) {
+  max-width: none;
+}
+.bus-page h1 {
+  font-size: 48px; /* fs-exempt: page title, fixed from 600px up */
+}
+.bus-page .lab-intro > .crumbs + h1 {
+  margin-top: calc(8.78px - 0.214 * 48px); /* baseline → the h1's caps 24, as above */
+}
+@media (max-width: 599.98px) {
+  .bus-page h1 {
+    font-size: 34px; /* fs-exempt: page title on a phone */
+  }
+  .bus-page .lab-intro > .crumbs + h1 {
+    margin-top: calc(8.78px - 0.214 * 34px);
+  }
+}

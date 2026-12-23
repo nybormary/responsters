@@ -33,6 +33,20 @@ const PATHS = (lang: Lang, t: Texts): [string, string, Level[]][] => [
       { name: t.lab.circles.crumb },
     ],
   ],
+  [
+    'Lab › Test algebra',
+    `/${lang}/lab/algebra/`,
+    [{ name: t.lab.name, href: `/${lang}/lab/` }, { name: t.lab.algebra.name }],
+  ], // RSP-251
+  [
+    'Lab › Test algebra › The bus that never was',
+    `/${lang}/lab/algebra/bus/`,
+    [
+      { name: t.lab.name, href: `/${lang}/lab/` },
+      { name: t.lab.algebra.name, href: `/${lang}/lab/algebra/` },
+      { name: t.lab.bus.crumb },
+    ],
+  ],
   ['Playground', `/${lang}/sandbox/`, [{ name: t.sandbox.name }]], // RSP-26
   [
     'Playground › curl carousel',

@@ -464,6 +464,19 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Test algebra',
+        line: 'A new rubric in the Lab. The first problem: "The bus that never was".',
+        items: ['Four test levels on one real trip. Work out which is which.'],
+      },
+      pebbles: {
+        title: 'Pebbles and fixes',
+        items: [
+          'The look of the guest mnemonics.',
+          'The "Try it" link is on every card you can practise on the curl carousel.',
+          'Screen readers announce a mode change in Practice.',
+        ],
+      },
       guests: {
         title: 'The guest exhibition',
         line: 'Mnemonics and heuristics by other authors that I love now live in the zoo.',
@@ -579,7 +592,7 @@ export default {
       crumb: 'In circles',
       card: 'BVT, smoke, sanity, regression, retest and a usual Tuesday on one product circle.',
       go: 'See the circle →',
-      lead: "Let's try to show the difference between test types on circles. The diagram is very simplified and doesn't claim to cover every type. But check whether it matches your own experience.",
+      lead: "Let's try to show the difference between test types on circles. The diagram is simplified: it shows six types, not all of them. But check whether it matches your own experience.",
       howTitle: 'How to read the circle',
       legend: {
         core: 'critical functionality',
@@ -626,13 +639,222 @@ export default {
         tuesday: {
           name: 'A usual Tuesday',
           caption: 'all together',
-          line: 'The build is hatched, the new part solid down to the critical functionality, the old part striped, plus the retest ring: what a release cycle usually looks like.',
+          line: 'The build is hatched, the new part solid down to the critical functionality, the old part striped, plus the retest ring: this is what testing a release with new functionality and a fixed bug looks like.',
           alt: 'A hatched centre, the new sector solid down to the centre, the rest striped, a solid ring around the bug.',
         },
       },
-      istqbTitle: 'Honestly about the terms',
+      istqbTitle: 'What ISTQB calls it',
       istqb:
         'In the ISTQB glossary, sanity test is a synonym of smoke test. In practice the two are often told apart: smoke is wide and shallow, sanity narrow and deep. This page shows the practical meaning. ISTQB calls a retest confirmation testing.',
+    },
+    // Lab › Test algebra (RSP-251): the classic school word problem "from point A to point B"; the test levels are the
+    // unknowns A–D to solve. Its first page: "The bus that never was" /<lang>/lab/algebra/bus/.
+    algebra: {
+      title: 'Test algebra · Lab · Mnemozoo',
+      name: 'Test algebra',
+      short: 'Algebra', // the rubric's heading on the Lab page; its own page keeps the full name
+      description: 'Testing as word problems: from point A to point B, with unknowns to solve.',
+    },
+    bus: {
+      title: 'The bus that never was: levels of testing · Lab · Mnemozoo',
+      description:
+        'Levels of testing on one real journey: what unit, integration, system and acceptance testing check, and which level to use for what.',
+      name: 'The bus that never was',
+      crumb: 'The bus that never was',
+      card: 'Unit, integration, system and acceptance testing on one real journey: solve the levels A–D.',
+      go: 'Solve the levels →',
+      lead: "Saturday, Høje Taastrup. The app promises: the train arrives at 12:25, a 5-minute walk, the bus departs at 12:28, 27 minutes in total. Sounds great, as long as you don't do the maths.\nThere are four unknown test levels on the screen: A, B, C and D.\nSolve which is which.",
+      art: {
+        screenAlt:
+          "The app's route screen: train RE to Høje Taastrup at 12:25, a 5-minute walk, bus 115 at 12:28, scheduled, also at 13:28; 27 minutes, arriving 12:35. A circles the whole screen, C circles the single times, D joins the train's arrival and the bus's departure.",
+        stopAlt: 'B circles the bus stop: a person waits under the 115 sign, and the real bus comes at 12:44.',
+        train: 'train RE, 2 stops',
+        min: 'min',
+        walk: 'walk, 300 m',
+        scheduled: 'Scheduled',
+        also: 'Also at 13:28',
+        arrival: 'arriving 12:35',
+      },
+      quizLabel: 'The unknown levels A–D',
+      question: (letter) => `Level ${letter} = ?`,
+      options: (letter) => `Level ${letter}`,
+      answers: 'Answers',
+      right: (name) => `Yes: ${name}.`,
+      wrong: (name) => `No, not ${name}. Try again.`,
+      showAll: 'Show all answers',
+      hideAll: 'Hide the answers',
+      more: 'The breakdown: levels of testing, what each one sees and how to choose',
+      levels: {
+        unit: 'Unit',
+        integration: 'Integration',
+        system: 'System',
+        acceptance: 'Acceptance',
+      },
+      why: {
+        A: 'The whole route from request to answer: 27 minutes, arriving 12:35, the "Scheduled" mark. The product as a whole is checked against the requirements.',
+        B: 'A person at the stop, and the bus comes at 12:44. Did they get there on time? No: the bus came 16 minutes late.',
+        C: 'Each number on its own: 12:25, 5 min, 12:28. And each one is right.',
+        D: 'The seam between the train and the bus: 12:25 + 5 min = 12:30, but the bus leaves at 12:28. A transfer of minus two minutes.',
+      },
+      misses: "Doesn't see:",
+      sections: {
+        unit: {
+          h: 'Unit testing: each number on its own',
+          p: 'We check one function in isolation.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['what happens when these functions meet.'],
+        },
+        integration: {
+          h: 'Integration testing: the numbers together',
+          p: 'We check how the parts hand their results to each other.',
+          items: ['arrival 12:25 + 5 min walk = 12:30', 'bus at 12:28'],
+          after: [
+            'A transfer of minus two minutes. A test that would catch it: "no route is offered if arrival + transfer + buffer > departure".',
+          ],
+          misses: ['whether the whole route is shown right: travel time, arrival, marks.'],
+        },
+        system: {
+          h: 'System testing: the whole route',
+          p: 'We check the whole app, from request to answer, against the requirements.',
+          items: [
+            'the route is shown in full: 27 min, arriving 12:35',
+            'the bus says "Scheduled": there is no live data, and the app says so',
+          ],
+          after: ['Test: "without live data, times are marked as scheduled".'],
+          misses: ['whether the requirements allow for a late bus.'],
+        },
+        acceptance: {
+          h: 'Acceptance testing: a person at the stop',
+          p: "We check whether the product solves the person's problem, not just whether it meets the spec.",
+          items: [],
+          after: [
+            'The acceptance criterion "a passenger who follows the route arrives on time" is not met: the bus came 16 minutes late. The delay doesn\'t depend on the app, so only monitoring that compares planned departures with actual ones shows it.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Levels of testing: where to look and which one for what',
+      decideRows: {
+        question: 'What I want to check',
+        object: 'Under test',
+        real: 'Real / Stage set (stubs, mocks)',
+        basis: 'Checked against',
+        who: 'Who',
+        when: 'When: SDLC phase',
+        trip: 'In our trip',
+      },
+      decide: {
+        unit: {
+          question: 'Does *one* rule or calculation work on its own? (For example: how long is a 300 m walk.)',
+          object: 'one function or class, everything else replaced by stubs',
+          real: 'Real: one function. Stage set: everything else, including the timetable.',
+          basis: "the code and the developer's intent: what the function returns for a given input",
+          who: 'developers, while writing the code',
+          when: 'Development. The developer writes the test along with the code and runs it locally and in CI on every push. Results in seconds.',
+          trip: '12:25, 5 min and 12:28 one by one: each number is right, the tests are green',
+        },
+        integration: {
+          question: 'Do the *parts hand each other* the right data: format, units, time?',
+          object: 'a seam: how one part hands its result to another, an outside provider included',
+          real: 'Real: train and bus together. Stage set: the timetable provider (a recorded response).',
+          basis: 'the agreement (contract) between the parts: format, units, time, rules',
+          who: 'developers with QA',
+          when: 'Development and build, then testing. Joins between modules are checked in CI on the pull request, before the merge. On the test environment (internal test), integration tests run next to the system tests: they check the joins you can only see on the built product, between your own services and with other systems, like the timetable feed.',
+          trip: '12:25 + 5 min = 12:30, and the bus leaves at 12:28: a transfer of minus two minutes',
+        },
+        system: {
+          question: 'Does the whole app, from request to answer, do what the *requirements* say?',
+          object: 'the whole app from request to answer, as the user sees it',
+          real: 'Real: the whole app. Stage set: only the live data.',
+          basis: "the product's requirements and specification",
+          who: 'QA (testers)',
+          when: "Testing phase. A new feature is deployed to a test environment (internal test, staging) together with the whole product. The tester checks the feature against the requirements, and that it hasn't broken anything around it. Before the release, the whole product is run through again (regression).",
+          trip: 'the route is shown in full: 27 min, arriving 12:35, and a "Scheduled" mark',
+        },
+        acceptance: {
+          question: 'Does the person actually *reach their goal in the real world*?',
+          object: "whether the product solves a person's problem in the real world",
+          real: 'Real: everything, including the bus on the road. No stage set.',
+          basis: 'the acceptance criterion: "whoever follows the route arrives on time"',
+          who: 'product and users; after the release, monitoring',
+          when: 'Acceptance before the release (UAT, a beta with real people), then maintenance: monitoring and feedback in production.',
+          trip: 'a person at the stop, and the bus comes at 12:44',
+        },
+      },
+      moral:
+        'Green unit tests don\'t yet mean "the product works", and "it works" doesn\'t yet mean "it works the way it should".',
+      debugTitle: 'Shall we debug?',
+      debugIntro: 'Same trip, four new bugs. At which level would each be found?',
+      debugLabel: 'Four new bugs',
+      debugNext: '4 of 4. Shall we debug? ↓',
+      debug: {
+        walk: [
+          'On foot',
+          '`walkTime(300 m)` returns 50 minutes.',
+          'A mistake inside one function: it divides by 6 instead of 60.',
+        ],
+        tz: [
+          'Time zones',
+          'The train arrival comes in UTC, the bus departure in local time. The app computes 11:25 + 5 = 11:30 and offers the 12:28 bus as an easy transfer.',
+          'Each part is right, and the seam mixes units of time.',
+        ],
+        label: [
+          'The label',
+          'All times are right, but there is no "Scheduled" label, although there is no live data either.',
+          'A gap against a requirement, visible only in the whole product.',
+        ],
+        live: [
+          'Live',
+          'The app shows the bus live at 12:31, and it comes at 12:44.',
+          "The code is right about the data it got, and the person still isn't on time. The contract is worth a check too: how fresh the live data is.",
+        ],
+      },
+      seriousTitle: 'And now, a bit more seriously',
+      serious: [
+        [
+          'A rule nobody wrote down',
+          "The minimum transfer time is a business rule. Our app has it written nowhere. So every unit test is green, and so are the tests an AI would generate for this code: they check the code against itself, not against the rule. No level catches a rule that exists only in someone's head. Write it down first: *arrival + transfer + buffer ≤ departure*. How many minutes of buffer is a product decision, not a test decision.",
+        ],
+        [
+          'An invariant instead of an example',
+          "An example test checks one transfer: 12:25 + 5 > 12:28. An invariant checks every one. A property-based test generates thousands of routes, and for each route offered, *arrival + transfer + buffer ≤ departure* must hold. If it doesn't, the generator shows the smallest route that breaks the rule.",
+        ],
+        [
+          'One bug, two levels: keep the cheaper one',
+          "The minus two minutes also shows up in a system test of the whole route. But there the test is slower, depends on data and, when it fails, doesn't say where the mistake is. One integration rule catches the same thing in milliseconds. Keep the higher level only if it guards a known seam, such as the real timetable format. And the other way round: if a bug was found high up, check which test is missing lower down.",
+        ],
+        [
+          'Stage sets age: the contract with the provider',
+          'In integration tests the timetable is a recorded response. The provider changes the format, the recording stays old, and the tests stay green. A contract test checks the agreement itself: format, freshness, how long the data is valid. The timetable and the live data are two different contracts. The "Scheduled" label shows where the time comes from: the timetable, not live data.',
+        ],
+        [
+          '12:44: there is no pre-release level',
+          "The bus being late doesn't depend on the code, so no test before release can catch it. Acceptance continues in production: monitoring counts what share of departures from this stop were more than 5 minutes off the timetable. If the share grows, the provider's timetable has drifted from reality, and the provider needs to be told.",
+        ],
+        [
+          "The tool doesn't decide the level",
+          'The level depends on two questions: what is real in the test, and what you compare the result with. The minus two minutes is an integration bug whether Vitest or Playwright caught it. A browser test with a stubbed timetable is not an acceptance test. E2E is a form of system testing, not a separate level. Acceptance doesn\'t mean "no bugs". It means the person reaches their goal, so a product with known minor bugs can still be accepted.',
+        ],
+      ],
+      bonusTitle: 'A bonus for philologists',
+      bonus: {
+        unit: ['Spell-checker', 'each word on its own is spelled right.'],
+        integration: ['Proofreading', 'the words together: agreement, punctuation, the joins between sentences.'],
+        system: ['Editing', "the whole text against the author's intent."],
+        acceptance: [
+          'Reading',
+          'does the reader understand the text and use it for its stated purpose: relaxing, learning and so on.',
+        ],
+      },
+      istqbTitle: 'What ISTQB calls it',
+      istqbLink: 'ISTQB Foundation Level syllabus v4.0, section 2.2.1 Test levels (PDF)',
+      istqb:
+        'ISTQB (Foundation Level v4) names five test levels: component, component integration, system, system integration and acceptance. Here both integrations share one letter: the seam with the timetable provider is system integration. "Unit" is the common name for component testing.',
     },
   },
   // The Playground /<lang>/sandbox/ (RSP-26): hands-on practice, safe to break; its first attraction is the curl
@@ -884,7 +1106,7 @@ export default {
     sign: 'A collection of favourite finds',
     h1: 'Guest exhibition',
     name: 'Guest exhibition',
-    lead: 'Mnemonics and heuristics by other authors that I love. Open a card for the decoding, when to use it and, now and then, a tested prompt.',
+    lead: 'Adélie and gentoo penguins bring smooth pebbles to the one they build a nest with. That’s where the word [pebbling](#pebbling) comes from: in neurodivergent communities it means a small gift without many words, like a meme, an article or a nice stone, that says “this reminded me of you”. Look, these are my pebbles: the best mnemonics and heuristics. Each card has the decoding, when to use it and, now and then, a tested prompt.',
     kinds: { i18n: 'Internationalization', exploratory: 'Exploratory testing', automation: 'Automation' },
     back: 'To the guest exhibition',
     tileBy: 'by', // before the author on a tile
@@ -1002,7 +1224,7 @@ export default {
     labEnter: 'Enter the Lab →',
     guestSign: 'Guest exhibition · open',
     guestName: 'A collection of favourite finds',
-    guestText: 'The best mnemonics and heuristics by other authors',
+    guestText: 'Look, my pebbles: pebbling',
     guestEnter: 'Visit the exhibition →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Playground · open',
@@ -1018,7 +1240,7 @@ export default {
     whyTitle: 'Why train your memory when there is AI?',
     why: [
       'It answers questions. But you can only ask about what you know exists. If a 429 flashes by in the logs and you know why exactly this status appears, you save a few questions and tokens 😉',
-      'Mnemozoo trains exactly that: recognition. This site was made with AI, but AI won’t do the thinking for you.',
+      'Mnemozoo trains exactly that: recognition. This site was made with AI too, but spotting a 429 in the logs is still up to you.',
     ],
     aboutTitle: 'About the project',
     aboutText: 'An independent QA project by Maryna Bortnyk.',

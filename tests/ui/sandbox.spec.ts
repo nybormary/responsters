@@ -272,39 +272,46 @@ test(
   },
 );
 
-// RSP-176: four "What to test" items on card pages lead to their preset; the tool link is curl, not Postman.
-const TRY_ON_CARDS: [number, string][] = [
-  [400, '400'],
-  [405, '405'],
-  [415, '415'],
-  [500, '422'],
+// RSP-176, RSP-271: one "What to test" item on the card of every preset (and on 500) leads to the carousel; the tool
+// link is curl, not Postman. [card, item index, preset]
+const TRY_ON_CARDS: [keyof Texts['qa'], number, string][] = [
+  [301, 0, '301'],
+  [304, 0, '304'],
+  [400, 0, '400'],
+  [401, 0, '401'],
+  [403, 2, '403'],
+  [404, 1, '404'],
+  [405, 0, '405'],
+  [409, 0, '409'],
+  [415, 0, '415'],
+  [422, 0, '422'],
+  [429, 0, '429'],
+  [500, 1, '422'],
 ];
 
 test(
   'Card pages: the "What to test" items the carousel practises end with "Try it" to their preset; the tools name curl, not Postman @T470af40e',
   { tag: [TAG.sandbox] },
   async ({ cardPage, curlCarousel, lang, texts: t }) => {
-    for (const [code, preset] of TRY_ON_CARDS) {
-      await test.step(`/${lang}/http/${code}/: one "Try it" → ?code=${preset}`, async () => {
+    for (const [code, item, preset] of TRY_ON_CARDS) {
+      await test.step(`/${lang}/http/${code}/: one "Try it", on item ${item + 1}, opens the carousel on ${preset}`, async () => {
         await cardPage.open(lang, code);
         await expect(cardPage.tryLinks).toHaveCount(1);
         await expect(cardPage.tryLinks).toHaveText(t.ui.tryIt);
+        await expect(cardPage.tryItem).toContainText(t.qa[code][item]);
         await expect(cardPage.tryLinks).toHaveAttribute('href', `/${lang}/sandbox/curl/?code=${preset}`);
         await expect(cardPage.toolLinks.filter({ hasText: /postman/i })).toHaveCount(0);
         await expect(cardPage.toolLinks.filter({ hasText: t.tools[1] })).toHaveAttribute(
           'href',
           'https://curl.se/docs/tutorial.html',
         );
+        await cardPage.tryLinks.click();
+        await expect(curlCarousel.preset(preset)).toHaveAttribute('aria-current', 'page');
       });
     }
     await test.step('a card without such an item has no "Try it"', async () => {
       await cardPage.open(lang, 418);
       await expect(cardPage.tryLinks).toHaveCount(0);
-    });
-    await test.step('"Try it" opens the carousel with that preset', async () => {
-      await cardPage.open(lang, 500);
-      await cardPage.tryLinks.click();
-      await expect(curlCarousel.preset('422')).toHaveAttribute('aria-current', 'page');
     });
   },
 );

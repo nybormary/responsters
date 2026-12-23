@@ -21,5 +21,6 @@
 # Indexing a week ahead (RSP-232): production indexes the wall and the git card pages up to INDEX_UNTIL, so one
 # publish a week covers the week. Each weekly publish moves it to the day before the next planned publish (release
 # flow, RSP-122). Older than the build date = ignored. Doors and the home enclosure still follow the build date.
+# 25 December is the last advent day: every card is indexed from here on, so this date needs no more moving.
 [context.production.environment]
-  INDEX_UNTIL = "2026-12-21"
+  INDEX_UNTIL = "2026-12-25"

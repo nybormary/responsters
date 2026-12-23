@@ -28,8 +28,14 @@ function renderModes() {
   $('modes-title').textContent = t().modes;
   $('modes').innerHTML = MODES.map(
     (m) =>
-      `<button class="mode${m.hard ? ' hard' : ''}" data-mode="${m.id}" aria-pressed="${m.id === state.mode}">${m.icon}<span class="mode-name">${t()[m.name]}</span><span class="mode-hint">${t()[m.hint]}</span><span class="mode-check" aria-hidden="true">${CHECK}</span></button>`,
+      `<button class="mode${m.hard ? ' hard' : ''}" data-mode="${m.id}" data-testid="mode-${m.id}" aria-pressed="${m.id === state.mode}">${m.icon}<span class="mode-name">${t()[m.name]}</span><span class="mode-hint">${t()[m.hint]}</span><span class="mode-check" aria-hidden="true">${CHECK}</span></button>`,
   ).join('');
+}
+
+// RSP-22: a mode switch changes only the pressed state. The buttons stay in place, so the pressed one keeps the focus.
+export function markMode() {
+  for (const b of $('modes').querySelectorAll('[data-mode]'))
+    b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
 }
 
 // Page head in the current language (RSP-138): the build writes it for /<lang>/http/; after a language change

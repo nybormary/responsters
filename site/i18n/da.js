@@ -459,6 +459,19 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testalgebra',
+        line: 'En ny rubrik i Laboratoriet. Den første opgave: “Bussen, der aldrig kom”.',
+        items: ['Fire testniveauer på én virkelig rejse. Find ud af, hvilket der er hvilket.'],
+      },
+      pebbles: {
+        title: 'Småsten og rettelser',
+        items: [
+          'Udseendet af gæsternes huskeregler.',
+          '“Prøv det”-linket er på alle kort, du kan øve i curl-karrusellen.',
+          'Skærmlæseren læser op, når du skifter tilstand i Træning.',
+        ],
+      },
       guests: {
         title: 'Gæsteudstilling',
         line: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af, bor nu i zooen.',
@@ -572,7 +585,7 @@ export default {
       crumb: 'I ring',
       card: 'BVT, smoke, sanity, regression, retest og en helt almindelig tirsdag på én produktcirkel.',
       go: 'Se cirklen →',
-      lead: 'Lad os prøve at vise forskellen mellem testtyper på cirkler. Diagrammet er meget forenklet og prøver ikke at vise alle typer. Men tjek selv, om det passer med din erfaring.',
+      lead: 'Lad os prøve at vise forskellen mellem testtyper på cirkler. Diagrammet er forenklet: det viser seks typer, ikke dem alle. Men tjek selv, om det passer med din erfaring.',
       howTitle: 'Sådan læser du cirklen',
       legend: {
         core: 'kritisk funktionalitet',
@@ -619,13 +632,221 @@ export default {
         tuesday: {
           name: 'En helt almindelig tirsdag',
           caption: 'det hele på én gang',
-          line: 'Buildet er skraveret, det nye fuldt helt ind til den kritiske funktionalitet, det gamle stribet, plus retest-ringen: sådan ser en releasecyklus som regel ud.',
+          line: 'Buildet er skraveret, det nye fuldt helt ind til den kritiske funktionalitet, det gamle stribet, plus retest-ringen: sådan ser test af en release med ny funktionalitet og en rettet fejl ud.',
           alt: 'En skraveret midte, den nye sektor fuld helt ind til midten, resten stribet, en fuld ring om fejlen.',
         },
       },
-      istqbTitle: 'Ærligt om begreberne',
+      istqbTitle: 'Hvad ISTQB kalder det',
       istqb:
         'I ISTQB-ordlisten er sanity test et synonym for smoke test. I praksis skelner man ofte: smoke er bredt og overfladisk, sanity smalt og i dybden. Denne side viser den praktiske betydning. ISTQB kalder en retest confirmation testing.',
+    },
+    algebra: {
+      title: 'Testalgebra · Laboratoriet · Mnemozoo',
+      name: 'Testalgebra',
+      short: 'Algebra',
+      description: 'Test som tekstopgaver: fra punkt A til punkt B, med ubekendte, der skal løses.',
+    },
+    bus: {
+      title: 'Bussen, der aldrig kom: testniveauer · Laboratoriet · Mnemozoo',
+      description:
+        'Testniveauer på én rigtig rejse: hvad enhedstest, integrationstest, systemtest og accepttest tjekker, og hvilket niveau man bruger til hvad.',
+      name: 'Bussen, der aldrig kom',
+      crumb: 'Bussen, der aldrig kom',
+      card: 'Enhedstest, integrationstest, systemtest og accepttest på én rigtig rejse: løs niveauerne A–D.',
+      go: 'Løs niveauerne →',
+      lead: 'Lørdag, Høje Taastrup. Appen lover: toget ankommer kl. 12:25, 5 minutters gang, bussen afgår kl. 12:28, 27 minutter i alt. Lyder godt, så længe man ikke regner efter.\nPå skærmen er der fire ukendte testniveauer: A, B, C og D.\nFind ud af, hvilket der er hvilket.',
+      art: {
+        screenAlt:
+          'Appens ruteskærm: tog RE til Høje Taastrup kl. 12:25, 5 minutters gang, bus 115 kl. 12:28 efter køreplan, også kl. 13:28; 27 minutter, ankomst 12:35. A omkranser hele skærmen, C de enkelte tider, D forbinder togets ankomst med bussens afgang.',
+        stopAlt: 'B omkranser stoppestedet: en person venter under 115-skiltet, og den rigtige bus kommer kl. 12:44.',
+        train: 'tog RE, 2 stop',
+        min: 'min',
+        walk: 'gå, 300 m',
+        scheduled: 'Efter køreplan',
+        also: 'Også kl. 13:28',
+        arrival: 'ankomst 12:35',
+      },
+      quizLabel: 'De ukendte niveauer A–D',
+      question: (letter) => `Niveau ${letter} = ?`,
+      options: (letter) => `Niveau ${letter}`,
+      answers: 'Svar',
+      right: (name) => `Ja: ${name}.`,
+      wrong: (name) => `Nej, ikke ${name}. Prøv igen.`,
+      showAll: 'Vis alle svar',
+      hideAll: 'Skjul svarene',
+      more: 'Gennemgangen: testniveauer, hvad hvert niveau ser, og hvordan man vælger',
+      levels: {
+        unit: 'Enhedstest',
+        integration: 'Integrationstest',
+        system: 'Systemtest',
+        acceptance: 'Accepttest',
+      },
+      why: {
+        A: 'Hele ruten fra forespørgsel til svar: 27 minutter, ankomst 12:35, mærket »Efter køreplan«. Produktet som helhed tjekkes mod kravene.',
+        B: 'En person ved stoppestedet, og bussen kommer kl. 12:44. Nåede personen frem til tiden? Nej: bussen kom 16 minutter for sent.',
+        C: 'Hvert tal for sig: 12:25, 5 min, 12:28. Og hvert tal er rigtigt.',
+        D: 'Sømmen mellem toget og bussen: 12:25 + 5 min = 12:30, men bussen kører kl. 12:28. Et skift på minus to minutter.',
+      },
+      misses: 'Ser ikke:',
+      sections: {
+        unit: {
+          h: 'Enhedstest (unit testing): hvert tal for sig',
+          p: 'Vi tjekker én funktion isoleret.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['hvad der sker, når funktionerne mødes.'],
+        },
+        integration: {
+          h: 'Integrationstest (integration testing): tallene sammen',
+          p: 'Vi tjekker, hvordan delene giver deres resultat videre til hinanden.',
+          items: ['ankomst 12:25 + 5 min gang = 12:30', 'bus kl. 12:28'],
+          after: [
+            'Et skift på minus to minutter. En test, der ville fange det: »ingen rute tilbydes, hvis ankomst + skift + buffer > afgang«.',
+          ],
+          misses: ['om hele ruten vises rigtigt: rejsetid, ankomst, mærker.'],
+        },
+        system: {
+          h: 'Systemtest (system testing): hele ruten',
+          p: 'Vi tjekker hele appen, fra forespørgsel til svar, mod kravene.',
+          items: [
+            'ruten vises i sin helhed: 27 min, ankomst 12:35',
+            'ved bussen står »Efter køreplan«: der er ingen live-data, og appen siger det',
+          ],
+          after: ['Test: »uden live-data markeres tiderne som efter køreplan«.'],
+          misses: ['om kravene tager højde for, at bussen kan komme for sent.'],
+        },
+        acceptance: {
+          h: 'Accepttest (acceptance testing): en person ved stoppestedet',
+          p: 'Vi tjekker, om produktet løser personens problem, ikke kun om det opfylder specifikationen.',
+          items: [],
+          after: [
+            'Acceptkriteriet »en passager, der følger ruten, kommer frem til tiden« er ikke opfyldt: bussen kom 16 minutter for sent. Forsinkelsen afhænger ikke af appen, så den ses kun i overvågning, der sammenligner planlagte afgange med de faktiske.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Testniveauer: hvor man skal kigge, og hvilket niveau til hvad',
+      decideRows: {
+        question: 'Hvad jeg vil tjekke',
+        object: 'Under test',
+        real: 'Virkelighed / Kulisse (stubs, mocks)',
+        basis: 'Tjekkes mod',
+        who: 'Hvem',
+        when: 'Hvornår: SDLC-fase',
+        trip: 'På vores tur',
+      },
+      decide: {
+        unit: {
+          question:
+            'Virker *én* regel eller beregning rigtigt for sig selv? (For eksempel: hvor mange minutter det tager at gå 300 m.)',
+          object: 'én funktion eller klasse, resten erstattet af stubs',
+          real: 'Ægte: én funktion. Kulisse: alt andet, også køreplanen.',
+          basis: 'koden og udviklerens hensigt: hvad funktionen returnerer for et givet input',
+          who: 'udviklere, mens de skriver koden',
+          when: 'Udvikling. Udvikleren skriver testen sammen med koden og kører den lokalt og i CI ved hvert push. Resultat på sekunder.',
+          trip: '12:25, 5 min og 12:28 hver for sig: hvert tal er rigtigt, testene er grønne',
+        },
+        integration: {
+          question: 'Giver *delene hinanden* de rigtige data: format, enheder, tid?',
+          object: 'en søm: hvordan én del giver sit resultat videre til en anden, også til en ekstern leverandør',
+          real: 'Ægte: tog og bus sammen. Kulisse: køreplanens leverandør (et optaget svar).',
+          basis: 'aftalen (kontrakten) mellem delene: format, enheder, tid, regler',
+          who: 'udviklere sammen med QA',
+          when: 'Udvikling og build, derefter test. Sømme mellem moduler tjekkes i CI på pull requesten, før merge. På testmiljøet (internal test) kører integrationstest side om side med systemtest: her tjekkes de sømme, man kun kan se i det samlede produkt, mellem egne services og med andres systemer, som køreplansfeedet.',
+          trip: '12:25 + 5 min = 12:30, og bussen kører kl. 12:28: et skift på minus to minutter',
+        },
+        system: {
+          question: 'Gør hele appen, fra forespørgsel til svar, det, der står i *kravene*?',
+          object: 'hele appen fra forespørgsel til svar, sådan som brugeren ser den',
+          real: 'Ægte: hele appen. Kulisse: kun live-data.',
+          basis: 'produktets krav og specifikation',
+          who: 'QA (testere)',
+          when: 'Testfase. En ny feature deployes til et testmiljø (internal test, staging) sammen med hele produktet. Testeren tjekker selve featuren mod kravene, og at den ikke har ødelagt noget omkring sig. Før release køres hele produktet igennem igen (regression).',
+          trip: 'ruten vises i sin helhed: 27 min, ankomst 12:35 og mærket »Efter køreplan«',
+        },
+        acceptance: {
+          question: 'Kommer personen faktisk til at *nå sit mål i den virkelige verden*?',
+          object: 'om produktet løser en persons problem i den virkelige verden',
+          real: 'Ægte: alt, også bussen på vejen. Ingen kulisse.',
+          basis: 'acceptkriteriet: »den, der følger ruten, kommer frem til tiden«',
+          who: 'produkt og brugere; efter release overvågning',
+          when: 'Accepttest før release (UAT, en beta med rigtige mennesker), derefter vedligeholdelse: overvågning og feedback fra produktion.',
+          trip: 'en person ved stoppestedet, og bussen kommer kl. 12:44',
+        },
+      },
+      moral:
+        'Grønne enhedstest betyder endnu ikke »produktet virker«, og »det virker« betyder endnu ikke »det virker, som det skal«.',
+      debugTitle: 'Skal vi debugge?',
+      debugIntro: 'Samme tur, fire nye bugs. På hvilket niveau bliver hver af dem fundet?',
+      debugLabel: 'Fire nye bugs',
+      debugNext: '4 af 4. Skal vi debugge? ↓',
+      debug: {
+        walk: [
+          'Til fods',
+          '`walkTime(300 m)` returnerer 50 minutter.',
+          'En fejl inde i én funktion: den dividerer med 6 i stedet for 60.',
+        ],
+        tz: [
+          'Tidszoner',
+          'Togets ankomst kommer i UTC, bussens afgang i lokal tid. Appen regner 11:25 + 5 = 11:30 og foreslår bussen kl. 12:28 som et nemt skift.',
+          'Hver del har ret, og i sømmen blandes tidsenhederne.',
+        ],
+        label: [
+          'Mærkatet',
+          'Alle tider er rigtige, men mærkatet „Efter køreplan“ mangler, selvom der heller ikke er live-data.',
+          'En afvigelse fra et krav, som kun ses i hele produktet.',
+        ],
+        live: [
+          'Live',
+          'Appen viser bussen live kl. 12:31, og den kommer kl. 12:44.',
+          'Koden har ret ud fra de data, den fik, og personen kommer alligevel ikke frem til tiden. Kontrakten er også værd at tjekke: hvor friske live-data er.',
+        ],
+      },
+      seriousTitle: 'Og nu lidt mere seriøst',
+      serious: [
+        [
+          'En regel, ingen skrev ned',
+          'Den mindste skiftetid er en forretningsregel. I vores app står den ingen steder. Derfor er alle unit-tests grønne, og det samme er de tests, en AI ville generere til koden: de tjekker koden mod sig selv, ikke mod reglen. En regel, der kun findes i nogens hoved, fanger intet niveau. Skriv den ned først: *ankomst + skift + buffer ≤ afgang*. Hvor mange minutters buffer er en produktbeslutning, ikke en testbeslutning.',
+        ],
+        [
+          'En invariant i stedet for et eksempel',
+          'En eksempeltest tjekker ét skift: 12:25 + 5 > 12:28. En invariant tjekker dem alle. En property-based test genererer tusindvis af ruter, og for hver foreslået rute skal *ankomst + skift + buffer ≤ afgang* holde. Hvis ikke, viser generatoren den mindste rute, der bryder reglen.',
+        ],
+        [
+          'Én bug, to niveauer: behold det billigste',
+          'Minus to minutter ses også i en systemtest af hele ruten. Men der er testen langsommere, afhænger af data og siger ikke, hvor fejlen er, når den fejler. Én integrationsregel fanger det samme på millisekunder. Behold kun det højere niveau, hvis det vogter en kendt søm, for eksempel køreplanens rigtige format. Og omvendt: hvis en bug blev fundet højt oppe, så tjek, hvilken test der mangler længere nede.',
+        ],
+        [
+          'Kulisser bliver gamle: kontrakten med leverandøren',
+          'I integrationstests er køreplanen et optaget svar. Leverandøren ændrer formatet, optagelsen forbliver gammel, og testene er stadig grønne. En kontrakttest tjekker selve aftalen: format, friskhed, hvor længe data gælder. Køreplanen og live-data er to forskellige kontrakter. Mærkatet „Efter køreplan“ viser, hvor tiden kommer fra: køreplanen, ikke live-data.',
+        ],
+        [
+          '12:44: der er intet niveau før release',
+          'At bussen er forsinket, afhænger ikke af koden, så ingen test før release kan fange det. Accepten fortsætter i produktion: overvågningen tæller, hvor stor en andel af afgangene fra stoppestedet der afveg mere end 5 minutter fra køreplanen. Hvis andelen vokser, er leverandørens køreplan kommet ud af trit med virkeligheden, og leverandøren skal have besked.',
+        ],
+        [
+          'Værktøjet bestemmer ikke niveauet',
+          'Niveauet afhænger af to spørgsmål: hvad er ægte i testen, og hvad sammenligner du resultatet med? Minus to minutter er en integrationsbug, uanset om Vitest eller Playwright fangede den. En browsertest med en udskiftet køreplan er ikke en accepttest. E2E er en form for systemtest, ikke et særskilt niveau. Accept betyder ikke „ingen bugs“. Det betyder, at personen når sit mål, så et produkt med kendte små bugs kan stadig accepteres.',
+        ],
+      ],
+      bonusTitle: 'En bonus til filologer',
+      bonus: {
+        unit: ['Stavekontrol', 'hvert ord for sig er stavet rigtigt.'],
+        integration: ['Korrektur', 'ordene sammen: bøjning, tegnsætning, overgangene mellem sætninger.'],
+        system: ['Redaktion', 'hele teksten mod forfatterens hensigt.'],
+        acceptance: [
+          'Læsning',
+          'forstår læseren teksten og bruger den til dens erklærede formål: afslapning, læring og så videre.',
+        ],
+      },
+      istqbTitle: 'Hvad ISTQB kalder det',
+      istqbLink: 'ISTQB Foundation Level-pensum v4.0, afsnit 2.2.1 Test levels (PDF, engelsk)',
+      istqb:
+        'ISTQB (Foundation Level v4) nævner fem testniveauer: komponenttest, komponentintegrationstest, systemtest, systemintegrationstest og accepttest. Her deler de to integrationer ét bogstav: sømmen med køreplansleverandøren er netop systemintegration. »Enhedstest« (unit) er det udbredte navn for komponenttest.',
     },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
@@ -866,7 +1087,7 @@ export default {
     sign: 'En samling af yndlingsfund',
     h1: 'Gæsteudstilling',
     name: 'Gæsteudstilling',
-    lead: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af. Åbn et kort: der står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
+    lead: 'Adélie- og æselpingviner bringer glatte sten til den, de bygger rede med. Derfra kommer ordet [pebbling](#pebbling): i neurodivergente fællesskaber betyder det en lille gave uden mange ord, fx et meme, en artikel eller en pæn sten, der siger „det her fik mig til at tænke på dig“. Se, det er mine småsten: de bedste huskeregler og heuristikker. På hvert kort står, hvad bogstaverne betyder, hvornår den bruges, og nogle gange en testet prompt.',
     kinds: { i18n: 'Internationalisering', exploratory: 'Udforskende test', automation: 'Automatisering' },
     back: 'Til gæsteudstillingen',
     tileBy: 'af',
@@ -979,7 +1200,7 @@ export default {
     labEnter: 'Gå ind i laboratoriet →',
     guestSign: 'Gæsteudstilling · åben',
     guestName: 'En samling af yndlingsfund',
-    guestText: 'De bedste huskeregler og heuristikker fra andre forfattere',
+    guestText: 'Se, mine småsten: pebbling',
     guestEnter: 'Til udstillingen →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Legepladsen · åben',
@@ -995,7 +1216,7 @@ export default {
     whyTitle: 'Hvorfor træne hukommelsen, når der er AI?',
     why: [
       'Den svarer på spørgsmål. Men du kan kun spørge om det, du ved findes. Hvis en 429 glimter forbi i logfilerne, og du ved, hvorfor netop denne status opstår, sparer du et par spørgsmål og tokens 😉',
-      'Mnemozoo træner netop genkendelsen. Siden er lavet med AI, men AI tænker ikke for dig.',
+      'Mnemozoo træner netop genkendelsen. Siden er også lavet med AI, men det er stadig dig, der skal genkende en 429 i loggen.',
     ],
     aboutTitle: 'Om projektet',
     aboutText: 'Et selvstændigt QA-projekt af Maryna Bortnyk.',

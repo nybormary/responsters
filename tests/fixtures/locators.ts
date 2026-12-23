@@ -48,6 +48,7 @@ export const TID = {
   gitLinks: 'git-links',
 
   // Practice (RSP-162): the answers of the current question and the feedback after an answer
+  mode: (id: string) => `mode-${id}`, // Practice mode button (RSP-22)
   answer: (code: number) => `answer-${code}`,
   anyAnswer: '[data-testid^="answer-"]',
   feedback: 'feedback',
@@ -151,6 +152,35 @@ export const TID = {
   stepMarker: 'step-marker',
   stepArt: 'step-art',
   stepChip: 'step-chip',
+
+  // Lab › Test algebra › "The bus that never was" /<lang>/lab/algebra/bus/ (RSP-251): the unknown levels A–D
+  busPage: 'lab-bus-page',
+  busScreen: 'bus-screen', // the route screen picture
+  busStop: 'bus-stop', // the bus stop picture
+  busMark: (letter: string) => `bus-mark-${letter}`, // a letter's marks and badge in a picture
+  busQuestion: (letter: string) => `bus-q-${letter}`,
+  busOptions: (letter: string) => `bus-opts-${letter}`,
+  busOption: 'bus-opt', // one level button in a question
+  busStatus: (letter: string) => `bus-status-${letter}`, // the spoken verdict of a pick
+  busAnswer: (letter: string) => `bus-answer-${letter}`, // a letter's answer in the answer field
+  busKey: 'bus-key', // the one answer field under the questions (a <details> without JS)
+  busShowAll: 'bus-show-all',
+  busMore: 'bus-more', // the folded breakdown: the four levels and the decide table
+  busDecideTable: 'bus-decide-table', // the decide table: one column per level, a card per level under 960px
+  busLead: 'bus-lead', // the lead: the story, then the task, each on its own line
+  busPictures: 'bus-pictures', // the frame around the route screen and the stop
+  busQuestionList: 'bus-questions', // the four question cards
+  busMoral: 'bus-moral',
+  busNote: 'lab-istqb', // the ISTQB note
+  busBonus: 'bus-bonus', // "A bonus for philologists": the four levels on a book
+  busIstqbLink: 'bus-istqb-link', // the ISTQB syllabus link in the note
+  busNext: 'bus-next', // round 1's link to round 2, once all four are solved (RSP-274)
+  busDebug: 'bus-debug', // round 2 "Shall we debug?": the same cards, buttons and answer field, no picture
+  busDebugKey: 'bus-debug-key',
+  busDebugShowAll: 'bus-debug-show-all',
+  busSerious: 'bus-serious', // "And now, a bit more seriously": folded, after the bonus (RSP-274)
+  labCardBus: 'lab-card-bus',
+  labLinkAlgebra: 'lab-link-algebra',
 
   // Not-found page /<lang>/404.html (RSP-148)
   notFoundPage: 'not-found-page',

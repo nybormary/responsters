@@ -42,6 +42,16 @@ import {
 } from '../site/js/render.js';
 import { cls, art, addDays, dayMonth, contactHref } from '../site/js/util.js';
 import { PANELS, circleSvg, circleDefs, SWATCH, LEGEND, TEASER } from './lab-circle.mjs';
+import {
+  BUS_LEVELS,
+  busScreenSvg,
+  busStopSvg,
+  busLineSample,
+  busLevelIcon,
+  BUS_DEBUG,
+  BUS_TEASER,
+  ISTQB_SYLLABUS,
+} from './lab-bus.mjs';
 import { CODES as CURL_CODES, FLAGS as CURL_FLAGS } from '../site/js/curl-emu.js';
 
 // The Git trademark line (git-scm.com/about/trademark, checked 2026-11-21): as the policy words it, in English on every
@@ -52,10 +62,6 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = path.join(ROOT, 'site');
 // BUILD_OUT=<folder> writes the build elsewhere (the noindex test builds several dates without touching dist/, RSP-199).
 const DIST = process.env.BUILD_OUT ? path.resolve(process.env.BUILD_OUT) : path.join(ROOT, 'dist');
-// Footer copyright (RSP-139): the first year, and the build year once it's later: "© 2026", then "© 2026–2027".
-const FIRST_YEAR = 2026;
-const BUILD_YEAR = new Date().getFullYear();
-const COPY = `© ${BUILD_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${BUILD_YEAR}` : FIRST_YEAR} Mnemozoo`;
 const ORIGIN = 'https://mnemozoo.com'; // canonical and hreflang links always name production
 const LANGS = Object.keys(LOCALES);
 // The app template (RSP-138): written per language, never served as is.
@@ -128,6 +134,15 @@ const FIRST_SCREEN_FONTS = {
     pl: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
     lt: [...NEWS_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
   },
+  // "The bus that never was" (RSP-251): the Lab's look, no sign. The questions (Bitter 700) sit under the full-width
+  // pictures since 2026-12-17, off the first screen. pl/lt: the lead's body text needs latin-ext 400 (ą ę ś, ė į š ų),
+  // the bold Home level of the breadcrumbs 700 (RSP-234); pl's h1 «Autobus, którego nie było» has an ł (Bitter 800).
+  // da/et: their letters are all in latin (checked with the preload test, 2026-12-18).
+  'lab-bus': {
+    uk: [...CURL_FONTS, 'bitter cyrillic 800'],
+    pl: [...CURL_FONTS, ...ATKINSON_EXT, 'bitter latin-ext 800'],
+    lt: [...CURL_FONTS, ...ATKINSON_EXT],
+  },
   // The Playground (RSP-26): the Lab's look; the carousel's terminal and DevTools come with the script. pl «Plac
   // zabaw» and «Zabawne eksperymenty» need no Bitter latin-ext; lt «Žaidimų aikštelė» (h1, 800) and «Smagūs
   // eksperimentai» (sign, 700) do.
@@ -186,6 +201,7 @@ const firstScreenFonts = (type, lang, code) =>
         app: APP_FONTS,
         news: NEWS_FONTS,
         lab: NEWS_FONTS,
+        'lab-bus': CURL_FONTS,
         sandbox: NEWS_FONTS,
         guests: NEWS_FONTS,
         guest: NEWS_FONTS,
@@ -222,6 +238,7 @@ const MODULES = {
   app: await moduleGraph('/js/app.js'),
   site: await moduleGraph('/js/site.js'),
   '/js/sandbox-curl.js': await moduleGraph('/js/sandbox-curl.js'), // the curl carousel (RSP-26)
+  '/js/lab-bus.js': await moduleGraph('/js/lab-bus.js'), // the bus page's levels A–D (RSP-251)
 };
 
 /**
@@ -342,8 +359,25 @@ const labUrl = (lang) => (lang ? `/${lang}` : '') + '/lab/';
 const labGeometryUrl = (lang) => `${labUrl(lang)}geometry/`;
 /** "In circles" (RSP-211): labCirclesUrl('uk') → '/uk/lab/geometry/circles/'. */
 const labCirclesUrl = (lang) => `${labGeometryUrl(lang)}circles/`;
-/** The Lab pages, in the order of the breadcrumbs. */
-const LAB_URLS = [labUrl, labGeometryUrl, labCirclesUrl];
+/** The Algebra rubric of the Lab (RSP-251): labAlgebraUrl('uk') → '/uk/lab/algebra/'. */
+const labAlgebraUrl = (lang) => `${labUrl(lang)}algebra/`;
+/** "The bus that never was" (RSP-251): labBusUrl('uk') → '/uk/lab/algebra/bus/'. */
+const labBusUrl = (lang) => `${labAlgebraUrl(lang)}bus/`;
+/** Each Lab rubric's path in the order of the breadcrumbs: the Lab, the rubric, its page. */
+const LAB_TRAILS = {
+  geometry: [
+    [labUrl, (t) => t.name],
+    [labGeometryUrl, (t) => t.geometry.name],
+    [labCirclesUrl, (t) => t.circles.crumb],
+  ],
+  algebra: [
+    [labUrl, (t) => t.name],
+    [labAlgebraUrl, (t) => t.algebra.name],
+    [labBusUrl, (t) => t.bus.crumb],
+  ],
+};
+/** Every Lab page (sitemap, language-less copies). */
+const LAB_URLS = [labUrl, labGeometryUrl, labCirclesUrl, labAlgebraUrl, labBusUrl];
 /** The Playground (RSP-26): sandboxUrl('uk') → '/uk/sandbox/'; the curl carousel → '/uk/sandbox/curl/'. */
 const sandboxUrl = (lang) => (lang ? `/${lang}` : '') + '/sandbox/';
 const sandboxCurlUrl = (lang) => `${sandboxUrl(lang)}curl/`;
@@ -385,6 +419,11 @@ for (const [name, value] of [
   ['INDEX_UNTIL', INDEX_UNTIL_SET],
 ])
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`build-pages: ${name}=${value} is not YYYY-MM-DD`);
+// Footer copyright (RSP-139): the first year, and the build year once it's later: "© 2026", then "© 2026–2027". The year
+// comes from BUILD_DATE (RSP-262), so a pinned build is the same whenever it runs, and it turns at Copenhagen's midnight.
+const FIRST_YEAR = 2026;
+const BUILD_YEAR = Number(BUILD_DATE.slice(0, 4));
+const COPY = `© ${BUILD_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${BUILD_YEAR}` : FIRST_YEAR} Mnemozoo`;
 const INDEX_UNTIL = INDEX_UNTIL_SET > BUILD_DATE ? INDEX_UNTIL_SET : BUILD_DATE;
 if (INDEX_UNTIL_SET < BUILD_DATE)
   console.warn(
@@ -912,8 +951,12 @@ function newsPage(lang, tx) {
     return `<li class="news-entry" data-testid="news-entry-${e.id}">
             <time class="news-date" datetime="${e.date}">${esc(date(e.date))}</time>
             <div>
-              <h2>${esc(t.title)}</h2>
-              <p>${esc(t.line)}</p>
+              <h2>${esc(t.title)}</h2>${
+                t.line
+                  ? `
+              <p>${esc(t.line)}</p>`
+                  : ''
+              }
               <ul class="news-items">
               ${items}
               </ul>
@@ -992,16 +1035,17 @@ function labPage(
 `;
 }
 
-/** Breadcrumbs of a Lab page (RSP-234: the site-wide component, home first): Lab › Geometry › In circles. */
-function labCrumbs(lang, tx, depth) {
-  const t = tx.lab;
-  const names = [t.name, t.geometry.name, t.circles.crumb];
+/**
+ * Breadcrumbs of a Lab page (RSP-234: the site-wide component, home first): Lab › Geometry › In circles, or
+ * Lab › Test algebra › The bus that never was (RSP-251).
+ */
+function labCrumbs(lang, tx, depth, rubric = 'geometry') {
   return crumbs(
     lang,
     tx.site,
-    LAB_URLS.slice(0, depth + 1).map((url, i) =>
-      i === depth ? { name: names[i] } : { name: names[i], href: url(lang) },
-    ),
+    LAB_TRAILS[rubric]
+      .slice(0, depth + 1)
+      .map(([url, name], i) => (i === depth ? { name: name(tx.lab) } : { name: name(tx.lab), href: url(lang) })),
   );
 }
 
@@ -1013,6 +1057,16 @@ const circlesCard = (lang, t) => `<div class="lab-card" data-testid="lab-card-ci
             <span class="lab-go" aria-hidden="true">${esc(t.circles.go)}</span>
           </div>
           ${TEASER}
+        </div>`;
+
+/** The link card to "The bus that never was" (RSP-251), on the Lab page and the Algebra page. */
+const busCard = (lang, t) => `<div class="lab-card" data-testid="lab-card-bus">
+          <div class="lab-card-text">
+            <h3><a href="${labBusUrl(lang)}" data-testid="lab-link-bus">${esc(t.bus.name)}</a></h3>
+            <p>${esc(t.bus.card)}</p>
+            <span class="lab-go" aria-hidden="true">${esc(t.bus.go)}</span>
+          </div>
+          ${BUS_TEASER}
         </div>`;
 
 /**
@@ -1036,6 +1090,10 @@ function labSectionPage(lang, tx) {
         <h2 id="lab-geometry"><a href="${labGeometryUrl(lang)}" data-testid="lab-link-geometry">${esc(t.geometry.short)}</a></h2>
         ${circlesCard(lang, t)}
       </section>
+      <section class="lab-section" aria-labelledby="lab-algebra" data-testid="lab-rubric-algebra">
+        <h2 id="lab-algebra"><a href="${labAlgebraUrl(lang)}" data-testid="lab-link-algebra">${esc(t.algebra.short)}</a></h2>
+        ${busCard(lang, t)}
+      </section>
       <p class="lab-way" data-testid="lab-to-guests"><span>${esc(t.toGuests)}</span> <a href="${guestsUrl(lang)}" data-testid="lab-guests-link">${esc(t.toGuestsGo)}</a></p>`,
   });
 }
@@ -1053,6 +1111,201 @@ function labGeometryPage(lang, tx) {
         <h1 id="lab-title">${esc(t.geometry.name)}</h1>
       </section>
       ${circlesCard(lang, t)}`,
+  });
+}
+
+/** The Algebra rubric /<lang>/lab/algebra/ (RSP-251): its subsections; for now "The bus that never was". */
+function labAlgebraPage(lang, tx) {
+  const t = tx.lab;
+  return labPage(lang, tx, labAlgebraUrl, {
+    title: t.algebra.title,
+    description: t.algebra.description,
+    testid: 'lab-algebra-page',
+    body: `<section class="lab-intro" aria-labelledby="lab-title">
+        ${labCrumbs(lang, tx, 1, 'algebra')}
+        <h1 id="lab-title">${esc(t.algebra.name)}</h1>
+      </section>
+      ${busCard(lang, t)}`,
+  });
+}
+
+/**
+ * "The bus that never was" /<lang>/lab/algebra/bus/ (RSP-251): the route screen and the stop with the unknown levels
+ * A–D, one question per letter, then the four levels, the "how to decide" table, the moral and the ISTQB note.
+ * The answers sit in one field under the questions (Maryna, 2026-12-17): without JavaScript it is a <details> with all
+ * four; js/lab-bus.js turns the questions into buttons (they wait in the page, hidden), checks a pick, colours the
+ * letter's marks in the picture and shows only the solved answers in the field.
+ */
+/** Locale text with `code` and *emphasis* (formulas), escaped first. */
+const md = (s) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+function labBusPage(lang, tx) {
+  const t = tx.lab;
+  const b = t.bus;
+  const questions = BUS_LEVELS.map(
+    ({
+      letter,
+      level,
+    }) => `<li class="bus-q" data-letter="${letter}" data-level="${level}" data-testid="bus-q-${letter}">
+          <h2 class="bus-q-head"><span class="bus-badge" aria-hidden="true">${letter}</span> ${esc(b.question(letter))} ${busLineSample(letter)}</h2>
+          <div class="bus-opts" role="group" aria-label="${esc(b.options(letter))}" data-testid="bus-opts-${letter}" hidden>
+            ${Object.entries(b.levels)
+              .map(
+                ([k, name]) =>
+                  `<button type="button" class="bus-opt" data-level="${k}" data-name="${esc(name)}" data-testid="bus-opt">${busLevelIcon(k)}${esc(name)}</button>`,
+              )
+              .join('\n            ')}
+          </div>
+          <p class="bus-status" aria-live="polite" data-testid="bus-status-${letter}"></p>
+        </li>`,
+  ).join('\n        ');
+  // Round 2 "Shall we debug?" (RSP-274): the same cards, buttons and answer field as round 1 (Maryna, 2026-12-18: one
+  // set of rules), without a picture; each card has a short name and its condition instead of a letter.
+  const levelButtons = (
+    label,
+    id,
+  ) => `<div class="bus-opts" role="group" aria-label="${esc(label)}" data-testid="bus-opts-${id}" hidden>
+            ${Object.entries(b.levels)
+              .map(
+                ([k, name]) =>
+                  `<button type="button" class="bus-opt" data-level="${k}" data-name="${esc(name)}" data-testid="bus-opt">${busLevelIcon(k)}${esc(name)}</button>`,
+              )
+              .join('\n            ')}
+          </div>`;
+  const debugCards = BUS_DEBUG.map(
+    ({ id, level }) => `<li class="bus-q bus-case" data-letter="${id}" data-level="${level}" data-testid="bus-q-${id}">
+          <h3 class="bus-q-head">${esc(b.debug[id][0])}</h3>
+          <p class="bus-cond">${md(b.debug[id][1])}</p>
+          ${levelButtons(b.debug[id][0], id)}
+          <p class="bus-status" aria-live="polite" data-testid="bus-status-${id}"></p>
+        </li>`,
+  ).join('\n        ');
+  const debugAnswers = BUS_DEBUG.map(
+    ({ id, level }) =>
+      `<li class="bus-answer" data-letter="${id}" data-level="${level}" data-testid="bus-answer-${id}"><span><strong>${esc(b.debug[id][0])}:</strong> ${busLevelIcon(level)}<strong>${esc(b.levels[level])}.</strong> ${esc(b.debug[id][2])}</span></li>`,
+  ).join('\n              ');
+  const answers = BUS_LEVELS.map(
+    ({ letter, level }) =>
+      `<li class="bus-answer" data-letter="${letter}" data-level="${level}" data-testid="bus-answer-${letter}"><span class="bus-badge">${letter}</span> <span>${busLevelIcon(level)}<strong>${esc(b.levels[level])}.</strong> ${esc(b.why[letter])}</span></li>`,
+  ).join('\n              ');
+  const texts = JSON.stringify({
+    right: b.right('{0}'),
+    wrong: b.wrong('{0}'),
+    showAll: b.showAll,
+    hideAll: b.hideAll,
+  }).replace(/</g, '\\u003c');
+  // The decide table: one column per level in the order the article explains them (Maryna, 2026-12-17: levels as
+  // columns, like the quiz); on a phone each level becomes a card (lab.css).
+  const DECIDE_LEVELS = ['unit', 'integration', 'system', 'acceptance'];
+  const section = (id) => {
+    const s = b.sections[id];
+    const items = s.items.length
+      ? `<ul>${s.items
+          .map((i) => (Array.isArray(i) ? `<li><code>${esc(i[0])}</code> → ${esc(i[1])}</li>` : `<li>${esc(i)}</li>`))
+          .join('')}</ul>`
+      : '';
+    const misses = s.misses.map((m) => `<p><strong>${esc(b.misses)}</strong> ${esc(m)}</p>`).join('');
+    return `<section class="lab-section bus-level" aria-labelledby="bus-${id}" data-testid="bus-level-${id}">
+        <h2 id="bus-${id}" class="bus-level-head" data-level="${id}">${busLevelIcon(id)}${esc(s.h)}</h2>
+        <p>${esc(s.p)}</p>
+        ${items}
+        ${s.after.map((a) => `<p>${esc(a)}</p>`).join('\n        ')}
+        ${misses}
+      </section>`;
+  };
+  return labPage(lang, tx, labBusUrl, {
+    title: b.title,
+    description: b.description,
+    testid: 'lab-bus-page',
+    main: 'lab bus-page',
+    fonts: 'lab-bus',
+    script: '/js/lab-bus.js',
+    body: `<section class="lab-intro" aria-labelledby="lab-title">
+        ${labCrumbs(lang, tx, 2, 'algebra')}
+        <h1 id="lab-title">${esc(b.name)}</h1>
+        <p class="lab-lead" data-testid="bus-lead">${esc(b.lead).replace(/\n/g, '<br />')}</p>
+      </section>
+      <div class="bus-quiz bus-round" data-more="bus-more" data-testid="bus-quiz">
+        <div class="bus-pictures" data-testid="bus-pictures">
+          <div class="bus-pair">
+            ${busScreenSvg(b.art, esc)}
+            ${busStopSvg(b.art, esc)}
+          </div>
+        </div>
+        <div class="bus-side">
+          <ol class="bus-qs" role="list" aria-label="${esc(b.quizLabel)}" data-testid="bus-questions">
+        ${questions}
+          </ol>
+          <details class="bus-key" data-testid="bus-key">
+            <summary>${esc(b.answers)}</summary>
+            <ul class="bus-key-list" role="list">
+              ${answers}
+            </ul>
+            <p class="bus-next" data-testid="bus-next"><a href="#bus-debug">${esc(b.debugNext)}</a></p>
+          </details>
+          <button type="button" class="bus-all" data-testid="bus-show-all" hidden>${esc(b.showAll)}</button>
+        </div>
+        <script type="application/json" id="bus-texts">${texts}</script>
+      </div>
+      <details class="bus-more" data-testid="bus-more">
+        <summary>${esc(b.more)}</summary>
+        <div class="bus-more-body">
+      ${['unit', 'integration', 'system', 'acceptance'].map(section).join('\n      ')}
+      <section class="lab-section" aria-labelledby="bus-decide" data-testid="bus-decide">
+        <h2 id="bus-decide">${esc(b.decideTitle)}</h2>
+        <table class="bus-table" data-testid="bus-decide-table">
+          <thead>
+            <tr><td class="bus-corner"></td>${DECIDE_LEVELS.map((id, c) => `<th scope="col" data-level="${id}" data-c="${c}">${busLevelIcon(id)}${esc(b.levels[id])}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${Object.entries(b.decideRows)
+              .map(
+                ([row, label], r) =>
+                  `<tr><th scope="row">${esc(label)}</th>${DECIDE_LEVELS.map((id, c) => `<td data-level="${id}" data-c="${c}" data-r="${r}" data-label="${esc(label)}">${esc(b.decide[id][row]).replace(/\*([^*]+)\*/g, '<u class="bus-kw">$1</u>')}</td>`).join('')}</tr>`,
+              )
+              .join('\n            ')}
+          </tbody>
+        </table>
+      </section>
+        </div>
+      </details>
+      <p class="bus-moral" data-testid="bus-moral">${esc(b.moral)}</p>
+      <section class="bus-quiz bus-round bus-debug" id="bus-debug" aria-labelledby="bus-debug-title" data-testid="bus-debug">
+        <h2 id="bus-debug-title">${esc(b.debugTitle)}</h2>
+        <p class="bus-intro">${esc(b.debugIntro)}</p>
+        <div class="bus-side">
+          <ol class="bus-qs" role="list" aria-label="${esc(b.debugLabel)}" data-testid="bus-debug-questions">
+        ${debugCards}
+          </ol>
+          <details class="bus-key" data-testid="bus-debug-key">
+            <summary>${esc(b.answers)}</summary>
+            <ul class="bus-key-list" role="list">
+              ${debugAnswers}
+            </ul>
+          </details>
+          <button type="button" class="bus-all" data-testid="bus-debug-show-all" hidden>${esc(b.showAll)}</button>
+        </div>
+      </section>
+      <section class="bus-bonus" aria-labelledby="bus-bonus-title" data-testid="bus-bonus">
+        <h2 id="bus-bonus-title">${esc(b.bonusTitle)}</h2>
+        <ul role="list">
+          ${DECIDE_LEVELS.map((id) => `<li data-level="${id}">${busLevelIcon(id)}<span><strong>${esc(b.levels[id])} = ${esc(b.bonus[id][0])}:</strong> ${esc(b.bonus[id][1])}</span></li>`).join('\n          ')}
+        </ul>
+      </section>
+      <details class="bus-more bus-serious" data-testid="bus-serious">
+        <summary>${esc(b.seriousTitle)}</summary>
+        <div class="bus-more-body">
+          ${b.serious.map(([h, p]) => `<section class="lab-section"><h2>${esc(h)}</h2><p>${md(p)}</p></section>`).join('\n          ')}
+        </div>
+      </details>
+      <section class="lab-note" aria-labelledby="lab-note-title" data-testid="lab-istqb">
+        <h2 id="lab-note-title">${esc(b.istqbTitle)}</h2>
+        <p>${esc(b.istqb)}</p>
+        <p><a href="${ISTQB_SYLLABUS}" target="_blank" rel="noopener" data-testid="bus-istqb-link">${esc(b.istqbLink)} ↗<span class="sr-only"> ${esc(tx.guests.newTab)}</span></a></p>
+      </section>`,
   });
 }
 
@@ -1205,10 +1458,12 @@ function redirects() {
   const notFound = LANGS.map((l) => `/${l}/*  /${l}/404.html  404`);
   // Netlify reads dist/_redirects BEFORE the [[redirects]] in netlify.toml, so the catch-all 404 rules above would hide
   // them. They live here, first (found by Copilot code review, PR #31): the old Netlify address goes to the own domain
-  // (RSP-136); scanners asking for /security.txt go to the file (RSP-137, RFC 9116).
+  // (RSP-136); scanners asking for /security.txt go to the file (RSP-137, RFC 9116); /ua/… goes to
+  // the same page under /uk/ (RSP-256): the language button says "UA", so people type it.
   const first = [
     'https://responsters.netlify.app/*  https://mnemozoo.com/:splat  301!',
     '/security.txt  /.well-known/security.txt  301!',
+    '/ua/*  /uk/:splat  301!',
   ];
   const rules = first.concat(notFound);
   // RSP-183: no rule may depend on the visitor's language or cookie (Language=, Cookie=), see above.
@@ -1427,16 +1682,20 @@ const guestTileBy = (g, t) =>
       ? `<span class="g-by">${esc(t.tileBy)}</span> `
       : `<span class="g-by" aria-hidden="true">${esc(t.tileBy)}</span><span class="sr-only">${esc(t.tileByFull)}</span> `;
 
-/** One tile on /<lang>/guests/: the area's sign first (CSS order, Maryna 2026-12-15), the picture, the name and "by"
- *  the author; the name is the link over the tile. The sign comes last in the markup, so it is read after the name. */
-const guestTile = (g, t, lang) => `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
-          <img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" />
+/** One tile on /<lang>/guests/, a pebble (pebbling, Maryna 2026-12-22): the picture painted on a stone, then the name,
+ *  "by" the author and the area as a quiet line, centred under the stone. The name is the link over the tile. */
+const guestTile = (g, t, lang) => {
+  const s = g.stone ?? {};
+  const look = `--fit: ${s.fit ?? 0.9}; --dx: ${s.dx ?? 0}%`;
+  return `<li class="g-tile" data-testid="guest-tile" data-id="${g.id}">
+          <span class="g-slot"><span class="g-stone${s.tone === 'dark' ? ' g-stone-dark' : ''}" style="${look}"><img src="${g.art}" width="720" height="720" alt="" loading="lazy" decoding="async" /></span></span>
           <div class="g-tile-text">
             <h2 class="g-word"><a href="${guestUrl(lang, g.id)}" lang="en" data-testid="guest-link">${esc(g.word)}</a></h2>
             <p class="g-author" data-testid="guest-author">${guestTileBy(g, t)}${esc(guestAuthor(g, t))}</p>
           </div>
-          <p class="sign g-tile-sign" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
+          <p class="g-tile-kind" data-testid="guest-kind">${esc(t.kinds[g.kind])}</p>
         </li>`;
+};
 
 /** A prompt we tried, built on the mnemonic (review 6): collapsed, in English; none for the others. */
 const guestPrompt = (g, t) =>
@@ -1466,6 +1725,18 @@ const guestSkill = (g, t) => {
 const toLab = (lang, t) =>
   `<p class="lab-way" data-testid="guests-to-lab"><span>${esc(t.toLab)}</span> <a href="${labUrl(lang)}" data-testid="guests-lab-link">${esc(t.toLabGo)}</a></p>`;
 
+/**
+ * The exhibition's lead tells where "pebbling" comes from (Maryna 2026-12-18): its word, written [word](#pebbling) in
+ * the locale, links to the English Wikipedia article in a new tab, like the sources on the guest pages.
+ */
+const PEBBLING = 'https://en.wikipedia.org/wiki/Pebbling';
+const guestsLead = (t) =>
+  esc(t.lead).replace(
+    /\[([^\]]+)\]\(#pebbling\)/,
+    (_, word) =>
+      `<a href="${PEBBLING}" target="_blank" rel="noopener" hreflang="en" data-testid="guests-pebbling-link">${word}&nbsp;↗<span class="sr-only"> ${esc(t.newTab)}</span></a>`,
+  );
+
 /** The guest exhibition /<lang>/guests/ (RSP-165): breadcrumbs, sign, title, lead, the tiles, the way to the Lab. */
 function guestsPage(lang, tx) {
   const t = tx.guests;
@@ -1478,7 +1749,7 @@ function guestsPage(lang, tx) {
         ${crumbs(lang, tx.site, [{ name: t.name }])}
         <p class="sign sign-open" data-testid="guests-sign">${esc(t.sign)}</p>
         <h1 id="guests-title">${esc(t.h1)}</h1>
-        <p class="lab-lead">${esc(t.lead)}</p>
+        <p class="lab-lead" data-testid="guests-lead">${guestsLead(t)}</p>
       </section>
       <ul class="g-tiles" data-testid="guest-tiles">
         ${GUESTS.map((g) => guestTile(g, t, lang)).join('\n        ')}
@@ -1704,6 +1975,8 @@ async function build() {
     await page(labUrl(lang), labSectionPage(lang, tx));
     await page(labGeometryUrl(lang), labGeometryPage(lang, tx));
     await page(labCirclesUrl(lang), labCirclesPage(lang, tx));
+    await page(labAlgebraUrl(lang), labAlgebraPage(lang, tx));
+    await page(labBusUrl(lang), labBusPage(lang, tx));
     await page(sandboxUrl(lang), sandboxPage(lang, tx));
     await page(sandboxCurlUrl(lang), sandboxCurlPage(lang, tx));
     await page(guestsUrl(lang), guestsPage(lang, tx));

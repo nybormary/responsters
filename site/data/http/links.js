@@ -11,7 +11,21 @@ export const TOOLS = [
   { u: 'https://curl.se/docs/tutorial.html' }, // RSP-176: curl (open source, from Sweden) with DevTools Copy as cURL
 ]; // labels: i18n/<lang>.js tools, same order; the DevTools label starts with "Chrome DevTools", swapped per browser
 // RSP-176: "What to test" items the curl carousel practises (RSP-26): code → [item index, preset of /<lang>/sandbox/curl/].
-export const TRY = { 400: [0, '400'], 405: [0, '405'], 415: [0, '415'], 500: [1, '422'] };
+// Every preset has its card here (RSP-271); scripts/check-locales.mjs fails when one is missing.
+export const TRY = {
+  301: [0, '301'],
+  304: [0, '304'],
+  400: [0, '400'],
+  401: [0, '401'],
+  403: [2, '403'],
+  404: [1, '404'],
+  405: [0, '405'],
+  409: [0, '409'],
+  415: [0, '415'],
+  422: [0, '422'],
+  429: [0, '429'],
+  500: [1, '422'],
+};
 // RSP-105: per-code official sources. [RFC number, section]; MDN uses the code itself.
 export const REF = {
   102: ['2518', '10.1'],

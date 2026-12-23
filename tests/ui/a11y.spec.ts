@@ -15,8 +15,10 @@ import {
   controlBorderContrasts,
   type Mark,
   focusRingsByTab,
+  TID,
 } from '../fixtures';
 import { PAIRS } from '../../site/data/http/traps.js';
+import { MODES } from '../../site/js/modes.js';
 
 // ── d6f8bf2f ────────────────────────────────────────────────────────────────────────────────────
 
@@ -418,5 +420,87 @@ test(
       await expect(app.trapsStatus).toHaveAttribute('role', 'status');
       await expect(app.trapsStatus).toContainText(t.cards[PAIRS[0].s[0] as keyof typeof t.cards].mean);
     });
+  },
+);
+
+// RSP-22 (reopened 2026-12-16): the switch itself was silent, the redrawn buttons lost the focus.
+test(
+  'Practice mode switched with the keyboard: the focus stays on the mode button and the new question is announced',
+  { tag: [TAG.a11y] },
+  async ({ app, page }) => {
+    await test.step('open Practice: nothing to announce yet', async () => {
+      await app.open('practice');
+      await expect(app.practiceStatus).toHaveAttribute('role', 'status');
+      await expect(app.practiceStatus).toHaveAttribute('aria-live', 'polite');
+      await expect(app.practiceStatus).toBeEmpty();
+    });
+    // every mode once, the default one last: each step is a real switch
+    for (const { id } of [...MODES.slice(1), MODES[0]]) {
+      await test.step(`switch to "${id}": the button is pressed and focused, the status says the new question`, async () => {
+        await app.mode(id).focus();
+        await page.keyboard.press('Enter');
+        await expect(app.mode(id)).toHaveAttribute('aria-pressed', 'true');
+        await expect(app.view('practice').locator('[data-mode][aria-pressed="true"]')).toHaveCount(1);
+        await expect(app.mode(id)).toBeFocused();
+        const question = await app.question.getAttribute('aria-label');
+        expect(question).toBeTruthy();
+        await expect(app.practiceStatus).toHaveText(question as string);
+      });
+    }
+    await test.step('an answer: the announced question is cleared, only the result is left to read', async () => {
+      await app.answerPractice();
+      await expect(app.practiceStatus).toBeEmpty();
+    });
+  },
+);
+
+// RSP-22 (Maryna, VoiceOver, 2026-12-23): Tab went from the modes straight to the answers, so the question was never read.
+test(
+  'Practice with the keyboard: Tab goes from the modes to the question, then to the first answer',
+  { tag: [TAG.a11y] },
+  async ({ app, page }) => {
+    await app.open('practice');
+    // the default mode first, as the page opens: nothing has announced the question yet
+    for (const { id } of MODES) {
+      await test.step(`mode "${id}": the question is the stop between the modes and the answers, named after itself`, async () => {
+        if (id !== MODES[0].id) {
+          await app.mode(id).focus();
+          await page.keyboard.press('Enter');
+          await expect(app.mode(id)).toHaveAttribute('aria-pressed', 'true');
+        }
+        await app.mode(MODES[MODES.length - 1].id).focus();
+        await page.keyboard.press('Tab');
+        await expect(app.question).toBeFocused();
+        await expect(app.question).toHaveRole('group');
+        await expect(app.question).toHaveAccessibleName(/\S/);
+        if (id === 'art') {
+          const alt = await app.question.locator('img').getAttribute('alt');
+          expect(alt).toBeTruthy();
+          expect(await app.question.getAttribute('aria-label')).toContain(alt as string);
+        }
+        if (id === 'hard') await page.keyboard.press('Tab'); // the hint button is inside the question
+        await page.keyboard.press('Tab');
+        await expect(app.view('practice').locator(TID.anyAnswer).first()).toBeFocused();
+      });
+    }
+  },
+);
+
+// RSP-19 (Maryna, 2026-12-23): in "Code → creature" the pictures are the clue, a screen reader heard only the names.
+test(
+  'Code → creature: each answer is named after the creature and then its picture in words',
+  { tag: [TAG.a11y] },
+  async ({ app, texts: t }) => {
+    await app.open('practice');
+    await app.mode('code').click();
+    const answers = app.view('practice').locator(TID.anyAnswer);
+    await expect(answers).toHaveCount(4);
+    for (const answer of await answers.all()) {
+      const code = Number((await answer.getAttribute('data-ans')) ?? 0);
+      const name = await answer.innerText();
+      await test.step(`${code} ${name}`, async () => {
+        await expect(answer).toHaveAccessibleName(`${name}. ${t.cards[code as keyof typeof t.cards].art}`);
+      });
+    }
   },
 );

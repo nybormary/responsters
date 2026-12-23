@@ -31,6 +31,10 @@ export class CardPage {
   get tryLinks(): Locator {
     return this.root.getByTestId(TID.qaTry);
   }
+  /** The "What to test" item that ends with "Try it". */
+  get tryItem(): Locator {
+    return this.root.getByRole('listitem').filter({ has: this.page.getByTestId(TID.qaTry) });
+  }
   /** The tool and reference links under "Tools and Read more". */
   get toolLinks(): Locator {
     return this.root.locator('ul.links a');

@@ -459,6 +459,19 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testimise algebra',
+        line: 'Uus rubriik Laboris. Esimene ülesanne: „Buss, mida polnud“.',
+        items: ['Neli testimise taset ühel päris reisil. Lahenda, milline on milline.'],
+      },
+      pebbles: {
+        title: 'Kivikesed ja parandused',
+        items: [
+          'Külaliste mnemoonikate välimus.',
+          'Link „Proovi“ on kõigil kaartidel, mida saab curli karussellil harjutada.',
+          'Ekraanilugeja teatab režiimi vahetusest Harjutamises.',
+        ],
+      },
       guests: {
         title: 'Külalisnäitus',
         line: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan, elavad nüüd loomaaias.',
@@ -572,7 +585,7 @@ export default {
       crumb: 'Ringiratast',
       card: 'BVT, smoke, sanity, regressioon, korduvtest ja tavaline teisipäev ühel tooteringil.',
       go: 'Vaata ringi →',
-      lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on väga lihtsustatud ega püüa näidata kõiki liike. Aga kontrolli, kas see klapib sinu kogemusega.',
+      lead: 'Proovime ringidel näidata, kuidas testiliigid erinevad. Diagramm on lihtsustatud: sellel on kuus liiki, mitte kõik. Aga kontrolli, kas see klapib sinu kogemusega.',
       howTitle: 'Kuidas ringi lugeda',
       legend: {
         core: 'kriitiline funktsionaalsus',
@@ -619,13 +632,220 @@ export default {
         tuesday: {
           name: 'Tavaline teisipäev',
           caption: 'kõik koos',
-          line: 'Build on viirutatud, uus täidetud kuni kriitilise funktsionaalsuseni, vana triibuline, lisaks korduvtesti rõngas: nii näeb väljalasketsükkel tavaliselt välja.',
+          line: 'Build on viirutatud, uus täidetud kuni kriitilise funktsionaalsuseni, vana triibuline, lisaks korduvtesti rõngas: nii näeb välja uue funktsionaalsuse ja parandatud veaga väljalaske testimine.',
           alt: 'Viirutatud keskpunkt, uus sektor täidetud kuni keskpunktini, ülejäänu triibuline, täidetud rõngas vea ümber.',
         },
       },
-      istqbTitle: 'Ausalt terminitest',
+      istqbTitle: 'Kuidas ISTQB seda nimetab',
       istqb:
         'ISTQB sõnastikus on sanity test smoke testi sünonüüm. Praktikas eristatakse neid sageli: smoke on lai ja pinnapealne, sanity kitsas ja sügav. Sellel lehel on näidatud praktiline tähendus. Korduvtesti nimetab ISTQB confirmation testing.',
+    },
+    algebra: {
+      title: 'Testimise algebra · Labor · Mnemozoo',
+      name: 'Testimise algebra',
+      short: 'Algebra',
+      description: 'Testimine kui tekstülesanded: punktist A punkti B, tundmatutega, mis tuleb lahendada.',
+    },
+    bus: {
+      title: 'Buss, mida polnud: testimise tasemed · Labor · Mnemozoo',
+      description:
+        'Testimise tasemed ühel päris sõidul: mida kontrollivad ühik-, integratsiooni-, süsteemi- ja vastuvõtutestimine ning millist taset milleks kasutada.',
+      name: 'Buss, mida polnud',
+      crumb: 'Buss, mida polnud',
+      card: 'Ühik-, integratsiooni-, süsteemi- ja vastuvõtutestimine ühel päris sõidul: lahenda tasemed A–D.',
+      go: 'Lahenda tasemed →',
+      lead: 'Laupäev, Høje Taastrup. Äpp lubab: rong saabub kell 12:25, 5 minutit jalgsi, buss väljub kell 12:28, teel kokku 27 minutit. Kõlab hästi, kuni sa arvutama ei hakka.\nEkraanil on neli tundmatut testimise taset: A, B, C ja D.\nLahenda, milline on milline.',
+      art: {
+        screenAlt:
+          'Äpi marsruudiekraan: rong RE Høje Taastrupi kell 12:25, 5 minutit jalgsi, buss 115 kell 12:28 sõiduplaani järgi, ka kell 13:28; 27 minutit, saabumine 12:35. A ümbritseb kogu ekraani, C üksikuid kellaaegu, D ühendab rongi saabumise ja bussi väljumise.',
+        stopAlt: 'B ümbritseb peatust: inimene ootab 115 sildi all ja päris buss tuleb kell 12:44.',
+        train: 'rong RE, 2 peatust',
+        min: 'min',
+        walk: 'jalgsi, 300 m',
+        scheduled: 'Sõiduplaani järgi',
+        also: 'Ka kell 13:28',
+        arrival: 'saabub 12:35',
+      },
+      quizLabel: 'Tundmatud tasemed A–D',
+      question: (letter) => `Tase ${letter} = ?`,
+      options: (letter) => `Tase ${letter}`,
+      answers: 'Vastused',
+      right: (name) => `Jah: ${name}.`,
+      wrong: (name) => `Ei, mitte ${name}. Proovi uuesti.`,
+      showAll: 'Näita kõiki vastuseid',
+      hideAll: 'Peida vastused',
+      more: 'Lahtiharutus: testimise tasemed, mida igaüks näeb ja kuidas valida',
+      levels: {
+        unit: 'Ühik',
+        integration: 'Integratsioon',
+        system: 'Süsteem',
+        acceptance: 'Vastuvõtt',
+      },
+      why: {
+        A: 'Kogu marsruut päringust vastuseni: 27 minutit, saabumine 12:35, märge „Sõiduplaani järgi“. Kogu toodet kontrollitakse nõuete vastu.',
+        B: 'Inimene peatuses ja buss tuleb kell 12:44. Kas inimene jõudis õigeks ajaks? Ei: buss tuli 16 minutit hiljem.',
+        C: 'Iga arv eraldi: 12:25, 5 min, 12:28. Ja iga arv on õige.',
+        D: 'Liitekoht rongi ja bussi vahel: 12:25 + 5 min = 12:30, aga buss väljub kell 12:28. Ümberistumine miinus kaks minutit.',
+      },
+      misses: 'Mida ei näe:',
+      sections: {
+        unit: {
+          h: 'Ühiktestimine (unit testing): iga arv eraldi',
+          p: 'Kontrollime üht funktsiooni isoleeritult.',
+          items: [
+            ['walkTime(300 m)', '5 min ✓'],
+            ['getDeparture(115, Høje Taastrup St.)', '12:28 ✓'],
+            ['getArrival(RE, Høje Taastrup)', '12:25 ✓'],
+          ],
+          after: [],
+          misses: ['mis juhtub, kui need funktsioonid kohtuvad.'],
+        },
+        integration: {
+          h: 'Integratsioonitestimine (integration testing): arvud koos',
+          p: 'Kontrollime, kuidas osad oma tulemust üksteisele edasi annavad.',
+          items: ['saabumine 12:25 + 5 min jalgsi = 12:30', 'buss kell 12:28'],
+          after: [
+            'Ümberistumine miinus kaks minutit. Test, mis selle kinni püüaks: „marsruuti ei pakuta, kui saabumine + ümberistumine + varu > väljumine“.',
+          ],
+          misses: ['kas kogu marsruut on õigesti näidatud: sõiduaeg, saabumine, märked.'],
+        },
+        system: {
+          h: 'Süsteemitestimine (system testing): kogu marsruut',
+          p: 'Kontrollime kogu äppi, päringust vastuseni, nõuete vastu.',
+          items: [
+            'marsruut on näidatud tervikuna: 27 min, saabumine 12:35',
+            'bussi juures on „Sõiduplaani järgi“: reaalajas andmeid pole ja äpp ütleb seda',
+          ],
+          after: ['Test: „ilma reaalajas andmeteta on ajad märgitud sõiduplaanijärgseks“.'],
+          misses: ['kas nõuded arvestavad, et buss võib hilineda.'],
+        },
+        acceptance: {
+          h: 'Vastuvõtutestimine (acceptance testing): inimene peatuses',
+          p: 'Kontrollime, kas toode lahendab inimese probleemi, mitte ainult kas see vastab spetsifikatsioonile.',
+          items: [],
+          after: [
+            'Vastuvõtukriteerium „reisija, kes sõidab marsruudi järgi, jõuab õigeks ajaks“ ei ole täidetud: buss tuli 16 minutit hiljem. Hilinemine ei sõltu äpist, seepärast näeb seda ainult seire, mis võrdleb plaanitud väljumisi tegelikega.',
+          ],
+          misses: [],
+        },
+      },
+      decideTitle: 'Testimise tasemed: kuhu vaadata ja millist taset milleks kasutada',
+      decideRows: {
+        question: 'Mida tahan kontrollida',
+        object: 'Mida testitakse',
+        real: 'Päris / Dekoratsioon (stubid, mockid)',
+        basis: 'Mille vastu kontrollitakse',
+        who: 'Kes',
+        when: 'Millal: SDLC faas',
+        trip: 'Meie sõidul',
+      },
+      decide: {
+        unit: {
+          question:
+            'Kas *üks* reegel või arvutus töötab iseenesest õigesti? (Näiteks: mitu minutit kulub 300 m kõndimiseks.)',
+          object: 'üks funktsioon või klass, kõik muu asendatud stubidega',
+          real: 'Päris on üks funktsioon. Dekoratsioon: kõik muu, ka sõiduplaan.',
+          basis: 'kood ja arendaja kavatsus: mida funktsioon antud sisendi korral tagastab',
+          who: 'arendajad, koodi kirjutamise ajal',
+          when: 'Arendus. Arendaja kirjutab testi koos koodiga ja käivitab selle lokaalselt ning CI-s iga pushi järel. Tulemus sekunditega.',
+          trip: '12:25, 5 min ja 12:28 eraldi: iga arv on õige, testid on rohelised',
+        },
+        integration: {
+          question: 'Kas *osad annavad üksteisele* õiged andmed: vormingu, ühikud, aja?',
+          object: 'liitekoht: kuidas üks osa annab oma tulemuse teisele, ka välisele teenusepakkujale',
+          real: 'Päris on rong ja buss koos. Dekoratsioon: sõiduplaani pakkuja (salvestatud vastus).',
+          basis: 'kokkulepe (leping) osade vahel: vorming, ühikud, aeg, reeglid',
+          who: 'arendajad koos QA-ga',
+          when: 'Arendus ja build, seejärel testimine. Moodulite liitekohti kontrollitakse CI-s pull requesti juures, enne liitmist. Testkeskkonnas (internal test) jooksevad integratsioonitestid süsteemitestide kõrval: seal kontrollitakse liitekohti, mis paistavad alles kokkupandud tootes, oma teenuste vahel ja võõraste süsteemidega, nagu sõiduplaani andmevoog.',
+          trip: '12:25 + 5 min = 12:30, aga buss väljub kell 12:28: ümberistumine miinus kaks minutit',
+        },
+        system: {
+          question: 'Kas kogu äpp, päringust vastuseni, teeb seda, mis on kirjas *nõuetes*?',
+          object: 'kogu äpp päringust vastuseni, nii nagu kasutaja seda näeb',
+          real: 'Päris on kogu äpp. Dekoratsioon: ainult reaalajas andmed.',
+          basis: 'toote nõuded ja spetsifikatsioon',
+          who: 'QA (testijad)',
+          when: 'Testimisfaas. Uus funktsioon paigaldatakse testkeskkonda (internal test, staging) koos kogu tootega. Testija kontrollib funktsiooni nõuete vastu ja seda, et see ei lõhkunud midagi enda ümber. Enne väljalaset käiakse kogu toode uuesti läbi (regressioon).',
+          trip: 'marsruut on näidatud tervikuna: 27 min, saabumine 12:35 ja märge „Sõiduplaani järgi“',
+        },
+        acceptance: {
+          question: 'Kas inimene tegelikult *jõuab oma eesmärgini päris maailmas*?',
+          object: 'kas toode lahendab inimese probleemi päris maailmas',
+          real: 'Päris on kõik, ka buss teel. Dekoratsiooni pole.',
+          basis: 'vastuvõtukriteerium: „kes sõidab marsruudi järgi, jõuab õigeks ajaks“',
+          who: 'toode ja kasutajad; pärast väljalaset seire',
+          when: 'Vastuvõtt enne väljalaset (UAT, beeta päris inimestega), seejärel hooldus: seire ja tagasiside tootmiskeskkonnast.',
+          trip: 'inimene peatuses ja buss tuleb kell 12:44',
+        },
+      },
+      moral: 'Rohelised ühiktestid ei tähenda veel „toode töötab“ ja „töötab“ ei tähenda veel „töötab nii, nagu peab“.',
+      debugTitle: 'Debugime?',
+      debugIntro: 'Sama sõit, neli uut viga. Millisel tasemel leitakse igaüks neist?',
+      debugLabel: 'Neli uut viga',
+      debugNext: '4/4. Debugime? ↓',
+      debug: {
+        walk: [
+          'Jalgsi',
+          '`walkTime(300 m)` tagastab 50 minutit.',
+          'Viga ühe funktsiooni sees: jagatakse 6-ga, mitte 60-ga.',
+        ],
+        tz: [
+          'Ajavööndid',
+          'Rongi saabumine tuleb UTC-s, bussi väljumine kohaliku aja järgi. Äpp arvutab 11:25 + 5 = 11:30 ja pakub kella 12:28 bussi mugava ümberistumisena.',
+          'Iga osa on õige, aga liitekohas segunevad ajaühikud.',
+        ],
+        label: [
+          'Märge',
+          'Kõik ajad on õiged, aga märget „Sõiduplaani järgi“ pole, kuigi ka reaalajas andmeid pole.',
+          'Lahknevus nõudest, mis paistab välja ainult kogu tootes.',
+        ],
+        live: [
+          'Reaalajas',
+          'Äpp näitab bussi reaalajas kell 12:31, aga see tuleb kell 12:44.',
+          'Kood on saadud andmete suhtes õige, aga inimene ei jõua ikkagi õigel ajal kohale. Tasub kontrollida ka lepingut: kui värsked on reaalajas andmed.',
+        ],
+      },
+      seriousTitle: 'Ja nüüd natuke tõsisemalt',
+      serious: [
+        [
+          'Reegel, mida keegi kirja ei pannud',
+          'Minimaalne ümberistumisaeg on ärireegel. Meie äpis pole see kuskil kirjas. Seepärast on kõik ühiktestid rohelised, ja ka testid, mille AI sellele koodile genereeriks, on rohelised: need kontrollivad koodi koodi enda, mitte reegli vastu. Reeglit, mis on ainult kellegi peas, ei püüa kinni ükski tase. Kõigepealt tuleb see kirja panna: *saabumine + ümberistumine + varu ≤ väljumine*. Mitu minutit varu, otsustab toode, mitte test.',
+        ],
+        [
+          'Invariant näite asemel',
+          'Näitepõhine test kontrollib üht ümberistumist: 12:25 + 5 > 12:28. Invariant kontrollib igaüht. Property-based test genereerib tuhandeid marsruute ja iga pakutud marsruudi puhul peab kehtima *saabumine + ümberistumine + varu ≤ väljumine*. Kui ei kehti, näitab generaator väikseimat marsruuti, millel reegel puruneb.',
+        ],
+        [
+          'Üks viga, kaks taset: jäta odavam',
+          'Miinus kaks minutit paistab ka kogu marsruudi süsteemitestis. Aga seal on test aeglasem, sõltub andmetest ega ütle ebaõnnestudes, kus viga täpselt on. Üks integratsioonireegel püüab sama kinni millisekunditega. Kõrgem tase tasub alles jätta ainult siis, kui see valvab teadaolevat liitekohta, näiteks sõiduplaani päris vormingut. Ja vastupidi: kui viga leiti kõrgelt, kontrolli, milline test madalamal puudub.',
+        ],
+        [
+          'Dekoratsioonid vananevad: leping pakkujaga',
+          'Integratsioonitestides on sõiduplaan salvestatud vastus. Pakkuja muudab vormingut, salvestus jääb vanaks ja testid on endiselt rohelised. Lepingutest kontrollib kokkulepet ennast: vormingut, värskust, andmete kehtivusaega. Sõiduplaan ja reaalajas andmed on kaks eri lepingut. Märge „Sõiduplaani järgi“ näitab, kust see aeg tuleb: sõiduplaanist, mitte reaalajas andmetest.',
+        ],
+        [
+          '12:44: enne väljalaset sellist taset pole',
+          'Bussi hilinemine ei sõltu koodist, nii et ükski test enne väljalaset seda kinni ei püüa. Vastuvõtt jätkub tootmises: seire loeb, kui suur osa selle peatuse väljumistest erines sõiduplaanist rohkem kui 5 minutit. Kui see osa kasvab, on pakkuja sõiduplaan tegelikkusest lahku läinud ja pakkujale tuleb sellest teada anda.',
+        ],
+        [
+          'Taset ei määra tööriist',
+          'Tase sõltub kahest küsimusest: mis on testis päris ja millega tulemust võrdleme. Miinus kaks minutit on integratsiooniviga, ükskõik kas selle püüdis kinni Vitest või Playwright. Brauseritest asendatud sõiduplaaniga pole vastuvõtutest. E2E on süsteemitestimise vorm, mitte eraldi tase. Vastuvõtt ei tähenda „vigu pole“. See tähendab, et inimene jõuab oma eesmärgini, nii et teadaolevate väikeste vigadega toote võib samuti vastu võtta.',
+        ],
+      ],
+      bonusTitle: 'Boonus filoloogidele',
+      bonus: {
+        unit: ['Õigekirjakontroll', 'iga sõna eraldi on õigesti kirjutatud.'],
+        integration: ['Korrektuur', 'sõnad koos: ühildumine, kirjavahemärgid, lausete liitekohad.'],
+        system: ['Toimetamine', 'kogu tekst autori kavatsuse vastu.'],
+        acceptance: [
+          'Lugemine',
+          'kas lugeja mõistab teksti ja kasutab seda selle väljakuulutatud eesmärgil: puhkuseks, õppimiseks ja nii edasi.',
+        ],
+      },
+      istqbTitle: 'Kuidas ISTQB seda nimetab',
+      istqbLink: 'ISTQB Foundation Level õppekava v4.0, jaotis 2.2.1 „Test levels“ (PDF, inglise k.)',
+      istqb:
+        'ISTQB (Foundation Level v4) nimetab viit testimise taset: komponenditestimine, komponentide integratsioonitestimine, süsteemitestimine, süsteemide integratsioonitestimine ja vastuvõtutestimine. Siin on mõlemal integratsioonil üks täht: liitekoht sõiduplaani pakkujaga ongi süsteemide integratsioon. „Ühiktestimine“ (unit) on komponenditestimise levinud nimi.',
     },
   },
   // The Playground /<lang>/sandbox/ (RSP-26). The Chrome DevTools labels stay in English, as Chrome shows them.
@@ -865,7 +1085,7 @@ export default {
     sign: 'Lemmikleidude kogu',
     h1: 'Külalisnäitus',
     name: 'Külalisnäitus',
-    lead: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan. Ava kaart: seal on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
+    lead: 'Adeelia pingviinid ja eeslipingviinid toovad siledaid kivikesi sellele, kellega nad pesa ehitavad. Sealt pärineb sõna [pebbling](#pebbling): neurodivergentsetes kogukondades tähendab see väikest kingitust ilma pikemate sõnadeta, näiteks meemi, artiklit või ilusat kivi, mis ütleb „see tuletas mulle sind meelde“. Vaata, need on minu kivikesed: parimad mnemoonikad ja heuristikad. Igal kaardil on lahtiseletus, millal kasutada, ja vahel ka testitud prompt.',
     kinds: { i18n: 'Rahvusvahelistamine', exploratory: 'Uuriv testimine', automation: 'Automatiseerimine' },
     back: 'Külalisnäitusele',
     tileBy: 'aut.',
@@ -979,7 +1199,7 @@ export default {
     labEnter: 'Astu laborisse →',
     guestSign: 'Külalisnäitus · avatud',
     guestName: 'Lemmikleidude kogu',
-    guestText: 'Teiste autorite parimad mnemoonikad ja heuristikad',
+    guestText: 'Vaata, minu kivikesed: pebbling',
     guestEnter: 'Näitusele →',
     // the Playground on the zoo map (RSP-26)
     sandboxSign: 'Mänguväljak · avatud',
@@ -995,7 +1215,7 @@ export default {
     whyTitle: 'Milleks treenida mälu, kui on AI?',
     why: [
       'See vastab küsimustele. Aga küsida saad ainult selle kohta, millest tead. Kui logides vilksatab 429 ja sa tead, miks just see olek tekib, säästad paar küsimust ja tokenit 😉',
-      'Mnemozoo treenib just äratundmist. See sait on tehtud AI-ga, kuid AI ei mõtle sinu eest.',
+      'Mnemozoo treenib just äratundmist. Ka see sait on tehtud AI-ga, aga 429 logides pead ikkagi ise ära tundma.',
     ],
     aboutTitle: 'Projektist',
     aboutText: 'Maryna Bortnyki sõltumatu QA-projekt.',

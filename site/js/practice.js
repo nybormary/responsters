@@ -48,6 +48,10 @@ export function nextRound() {
   }
   p.focus({ preventScroll: true });
 }
+// RSP-22: after a mode switch the focus stays on the mode button, so a polite live region says the new question.
+export function announceQuestion() {
+  $('practice-status').textContent = $('prompt').getAttribute('aria-label');
+}
 // Easter egg (Maryna 2026-12-15, after the SFDIPOT run found it): picture files are named by code (img/429-art.jpg), so
 // DevTools give the answer away. We keep it and say so in two places (not the Console): Elements (a comment beside the
 // quiz picture) and Network (an X-Psst header on pictures, site/_headers).
@@ -56,6 +60,7 @@ const peekComment = () => `<!-- ${esc(t().peek).replace(/--/g, '-')} -->`;
 export function renderPractice() {
   if (!state.cur) return newRound();
   $('score').textContent = t().score(state.stats.r, state.stats.t, state.stats.s);
+  $('practice-status').textContent = ''; // RSP-22: the announced question is over once the round is redrawn
   const d = state.cur;
   $('stage').dataset.mode = state.mode;
   const p = $('prompt');
@@ -75,8 +80,9 @@ export function renderPractice() {
           hard
           ? `<div class="q">${t().qHard}</div><div class="bigcode">${d.c}</div>${d.done ? '' : `<button class="hintbtn" id="hint" aria-expanded="${!!d.hinted}" aria-controls="hint-out">${t().hint}</button>`}<p class="hint-out" id="hint-out" aria-live="polite">${d.hinted && !d.done ? t().hintIs(d.n) : ''}</p>`
           : `<div class="q">${t().qCode}</div><div class="bigcode">${d.c}</div><div class="bigstatus">${d.s}</div>`;
-  // Focus target for "Next": a group named after the question, so screen readers read it when focused.
-  p.tabIndex = -1;
+  // Focus target for "Next" and a Tab stop between the modes and the answers (RSP-22): a group named after the question,
+  // so screen readers read it when focused, also right after the page opens, when no mode switch has announced it.
+  p.tabIndex = 0;
   p.setAttribute('role', 'group');
   p.setAttribute(
     'aria-label',
@@ -88,6 +94,7 @@ export function renderPractice() {
           ? `${t().qHard} ${d.c}`
           : `${t().qCode} ${d.c} ${d.s}`,
   );
+  // Code → creature: the picture is the clue, so the option's name is the creature's name, then the scene in words (RSP-19).
   $('opts').innerHTML = d.opts
     .map((o) => {
       const st = d.done ? (o.c === d.c ? 'right' : o.c === d.pick ? 'wrong' : '') : '';
@@ -95,7 +102,7 @@ export function renderPractice() {
         return `<button class="opt hardopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.s}</b></button>`; // status names only, always in English
       return state.mode !== 'code'
         ? `<button class="opt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.c}</b><span>${o.s}</span></button>`
-        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${o.n}"><img src="${art(o.c)}" alt=""><i class="pr-sym">${clsSym(cls(o.c))}</i><span class="nm">${o.n}</span></button>`;
+        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${esc(`${o.n}. ${tx().cards[o.c].art}`)}"><img src="${art(o.c)}" alt=""><i class="pr-sym">${clsSym(cls(o.c))}</i><span class="nm">${o.n}</span></button>`;
     })
     .join('');
   $('result').innerHTML = d.done
