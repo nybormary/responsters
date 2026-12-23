@@ -48,6 +48,7 @@ export const TID = {
   gitLinks: 'git-links',
 
   // Practice (RSP-162): the answers of the current question and the feedback after an answer
+  mode: (id: string) => `mode-${id}`, // Practice mode button (RSP-22)
   answer: (code: number) => `answer-${code}`,
   anyAnswer: '[data-testid^="answer-"]',
   feedback: 'feedback',

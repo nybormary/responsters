@@ -464,6 +464,19 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Test algebra',
+        line: 'A new rubric in the Lab. The first problem: "The bus that never was".',
+        items: ['Four test levels on one real trip. Work out which is which.'],
+      },
+      pebbles: {
+        title: 'Pebbles and fixes',
+        items: [
+          'The look of the guest mnemonics.',
+          'The "Try it" link is on every card you can practise on the curl carousel.',
+          'Screen readers announce a mode change in Practice.',
+        ],
+      },
       guests: {
         title: 'The guest exhibition',
         line: 'Mnemonics and heuristics by other authors that I love now live in the zoo.',

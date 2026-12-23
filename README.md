@@ -31,7 +31,7 @@ The backlog in Jira is private, so here is where the process shows in public:
 - **Six languages:** Ukrainian, English, Polish, Danish, Lithuanian and Estonian. Every language has its own URLs (see [URLs](#urls)). On a link without a language, the site uses your saved choice, then the browser language, then English.
 - **A page per creature:** `/<lang>/http/<code>/`, e.g. `/en/http/404/`, so one creature can be found in search and shared.
 - **Git rubric:** git commands as cards, opened one door a day on the advent wall (`/<lang>/git/`), a page per command (`/<lang>/git/<command>/`).
-- **Lab:** my own mnemonics and schemes, e.g. test geometry: test types drawn on one product circle.
+- **Lab:** my own mnemonics and schemes, e.g. test geometry: test types drawn on one product circle; test algebra: test levels solved as unknowns A–D on one real bus trip.
 - **Playground:** hands-on practice where mistakes are safe. First attraction: the curl carousel, copy a request from (emulated) Chrome DevTools as cURL, change it in the terminal and see which status the server answers. Copying is real; the browser, DevTools, terminal and server are emulated, no request leaves the page.
 - **Guest exhibition:** mnemonics and heuristics by other authors (SPIES, SFDIPOT, SPIFFy so far), credited and linked, a page each, with a prompt we tried ourselves where there is one.
 - **What's new:** release notes for visitors, newest first.
@@ -49,10 +49,11 @@ The language is always the first part of the path, then the rubric. URLs end wit
 | `/<lang>/http/<code>/` | One creature, e.g. `/uk/http/401/` |
 | `/<lang>/git/` | The git rubric: the advent wall of git commands |
 | `/<lang>/git/<command>/` | One git card, e.g. `/en/git/stash/` |
-| `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle) |
+| `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle); `/<lang>/lab/algebra/` (test algebra), `/<lang>/lab/algebra/bus/` (test levels on one real trip) |
 | `/<lang>/sandbox/` | The Playground; `/<lang>/sandbox/curl/` (the curl carousel) |
 | `/<lang>/guests/` | The guest exhibition: pebbles; `/<lang>/guests/<id>/` one mnemonic, e.g. `/en/guests/spies/` |
 | `/<lang>/news/` | What's new |
+| `/ua/…` | 301 to the same page under `/uk/` (the language button says "UA", so people type it) |
 | `/`, `/http/`, `/http/<code>/`, and the same for every page above | No language: sends you to your language with the same hash. Use these in shared links and QR codes. |
 | Any missing address | The 404 page in your language (status 404): the path's language, otherwise your saved or browser language |
 | `/#collection`, `/#practice`, `/#traps` | Old links: land on the home page, which sends them on to `/<lang>/http/` with the same hash |
@@ -137,6 +138,7 @@ scripts/
                      per creature, the git wall and card pages, the Lab, Playground, guest exhibition and What's new pages and the
                      404 page; the chooser pages for links without a language, _redirects and sitemap.xml
   lab-circle.mjs     the Lab's product-circle pictures
+  lab-bus.mjs        the Lab's bus article: the route screen, the bus stop and the level icons
   ci-alert.mjs       the Slack alert of a red CI run
   check-font-sizes.mjs  checks font sizes in the CSS
   check-locales.mjs  checks that every language file has the same keys as en.js

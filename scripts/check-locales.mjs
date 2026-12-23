@@ -13,7 +13,7 @@ const en = (await load('i18n/en.js')).default;
 const { LOCALES } = await load('i18n/index.js');
 const { D } = await load('data/http/cards.js');
 const { PAIRS } = await load('data/http/traps.js');
-const { TOOLS } = await load('data/http/links.js');
+const { TOOLS, TRY } = await load('data/http/links.js');
 const { GIT, WALL, TILT } = await load('data/git/cards.js');
 const { GROUPS } = await load('data/git/groups.js');
 const { NEWS, KINDS } = await load('data/news.js');
@@ -124,11 +124,22 @@ for (const l of Object.keys(LOCALES))
   if (!files.includes(l + '.js')) problems.push(`index.js lists ${l}, but i18n/${l}.js doesn't exist`);
 
 // RSP-26: the carousel's cheat sheet has one text per flag the emulator knows (js/curl-emu.js FLAGS)
-const { FLAGS } = await load('js/curl-emu.js');
+const { FLAGS, PRESETS } = await load('js/curl-emu.js');
 if (en.sandbox.curl.flags.items.length !== FLAGS.length)
   problems.push(
     `en: sandbox.curl.flags.items has ${en.sandbox.curl.flags.items.length} texts, js/curl-emu.js FLAGS has ${FLAGS.length}`,
   );
+
+// RSP-271: every preset of the carousel has a "Try it" link on its own card, and every "Try it" (data/http/links.js TRY)
+// sits on an existing "What to test" item and opens an existing preset
+for (const code of Object.keys(PRESETS))
+  if (TRY[code]?.[1] !== code)
+    problems.push(`data/http/links.js: TRY has no "Try it" from card ${code} to its preset in js/curl-emu.js PRESETS`);
+for (const [code, [item, preset]] of Object.entries(TRY)) {
+  if (!Object.hasOwn(PRESETS, preset))
+    problems.push(`data/http/links.js: TRY ${code} opens preset ${preset}, js/curl-emu.js PRESETS has no such preset`);
+  if (!en.qa[code]?.[item]) problems.push(`data/http/links.js: TRY ${code} is on item ${item}, en.qa.${code} has none`);
+}
 
 // RSP-176: no Postman on the site (its desktop app installed agent instructions without asking, 2026-11). Every file in
 // site/ is searched. Locale files whose four rewritten "What to test" items and tool label wait for Maryna's approval of

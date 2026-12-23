@@ -462,6 +462,19 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Algebra testowania',
+        line: 'Nowa rubryka w Laboratorium. Pierwsze zadanie: „Autobus, którego nie było”.',
+        items: ['Cztery poziomy testowania na jednej prawdziwej podróży. Rozwiąż, który jest który.'],
+      },
+      pebbles: {
+        title: 'Kamyki i poprawki',
+        items: [
+          'Wygląd gościnnych mnemonik.',
+          'Link „Wypróbuj” jest na wszystkich kartach, które można przećwiczyć na karuzeli curl.',
+          'Czytnik ekranu ogłasza zmianę trybu w Treningu.',
+        ],
+      },
       guests: {
         title: 'Ekspozycja gościnna',
         line: 'Mnemoniki i heurystyki innych autorów, które lubię, zamieszkały teraz w zoo.',

@@ -17,6 +17,7 @@ import {
   focusRingsByTab,
 } from '../fixtures';
 import { PAIRS } from '../../site/data/http/traps.js';
+import { MODES } from '../../site/js/modes.js';
 
 // ── d6f8bf2f ────────────────────────────────────────────────────────────────────────────────────
 
@@ -417,6 +418,37 @@ test(
       await expect(pressed).not.toHaveAttribute('tabindex', '-1');
       await expect(app.trapsStatus).toHaveAttribute('role', 'status');
       await expect(app.trapsStatus).toContainText(t.cards[PAIRS[0].s[0] as keyof typeof t.cards].mean);
+    });
+  },
+);
+
+// RSP-22 (reopened 2026-12-16): the switch itself was silent, the redrawn buttons lost the focus.
+test(
+  'Practice mode switched with the keyboard: the focus stays on the mode button and the new question is announced',
+  { tag: [TAG.a11y] },
+  async ({ app, page }) => {
+    await test.step('open Practice: nothing to announce yet', async () => {
+      await app.open('practice');
+      await expect(app.practiceStatus).toHaveAttribute('role', 'status');
+      await expect(app.practiceStatus).toHaveAttribute('aria-live', 'polite');
+      await expect(app.practiceStatus).toBeEmpty();
+    });
+    // every mode once, the default one last: each step is a real switch
+    for (const { id } of [...MODES.slice(1), MODES[0]]) {
+      await test.step(`switch to "${id}": the button is pressed and focused, the status says the new question`, async () => {
+        await app.mode(id).focus();
+        await page.keyboard.press('Enter');
+        await expect(app.mode(id)).toHaveAttribute('aria-pressed', 'true');
+        await expect(app.view('practice').locator('[data-mode][aria-pressed="true"]')).toHaveCount(1);
+        await expect(app.mode(id)).toBeFocused();
+        const question = await app.question.getAttribute('aria-label');
+        expect(question).toBeTruthy();
+        await expect(app.practiceStatus).toHaveText(question as string);
+      });
+    }
+    await test.step('an answer: the announced question is cleared, only the result is left to read', async () => {
+      await app.answerPractice();
+      await expect(app.practiceStatus).toBeEmpty();
     });
   },
 );

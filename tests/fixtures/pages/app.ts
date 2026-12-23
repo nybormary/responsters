@@ -175,6 +175,16 @@ export class App {
   get practiceResult(): Locator {
     return this.view('practice').getByTestId('practice-result');
   }
+  /** RSP-22: a Practice mode button, the question block and the live region that says the question after a mode switch. */
+  mode(id: string): Locator {
+    return this.view('practice').getByTestId(TID.mode(id));
+  }
+  get question(): Locator {
+    return this.view('practice').getByTestId(TID.question);
+  }
+  get practiceStatus(): Locator {
+    return this.view('practice').getByTestId('practice-status');
+  }
   get nextButton(): Locator {
     return this.feedback.locator('button');
   }

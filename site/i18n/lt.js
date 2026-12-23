@@ -462,6 +462,19 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testavimo algebra',
+        line: 'Nauja rubrika Laboratorijoje. Pirmas uždavinys: „Autobusas, kurio nebuvo“.',
+        items: ['Keturi testavimo lygiai vienoje tikroje kelionėje. Išspręsk, kuris yra kuris.'],
+      },
+      pebbles: {
+        title: 'Akmenukai ir pataisymai',
+        items: [
+          'Svečių mnemonikų išvaizda.',
+          'Nuoroda „Išbandyk“ yra visose kortelėse, kurias galima išbandyti curl karuselėje.',
+          'Ekrano skaitytuvas praneša apie režimo pakeitimą Treniruotėje.',
+        ],
+      },
       guests: {
         title: 'Svečių ekspozicija',
         line: 'Kitų autorių mnemonikos ir euristikos, kurias mėgstu, dabar gyvena zoologijos sode.',

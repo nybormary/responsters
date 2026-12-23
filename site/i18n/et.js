@@ -459,6 +459,19 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testimise algebra',
+        line: 'Uus rubriik Laboris. Esimene ülesanne: „Buss, mida polnud“.',
+        items: ['Neli testimise taset ühel päris reisil. Lahenda, milline on milline.'],
+      },
+      pebbles: {
+        title: 'Kivikesed ja parandused',
+        items: [
+          'Külaliste mnemoonikate välimus.',
+          'Link „Proovi“ on kõigil kaartidel, mida saab curli karussellil harjutada.',
+          'Ekraanilugeja teatab režiimi vahetusest Harjutamises.',
+        ],
+      },
       guests: {
         title: 'Külalisnäitus',
         line: 'Teiste autorite mnemoonikad ja heuristikad, mida ma armastan, elavad nüüd loomaaias.',

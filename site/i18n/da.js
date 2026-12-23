@@ -459,6 +459,19 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'test-algebra': {
+        title: 'Testalgebra',
+        line: 'En ny rubrik i Laboratoriet. Den første opgave: “Bussen, der aldrig kom”.',
+        items: ['Fire testniveauer på én virkelig rejse. Find ud af, hvilket der er hvilket.'],
+      },
+      pebbles: {
+        title: 'Småsten og rettelser',
+        items: [
+          'Udseendet af gæsternes huskeregler.',
+          '“Prøv det”-linket er på alle kort, du kan øve i curl-karrusellen.',
+          'Skærmlæseren læser op, når du skifter tilstand i Træning.',
+        ],
+      },
       guests: {
         title: 'Gæsteudstilling',
         line: 'Huskeregler og heuristikker fra andre forfattere, som jeg holder af, bor nu i zooen.',

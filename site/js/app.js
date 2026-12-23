@@ -4,10 +4,10 @@ import { store } from './store.js';
 import { $ } from './util.js';
 import { state, loadLang } from './state.js';
 import { langFromPath, saveLang, syncCookie } from './lang.js';
-import { renderChrome, langOpen, langClose, langKeys } from './chrome.js';
+import { renderChrome, markMode, langOpen, langClose, langKeys } from './chrome.js';
 import { showLangHint, hideLangHint } from './lang-hint.js';
 import { renderCollection } from './collection.js';
-import { newRound, nextRound, renderPractice, answer, showHint } from './practice.js';
+import { newRound, nextRound, announceQuestion, renderPractice, answer, showHint } from './practice.js';
 import { renderTraps, scAnswer } from './traps.js';
 
 // Redraw the chrome and the current view.
@@ -51,8 +51,9 @@ document.addEventListener('click', (e) => {
     renderCollection();
   } else if (b.dataset.mode) {
     state.mode = b.dataset.mode;
-    renderChrome();
+    markMode();
     newRound();
+    announceQuestion();
   } else if (b.dataset.ans) {
     answer(+b.dataset.ans);
   } else if (b.id === 'next') {

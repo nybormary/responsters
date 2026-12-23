@@ -48,6 +48,10 @@ export function nextRound() {
   }
   p.focus({ preventScroll: true });
 }
+// RSP-22: after a mode switch the focus stays on the mode button, so a polite live region says the new question.
+export function announceQuestion() {
+  $('practice-status').textContent = $('prompt').getAttribute('aria-label');
+}
 // Easter egg (Maryna 2026-12-15, after the SFDIPOT run found it): picture files are named by code (img/429-art.jpg), so
 // DevTools give the answer away. We keep it and say so in two places (not the Console): Elements (a comment beside the
 // quiz picture) and Network (an X-Psst header on pictures, site/_headers).
@@ -56,6 +60,7 @@ const peekComment = () => `<!-- ${esc(t().peek).replace(/--/g, '-')} -->`;
 export function renderPractice() {
   if (!state.cur) return newRound();
   $('score').textContent = t().score(state.stats.r, state.stats.t, state.stats.s);
+  $('practice-status').textContent = ''; // RSP-22: the announced question is over once the round is redrawn
   const d = state.cur;
   $('stage').dataset.mode = state.mode;
   const p = $('prompt');

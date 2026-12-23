@@ -62,10 +62,6 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = path.join(ROOT, 'site');
 // BUILD_OUT=<folder> writes the build elsewhere (the noindex test builds several dates without touching dist/, RSP-199).
 const DIST = process.env.BUILD_OUT ? path.resolve(process.env.BUILD_OUT) : path.join(ROOT, 'dist');
-// Footer copyright (RSP-139): the first year, and the build year once it's later: "© 2026", then "© 2026–2027".
-const FIRST_YEAR = 2026;
-const BUILD_YEAR = new Date().getFullYear();
-const COPY = `© ${BUILD_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${BUILD_YEAR}` : FIRST_YEAR} Mnemozoo`;
 const ORIGIN = 'https://mnemozoo.com'; // canonical and hreflang links always name production
 const LANGS = Object.keys(LOCALES);
 // The app template (RSP-138): written per language, never served as is.
@@ -423,6 +419,11 @@ for (const [name, value] of [
   ['INDEX_UNTIL', INDEX_UNTIL_SET],
 ])
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`build-pages: ${name}=${value} is not YYYY-MM-DD`);
+// Footer copyright (RSP-139): the first year, and the build year once it's later: "© 2026", then "© 2026–2027". The year
+// comes from BUILD_DATE (RSP-262), so a pinned build is the same whenever it runs, and it turns at Copenhagen's midnight.
+const FIRST_YEAR = 2026;
+const BUILD_YEAR = Number(BUILD_DATE.slice(0, 4));
+const COPY = `© ${BUILD_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${BUILD_YEAR}` : FIRST_YEAR} Mnemozoo`;
 const INDEX_UNTIL = INDEX_UNTIL_SET > BUILD_DATE ? INDEX_UNTIL_SET : BUILD_DATE;
 if (INDEX_UNTIL_SET < BUILD_DATE)
   console.warn(
@@ -950,8 +951,12 @@ function newsPage(lang, tx) {
     return `<li class="news-entry" data-testid="news-entry-${e.id}">
             <time class="news-date" datetime="${e.date}">${esc(date(e.date))}</time>
             <div>
-              <h2>${esc(t.title)}</h2>
-              <p>${esc(t.line)}</p>
+              <h2>${esc(t.title)}</h2>${
+                t.line
+                  ? `
+              <p>${esc(t.line)}</p>`
+                  : ''
+              }
               <ul class="news-items">
               ${items}
               </ul>
@@ -1453,10 +1458,12 @@ function redirects() {
   const notFound = LANGS.map((l) => `/${l}/*  /${l}/404.html  404`);
   // Netlify reads dist/_redirects BEFORE the [[redirects]] in netlify.toml, so the catch-all 404 rules above would hide
   // them. They live here, first (found by Copilot code review, PR #31): the old Netlify address goes to the own domain
-  // (RSP-136); scanners asking for /security.txt go to the file (RSP-137, RFC 9116).
+  // (RSP-136); scanners asking for /security.txt go to the file (RSP-137, RFC 9116); /ua/… goes to
+  // the same page under /uk/ (RSP-256): the language button says "UA", so people type it.
   const first = [
     'https://responsters.netlify.app/*  https://mnemozoo.com/:splat  301!',
     '/security.txt  /.well-known/security.txt  301!',
+    '/ua/*  /uk/:splat  301!',
   ];
   const rules = first.concat(notFound);
   // RSP-183: no rule may depend on the visitor's language or cookie (Language=, Cookie=), see above.
