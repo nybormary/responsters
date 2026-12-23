@@ -154,6 +154,7 @@ docs/
   workflows/ui-tests.yml   CI: Playwright tests on every pull request
   workflows/prod-smoke.yml production smoke, started by hand (Actions → Production smoke → Run workflow)
   copilot-instructions.md  rules for AI assistants, incl. how tests are written
+CLAUDE.md          how we work with Claude Code (imports the rules above); .claude/settings.json: what it asks before doing
 playwright.config.ts  test targets; screen sizes are in tests/fixtures/screens.ts
 netlify.toml       publish folder and the rule that skips builds without site changes
 ```

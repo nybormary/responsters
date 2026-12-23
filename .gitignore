@@ -19,3 +19,7 @@ playwright-report/
 # Playwright: blob reports and auth state
 blob-report/
 playwright/.auth/
+# Claude Code: personal settings and notes; shared ones are CLAUDE.md and .claude/settings.json
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
