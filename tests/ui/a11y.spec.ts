@@ -485,3 +485,22 @@ test(
     }
   },
 );
+
+// RSP-19 (Maryna, 2026-12-23): in "Code → creature" the pictures are the clue, a screen reader heard only the names.
+test(
+  'Code → creature: each answer is named after the creature and then its picture in words',
+  { tag: [TAG.a11y] },
+  async ({ app, texts: t }) => {
+    await app.open('practice');
+    await app.mode('code').click();
+    const answers = app.view('practice').locator(TID.anyAnswer);
+    await expect(answers).toHaveCount(4);
+    for (const answer of await answers.all()) {
+      const code = Number((await answer.getAttribute('data-ans')) ?? 0);
+      const name = await answer.innerText();
+      await test.step(`${code} ${name}`, async () => {
+        await expect(answer).toHaveAccessibleName(`${name}. ${t.cards[code as keyof typeof t.cards].art}`);
+      });
+    }
+  },
+);

@@ -94,6 +94,7 @@ export function renderPractice() {
           ? `${t().qHard} ${d.c}`
           : `${t().qCode} ${d.c} ${d.s}`,
   );
+  // Code → creature: the picture is the clue, so the option's name is the creature's name, then the scene in words (RSP-19).
   $('opts').innerHTML = d.opts
     .map((o) => {
       const st = d.done ? (o.c === d.c ? 'right' : o.c === d.pick ? 'wrong' : '') : '';
@@ -101,7 +102,7 @@ export function renderPractice() {
         return `<button class="opt hardopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.s}</b></button>`; // status names only, always in English
       return state.mode !== 'code'
         ? `<button class="opt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.c}</b><span>${o.s}</span></button>`
-        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${o.n}"><img src="${art(o.c)}" alt=""><i class="pr-sym">${clsSym(cls(o.c))}</i><span class="nm">${o.n}</span></button>`;
+        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${esc(`${o.n}. ${tx().cards[o.c].art}`)}"><img src="${art(o.c)}" alt=""><i class="pr-sym">${clsSym(cls(o.c))}</i><span class="nm">${o.n}</span></button>`;
     })
     .join('');
   $('result').innerHTML = d.done
