@@ -15,6 +15,7 @@ import {
   controlBorderContrasts,
   type Mark,
   focusRingsByTab,
+  TID,
 } from '../fixtures';
 import { PAIRS } from '../../site/data/http/traps.js';
 import { MODES } from '../../site/js/modes.js';
@@ -450,5 +451,37 @@ test(
       await app.answerPractice();
       await expect(app.practiceStatus).toBeEmpty();
     });
+  },
+);
+
+// RSP-22 (Maryna, VoiceOver, 2026-12-23): Tab went from the modes straight to the answers, so the question was never read.
+test(
+  'Practice with the keyboard: Tab goes from the modes to the question, then to the first answer',
+  { tag: [TAG.a11y] },
+  async ({ app, page }) => {
+    await app.open('practice');
+    // the default mode first, as the page opens: nothing has announced the question yet
+    for (const { id } of MODES) {
+      await test.step(`mode "${id}": the question is the stop between the modes and the answers, named after itself`, async () => {
+        if (id !== MODES[0].id) {
+          await app.mode(id).focus();
+          await page.keyboard.press('Enter');
+          await expect(app.mode(id)).toHaveAttribute('aria-pressed', 'true');
+        }
+        await app.mode(MODES[MODES.length - 1].id).focus();
+        await page.keyboard.press('Tab');
+        await expect(app.question).toBeFocused();
+        await expect(app.question).toHaveRole('group');
+        await expect(app.question).toHaveAccessibleName(/\S/);
+        if (id === 'art') {
+          const alt = await app.question.locator('img').getAttribute('alt');
+          expect(alt).toBeTruthy();
+          expect(await app.question.getAttribute('aria-label')).toContain(alt as string);
+        }
+        if (id === 'hard') await page.keyboard.press('Tab'); // the hint button is inside the question
+        await page.keyboard.press('Tab');
+        await expect(app.view('practice').locator(TID.anyAnswer).first()).toBeFocused();
+      });
+    }
   },
 );

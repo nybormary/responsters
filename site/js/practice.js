@@ -80,8 +80,9 @@ export function renderPractice() {
           hard
           ? `<div class="q">${t().qHard}</div><div class="bigcode">${d.c}</div>${d.done ? '' : `<button class="hintbtn" id="hint" aria-expanded="${!!d.hinted}" aria-controls="hint-out">${t().hint}</button>`}<p class="hint-out" id="hint-out" aria-live="polite">${d.hinted && !d.done ? t().hintIs(d.n) : ''}</p>`
           : `<div class="q">${t().qCode}</div><div class="bigcode">${d.c}</div><div class="bigstatus">${d.s}</div>`;
-  // Focus target for "Next": a group named after the question, so screen readers read it when focused.
-  p.tabIndex = -1;
+  // Focus target for "Next" and a Tab stop between the modes and the answers (RSP-22): a group named after the question,
+  // so screen readers read it when focused, also right after the page opens, when no mode switch has announced it.
+  p.tabIndex = 0;
   p.setAttribute('role', 'group');
   p.setAttribute(
     'aria-label',
