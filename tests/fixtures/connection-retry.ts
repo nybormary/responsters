@@ -5,10 +5,11 @@ import { resolveTarget } from '../targets';
 
 /**
  * Node's names (route.fetch) and Chrome's (page.goto). ETIMEDOUT was added after PR #55 (job 134079285751): the preview
- * stopped answering on /data/http/classes.js; Chrome's names after PR #86 (job 158897204074).
+ * stopped answering on /data/http/classes.js; Chrome's names after PR #86 (job 158897204074); Playwright's own timeout
+ * of a request after the same PR (job 158901656849): the preview left one unanswered until the test ran out of time.
  */
 const CONNECTION_ERROR =
-  /ECONNRESET|ECONNREFUSED|ECONNABORTED|ETIMEDOUT|socket hang up|net::ERR_CONNECTION_(RESET|REFUSED|ABORTED|CLOSED|TIMED_OUT)/;
+  /ECONNRESET|ECONNREFUSED|ECONNABORTED|ETIMEDOUT|socket hang up|route\.fetch: .*(Timeout|timed out)|net::ERR_CONNECTION_(RESET|REFUSED|ABORTED|CLOSED|TIMED_OUT)/;
 
 /**
  * Only deploy previews get that try: the link between the GitHub runner and a Netlify preview is the known weak spot.

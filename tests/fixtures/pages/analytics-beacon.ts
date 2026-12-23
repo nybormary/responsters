@@ -20,9 +20,12 @@ export const PRODUCTION_HOST = 'mnemozoo.com';
  */
 const NOT_NEEDED = new Set(['image', 'font', 'stylesheet', 'media']);
 
+/** How long one request may stay unanswered: two tries fit into the test's 30 s. */
+const FETCH_TIMEOUT = 8_000;
+
 /** Fetches `url` for a routed request; a connection-level error on a preview gets one more try (connection-retry.ts). */
 const fetchOnceMore = (route: Route, url: string): Promise<APIResponse> =>
-  onceMoreOnReset(new URL(url).pathname, () => route.fetch({ url, maxRedirects: 0 }));
+  onceMoreOnReset(new URL(url).pathname, () => route.fetch({ url, maxRedirects: 0, timeout: FETCH_TIMEOUT }));
 
 /** A beacon tag the loader added: its script address and its data-cf-beacon settings. */
 export type BeaconTag = { src: string; settings: string | null };
