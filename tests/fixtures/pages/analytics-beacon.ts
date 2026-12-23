@@ -1,7 +1,6 @@
 // The Cloudflare Web Analytics beacon on a page (RSP-175): the loader the build puts in every page a visitor stays on,
 // and the beacon tag it adds on mnemozoo.com. Requests to the beacon are always blocked in tests (../analytics.ts).
 import {
-  test,
   type APIResponse,
   type Browser,
   type BrowserContext,
@@ -10,7 +9,7 @@ import {
   type ViewportSize,
 } from '@playwright/test';
 import { ANALYTICS_HOSTS, blockAnalytics } from '../analytics';
-import { resolveTarget } from '../../targets';
+import { onceMoreOnReset } from '../connection-retry';
 
 /** The production domain: the only host the loader adds the beacon on. */
 export const PRODUCTION_HOST = 'mnemozoo.com';
@@ -21,35 +20,9 @@ export const PRODUCTION_HOST = 'mnemozoo.com';
  */
 const NOT_NEEDED = new Set(['image', 'font', 'stylesheet', 'media']);
 
-/**
- * Connection-level errors (never an HTTP status, never an assertion) that get one more try (RSP-204). ETIMEDOUT was
- * added after PR #55 (job 134079285751): the preview stopped answering on /data/http/classes.js.
- */
-const CONNECTION_ERROR = /ECONNRESET|ECONNREFUSED|ECONNABORTED|ETIMEDOUT|socket hang up/;
-
-/**
- * Only deploy previews get that try: the link between the GitHub runner and a Netlify preview is the known weak spot.
- * On production a connection error is a real signal (visitors can't reach the site either), so it fails at once.
- */
-const RETRY_CONNECTION = resolveTarget(process.env).name === 'preview';
-
-/**
- * Fetches `url` for a routed request; on a preview, after a connection-level error tries once more and records it,
- * so a reset is handled visibly: an annotation in the report and a line in the run log. Any other error fails as
- * before.
- */
-async function fetchOnceMore(route: Route, url: string): Promise<APIResponse> {
-  try {
-    return await route.fetch({ url, maxRedirects: 0 });
-  } catch (e) {
-    const message = (e instanceof Error ? e.message : String(e)).split('\n')[0];
-    if (!RETRY_CONNECTION || !CONNECTION_ERROR.test(message)) throw e;
-    const description = `${new URL(url).pathname}: ${message}; tried once more`;
-    test.info().annotations.push({ type: 'connection retry (RSP-204)', description });
-    console.warn(`connection retry (RSP-204) ${description}`);
-    return route.fetch({ url, maxRedirects: 0 });
-  }
-}
+/** Fetches `url` for a routed request; a connection-level error on a preview gets one more try (connection-retry.ts). */
+const fetchOnceMore = (route: Route, url: string): Promise<APIResponse> =>
+  onceMoreOnReset(new URL(url).pathname, () => route.fetch({ url, maxRedirects: 0 }));
 
 /** A beacon tag the loader added: its script address and its data-cf-beacon settings. */
 export type BeaconTag = { src: string; settings: string | null };

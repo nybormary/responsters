@@ -40,9 +40,10 @@ test(
         const paths = preloaded.map((f) => f.path).sort();
         // The first screen of this test's screen, and of every screen the tests use: a font the home page shows
         // above the fold only on a wide screen is still preloaded for everyone (the build has one list per page).
-        const firstScreens = await Promise.all(
-          Object.values(SCREENS).map(({ viewport }) => preloads.firstScreenFontFiles(browser, p.path, viewport)),
-        );
+        // One after another: opened all at once, they made the deploy preview reset connections (PR #86).
+        const firstScreens: string[][] = [];
+        for (const { viewport } of Object.values(SCREENS))
+          firstScreens.push(await preloads.firstScreenFontFiles(browser, p.path, viewport));
         const mine = Object.values(SCREENS).findIndex(({ viewport }) => viewport.width === page.viewportSize()?.width);
         const firstScreen = firstScreens[mine];
         const anyScreen = new Set(firstScreens.flat());
