@@ -1292,7 +1292,6 @@ export default {
         post: 'mainai su serveriu',
       },
       back: 'Į visas git korteles',
-      nav: { label: 'Gretimos kortelės', prev: 'Ankstesnė:', next: 'Kita:' },
       homeText: 'Git komandos kaip buitinės scenos.',
       homeEnter: 'Į git korteles →',
     },

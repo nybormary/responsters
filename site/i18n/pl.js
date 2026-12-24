@@ -1293,7 +1293,6 @@ export default {
         post: 'wymiana z serwerem',
       },
       back: 'Do wszystkich kart gita',
-      nav: { label: 'Sąsiednie karty', prev: 'Poprzednia:', next: 'Następna:' },
       homeText: 'Polecenia gita jako scenki z codzienności.',
       homeEnter: 'Do kart gita →',
     },

@@ -82,7 +82,7 @@ test(
 
 test.describe('The chosen sorting of the git cards is remembered', () => {
   test(
-    'The chosen sorting of the git cards is remembered after a reload; previous and next on a card page still follow the process @Te1b69ddd',
+    'The chosen sorting of the git cards is remembered after a reload and a visit to a card page, which has no day row any more @Te1b69ddd',
     { tag: [TAG.git] },
     async ({ gitCards, gitCardPage, lang, texts, page }) => {
       const after = texts.git.after;
@@ -93,18 +93,11 @@ test.describe('The chosen sorting of the git cards is remembered', () => {
       await page.reload();
       await expectSorted(gitCards, sort);
 
-      const i = 1 + Math.floor(Math.random() * (BY_PROCESS.length - 2));
-      const [prev, own, next] = BY_PROCESS.slice(i - 1, i + 2);
-      await test.step(`${own.name}: previous ${prev.name}, next ${next.name}, without the word "day"`, async () => {
+      const own = GIT_CARDS[Math.floor(Math.random() * GIT_CARDS.length)];
+      await test.step(`${own.name}: its card page has no day row after the advent`, async () => {
         await gitCards.card(own.id).click();
-        await expect(gitCardPage.dayRow).toHaveAccessibleName(after.nav.label);
-        for (const [link, g, text] of [
-          [gitCardPage.dayPrev, prev, after.nav.prev],
-          [gitCardPage.dayNext, next, after.nav.next],
-        ] as const) {
-          await expect(link).toHaveAttribute('href', `/${lang}/git/${g.id}/`);
-          await expect(link).toHaveAccessibleName(new RegExp(`^${text} ${g.name.replace('.', '\\.')}\\b`));
-        }
+        await expect(gitCardPage.card).toBeVisible();
+        await expect(gitCardPage.dayRow).toBeHidden();
       });
       await test.step('the link back leads to the cards, still sorted the same way', async () => {
         // the bottom link is for phones; from 900px it is hidden and the breadcrumbs lead back (detail.css)

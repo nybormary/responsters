@@ -1290,7 +1290,6 @@ export default {
         post: 'vahetus serveriga',
       },
       back: 'Tagasi kõigi git-kaartide juurde',
-      nav: { label: 'Naaberkaardid', prev: 'Eelmine:', next: 'Järgmine:' },
       homeText: 'Git-käsud igapäevaste stseenidena.',
       homeEnter: 'Vaata git-kaarte →',
     },

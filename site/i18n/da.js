@@ -1286,7 +1286,6 @@ export default {
         post: 'udveksling med serveren',
       },
       back: 'Til alle git-kort',
-      nav: { label: 'Nabokort', prev: 'Forrige:', next: 'Næste:' },
       homeText: 'Git-kommandoer som scener fra hverdagen.',
       homeEnter: 'Se git-kortene →',
     },

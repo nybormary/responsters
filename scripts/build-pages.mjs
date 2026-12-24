@@ -556,12 +556,12 @@ function creaturePage(lang, tx, d) {
 
 /**
  * The card order by meaning (RSP-226, RSP-197; Maryna 2026-11-27): the advent days in order (a learning path), then
- * cards added after the season in GIT order. Previous / next on a card page follow it, also after the advent.
+ * cards added after the season in GIT order. The day row of a card page follows it during the advent, the card grid after it.
  */
 const ORDER = [...GIT.filter((g) => g.day).sort((a, b) => a.day - b.day), ...GIT.filter((g) => !g.day)];
 
 /**
- * The day row under the card (RSP-226; layout of 2026-11-28): previous day left, this day centred, next day right.
+ * The day row under the card, during the advent only (RSP-226, RSP-197; layout of 2026-11-28): previous day left, this day centred, next day right.
  * A neighbour is a 48px circle with its day number and an arrow, filled with the neighbour's group colour (Maryna:
  * round, no command, big enough for a finger); this day is a filled ink circle; a day that hasn't come is a dashed,
  * dimmed circle without an arrow and without a link. The words ("Previous: Day 12 git switch", "from 14 December")
@@ -576,19 +576,14 @@ function gitDays(lang, tx, g) {
     const date = adventDay(x.day);
     const open = BUILD_DATE >= date;
     const shown = x.day ? String(x.day) : esc(x.name.replace(/^git /, ''));
-    const words = inAfter(
-      `${esc(n[dir])} ${x.day ? esc(n.day(x.day)) + ' ' : ''}${esc(x.name)}`,
-      `${esc(tx.git.after.nav[dir])} ${esc(x.name)}`,
-    );
+    const words = `${esc(n[dir])} ${x.day ? esc(n.day(x.day)) + ' ' : ''}${esc(x.name)}`;
     const arrow = `<span class="g-day-arrow" aria-hidden="true">${dir === 'prev' ? '←' : '→'}</span>`;
     const num = `<span class="g-day-num" aria-hidden="true">${shown}</span>`;
     return `<a class="g-day g-day-${dir}${open ? '' : ' locked'}"${open ? ` href="${gitUrl(lang, x.id)}"` : ''} style="--day-c: ${GROUPS[x.group].c}" data-testid="git-day-${dir}" data-date="${date}" data-href="${gitUrl(lang, x.id)}"><span class="sr-only">${words}</span><span class="g-day-from sr-only">, ${esc(n.from(dayMonth(lang, date)))}</span>${dir === 'prev' ? arrow + num : num + arrow}</a>`;
   };
   const own = g.day ? ` data-id="${g.id}" data-date="${adventDay(g.day)}"` : '';
-  const now = g.day
-    ? `<span class="sr-only in-advent">${esc(n.day(g.day))}</span><span aria-hidden="true">${g.day}</span>`
-    : '';
-  return `<nav class="g-days" aria-label="${esc(adventOver ? tx.git.after.nav.label : n.label)}" data-label-after="${esc(tx.git.after.nav.label)}" data-testid="git-days"${own}>${side(ORDER[i - 1], 'prev')} <span class="g-day-now" data-testid="git-day-now">${now}</span> ${side(ORDER[i + 1], 'next')}</nav>`;
+  const now = g.day ? `<span class="sr-only">${esc(n.day(g.day))}</span><span aria-hidden="true">${g.day}</span>` : '';
+  return `<nav class="g-days in-advent" aria-label="${esc(n.label)}" data-testid="git-days"${own}>${side(ORDER[i - 1], 'prev')} <span class="g-day-now" data-testid="git-day-now">${now}</span> ${side(ORDER[i + 1], 'next')}</nav>`;
 }
 
 /** One git card page in one language (RSP-199): the HTTP card page layout with the git card and its sections. */

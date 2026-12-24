@@ -134,10 +134,7 @@ function paintConf(box) {
 }
 
 const days = document.querySelector('[data-testid="git-days"]');
-if (days) {
-  paintDays(days);
-  if (adventOver()) days.setAttribute('aria-label', days.dataset.labelAfter);
-}
+if (days) paintDays(days);
 const conf = document.querySelector('[data-testid="git-conf"]');
 if (conf) paintConf(conf);
 const page = document.querySelector('[data-testid="advent-page"]');

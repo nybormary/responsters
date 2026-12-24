@@ -1318,7 +1318,6 @@ export default {
         post: 'sync with a remote',
       },
       back: 'Back to all git cards',
-      nav: { label: 'Neighbouring cards', prev: 'Previous:', next: 'Next:' },
       homeText: 'Git commands as everyday scenes.',
       homeEnter: 'See the git cards →',
     },

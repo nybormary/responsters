@@ -90,4 +90,5 @@ grid. The git page, the card pages and the home page carry both versions: `in-ad
 
 `site/js/git-cards.js` sorts the cards by process (the default, `ORDER` in the build), by alphabet (the command without
 "git " and a leading dot) or by groups (`GROUPS` order, by process inside a group). It moves the cards in the HTML, so Tab
-follows the screen. The choice is saved as `gitty.sort`. Previous / next on a card page always follow the process.
+follows the screen. The choice is saved as `gitty.sort`. The day row under a card is
+shown during the advent only.
