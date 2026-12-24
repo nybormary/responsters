@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         id: checkout
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         id: node
         with:
           node-version: 22
@@ -44,7 +44,7 @@ jobs:
       - name: Keep the HTML report
         id: report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report-prod-smoke-${{ github.run_number }}
           path: playwright-report/
