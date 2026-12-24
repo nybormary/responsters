@@ -36,12 +36,12 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         id: checkout
         with:
           fetch-depth: 0 # full history, to compare the PR with master
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         id: node
         with:
           node-version: 22
@@ -193,7 +193,7 @@ jobs:
       - name: Keep the HTML report
         id: report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report-pr-${{ github.event.pull_request.number }}
           path: playwright-report/
