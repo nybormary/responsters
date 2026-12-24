@@ -1,0 +1,25 @@
+# Dependency updates (RSP-149): one grouped PR a month for npm and one for GitHub Actions.
+# Everything in package.json is a dev tool: the site ships no npm packages, so these PRs publish nothing.
+# Never "fix" an alert with `npm audit fix --force`: it moves @testomatio/reporter back to 1.0.15.
+# Alerts themselves are switched on in the repo settings (Advanced Security), not here.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ['*']
+    commit-message:
+      prefix: 'RSP-149: deps'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: 'RSP-149: deps'
