@@ -313,5 +313,4 @@ export { textsFor, langName, LANGS, type Lang, type Texts } from './texts';
 export { dayMonth, addDays } from '../../site/js/util.js';
 // Analytics beacon (RSP-175).
 export { AnalyticsBeacon, BeaconRequests, PRODUCTION_HOST, type BeaconTag } from './pages/analytics-beacon';
-export { CAROUSEL_BEACON } from './known-issues';
 export { ANALYTICS_HOSTS } from './analytics';
