@@ -1280,6 +1280,22 @@ export default {
       revealed: (n, cmd) => `Diena ${n}: ${cmd}. Paspausk dar kartą, kad atidarytum kortelę.`,
     },
     groups: { start: 'Įkurtuvės', home: 'Namuose', visit: 'Vizitas', archive: 'Palėpė', post: 'Paštas' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} git komandos penkiose grupėse. Bakst!`,
+      sort: { label: 'Kortelių tvarka', process: 'Pagal procesą', alphabet: 'Pagal abėcėlę', groups: 'Pagal grupes' },
+      groups: {
+        start: 'nauja repozitorija',
+        home: 'pakeitimai prieš commit',
+        visit: 'būsena ir istorija',
+        archive: 'commit, šakos ir žymės',
+        post: 'mainai su serveriu',
+      },
+      back: 'Į visas git korteles',
+      nav: { label: 'Gretimos kortelės', prev: 'Ankstesnė:', next: 'Kita:' },
+      homeText: 'Git komandos kaip buitinės scenos.',
+      homeEnter: 'Į git korteles →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

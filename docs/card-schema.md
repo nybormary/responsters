@@ -79,3 +79,15 @@ value older than the build date is ignored.
 The build writes each door's state and the home page's Git enclosure as on the build date (`BUILD_DATE`): that is
 what search engines and visitors without JS get, and it decides `noindex` and the sitemap. `site/js/advent.js`
 repaints both by the visitor's own date, so nothing needs a deploy on the day a door opens.
+
+### After the advent (RSP-197)
+
+From 1 January of the year after `ADVENT_START`, by the visitor's date, `/<lang>/git/` shows every card open in an even
+grid. The git page, the card pages and the home page carry both versions: `in-advent` and `after-advent` parts (texts in
+`git.after` of every `site/i18n/<lang>.js`). `<html data-advent="over">` picks one: the build writes it on its own date
+(what visitors without JS get), an inline script in the head corrects it before the first paint. No deploy is needed on
+1 January.
+
+`site/js/git-cards.js` sorts the cards by process (the default, `ORDER` in the build), by alphabet (the command without
+"git " and a leading dot) or by groups (`GROUPS` order, by process inside a group). It moves the cards in the HTML, so Tab
+follows the screen. The choice is saved as `gitty.sort`. Previous / next on a card page always follow the process.

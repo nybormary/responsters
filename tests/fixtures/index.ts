@@ -36,6 +36,7 @@ import { CardPage } from './pages/card-page';
 import { GitCardPage } from './pages/git-card-page';
 import { HomePage } from './pages/home-page';
 import { AdventWall } from './pages/advent-wall';
+import { GitCards } from './pages/git-cards';
 import { SiteChrome } from './pages/site-chrome';
 import { PageHead } from './pages/page-head';
 import { Breadcrumbs } from './pages/breadcrumbs';
@@ -79,6 +80,7 @@ type Fixtures = {
   gitCardPage: GitCardPage;
   homePage: HomePage;
   adventWall: AdventWall;
+  gitCards: GitCards;
   site: SiteChrome;
   head: PageHead;
   crumbs: Breadcrumbs;
@@ -218,6 +220,9 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
   adventWall: async ({ page }, use) => {
     await use(new AdventWall(page));
   },
+  gitCards: async ({ page }, use) => {
+    await use(new GitCards(page));
+  },
   site: async ({ page }, use) => {
     await use(new SiteChrome(page));
   },
@@ -285,6 +290,7 @@ export type { LanguageMenu } from './pages/language-menu';
 export type { CardPage } from './pages/card-page';
 export { ORIGIN, type HomePage } from './pages/home-page';
 export { AdventWall } from './pages/advent-wall';
+export { GIT_SORTS, GIT_GROUPS, type GitCards, type GitSort } from './pages/git-cards';
 export type { PageHead } from './pages/page-head';
 export type { Breadcrumbs } from './pages/breadcrumbs';
 export type { SiteChrome } from './pages/site-chrome';

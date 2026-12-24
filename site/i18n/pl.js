@@ -1281,6 +1281,22 @@ export default {
       revealed: (n, cmd) => `Dzień ${n}: ${cmd}. Naciśnij jeszcze raz, aby otworzyć kartę.`,
     },
     groups: { start: 'Przeprowadzka', home: 'W domu', visit: 'Wizyta', archive: 'Strych', post: 'Poczta' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} poleceń gita w pięciu grupach. Tyk!`,
+      sort: { label: 'Kolejność kart', process: 'Według procesu', alphabet: 'Alfabetycznie', groups: 'Według grup' },
+      groups: {
+        start: 'nowe repozytorium',
+        home: 'zmiany przed commitem',
+        visit: 'stan i historia',
+        archive: 'commity, gałęzie i tagi',
+        post: 'wymiana z serwerem',
+      },
+      back: 'Do wszystkich kart gita',
+      nav: { label: 'Sąsiednie karty', prev: 'Poprzednia:', next: 'Następna:' },
+      homeText: 'Polecenia gita jako scenki z codzienności.',
+      homeEnter: 'Do kart gita →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

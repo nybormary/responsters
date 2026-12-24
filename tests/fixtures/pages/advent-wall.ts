@@ -20,7 +20,7 @@ export class AdventWall {
   async open(lang: Lang): Promise<Response> {
     const response = await this.page.goto(`/${lang}/git/`);
     if (!response) throw new Error(`no response for /${lang}/git/`);
-    await expect(this.wall).toBeVisible();
+    await expect(this.root).toBeVisible(); // not the wall: from 1 January by the real date it is hidden (RSP-197)
     return response;
   }
 

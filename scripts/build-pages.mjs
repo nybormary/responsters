@@ -437,6 +437,19 @@ const ADVENT_DAYS = GIT.filter((g) => g.day).length;
 const adventDay = (day) => addDays(ADVENT_START, (day ?? ADVENT_DAYS + 1) - 1);
 /** True when the advent has started on the build date (the wall is indexed, the home enclosure is open). */
 const adventStarted = BUILD_DATE >= ADVENT_START;
+/**
+ * After the advent (RSP-197): from 1 January, by the visitor's date, the git page shows every card in an even grid
+ * instead of the wall, and the texts about the advent change on the git page, the card pages and the home page. The
+ * pages carry both versions (inAfter, classes in-advent / after-advent in base.css) and <html data-advent="over"> picks
+ * one: the build writes it on its own date (the fallback without JS), the inline script corrects it by the visitor's
+ * date before the first paint, so nothing flashes and no deploy is needed on 1 January.
+ */
+const AFTER_ADVENT = `${Number(ADVENT_START.slice(0, 4)) + 1}-01-01`;
+const adventOver = BUILD_DATE >= AFTER_ADVENT;
+const ADVENT_ATTR = adventOver ? ' data-advent="over"' : '';
+const ADVENT_SCRIPT = `<script>if (new Date() >= new Date(${Number(AFTER_ADVENT.slice(0, 4))}, 0, 1)) document.documentElement.dataset.advent = 'over'; else delete document.documentElement.dataset.advent;</script>`;
+/** One text during the advent, another after it (ready HTML both). */
+const inAfter = (during, after) => `<span class="in-advent">${during}</span><span class="after-advent">${after}</span>`;
 /** The group colour for the page's --cls accent. */
 const gitColourVar = (g) => GROUPS[g.group].c || 'var(--line)';
 /** True when the card's advent day has been reached on the build date. */
@@ -563,14 +576,19 @@ function gitDays(lang, tx, g) {
     const date = adventDay(x.day);
     const open = BUILD_DATE >= date;
     const shown = x.day ? String(x.day) : esc(x.name.replace(/^git /, ''));
-    const words = `${esc(n[dir])} ${x.day ? esc(n.day(x.day)) + ' ' : ''}${esc(x.name)}`;
+    const words = inAfter(
+      `${esc(n[dir])} ${x.day ? esc(n.day(x.day)) + ' ' : ''}${esc(x.name)}`,
+      `${esc(tx.git.after.nav[dir])} ${esc(x.name)}`,
+    );
     const arrow = `<span class="g-day-arrow" aria-hidden="true">${dir === 'prev' ? '←' : '→'}</span>`;
     const num = `<span class="g-day-num" aria-hidden="true">${shown}</span>`;
     return `<a class="g-day g-day-${dir}${open ? '' : ' locked'}"${open ? ` href="${gitUrl(lang, x.id)}"` : ''} style="--day-c: ${GROUPS[x.group].c}" data-testid="git-day-${dir}" data-date="${date}" data-href="${gitUrl(lang, x.id)}"><span class="sr-only">${words}</span><span class="g-day-from sr-only">, ${esc(n.from(dayMonth(lang, date)))}</span>${dir === 'prev' ? arrow + num : num + arrow}</a>`;
   };
   const own = g.day ? ` data-id="${g.id}" data-date="${adventDay(g.day)}"` : '';
-  const now = g.day ? `<span class="sr-only">${esc(n.day(g.day))}</span><span aria-hidden="true">${g.day}</span>` : '';
-  return `<nav class="g-days" aria-label="${esc(n.label)}" data-testid="git-days"${own}>${side(ORDER[i - 1], 'prev')} <span class="g-day-now" data-testid="git-day-now">${now}</span> ${side(ORDER[i + 1], 'next')}</nav>`;
+  const now = g.day
+    ? `<span class="sr-only in-advent">${esc(n.day(g.day))}</span><span aria-hidden="true">${g.day}</span>`
+    : '';
+  return `<nav class="g-days" aria-label="${esc(adventOver ? tx.git.after.nav.label : n.label)}" data-label-after="${esc(tx.git.after.nav.label)}" data-testid="git-days"${own}>${side(ORDER[i - 1], 'prev')} <span class="g-day-now" data-testid="git-day-now">${now}</span> ${side(ORDER[i + 1], 'next')}</nav>`;
 }
 
 /** One git card page in one language (RSP-199): the HTTP card page layout with the git card and its sections. */
@@ -580,10 +598,10 @@ function gitPage(lang, tx, g) {
   const title = t.title ? `${g.name}: ${t.title}` : g.name;
   const description = (t.does?.text || '').replace(/`/g, '');
   const menu = langMenu(lang, (l) => gitUrl(l, g.id), LANG_NAMES, tx.ui.lang);
-  const back = `<a class="back" href="${gitHome(lang)}">← ${esc(ui.back)}</a>`;
+  const back = `<a class="back" href="${gitHome(lang)}">← ${inAfter(esc(ui.back), esc(tx.git.after.back))}</a>`;
 
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${ADVENT_ATTR}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -592,6 +610,7 @@ function gitPage(lang, tx, g) {
     <link rel="canonical" href="${ORIGIN}${gitUrl(lang, g.id)}" />
     ${alternates((l) => gitUrl(l, g.id))}
     ${ICONS}
+    ${ADVENT_SCRIPT}
     ${styles('git')}
     ${preloads('creature', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -641,6 +660,10 @@ const LOCK = `<svg class="door-lock" aria-hidden="true" width="22" height="22" v
 const doorCmd = (name) =>
   name.startsWith('git ') ? `<span class="door-git">git </span>${esc(name.slice(4))}` : esc(name);
 
+/** A group's household name; after the advent with its plain explanation: "Attic: commits, branches and tags" (RSP-197). */
+const groupName = (tx, k) =>
+  `${esc(tx.git.groups[k])}<span class="group-plain after-advent">: ${esc(tx.git.after.groups[k])}</span>`;
+
 /**
  * The legend above the wall (RSP-208, moved up by Maryna on review): each group's icon on its colour and its name, so the groups can be told apart
  * without colour. Order of git help, as in data/git/groups.js.
@@ -649,7 +672,7 @@ const wallLegend = (tx) =>
   `<ul class="wall-legend" aria-label="${esc(tx.git.wall.legend)}" data-testid="advent-legend">${Object.entries(GROUPS)
     .map(
       ([k, gr]) =>
-        `<li data-testid="advent-legend-item"><span class="legend-chip" style="background: ${gr.c}">${groupIcon(k, 'legend-gi')}</span>${esc(tx.git.groups[k])}</li>`,
+        `<li data-testid="advent-legend-item"><span class="legend-chip" style="background: ${gr.c}">${groupIcon(k, 'legend-gi')}</span><span>${groupName(tx, k)}</span></li>`,
     )
     .join('')}</ul>`;
 
@@ -702,6 +725,46 @@ function wallDoor(lang, tx, g, i) {
           </li>`;
 }
 
+/** The three ways to sort the git cards after the advent (RSP-197); js/git-cards.js makes the buttons work. */
+const gitSort = (t) =>
+  `<div class="git-sort after-advent" role="group" aria-label="${esc(t.label)}" data-testid="git-sort">${[
+    'process',
+    'alphabet',
+    'groups',
+  ]
+    .map(
+      (k) =>
+        `<button type="button" data-sort="${k}" aria-pressed="${k === 'process'}" data-testid="git-sort-${k}">${esc(t[k])}</button>`,
+    )
+    .join('')}</div>`;
+
+/**
+ * The git cards after the advent (RSP-197): one even grid by process (ORDER), all open, plain links, so it works without
+ * JS. js/git-cards.js moves the same cards by data-process / data-alphabet or into the headed group blocks, which
+ * wait here empty and hidden; the HTML order is always the order on the screen, so Tab follows it. By alphabet = by
+ * the command without "git " and without a leading dot: ".gitignore" stands under "g".
+ */
+function gitCards(lang, tx) {
+  const plain = (g) => g.name.replace(/^git /, '').replace(/^\./, '');
+  const alphabet = [...ORDER].sort((a, b) => (plain(a) < plain(b) ? -1 : 1));
+  const card = (g, i) => `<li data-process="${i}" data-alphabet="${alphabet.indexOf(g)}" data-group="${g.group}">
+              <a class="git-grid-card${g.danger ? ' danger' : ''}" href="${gitUrl(lang, g.id)}" data-testid="git-grid-card" data-id="${g.id}">
+                <span class="git-grid-card-pic"><img src="${g.art || EGG.src}" alt="" loading="lazy" width="640" height="573" />${g.danger ? '<span class="git-grid-card-warn" aria-hidden="true">!</span>' : ''}</span>
+                <span class="git-grid-card-cap" style="background: ${gitColourVar(g)}"><span class="git-grid-card-cmd">${esc(g.name)}${g.danger ? `<span class="sr-only">, ${esc(tx.git.ui.danger)}</span>` : ''}</span>${groupIcon(g.group, 'git-grid-card-gi')}</span>
+              </a>
+            </li>`;
+  const block = ([k, gr]) => `<section class="git-group" data-group="${k}" data-testid="git-group-block" hidden>
+            <h2><span class="legend-chip" style="background: ${gr.c}">${groupIcon(k, 'legend-gi')}</span><span>${groupName(tx, k)}</span></h2>
+            <ul class="git-grid" role="list"></ul>
+          </section>`;
+  return `<div class="git-cards after-advent" data-testid="git-cards">
+          <ul class="git-grid" role="list" data-testid="git-grid">
+            ${ORDER.map(card).join('\n            ')}
+          </ul>
+          ${Object.entries(GROUPS).map(block).join('\n          ')}
+        </div>`;
+}
+
 /**
  * The advent wall /<lang>/git/ (RSP-195): a paper-covered door per advent day, scattered. Indexed from the advent start.
  * On a phone, js/advent.js also puts a big copy of today's door above the wall (.today-slot, prototype AdventPhone).
@@ -715,36 +778,42 @@ function gitWallPage(lang, tx) {
     .sort((a, b) => a - b)
     .map((day) => wallDoor(lang, tx, byDay.get(day), WALL.indexOf(day)))
     .join('\n          ');
-  const lead = w.lead(dayMonth(lang, ADVENT_START), ADVENT_DAYS);
+  const after = tx.git.after;
+  const leads = [w.lead(dayMonth(lang, ADVENT_START), ADVENT_DAYS), after.lead(GIT.length)];
+  const [title, lead] = adventOver ? [after.title, leads[1]] : [w.title, leads[0]];
   const menu = langMenu(lang, gitHome, LANG_NAMES, tx.ui.lang);
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${ADVENT_ATTR}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     ${BEACON}${wallIndexed ? '' : '\n    <meta name="robots" content="noindex" />'}
-    <title>${esc(w.title)} · Mnemozoo</title>
+    <title>${esc(title)} · Mnemozoo</title>
     <meta name="description" content="${esc(lead)}" />
     <link rel="canonical" href="${ORIGIN}${gitHome(lang)}" />
     ${alternates(gitHome)}
     ${ICONS}
+    ${ADVENT_SCRIPT}
     ${styles('wall')}
+    <noscript><style>.git-sort { display: none; }</style></noscript>
     ${preloads('home', lang)}
     <script type="module" src="/js/site.js"></script>
   </head>
   <body>
     <div class="wrap" id="top">
       ${siteHeader(lang, tx.site, menu)}
-      <main class="advent-page" data-testid="advent-page">
+      <main class="advent-page" data-testid="advent-page" data-after="${AFTER_ADVENT}" data-title-after="${esc(after.title)}">
         ${crumbs(lang, tx.site, [{ name: tx.site.git }])}
-        <h1>${esc(w.title)}</h1>
-        <p class="advent-lead">${esc(lead)}</p>
+        <h1>${inAfter(esc(w.title), esc(after.title))}</h1>
+        <p class="advent-lead">${inAfter(...leads.map(esc))}</p>
         <p class="advent-intro" data-testid="advent-intro">${inline(w.intro)}</p>
+        ${gitSort(after.sort)}
         ${wallLegend(tx)}
-        <div class="today-slot" data-testid="advent-today-slot"></div>
-        <ul class="wall" data-testid="advent-wall" data-flag-today="${esc(w.today)}" data-flag-missed="${esc(w.missed)}">
+        <div class="today-slot in-advent" data-testid="advent-today-slot"></div>
+        <ul class="wall in-advent" data-testid="advent-wall" data-flag-today="${esc(w.today)}" data-flag-missed="${esc(w.missed)}">
           ${doors}
         </ul>
+        ${gitCards(lang, tx)}
         <p class="sr" aria-live="polite" data-testid="advent-live"></p>
       </main>
       ${siteFooter(lang, tx.site, COPY, `${ORIGIN}${gitHome(lang)}`)}
@@ -774,12 +843,12 @@ const STEP_ART = [
  * the state on its own date; js/advent.js swaps in the open one (kept in a <template>) once the visitor's date reaches
  * data-advent-start, so the enclosure opens on the day without a deploy.
  */
-function gitEnclosure(lang, h) {
+function gitEnclosure(lang, h, after) {
   const open = `<a href="${gitHome(lang)}" data-testid="enclosure-git-link">
               <span class="enclosure-top"><span class="sign sign-open" data-testid="sign-git">${esc(h.gitOpenSign)}</span></span>
               <span class="enclosure-name">Git</span>
-              <span>${esc(h.gitText)}</span>
-              <span class="enclosure-go">${esc(h.gitEnter)}</span>
+              <span>${inAfter(esc(h.gitText), esc(after.homeText))}</span>
+              <span class="enclosure-go">${inAfter(esc(h.gitEnter), esc(after.homeEnter))}</span>
             </a>`;
   if (adventStarted)
     return `<li class="enclosure" style="--stripe: var(--c4)" data-testid="enclosure-git" data-advent-start="${ADVENT_START}">
@@ -815,7 +884,7 @@ function homePage(lang, tx) {
   const why = h.why.map((p) => `<p>${esc(p)}</p>`).join('\n          ');
 
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${ADVENT_ATTR}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -826,6 +895,7 @@ function homePage(lang, tx) {
     ${alternates(homeOrRoot)}
     <script type="application/ld+json">${WEBSITE}</script>
     ${ICONS}
+    ${ADVENT_SCRIPT}
     ${styles('home')}
     ${preloads('home', lang)}
     <script type="module" src="/js/site.js"></script>
@@ -856,7 +926,7 @@ function homePage(lang, tx) {
               <span class="enclosure-go">${esc(h.enter)}</span>
             </a>
           </li>
-          ${gitEnclosure(lang, h)}
+          ${gitEnclosure(lang, h, tx.git.after)}
         </ul>
         <ul class="enclosures" data-testid="zoo-map-row-lab">
           <li class="enclosure" style="--stripe: var(--c1)" data-testid="enclosure-lab">

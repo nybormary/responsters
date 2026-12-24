@@ -1273,6 +1273,22 @@ export default {
       revealed: (n, cmd) => `День ${n}: ${cmd}. Натисни ще раз, щоб відкрити картку.`,
     },
     groups: { start: 'Новосілля', home: 'Вдома', visit: 'Візит', archive: 'Горище', post: 'Пошта' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} команд git у п'яти групах. Тиць!`,
+      sort: { label: 'Порядок карток', process: 'За процесом', alphabet: 'За абеткою', groups: 'За групами' },
+      groups: {
+        start: 'новий репозиторій',
+        home: 'зміни перед комітом',
+        visit: 'стан та історія',
+        archive: 'коміти, гілки й теги',
+        post: 'обмін із сервером',
+      },
+      back: 'До всіх карток git',
+      nav: { label: 'Сусідні картки', prev: 'Попередня:', next: 'Наступна:' },
+      homeText: 'Команди git як побутові сценки.',
+      homeEnter: 'До карток git →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {
