@@ -402,8 +402,8 @@ const gitUrl = (lang, id) => `${gitHome(lang)}${id}/`;
 // sitemap; a later day → noindex, not in the sitemap. BUILD_DATE=YYYY-MM-DD pins the date (tests, a rebuild of an old
 // state).
 // The advent start is a setting (RSP-196 comment 10499, decided 2026-11-16): ADVENT_START=YYYY-MM-DD is day 1, day N
-// opens N−1 days later. Default 1 December 2026; Netlify deploy previews build with 1 November (netlify.toml), so the
-// wall can be clicked through before the season. The build only writes the state on its own date (the fallback
+// opens N−1 days later. Default 1 December 2026; Netlify deploy previews can have their own start (netlify.toml), so a
+// season can be checked before it comes. The build only writes the state on its own date (the fallback
 // without JS and what search engines see); in the browser the wall and the home page's Git enclosure decide by the
 // visitor's own date (js/advent.js), so no deploy is needed on the day a door opens.
 const BUILD_DATE =
