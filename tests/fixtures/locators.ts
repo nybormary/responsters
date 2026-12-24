@@ -129,11 +129,10 @@ export const TID = {
   adventToday: 'advent-today',
   adventLive: 'advent-live',
   adventLegend: 'advent-legend',
-  // The same page after the advent (RSP-197): sorting buttons, the even grid, the headed group blocks, one card
+  // The same page after the advent (RSP-197): sorting buttons, the cards, the headed group blocks, one card
   gitSort: 'git-sort',
   gitSortButton: (sort: 'process' | 'alphabet' | 'groups') => `git-sort-${sort}`,
   gitCards: 'git-cards',
-  gitGrid: 'git-grid',
   gitGroupBlock: 'git-group-block',
   gitGridCard: 'git-grid-card',
   adventIntro: 'advent-intro', // why the cards are household, above the legend (RSP-219)

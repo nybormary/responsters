@@ -554,10 +554,13 @@
     margin: 24px 0 0;
   }
 }
-/* 320px with text at 150%: the longest single word (.gitignore) needs the whole row. */
+/* 320px: two cards in a row with normal text, one with text at 150%: em grows with the text, so the longest single word
+   (.gitignore) is never broken. */
 @media (max-width: 340px) {
-  .git-grid-card-cmd {
-    min-width: 0;
-    overflow-wrap: anywhere;
+  .git-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
+  }
+  .git-sort button {
+    line-height: 1.4; /* the text takes two lines here: room for the underline between them */
   }
 }
