@@ -28,7 +28,6 @@ export function setUpCards(page) {
     }
     if (!grouped) grid.append(...cards);
     grid.hidden = grouped;
-    page.dataset.sort = sort; // the legend hides by groups: the headings say the same (advent.css)
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.sort === sort));
   };
 

@@ -39,6 +39,11 @@ test(
     const after = texts.git.after;
     await gitCards.openAfterAdvent(lang);
 
+    await test.step('the wall legend is gone: the groups are explained by their headings', async () => {
+      await expect(gitCards.items.first()).toBeVisible();
+      await expect(gitCards.legend).toBeHidden();
+    });
+
     await test.step('the buttons show signs; the names start with the sign and say the way of sorting', async () => {
       await expect(gitCards.sorting).toHaveAccessibleName(after.sort.label);
       for (const s of GIT_SORTS) {
@@ -59,7 +64,6 @@ test(
       await expect(gitCards.sortButton('alphabet')).toBeFocused();
       const order = await gitCards.ids();
       expect(order.indexOf('gitignore')).toBe(order.indexOf('fetch') + 1);
-      await expect(gitCards.legend).toBeVisible();
     });
 
     await test.step('Space on "by groups": five headings with a plain explanation, each over its own cards', async () => {
@@ -69,7 +73,6 @@ test(
       await expect(gitCards.headings).toHaveText(GIT_GROUPS.map((k) => `${texts.git.groups[k]}: ${after.groups[k]}`));
       for (const [i, k] of GIT_GROUPS.entries())
         expect(await gitCards.ids(gitCards.blocks.nth(i)), k).toEqual(ids(BY_PROCESS.filter((g) => g.group === k)));
-      await expect(gitCards.legend, 'the headings say the same').toBeHidden();
     });
 
     await test.step('Tab goes through the cards in the order on the screen', async () => {

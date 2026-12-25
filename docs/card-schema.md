@@ -91,5 +91,5 @@ grid. The git page, the card pages and the home page carry both versions: `in-ad
 `site/js/git-cards.js` sorts the cards by process (the default, `ORDER` in the build), by alphabet (the command without
 "git " and a leading dot) or by groups (`GROUPS` order, by process inside a group). It moves the cards in the HTML, so Tab
 follows the screen. The buttons show signs instead of words: 1–2–3, A–Z and the icons of the first three groups; the words
-from `git.after.sort` are their accessible names and tooltips. The choice is saved as `gitty.sort`. The day row under a card is
+from `git.after.sort` are their accessible names and tooltips. The choice is saved as `gitty.sort`. The day row under a card and the group legend are
 shown during the advent only.

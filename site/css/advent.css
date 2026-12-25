@@ -402,9 +402,6 @@
 .group-plain {
   font: 400 var(--fs-2) / 1.2 var(--body);
 }
-.advent-page[data-sort='groups'] .wall-legend {
-  display: none; /* the headings say the same */
-}
 /* Three buttons in one frame, all visible; the gaps show the frame's ink as dividers. With enlarged text the last one
    moves to the next row instead of being cut. */
 .git-sort {

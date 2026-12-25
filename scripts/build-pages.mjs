@@ -655,19 +655,22 @@ const LOCK = `<svg class="door-lock" aria-hidden="true" width="22" height="22" v
 const doorCmd = (name) =>
   name.startsWith('git ') ? `<span class="door-git">git </span>${esc(name.slice(4))}` : esc(name);
 
-/** A group's household name; after the advent with its plain explanation: "Attic: commits, branches and tags" (RSP-197). */
+/** The heading of a group after the advent: its household name and a plain explanation, "Attic: commits, branches and tags" (RSP-197). */
 const groupName = (tx, k) =>
-  `${esc(tx.git.groups[k])}<span class="group-plain after-advent">: ${esc(tx.git.after.groups[k])}</span>`;
+  `${esc(tx.git.groups[k])}<span class="group-plain">: ${esc(tx.git.after.groups[k])}</span>`;
 
 /**
  * The legend above the wall (RSP-208, moved up by Maryna on review): each group's icon on its colour and its name, so the groups can be told apart
- * without colour. Order of git help, as in data/git/groups.js.
+ * without colour. Order of git help, as in data/git/groups.js. During the advent only: the grid after it has the group
+ * headings instead (RSP-197).
  */
 const wallLegend = (tx) =>
-  `<ul class="wall-legend" aria-label="${esc(tx.git.wall.legend)}" data-testid="advent-legend">${Object.entries(GROUPS)
+  `<ul class="wall-legend in-advent" aria-label="${esc(tx.git.wall.legend)}" data-testid="advent-legend">${Object.entries(
+    GROUPS,
+  )
     .map(
       ([k, gr]) =>
-        `<li data-testid="advent-legend-item"><span class="legend-chip" style="background: ${gr.c}">${groupIcon(k, 'legend-gi')}</span><span>${groupName(tx, k)}</span></li>`,
+        `<li data-testid="advent-legend-item"><span class="legend-chip" style="background: ${gr.c}">${groupIcon(k, 'legend-gi')}</span><span>${esc(tx.git.groups[k])}</span></li>`,
     )
     .join('')}</ul>`;
 
@@ -722,7 +725,7 @@ function wallDoor(lang, tx, g, i) {
 
 /**
  * The three ways to sort the git cards after the advent (RSP-197); js/git-cards.js makes the buttons work. The buttons
- * show signs that are the same in every language: 1–2–3, A–Z and the icons of the first three groups in the legend.
+ * show signs that are the same in every language: 1–2–3, A–Z and the icons of the first three groups.
  * The words are the accessible name and the tooltip. A name starts with the sign on the button, so that voice control
  * finds it by what is seen (WCAG 2.5.3).
  */

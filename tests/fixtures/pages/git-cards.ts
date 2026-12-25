@@ -34,6 +34,7 @@ export class GitCards {
     await expect(this.root).toBeVisible();
   }
 
+  /** The group legend of the advent wall, in the page but hidden after the advent. */
   get legend(): Locator {
     return this.root.getByTestId(TID.adventLegend);
   }
@@ -119,12 +120,10 @@ export class GitCards {
     }, times);
   }
 
-  /** Texts of the buttons, captions, headings and legend that don't fit their box, and "page" if it scrolls sideways. */
+  /** Texts of the buttons, captions and headings that don't fit their box, and "page" if it scrolls sideways. */
   async cutTexts(): Promise<string[]> {
     return this.root.evaluate((root) => {
-      const parts = root.querySelectorAll<HTMLElement>(
-        '.git-sort button, .git-grid-card-cap, .git-grid-card-cmd, h2, .wall-legend li',
-      );
+      const parts = root.querySelectorAll<HTMLElement>('.git-sort button, .git-grid-card-cap, .git-grid-card-cmd, h2');
       const cut = [...parts].filter((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1);
       const wide = document.documentElement.scrollWidth > document.documentElement.clientWidth;
       return [...cut.map((el) => el.textContent ?? ''), ...(wide ? ['page'] : [])];
