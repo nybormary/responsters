@@ -426,7 +426,7 @@
   border: 0;
   background: var(--surface);
   color: var(--ink);
-  font: 700 var(--fs-min) / 1.15 var(--body);
+  font: 700 var(--fs-body) / 1.2 var(--body);
   cursor: pointer;
 }
 .git-sort button:hover {
@@ -436,8 +436,30 @@
 .git-sort button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--surface);
-  text-decoration: underline 2.5px;
-  text-underline-offset: 5px;
+}
+.git-sort-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.17em;
+  min-height: 1.35em;
+  padding-bottom: 4.5px;
+}
+.git-sort button[aria-pressed='true'] .git-sort-sign {
+  padding-bottom: 2px;
+  border-bottom: 2.5px solid;
+}
+/* sizes in em: the icons grow with the text */
+.git-sort-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 4px;
+  color: #2b211a;
+}
+.git-sort-gi {
+  width: 0.85em;
+  height: 0.65em;
 }
 /* inside the button: the frame cuts off anything outside it */
 .git-sort button:focus-visible {
@@ -559,8 +581,5 @@
 @media (max-width: 340px) {
   .git-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
-  }
-  .git-sort button {
-    line-height: 1.4; /* the text takes two lines here: room for the underline between them */
   }
 }

@@ -10,6 +10,7 @@ import {
   GIT_CARDS,
   GIT_GROUPS,
   GIT_SORTS,
+  GIT_SORT_SIGNS,
   buildOn,
   type GitCard,
   type GitCards,
@@ -38,9 +39,17 @@ test(
     const after = texts.git.after;
     await gitCards.openAfterAdvent(lang);
 
-    await test.step('the buttons have a group name and their texts', async () => {
+    await test.step('the buttons show signs; the names start with the sign and say the way of sorting', async () => {
       await expect(gitCards.sorting).toHaveAccessibleName(after.sort.label);
-      for (const s of GIT_SORTS) await expect(gitCards.sortButton(s)).toHaveAccessibleName(after.sort[s]);
+      for (const s of GIT_SORTS) {
+        const sign = GIT_SORT_SIGNS[s];
+        const words = after.sort[s];
+        await expect(gitCards.sortButton(s)).toHaveText(sign);
+        await expect(gitCards.sortButton(s)).toHaveAccessibleName(
+          sign ? `${sign}: ${words[0].toLowerCase()}${words.slice(1)}` : words,
+        );
+        expect(await gitCards.signGroups(s), `icons on ${s}`).toEqual(s === 'groups' ? GIT_GROUPS.slice(0, 3) : []);
+      }
     });
 
     await test.step('Enter on "by alphabet": by the command name, .gitignore under "g"; focus stays on the button', async () => {
@@ -152,7 +161,7 @@ test.describe('The sorting buttons on a small phone', () => {
             for (const s of GIT_SORTS) {
               const button = gitCards.sortButton(s);
               expect((await button.boundingBox())!.height, `height of ${s}`).toBeGreaterThanOrEqual(44);
-              await expect(button).toHaveCSS('text-decoration-line', s === sort ? 'underline' : 'none');
+              expect(await gitCards.underlined(s), `underline of ${s}`).toBe(s === sort);
             }
             expect(await gitCards.cutTexts()).toEqual([]);
           });

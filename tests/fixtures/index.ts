@@ -290,7 +290,7 @@ export type { LanguageMenu } from './pages/language-menu';
 export type { CardPage } from './pages/card-page';
 export { ORIGIN, type HomePage } from './pages/home-page';
 export { AdventWall } from './pages/advent-wall';
-export { GIT_SORTS, GIT_GROUPS, type GitCards, type GitSort } from './pages/git-cards';
+export { GIT_SORTS, GIT_SORT_SIGNS, GIT_GROUPS, type GitCards, type GitSort } from './pages/git-cards';
 export type { PageHead } from './pages/page-head';
 export type { Breadcrumbs } from './pages/breadcrumbs';
 export type { SiteChrome } from './pages/site-chrome';

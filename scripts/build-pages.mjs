@@ -720,18 +720,25 @@ function wallDoor(lang, tx, g, i) {
           </li>`;
 }
 
-/** The three ways to sort the git cards after the advent (RSP-197); js/git-cards.js makes the buttons work. */
-const gitSort = (t) =>
-  `<div class="git-sort after-advent" role="group" aria-label="${esc(t.label)}" data-testid="git-sort">${[
-    'process',
-    'alphabet',
-    'groups',
-  ]
-    .map(
-      (k) =>
-        `<button type="button" data-sort="${k}" aria-pressed="${k === 'process'}" data-testid="git-sort-${k}">${esc(t[k])}</button>`,
-    )
-    .join('')}</div>`;
+/**
+ * The three ways to sort the git cards after the advent (RSP-197); js/git-cards.js makes the buttons work. The buttons
+ * show signs that are the same in every language: 1–2–3, A–Z and the icons of the first three groups in the legend.
+ * The words are the accessible name and the tooltip. A name starts with the sign on the button, so that voice control
+ * finds it by what is seen (WCAG 2.5.3).
+ */
+const gitSort = (t) => {
+  const after = (sign, text) => `${sign}: ${text[0].toLowerCase()}${text.slice(1)}`;
+  const chips = Object.entries(GROUPS)
+    .slice(0, 3)
+    .map(([k, gr]) => `<span class="git-sort-chip" style="background: ${gr.c}">${groupIcon(k, 'git-sort-gi')}</span>`);
+  const button = (k, sign, name) =>
+    `<button type="button" data-sort="${k}" aria-pressed="${k === 'process'}" aria-label="${esc(name)}" title="${esc(name)}" data-testid="git-sort-${k}"><span class="git-sort-sign">${sign}</span></button>`;
+  return `<div class="git-sort after-advent" role="group" aria-label="${esc(t.label)}" data-testid="git-sort">${[
+    button('process', '1–2–3', after('1–2–3', t.process)),
+    button('alphabet', 'A–Z', after('A–Z', t.alphabet)),
+    button('groups', chips.join(''), t.groups),
+  ].join('')}</div>`;
+};
 
 /**
  * The git cards after the advent (RSP-197): one even grid by process (ORDER), all open, plain links, so it works without

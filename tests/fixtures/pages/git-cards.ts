@@ -7,6 +7,8 @@ import { GROUPS } from '../../../site/data/git/groups.js';
 
 export const GIT_SORTS = ['process', 'alphabet', 'groups'] as const;
 export type GitSort = (typeof GIT_SORTS)[number];
+/** What the buttons show, the same in every language; the groups button shows the icons of the first three groups. */
+export const GIT_SORT_SIGNS = { process: '1–2–3', alphabet: 'A–Z', groups: '' } as const;
 /** The group keys in the order of `git help`. */
 export const GIT_GROUPS = Object.keys(GROUPS) as (keyof typeof GROUPS)[];
 
@@ -41,6 +43,20 @@ export class GitCards {
   }
   sortButton(sort: GitSort): Locator {
     return this.sorting.getByTestId(TID.gitSortButton(sort));
+  }
+  /** The groups whose icons the button shows, left to right. */
+  async signGroups(sort: GitSort): Promise<string[]> {
+    return this.sortButton(sort)
+      .getByTestId(TID.groupIcon)
+      .filter({ visible: true })
+      .evaluateAll((els) => els.map((el) => (el as unknown as SVGElement).dataset.group ?? ''));
+  }
+  /** Whether the sign on the button is underlined (a line under text and icons alike). */
+  async underlined(sort: GitSort): Promise<boolean> {
+    return this.sortButton(sort).evaluate((b) => {
+      const s = getComputedStyle(b.firstElementChild as Element);
+      return s.borderBottomStyle === 'solid' && parseFloat(s.borderBottomWidth) >= 2;
+    });
   }
   /** Everything below the buttons: the grid or the group blocks. */
   get cards(): Locator {

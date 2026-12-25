@@ -131,6 +131,7 @@ export const TID = {
   adventLegend: 'advent-legend',
   // The same page after the advent (RSP-197): sorting buttons, the cards, the headed group blocks, one card
   gitSort: 'git-sort',
+  groupIcon: 'group-icon',
   gitSortButton: (sort: 'process' | 'alphabet' | 'groups') => `git-sort-${sort}`,
   gitCards: 'git-cards',
   gitGroupBlock: 'git-group-block',
