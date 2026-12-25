@@ -19,13 +19,15 @@ This file adds only how Maryna and Claude work together. The repo is public: nev
 - Commit and push only when Maryna asks. Never merge a pull request, never publish on Netlify.
 - Do what was asked and no more: "create a ticket" means the ticket, not the code.
 - Before a long or multi-step change, say the plan first. Design changes start with a prototype or a picture.
+- A temporary change gets a ticket for a feature flag. Don't comment out code for it.
+- Every session ends with a comment in the Jira ticket: what is done, decided and left.
 
 ## Review remarks
 
 - Maryna sends remarks one by one. Collect them in a numbered list and discuss.
 - Change code only after she writes "go". Agreement or a reaction is not a "go". Then make one batch, not a change per remark.
 - What is neither a bug nor an accessibility problem becomes a ticket and doesn't grow the current release.
-- Claude reviews the diff before every pull request. Copilot does only the last review before the merge.
+- Claude reviews the diff before every pull request, and checks that the old text of the docs doesn't contradict the new code, above all phrases with a time in them: "not yet", "opens…", "from 1 January". Copilot does only the last review before the merge.
 
 ## Language
 
@@ -38,10 +40,14 @@ This file adds only how Maryna and Claude work together. The repo is public: nev
 
 - Before git instructions, check `git status` and the branch. Explain each command in a few words.
 - No links to Claude sessions in commits, pull requests or any other public place.
-- Before a commit: `npm run format:check`, `npm run lint`, `npm run check-locales`, `npm run typecheck`, and the tests for what changed.
+- Before a commit: `npm run format:check`, `npm run lint`, `npm run check-locales`, `npm run check-glossary`, `npm run typecheck`, and the tests for what changed.
 - A red test is never re-run until it turns green: find the cause. Reproduce a random failure with its `TEST_LANG` and `TEST_SCREEN`.
-- Accessibility: VoiceOver is the real check. The Silktide simulator doesn't support `aria-live`.
+- What a screen reader says is checked with VoiceOver only. Silktide doesn't count for it: it shows the whole tree, even things VoiceOver doesn't read.
 - Test runs are reported honestly: only what was really run, with the real date.
+
+## Docs
+
+- Before a pull request, search `README.md` and `docs/` for everything about the changed page or feature, and fix what is no longer true, not only add the new. The pull request text says what was checked.
 
 ## Release
 

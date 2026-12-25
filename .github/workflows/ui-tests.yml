@@ -8,7 +8,8 @@
 #   with its LAST BUILT preview, not with master, and cancels this commit's preview (RSP-174) → the site is the same
 #   as in that preview, so variant 8 runs on the PR's existing preview, reported with "of <commit> (site unchanged)"
 #   in the title (RSP-223). Variant 1 only if the PR has no built preview at all.
-# Either way: type check, locale check, lint, format check, and the HTML report kept as an artifact for 14 days.
+# Either way: type check, locale check, glossary check, font size check, lint, format check, and the HTML report kept
+#   as an artifact for 14 days.
 # A failed run posts one alert to Slack #ci-alerts (RSP-179, scripts/ci-alert.mjs); a green run posts nothing.
 
 name: UI tests
@@ -58,6 +59,10 @@ jobs:
       - name: Locale check
         id: locales
         run: npm run check-locales
+
+      - name: Glossary check
+        id: glossary
+        run: npm run check-glossary
 
       - name: Font size check
         id: font-sizes

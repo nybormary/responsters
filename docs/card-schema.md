@@ -1,6 +1,6 @@
 # Card schema (RSP-117)
 
-One schema for every rubric (HTTP now, git next, more later). Rubrics share the **slots** of a card, not their
+One schema for every rubric (HTTP and git now, more later). Rubrics share the **slots** of a card, not their
 presentation: each rubric decides how a slot looks. Decided 2026-11-13 (Jira RSP-117).
 
 ## Where things live
@@ -49,8 +49,8 @@ optional `mark: 'github'` = GitHub's own logo file, unchanged, `site/img/brand/`
 ## Git card page (RSP-199)
 
 `/<lang>/git/<id>/`, built by `scripts/build-pages.mjs` with the markup of `site/js/gitcard.js` and the styles of
-`site/css/git.css`, in the HTTP card page layout: the card | what it does, options, careful (danger cards) |
-often confused with, in git help, tip, read more (the tip moved to the side column in the RSP-200 review). A section shows only when its texts exist, so a card builds before its texts.
+`site/css/git.css`, in the HTTP card page layout: the card | what it does, options |
+careful, often confused with, tip; under the columns the documentation strip (RSP-221). A section shows only when its texts exist, so a card builds before its texts.
 
 Texts per card, `git.cards.<id>` in every `site/i18n/<lang>.js` (RSP-200; added for all languages together, the build
 reads the keys from `en.js`): `title`, `line` (caption), `move` + `hint` (the `$` line), `art` (picture description),

@@ -325,9 +325,18 @@ Three cases at a glance:
 | canceled, the PR has a built preview | the PR's last built preview (same site) | `… on deploy preview of <commit> (site unchanged)` |
 | canceled, no built preview in the PR | the PR's own files (variant 1) | not reported |
 
-Every run also does `npm run typecheck` and `npm run check-locales`.
+Before the tests, every run does these checks; the first one that fails stops the run:
 
-- **Result:** the PR's checks → **UI tests**. A failing test, type error or locale problem makes the check red.
+| Command | What it checks |
+|---|---|
+| `npm run typecheck` | TypeScript types |
+| `npm run check-locales` | every language file has the same keys as `en.js`; the card data is consistent |
+| `npm run check-glossary` | every term in `docs/glossary.md` has its own number (RSP-288). The "Translations" section repeats the numbers on purpose and is left out. On a failure it names the number, the terms with their lines, and the next free number |
+| `npm run check-font-sizes` | font sizes in the CSS come from the scale in `docs/design-tokens.md` |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Prettier formatting |
+
+- **Result:** the PR's checks → **UI tests**. A failing test or any failed check above makes the check red.
 - **Report:** the run's page → **Artifacts** → `playwright-report-pr-<n>`. Download, unzip, then `npx playwright show-report <folder>`. Kept for 14 days.
 - **testomat.io key:** only the GitHub secret `TESTOMATIO` (repo Settings → Secrets and variables → Actions). Never in the repo, never in the logs. Without the secret the tests still run; nothing is reported.
 - **Check the run:** as in [Check a reported run](#check-a-reported-run), then link it in the ticket comment.
