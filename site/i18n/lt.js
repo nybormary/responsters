@@ -1282,7 +1282,7 @@ export default {
     groups: { start: 'Įkurtuvės', home: 'Namuose', visit: 'Vizitas', archive: 'Palėpė', post: 'Paštas' },
     after: {
       title: 'Git',
-      lead: (n) => `${n} git komandos penkiose grupėse. Bakst!`,
+      lead: (n) => `${n} git komandos penkiose grupėse. Paliesk!`,
       sort: { label: 'Kortelių tvarka', process: 'Pagal procesą', alphabet: 'Pagal abėcėlę', groups: 'Pagal grupes' },
       groups: {
         start: 'nauja repozitorija',

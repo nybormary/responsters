@@ -1275,7 +1275,7 @@ export default {
     groups: { start: 'Sissekolimine', home: 'Kodus', visit: 'Külaskäik', archive: 'Pööning', post: 'Post' },
     after: {
       title: 'Git',
-      lead: (n) => `${n} git-käsku viies rühmas. Tonks!`,
+      lead: (n) => `${n} git-käsku viies rühmas. Puuduta!`,
       sort: {
         label: 'Kaartide järjekord',
         process: 'Protsessi järgi',

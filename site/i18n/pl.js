@@ -1283,7 +1283,7 @@ export default {
     groups: { start: 'Przeprowadzka', home: 'W domu', visit: 'Wizyta', archive: 'Strych', post: 'Poczta' },
     after: {
       title: 'Git',
-      lead: (n) => `${n} poleceń gita w pięciu grupach. Tyk!`,
+      lead: (n) => `${n} poleceń gita w pięciu grupach. Dotknij!`,
       sort: { label: 'Kolejność kart', process: 'Według procesu', alphabet: 'Alfabetycznie', groups: 'Według grup' },
       groups: {
         start: 'nowe repozytorium',

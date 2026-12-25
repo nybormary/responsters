@@ -1276,7 +1276,7 @@ export default {
     groups: { start: 'Indflytning', home: 'Hjemme', visit: 'Besøg', archive: 'Loftet', post: 'Posten' },
     after: {
       title: 'Git',
-      lead: (n) => `${n} git-kommandoer i fem grupper. Dut!`,
+      lead: (n) => `${n} git-kommandoer i fem grupper. Tryk!`,
       sort: { label: 'Kortenes rækkefølge', process: 'Efter proces', alphabet: 'Alfabetisk', groups: 'Efter gruppe' },
       groups: {
         start: 'nyt repository',
