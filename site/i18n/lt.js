@@ -462,6 +462,14 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Visos git kortelės atidarytos',
+        line: 'Adventas baigėsi: 25 git komandos dabar viename puslapyje.',
+        items: [
+          'Korteles galima rikiuoti pagal procesą, abėcėlę arba grupes.',
+          'Grupės paaiškintos, pvz., „Palėpė: commit, šakos ir žymės“.',
+        ],
+      },
       'test-algebra': {
         title: 'Testavimo algebra',
         line: 'Nauja rubrika Laboratorijoje. Pirmas uždavinys: „Autobusas, kurio nebuvo“.',

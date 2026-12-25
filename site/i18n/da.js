@@ -459,6 +459,14 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Alle git-kort er åbne',
+        line: 'Julekalenderen er slut: 25 git-kommandoer er nu samlet på én side.',
+        items: [
+          'Kortene kan sorteres efter proces, alfabetisk eller efter gruppe.',
+          'Grupperne er forklaret, f.eks. „Loftet: commits, branches og tags“.',
+        ],
+      },
       'test-algebra': {
         title: 'Testalgebra',
         line: 'En ny rubrik i Laboratoriet. Den første opgave: “Bussen, der aldrig kom”.',

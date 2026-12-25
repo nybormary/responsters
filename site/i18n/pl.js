@@ -462,6 +462,14 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Wszystkie karty git są otwarte',
+        line: 'Adwent się skończył: 25 poleceń gita jest teraz na jednej stronie.',
+        items: [
+          'Karty można ułożyć według procesu, alfabetycznie albo według grup.',
+          'Grupy są objaśnione, np. „Strych: commity, gałęzie i tagi”.',
+        ],
+      },
       'test-algebra': {
         title: 'Algebra testowania',
         line: 'Nowa rubryka w Laboratorium. Pierwsze zadanie: „Autobus, którego nie było”.',

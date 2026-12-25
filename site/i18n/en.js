@@ -464,6 +464,14 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'All git cards are open',
+        line: 'The advent is over: 25 git commands are now on one page.',
+        items: [
+          'Sort the cards by process, alphabetically or by group.',
+          'The groups are explained, e.g. "Attic: commits, branches and tags".',
+        ],
+      },
       'test-algebra': {
         title: 'Test algebra',
         line: 'A new rubric in the Lab. The first problem: "The bus that never was".',
