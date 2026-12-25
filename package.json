@@ -16,6 +16,7 @@
     "test:ui": "playwright test --ui",
     "typecheck": "tsc -p .",
     "check-locales": "node scripts/check-locales.mjs",
+    "check-glossary": "node scripts/check-glossary.mjs",
     "check-font-sizes": "node scripts/check-font-sizes.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

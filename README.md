@@ -30,7 +30,7 @@ The backlog in Jira is private, so here is where the process shows in public:
   - 400/404, 400/415, 400/422, 404/405, 409/422.
 - **Six languages:** Ukrainian, English, Polish, Danish, Lithuanian and Estonian. Every language has its own URLs (see [URLs](#urls)). On a link without a language, the site uses your saved choice, then the browser language, then English.
 - **A page per creature:** `/<lang>/http/<code>/`, e.g. `/en/http/404/`, so one creature can be found in search and shared.
-- **Git rubric:** git commands as cards, opened one door a day on the advent wall (`/<lang>/git/`; after the advent an even grid with sorting), a page per command (`/<lang>/git/<command>/`).
+- **Git rubric:** git commands as cards, all in one grid sorted by process, alphabet or groups (`/<lang>/git/`; from 1 to 24 December 2026 an advent wall that opened one door a day), a page per command (`/<lang>/git/<command>/`).
 - **Lab:** my own mnemonics and schemes, e.g. test geometry: test types drawn on one product circle; test algebra: test levels solved as unknowns A–D on one real bus trip.
 - **Playground:** hands-on practice where mistakes are safe. First attraction: the curl carousel, copy a request from (emulated) Chrome DevTools as cURL, change it in the terminal and see which status the server answers. Copying is real; the browser, DevTools, terminal and server are emulated, no request leaves the page.
 - **Guest exhibition:** mnemonics and heuristics by other authors (SPIES, SFDIPOT, SPIFFy so far), credited and linked, a page each, with a prompt we tried ourselves where there is one.
@@ -47,7 +47,7 @@ The language is always the first part of the path, then the rubric. URLs end wit
 | `/<lang>/` | The home page: zoo map (`#map`), about (`#about`) |
 | `/<lang>/http/` | The HTTP rubric: Collection, Practice, Traps (`#collection`, `#practice`, `#traps`) |
 | `/<lang>/http/<code>/` | One creature, e.g. `/uk/http/401/` |
-| `/<lang>/git/` | The git rubric: the advent wall of git commands; after the advent all cards in a grid |
+| `/<lang>/git/` | The git rubric: all git cards in a grid with sorting (during the advent, the advent wall) |
 | `/<lang>/git/<command>/` | One git card, e.g. `/en/git/stash/` |
 | `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle); `/<lang>/lab/algebra/` (test algebra), `/<lang>/lab/algebra/bus/` (test levels on one real trip) |
 | `/<lang>/sandbox/` | The Playground; `/<lang>/sandbox/curl/` (the curl carousel) |
@@ -141,6 +141,7 @@ scripts/
   lab-bus.mjs        the Lab's bus article: the route screen, the bus stop and the level icons
   ci-alert.mjs       the Slack alert of a red CI run
   check-font-sizes.mjs  checks font sizes in the CSS
+  check-glossary.mjs  checks that every term in docs/glossary.md has its own number
   check-locales.mjs  checks that every language file has the same keys as en.js
 tests/             Playwright UI tests (TypeScript); never deployed
   targets.ts       site addresses: local, deploy preview, production

@@ -8,7 +8,7 @@ Pick the right word before you write a ticket, a test title, an i18n key, a CSS 
 
 ## How to read it
 
-- **#** is the number on the screenshots in the Confluence page.
+- **#** is the number on the screenshots in the Confluence page. Every term has its own; a new term gets the next free one (`npm run check-glossary` checks it, also in CI).
 - **Name in code**: data field, i18n key (`ui.*` in `site/i18n/<lang>.js`), CSS class or id, function. "—" means the word has no code name yet.
 - **Don't use**: words people reach for that mean something else here, or nothing.
 - **Test id**: the `data-testid` attributes in the markup, as listed in `TID` (`tests/fixtures/locators.ts`); "—" means no test can reach the element yet. Fill the column in the same PR that adds the attribute.
@@ -19,7 +19,7 @@ Pick the right word before you write a ticket, a test title, an i18n key, a CSS 
 
 | # | Term | Definition | Name in code | Test id | Don't use |
 |---|------|------------|--------------|---------|-----------|
-| 1 | rubric | A topic with its own card set: HTTP status codes (`/<lang>/http/`) and git commands (`/<lang>/git/`). | — (planned in RSP-117) | — | section, module, topic |
+| 1 | rubric | A topic with its own card set: HTTP status codes (`/<lang>/http/`) and git commands (`/<lang>/git/`). | `RUBRICS` in `site/data/rubrics.js` (RSP-117) | — | section, module, topic |
 | 2 | collection | The first tab: all cards of a rubric, grouped. | view `collection`, `#view-collection`, `site/js/collection.js` | `tab-collection`, `view-collection` | gallery, bestiary, library |
 | 3 | practice | The second tab: answer questions to make cards known. | view `practice`, `site/js/practice.js` | `tab-practice`, `view-practice` | quiz, exercise |
 | 4 | practice mode | One way of practising: picture → code, code → creature, Nerd mode, Hardcore. | `MODES` in `site/js/modes.js` (ids `art`, `code`, `nerd`, `hard`); `ui.modes` | — | level, game |
@@ -62,7 +62,7 @@ Pick the right word before you write a ticket, a test title, an i18n key, a CSS 
 
 ## Git only (RSP-115; card pages since RSP-199)
 
-The git rubric is not on the site yet; terms follow `claude/git-cards-concept.md` (project doc) and change with it. UK words are from the concept; other languages come with the rubric. "Slot" says which shared card slot the term fills (RSP-117).
+The git rubric, `/<lang>/git/`, is on the site since 1 December 2026. The table gives the Ukrainian words; the words on the site in every language are under `git` in `site/i18n/<lang>.js`. "Slot" says which shared card slot the term fills (RSP-117).
 
 | # | Term | UK | Definition | Slot | Don't use |
 |---|------|----|------------|------|-----------|
@@ -77,10 +77,10 @@ The git rubric is not on the site yet; terms follow `claude/git-cards-concept.md
 | 44 | vignette | віньєтка | A small picture of the same scene with one change, only where a parameter changes the meaning or creates danger. | — | illustration (that is the main picture) |
 | 45 | danger box | блок небезпеки | The "Careful" box at the top of the side column, on a danger card's page and on a calm card with a dangerous option (stash, switch; RSP-200 AC5): what happens without the safe option, optionally with its own vignette. Test id `git-careful`. | — | warning |
 | 46 | tip | порада | An optional real-life advice on the card page. | — | hint (hint is Practice) |
-| 77 | git card page | сторінка git-картки | `/<lang>/git/<id>/` (RSP-199): the git card, then what it does, options, careful, often confused with, tip, and «Документація» (#85). Hidden from search engines until its advent day. Test id `git-card-page` (the card itself `git-card`). | card page | — |
+| 77 | git card page | сторінка git-картки | `/<lang>/git/<id>/` (RSP-199): the git card, then what it does, options, careful, often confused with, tip, and «Документація» (#102). Hidden from search engines until its advent day. Test id `git-card-page` (the card itself `git-card`). | card page | — |
 | 78 | placeholder egg | яйце-заглушка | The picture of a git card whose scene isn't drawn yet: a big egg with Maryna's handwritten note (`EGG`, `/img/git/egg.svg`). Test id `card-art`. | card picture | placeholder image |
 | 79 | danger mark | позначка небезпеки | The brick-red frame and the "!" on the picture of a danger card (restore, reset, push: changes that can't be undone, RSP-200 AC5); `danger: true` in the data. Test id `git-danger`. | — | danger group |
-| 80 | in git help | у git help | Items of «Документація» (#85): the command's own manual (`$ git help <command>`) with its git help line in English under it (without the command's name), then which `git help` list shows the command (`git help`, `git help -a`, `git help --user-interfaces`) and its section there. Test ids `git-help-more`, `git-help-name`, `git-help-title`, `git-help`. | — | category |
+| 80 | in git help | у git help | Items of «Документація» (#102): the command's own manual (`$ git help <command>`) with its git help line in English under it (without the command's name), then which `git help` list shows the command (`git help`, `git help -a`, `git help --user-interfaces`) and its section there. Test ids `git-help-more`, `git-help-name`, `git-help-title`, `git-help`. | — | category |
 | 81 | often confused with | часто плутають з | The commands people mix up with this one, as buttons (a command with its own card links to it): `conf` in the data. Test id `git-conf`. | traps | similar commands |
 | 82 | advent wall | адвент-календар (стіна) | `/<lang>/git/` (RSP-195): a paper-covered door per advent day (25), scattered (`WALL`, `TILT` in `cards.js`). Test ids `advent-page`, `advent-wall`, `advent-live` (what a screen reader hears when a door opens). | — | calendar page |
 | 83 | door | комірка (until 2026-11-21: дверцята) | One day on the advent wall. States: **locked** (its day hasn't come: grey, padlock, no link), **paper** (can be opened: the number; flag **today** or **missed**), **open** (paper torn: picture, day, command, group colour; danger mark only now). 1st click opens the paper, 2nd goes to the card page. Test ids `advent-door`, `door-flag`. | — | window, tile |
@@ -88,7 +88,7 @@ The git rubric is not on the site yet; terms follow `claude/git-cards-concept.md
 | 99 | card grid | сітка карток | `/<lang>/git/` from the last advent day (25 December) by the visitor's date (RSP-197): every git card open in even rows instead of the advent wall; no day numbers. `<html data-advent="over">` switches the texts too. Test ids `git-cards`, `git-grid`, `git-grid-card`, `git-group-block`. | — | gallery, tile |
 | 100 | card order | порядок карток | How the card grid is sorted: **by process** (the advent order, default), **alphabetically** (without "git " and a leading dot), **by group** (headed blocks). Three buttons with signs (1–2–3, A–Z, the icons of the first three groups; the words are the accessible name), `site/js/git-cards.js`; saved as `gitty.sort`. The day row under a card and the group legend are shown during the advent only. Test ids `git-sort`, `git-sort-process`, `git-sort-alphabet`, `git-sort-groups`. | — | filter |
 | 101 | group explanation | пояснення групи | The plain words after a group's household name in the card grid: "Attic: commits, branches and tags" (RSP-197, `git.after.groups`). The card page shows the short name only. | — | — |
-| 85 | documentation | документація | The git card page's block of git's own documentation (RSP-221; "Read more" / «Докладніше» until 2026-11-22): the same four items on every card, in this order — `$ git help <id>` with the git help line under it, "Section in `git help`", the git-scm.com manual (link label just «git-scm.com»). Wide screens: a strip under the three columns, each item under its page column (command + line under the card, section under the main text, git-scm.com under the side column); phones: the end of the page. Outside links (GitHub Docs) are not documentation: they end the tip. EN Documentation, PL Dokumentacja, DA Dokumentation, LT Dokumentacija, ET Dokumentatsioon. Test ids `git-docs`, `git-links`, `git-manual`. | — | read more, links |
+| 102 | documentation | документація | The git card page's block of git's own documentation (RSP-221; "Read more" / «Докладніше» until 2026-11-22): the same four items on every card, in this order — `$ git help <id>` with the git help line under it, "Section in `git help`", the git-scm.com manual (link label just «git-scm.com»). Wide screens: a strip under the three columns, each item under its page column (command + line under the card, section under the main text, git-scm.com under the side column); phones: the end of the page. Outside links (GitHub Docs) are not documentation: they end the tip. EN Documentation, PL Dokumentacja, DA Dokumentation, LT Dokumentacija, ET Dokumentatsioon. Test ids `git-docs`, `git-links`, `git-manual`. | — | read more, links |
 
 ## Practice and Traps (shared)
 
@@ -114,7 +114,7 @@ The pages around the rubrics (RSP-156; the header and footer on every page since
 | 55 | home page | The page of the whole zoo, `/<lang>/`: hero, zoo map, how it works, why, about. Language-less `/` goes there. | `homePage()` in `scripts/build-pages.mjs`, `main.home`, `site/css/home.css`; texts `home.*` | `home-page` | landing page, start page, index |
 | 56 | hero | The top of the home page: kicker, h1, lead and five creatures, one per status class, each tilted a little (RSP-172). | `.home-hero`, `.home-hero-cards`, `.hero-card` (`figure` + `figcaption`); `home.kicker`, `home.h1`, `home.lead` | `home-hero`; one card `hero-card-<code>` (e.g. `hero-card-418`) | banner (the banner is the site header) |
 | 57 | zoo map | The home page section `#map` with the enclosures and the pavilions; the site header links to it. | `#map`, `.home-map`; `home.mapTitle`, `site.map` | `zoo-map` | catalogue, menu |
-| 58 | enclosure | One rubric on the zoo map: HTTP (open) or Git (opens 1 December); its sign says the zone and the status. | `.enclosure`, `.enclosure-soon`; `home.httpSign`, `home.gitSign` (its sign, #70) | `enclosure-http`, `enclosure-git` | section, tile |
+| 58 | enclosure | One rubric on the zoo map: HTTP or Git, both open (Git since 1 December 2026); its sign says the zone and the status. | `.enclosure`, `.enclosure-soon`; `home.httpSign`, `home.gitSign` (its sign, #70) | `enclosure-http`, `enclosure-git` | section, tile |
 | 59 | pavilion | A themed place on the zoo map that leads into a rubric; now "Look-alike species" → Traps. | `.pavilion-list`; `home.pavilionSign`, `home.pairsName` | `pavilion-traps`; its sign `sign-pavilion` | exhibit, tile |
 | 60 | about | The home page section `#about`: who builds the project; the site header and footer link to it (GitHub and LinkedIn are in the footer since RSP-139). | `#about`, `.home-author`; `home.aboutTitle`, `site.about` | `home-about` | contacts, team |
 | 61 | enclosure header | The rubric's own header on its page, under the site header: the rubric name as h1 (Responsters), tagline, colour dots, "How to use". Inside `<main>`, so it is not a second banner (RSP-155). | `header.enclosure-header` in `site/app.html`, `.brand`, `.tools` | `enclosure-header` | site header, banner, logo |
