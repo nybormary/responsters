@@ -459,6 +459,14 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Kõik git-kaardid on avatud',
+        line: 'Advent on läbi: 25 git-käsku on nüüd ühel lehel.',
+        items: [
+          'Kaarte saab järjestada protsessi, tähestiku või rühmade järgi.',
+          'Rühmad on lahti seletatud, nt „Pööning: commitid, harud ja sildid“.',
+        ],
+      },
       'test-algebra': {
         title: 'Testimise algebra',
         line: 'Uus rubriik Laboris. Esimene ülesanne: „Buss, mida polnud“.',
@@ -1273,6 +1281,26 @@ export default {
       revealed: (n, cmd) => `Päev ${n}: ${cmd}. Vajuta uuesti, et kaart avada.`,
     },
     groups: { start: 'Sissekolimine', home: 'Kodus', visit: 'Külaskäik', archive: 'Pööning', post: 'Post' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} git-käsku viies rühmas. Puuduta!`,
+      sort: {
+        label: 'Kaartide järjekord',
+        process: 'Protsessi järgi',
+        alphabet: 'Tähestiku järgi',
+        groups: 'Rühmade järgi',
+      },
+      groups: {
+        start: 'uus repositoorium',
+        home: 'muudatused enne commiti',
+        visit: 'olek ja ajalugu',
+        archive: 'commitid, harud ja sildid',
+        post: 'vahetus serveriga',
+      },
+      back: 'Tagasi kõigi git-kaartide juurde',
+      homeText: 'Git-käsud igapäevaste stseenidena.',
+      homeEnter: 'Vaata git-kaarte →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

@@ -8,6 +8,7 @@
 import { localToday } from './util.js';
 import { storeFor } from './store.js';
 import { RUBRICS } from '../data/rubrics.js';
+import { adventOver, setUpCards } from './git-cards.js';
 
 const store = storeFor(RUBRICS.git.store);
 /** The card id of a door, from its card page address /<lang>/git/<id>/. */
@@ -136,7 +137,8 @@ const days = document.querySelector('[data-testid="git-days"]');
 if (days) paintDays(days);
 const conf = document.querySelector('[data-testid="git-conf"]');
 if (conf) paintConf(conf);
-const wall = document.querySelector('[data-testid="advent-wall"]');
-if (wall) setUpWall(wall);
+const page = document.querySelector('[data-testid="advent-page"]');
+if (page && adventOver()) setUpCards(page);
+else if (page) setUpWall(page.querySelector('[data-testid="advent-wall"]'));
 const enclosure = document.querySelector('[data-testid="enclosure-git"][data-advent-start]');
 if (enclosure) openEnclosure(enclosure);

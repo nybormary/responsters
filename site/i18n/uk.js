@@ -462,6 +462,14 @@ export default {
     bugSubject: (t) => `Баг у релізі «${t}»`, // subject of that mail; t = the entry's title
     reported: 'Дякуємо за підказку!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Усі git-картки відкрито',
+        line: 'Адвент завершився: 25 команд git тепер на одній сторінці.',
+        items: [
+          'Картки можна впорядкувати за процесом, за абеткою або за групами.',
+          'Групи пояснено, наприклад «Горище: коміти, гілки й теги».',
+        ],
+      },
       'test-algebra': {
         title: 'Алгебра тестування',
         line: 'Нова рубрика в Лабораторії. Перша задача: «Автобус, якого не було».',
@@ -1273,6 +1281,21 @@ export default {
       revealed: (n, cmd) => `День ${n}: ${cmd}. Натисни ще раз, щоб відкрити картку.`,
     },
     groups: { start: 'Новосілля', home: 'Вдома', visit: 'Візит', archive: 'Горище', post: 'Пошта' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} команд git у п'яти групах. Тиць!`,
+      sort: { label: 'Порядок карток', process: 'За процесом', alphabet: 'За абеткою', groups: 'За групами' },
+      groups: {
+        start: 'новий репозиторій',
+        home: 'зміни перед комітом',
+        visit: 'стан та історія',
+        archive: 'коміти, гілки й теги',
+        post: 'обмін із сервером',
+      },
+      back: 'До всіх карток git',
+      homeText: 'Команди git як побутові сценки.',
+      homeEnter: 'До карток git →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

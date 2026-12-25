@@ -30,7 +30,7 @@ The backlog in Jira is private, so here is where the process shows in public:
   - 400/404, 400/415, 400/422, 404/405, 409/422.
 - **Six languages:** Ukrainian, English, Polish, Danish, Lithuanian and Estonian. Every language has its own URLs (see [URLs](#urls)). On a link without a language, the site uses your saved choice, then the browser language, then English.
 - **A page per creature:** `/<lang>/http/<code>/`, e.g. `/en/http/404/`, so one creature can be found in search and shared.
-- **Git rubric:** git commands as cards, opened one door a day on the advent wall (`/<lang>/git/`), a page per command (`/<lang>/git/<command>/`).
+- **Git rubric:** git commands as cards, opened one door a day on the advent wall (`/<lang>/git/`; after the advent an even grid with sorting), a page per command (`/<lang>/git/<command>/`).
 - **Lab:** my own mnemonics and schemes, e.g. test geometry: test types drawn on one product circle; test algebra: test levels solved as unknowns A–D on one real bus trip.
 - **Playground:** hands-on practice where mistakes are safe. First attraction: the curl carousel, copy a request from (emulated) Chrome DevTools as cURL, change it in the terminal and see which status the server answers. Copying is real; the browser, DevTools, terminal and server are emulated, no request leaves the page.
 - **Guest exhibition:** mnemonics and heuristics by other authors (SPIES, SFDIPOT, SPIFFy so far), credited and linked, a page each, with a prompt we tried ourselves where there is one.
@@ -47,7 +47,7 @@ The language is always the first part of the path, then the rubric. URLs end wit
 | `/<lang>/` | The home page: zoo map (`#map`), about (`#about`) |
 | `/<lang>/http/` | The HTTP rubric: Collection, Practice, Traps (`#collection`, `#practice`, `#traps`) |
 | `/<lang>/http/<code>/` | One creature, e.g. `/uk/http/401/` |
-| `/<lang>/git/` | The git rubric: the advent wall of git commands |
+| `/<lang>/git/` | The git rubric: the advent wall of git commands; after the advent all cards in a grid |
 | `/<lang>/git/<command>/` | One git card, e.g. `/en/git/stash/` |
 | `/<lang>/lab/` | The Lab: my own mnemonics and schemes; `/<lang>/lab/geometry/` (test geometry), `/<lang>/lab/geometry/circles/` (test types on one product circle); `/<lang>/lab/algebra/` (test algebra), `/<lang>/lab/algebra/bus/` (test levels on one real trip) |
 | `/<lang>/sandbox/` | The Playground; `/<lang>/sandbox/curl/` (the curl carousel) |
@@ -126,7 +126,7 @@ site/              the site's sources; the build turns them into dist/, which Ne
     site.js        script of the generated pages (home page): saves a language picked in the menu, sends old app links on
     modes.js       the Practice modes shown as cards (add a line per new mode)
     chrome.js · collection.js · practice.js · traps.js
-    advent.js · gitcard.js   the git advent wall and git card pages
+    advent.js · git-cards.js · gitcard.js   the git advent wall, the sorted grid after it, and git card pages
     sandbox-curl.js  the curl carousel (Playground); curl-emu.js is its emulated curl and server
   data/http/       HTTP cards, classes, traps, links (incl. which carousel preset a card's "Try it" opens)
   data/git/        git cards and groups

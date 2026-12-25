@@ -384,6 +384,7 @@
   gap: 8px;
 }
 .legend-chip {
+  flex: none; /* keeps its size next to a long or enlarged text */
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -395,4 +396,187 @@
 .legend-gi {
   width: auto;
   height: 12px;
+}
+
+/* After the advent (RSP-197): the sorting buttons, the plain explanation of a group and the even grid of open cards. */
+.group-plain {
+  font: 400 var(--fs-2) / 1.2 var(--body);
+}
+/* Three buttons in one frame, all visible; the gaps show the frame's ink as dividers. With enlarged text the last one
+   moves to the next row instead of being cut. */
+.git-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5px;
+  max-width: 460px;
+  box-sizing: border-box;
+  border: var(--outline);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  background: var(--ink);
+}
+.git-sort button {
+  flex: 1 1 0;
+  min-width: min-content;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 var(--fs-body) / 1.2 var(--body);
+  cursor: pointer;
+}
+.git-sort button:hover {
+  background: var(--soft);
+}
+/* chosen: filled and underlined, so not by colour alone */
+.git-sort button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--surface);
+}
+.git-sort-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.17em;
+  min-height: 1.35em;
+  padding-bottom: 4.5px;
+}
+.git-sort button[aria-pressed='true'] .git-sort-sign {
+  padding-bottom: 2px;
+  border-bottom: 2.5px solid;
+}
+/* sizes in em: the icons grow with the text */
+.git-sort-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 4px;
+  color: #2b211a;
+}
+.git-sort-gi {
+  width: 0.85em;
+  height: 0.65em;
+}
+/* inside the button: the frame cuts off anything outside it */
+.git-sort button:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: -6px;
+}
+.git-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 10px;
+  font: 800 var(--fs-h3) / 1.2 var(--display);
+}
+.git-group:not([hidden]):first-of-type h2 {
+  margin-top: 4px;
+}
+.git-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.git-grid[hidden] {
+  display: none;
+}
+@media (min-width: 600px) {
+  .git-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 760px) {
+  .git-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+}
+/* The card keeps the palette of the doors in both themes. */
+.git-grid-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 5px solid #4a3a2e;
+  border-radius: 6px;
+  background: #fbf3e2;
+  color: #2b211a;
+  text-decoration: none;
+  box-shadow: 3px 4px 0 rgb(43 33 26 / 35%);
+}
+.git-grid-card.danger {
+  border-color: #c4473a;
+}
+.git-grid-card:focus-visible {
+  outline-offset: 4px;
+}
+.git-grid-card-pic {
+  position: relative;
+  border-bottom: 2px solid #2b211a;
+}
+.git-grid-card-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 573;
+  object-fit: cover;
+}
+.git-grid-card-warn {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  font: 800 30px/1 var(--display); /* fs-exempt: danger mark */
+  color: #c4473a;
+  transform: rotate(8deg);
+  text-shadow: 0 0 3px #fbf3e2;
+}
+/* One line: the command and the group icon. The icon moves under the command when both don't fit (enlarged text). */
+.git-grid-card-cap {
+  position: relative; /* holds the screen-reader text inside the card */
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 9px 5px;
+}
+.git-grid-card-cmd {
+  flex: 1 1 0;
+  min-width: min-content;
+  font: 700 var(--fs-min) / 1.2 var(--mono);
+  letter-spacing: -0.03em;
+}
+.git-grid-card-gi {
+  flex: none;
+  width: auto;
+  height: 13px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .git-grid-card {
+    transition: transform 0.15s;
+  }
+  .git-grid-card:hover {
+    transform: translateY(-3px);
+  }
+}
+/* Phone: the intro stands under the cards (Maryna, 2026-12-24), so the cards start on the first screen. It holds no
+   links or buttons, so the Tab order doesn't change. */
+@media (max-width: 759px) {
+  html[data-advent='over'] .advent-intro {
+    order: 1;
+    margin: 24px 0 0;
+  }
+}
+/* 320px: two cards in a row with normal text, one with text at 150%: em grows with the text, so the longest single word
+   (.gitignore) is never broken. */
+@media (max-width: 340px) {
+  .git-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
+  }
 }

@@ -309,7 +309,7 @@ test(
   'The advent wall explains why the cards are household: the note above the legend, as wide as the wall @T446185bd',
   { tag: [TAG.git] },
   async ({ adventWall, lang, texts }) => {
-    await adventWall.open(lang);
+    await adventWall.openOnDay(lang, 1); // during the advent: afterwards the wall is hidden (RSP-197)
     await test.step('the note shows the text of the page language, with the commands as code', async () => {
       await expect(adventWall.intro).toHaveText(texts.git.wall.intro.replaceAll('`', ''));
       await expect(adventWall.intro.locator('code')).toHaveText(['git stash', 'git prune', 'git gc', 'git tag']);

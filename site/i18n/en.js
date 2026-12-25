@@ -464,6 +464,14 @@ export default {
     bugSubject: (t) => `Bug in the release "${t}"`, // subject of that mail; t = the entry's title
     reported: 'Thanks for the tip!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'All git cards are open',
+        line: 'The advent is over: 25 git commands are now on one page.',
+        items: [
+          'Sort the cards by process, alphabetically or by group.',
+          'The groups are explained, e.g. "Attic: commits, branches and tags".',
+        ],
+      },
       'test-algebra': {
         title: 'Test algebra',
         line: 'A new rubric in the Lab. The first problem: "The bus that never was".',
@@ -1303,6 +1311,24 @@ export default {
       revealed: (n, cmd) => `Day ${n}: ${cmd}. Press again to open the card.`,
     },
     groups: { start: 'Moving in', home: 'At home', visit: 'Visit', archive: 'Attic', post: 'Post' },
+    // from the last advent day (RSP-197): what replaces the advent texts on the git page, the card pages and the home page
+    after: {
+      title: 'Git',
+      // n = the number of git cards
+      lead: (n) => `${n} git commands in five groups. Boop!`,
+      sort: { label: 'Card order', process: 'By process', alphabet: 'Alphabetically', groups: 'By group' },
+      // the plain explanation after a household group name: "Attic: commits, branches and tags"
+      groups: {
+        start: 'new repository',
+        home: 'changes before a commit',
+        visit: 'state and history',
+        archive: 'commits, branches and tags',
+        post: 'sync with a remote',
+      },
+      back: 'Back to all git cards',
+      homeText: 'Git commands as everyday scenes.',
+      homeEnter: 'See the git cards →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

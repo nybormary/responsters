@@ -462,6 +462,14 @@ export default {
     bugSubject: (t) => `Klaida leidime „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Ačiū, kad pranešei!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Visos git kortelės atidarytos',
+        line: 'Adventas baigėsi: 25 git komandos dabar viename puslapyje.',
+        items: [
+          'Korteles galima rikiuoti pagal procesą, abėcėlę arba grupes.',
+          'Grupės paaiškintos, pvz., „Palėpė: commit, šakos ir žymės“.',
+        ],
+      },
       'test-algebra': {
         title: 'Testavimo algebra',
         line: 'Nauja rubrika Laboratorijoje. Pirmas uždavinys: „Autobusas, kurio nebuvo“.',
@@ -1280,6 +1288,21 @@ export default {
       revealed: (n, cmd) => `Diena ${n}: ${cmd}. Paspausk dar kartą, kad atidarytum kortelę.`,
     },
     groups: { start: 'Įkurtuvės', home: 'Namuose', visit: 'Vizitas', archive: 'Palėpė', post: 'Paštas' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} git komandos penkiose grupėse. Paliesk!`,
+      sort: { label: 'Kortelių tvarka', process: 'Pagal procesą', alphabet: 'Pagal abėcėlę', groups: 'Pagal grupes' },
+      groups: {
+        start: 'nauja repozitorija',
+        home: 'pakeitimai prieš commit',
+        visit: 'būsena ir istorija',
+        archive: 'commit, šakos ir žymės',
+        post: 'mainai su serveriu',
+      },
+      back: 'Į visas git korteles',
+      homeText: 'Git komandos kaip buitinės scenos.',
+      homeEnter: 'Į git korteles →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {

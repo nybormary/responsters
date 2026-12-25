@@ -459,6 +459,14 @@ export default {
     bugSubject: (t) => `Bug i udgivelsen »${t}«`, // subject of that mail; t = the entry's title
     reported: 'Tak for tippet!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'git-open': {
+        title: 'Alle git-kort er åbne',
+        line: 'Julekalenderen er slut: 25 git-kommandoer er nu samlet på én side.',
+        items: [
+          'Kortene kan sorteres efter proces, alfabetisk eller efter gruppe.',
+          'Grupperne er forklaret, f.eks. „Loftet: commits, branches og tags“.',
+        ],
+      },
       'test-algebra': {
         title: 'Testalgebra',
         line: 'En ny rubrik i Laboratoriet. Den første opgave: “Bussen, der aldrig kom”.',
@@ -1274,6 +1282,21 @@ export default {
       revealed: (n, cmd) => `Dag ${n}: ${cmd}. Tryk igen for at åbne kortet.`,
     },
     groups: { start: 'Indflytning', home: 'Hjemme', visit: 'Besøg', archive: 'Loftet', post: 'Posten' },
+    after: {
+      title: 'Git',
+      lead: (n) => `${n} git-kommandoer i fem grupper. Tryk!`,
+      sort: { label: 'Kortenes rækkefølge', process: 'Efter proces', alphabet: 'Alfabetisk', groups: 'Efter gruppe' },
+      groups: {
+        start: 'nyt repository',
+        home: 'ændringer før et commit',
+        visit: 'status og historik',
+        archive: 'commits, branches og tags',
+        post: 'udveksling med serveren',
+      },
+      back: 'Til alle git-kort',
+      homeText: 'Git-kommandoer som scener fra hverdagen.',
+      homeEnter: 'Se git-kortene →',
+    },
     cards: {
       // Pictures ready (RSP-191, RSP-192): only their text for now; the other card texts come with RSP-200.
       init: {
