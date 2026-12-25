@@ -438,16 +438,17 @@ const adventDay = (day) => addDays(ADVENT_START, (day ?? ADVENT_DAYS + 1) - 1);
 /** True when the advent has started on the build date (the wall is indexed, the home enclosure is open). */
 const adventStarted = BUILD_DATE >= ADVENT_START;
 /**
- * After the advent (RSP-197): from 1 January, by the visitor's date, the git page shows every card in an even grid
- * instead of the wall, and the texts about the advent change on the git page, the card pages and the home page. The
- * pages carry both versions (inAfter, classes in-advent / after-advent in base.css) and <html data-advent="over"> picks
- * one: the build writes it on its own date (the fallback without JS), the inline script corrects it by the visitor's
- * date before the first paint, so nothing flashes and no deploy is needed on 1 January.
+ * After the advent (RSP-197): from the last advent day, 25 December, by the visitor's date (Maryna, 2026-12-25), the
+ * git page shows every card in an even grid instead of the wall, and the texts about the advent change on the git page,
+ * the card pages and the home page. The pages carry both versions (inAfter, classes in-advent / after-advent in
+ * base.css) and <html data-advent="over"> picks one: the build writes it on its own date (the fallback without JS), the
+ * inline script corrects it by the visitor's date before the first paint, so nothing flashes.
  */
-const AFTER_ADVENT = `${Number(ADVENT_START.slice(0, 4)) + 1}-01-01`;
+const AFTER_ADVENT = adventDay(ADVENT_DAYS);
 const adventOver = BUILD_DATE >= AFTER_ADVENT;
 const ADVENT_ATTR = adventOver ? ' data-advent="over"' : '';
-const ADVENT_SCRIPT = `<script>if (new Date() >= new Date(${Number(AFTER_ADVENT.slice(0, 4))}, 0, 1)) document.documentElement.dataset.advent = 'over'; else delete document.documentElement.dataset.advent;</script>`;
+// a date with a time and no zone is the visitor's local time
+const ADVENT_SCRIPT = `<script>if (new Date() >= new Date('${AFTER_ADVENT}T00:00')) document.documentElement.dataset.advent = 'over'; else delete document.documentElement.dataset.advent;</script>`;
 /** One text during the advent, another after it (ready HTML both). */
 const inAfter = (during, after) => `<span class="in-advent">${during}</span><span class="after-advent">${after}</span>`;
 /** The group colour for the page's --cls accent. */

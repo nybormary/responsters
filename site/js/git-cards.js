@@ -1,4 +1,4 @@
-// The git page after the advent (RSP-197): from 1 January, by the visitor's date, every card stands open in an even
+// The git page after the advent (RSP-197): from the last advent day, by the visitor's date, every card stands open in an even
 // grid. The build writes the cards by process; three buttons sort them. The cards themselves are moved, so the HTML
 // order (Tab, screen readers) is always the order on the screen. The choice is remembered in this browser
 // (localStorage "gitty.sort"); without storage the page works and starts by process.
@@ -8,7 +8,7 @@ import { RUBRICS } from '../data/rubrics.js';
 const SORTS = ['process', 'alphabet', 'groups'];
 const store = storeFor(RUBRICS.git.store);
 
-/** True from 1 January by the visitor's date: the page's inline script has set it before the first paint. */
+/** True from the last advent day by the visitor's date: the page's inline script has set it before the first paint. */
 export const adventOver = () => document.documentElement.dataset.advent === 'over';
 
 export function setUpCards(page) {

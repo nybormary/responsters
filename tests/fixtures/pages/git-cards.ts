@@ -1,4 +1,4 @@
-// The git page /<lang>/git/ after the advent (RSP-197): from 1 January by the visitor's date every card is open in an
+// The git page /<lang>/git/ after the advent (RSP-197): from the last advent day by the visitor's date every card is open in an
 // even grid, sorted by three buttons. The page carries the wall too (page object AdventWall); the date picks one.
 import { expect, type Locator, type Page } from '@playwright/test';
 import { TID } from '../locators';
@@ -22,7 +22,7 @@ export class GitCards {
   }
 
   /**
-   * Open the page with the browser clock at noon of the first day after the advent (1 January). That day comes from the
+   * Open the page with the browser clock at noon of the first day of the grid (the last advent day). That day comes from the
    * page: it follows the advent start of the build. The clock stays for the pages opened after it.
    */
   async openAfterAdvent(lang: Lang): Promise<void> {

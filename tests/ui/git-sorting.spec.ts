@@ -1,7 +1,7 @@
-// The git page after the advent (RSP-197): from 1 January, by the visitor's date, all cards are open in an even grid
+// The git page after the advent (RSP-197): from the last advent day, by the visitor's date, all cards are open in an even grid
 // with three ways to sort. testomat.io folder "Git cards", suite "Git cards after the advent (RSP-197)". The browser
 // clock is set from the page's own date (openAfterAdvent), so the tests hold on any build and any day of the year.
-// Manual on purpose (Maryna, 2026-12-24): the switch on 1 January (33f8e052) and the home page texts (9a2c4030).
+// Manual on purpose (Maryna, 2026-12-24): the switch itself (33f8e052) and the home page texts (9a2c4030).
 import {
   test,
   expect,
@@ -196,7 +196,7 @@ test.describe('The git page without JavaScript', () => {
     'Without JavaScript a build made after the advent shows every git card as a link and no sorting buttons @T9c3ed74a',
     { tag: [TAG.git] },
     async ({ gitCards, lang, page }, testInfo) => {
-      const build = await buildOn('2027-01-01', testInfo.outputPath('build'));
+      const build = await buildOn('2026-12-25', testInfo.outputPath('build'), '2026-12-01');
       await build.serve(page, `/${lang}/git/`);
       await page.goto(`/${lang}/git/`);
       expect(await gitCards.ids()).toEqual(ORDER.process);

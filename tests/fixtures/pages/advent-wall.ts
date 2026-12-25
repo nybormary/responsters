@@ -20,12 +20,13 @@ export class AdventWall {
   async open(lang: Lang): Promise<Response> {
     const response = await this.page.goto(`/${lang}/git/`);
     if (!response) throw new Error(`no response for /${lang}/git/`);
-    await expect(this.root).toBeVisible(); // not the wall: from 1 January by the real date it is hidden (RSP-197)
+    await expect(this.root).toBeVisible(); // not the wall: from the last advent day by the real date it is hidden (RSP-197)
     return response;
   }
 
   /**
-   * Open the wall with the browser clock at noon of advent day `day` (1 = the advent start of this build) and return
+   * Open the wall with the browser clock at noon of advent day `day` (1 = the advent start of this build; the last day has
+   * no wall any more, RSP-197) and return
    * that date (YYYY-MM-DD). Noon keeps the date the same in any time zone the runner may have.
    */
   async openOnDay(lang: Lang, day: number): Promise<string> {

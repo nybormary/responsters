@@ -207,7 +207,7 @@ header {
   height: 18px;
   flex: none;
 }
-/* Git during and after the advent (RSP-197): the pages carry both versions; <html data-advent="over"> (from 1 January by
+/* Git during and after the advent (RSP-197): the pages carry both versions; <html data-advent="over"> (from the last advent day by
    the visitor's date, set before the first paint) shows the second one. */
 html[data-advent='over'] .in-advent,
 html:not([data-advent='over']) .after-advent {

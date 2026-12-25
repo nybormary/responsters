@@ -201,7 +201,7 @@ type CardTexts = {
 test(
   'A git card page shows only the sections that have texts: a random card with texts and a random card without @T2b281d82',
   { tag: [TAG.git] },
-  async ({ gitCardPage, adventWall, lang, texts }) => {
+  async ({ gitCardPage, gitCards, adventWall, lang, texts }) => {
     // A card can have its picture's text (art) before its other texts (init, RSP-191): "with texts" means a title.
     const cards = texts.git.cards as unknown as Record<string, (Partial<CardTexts> & { art?: string }) | undefined>;
 
@@ -234,9 +234,9 @@ test(
     const g = pick(GIT_CARDS.filter((x) => cards[x.id]?.title));
     const t = cards[g.id] as CardTexts;
     await test.step(`${g.name} (with texts): card texts, What it does, tip, Options, Often confused with`, async () => {
-      // After the advent (day 26) every card is open, so "Often confused with" links to every card that has a page
+      // After the advent every card is open, so "Often confused with" links to every card that has a page
       // (RSP-237: before a card's day its chip has no link); without a fixed clock the result would depend on today.
-      await adventWall.openOnDay(lang, 26);
+      await gitCards.openAfterAdvent(lang);
       await gitCardPage.open(lang, g.id);
       await expect(gitCardPage.title).toHaveText(t.title);
       await expect(gitCardPage.caption).toHaveText(t.line);
@@ -292,9 +292,11 @@ test(
 
     // RSP-237 (found on production 2026-12-01): a card in "Often confused with" whose advent day hasn't come is a chip
     // without a link (by the visitor's date, like the day row); on its day it becomes a link.
+    // The last day is left out: the advent ends on it, there is no wall to set the clock on (RSP-197).
+    const lastDay = Math.max(...GIT_CARDS.map((x) => x.day ?? 0));
     const pairs = GIT_CARDS.flatMap((x) =>
       (x.conf ?? []).flatMap((name) => {
-        const other = GIT_CARDS.find((y) => y.name === name && y.day && y.day > 1);
+        const other = GIT_CARDS.find((y) => y.name === name && y.day && y.day > 1 && y.day < lastDay);
         return other ? [{ card: x, other }] : [];
       }),
     );

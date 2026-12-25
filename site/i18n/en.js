@@ -1303,7 +1303,7 @@ export default {
       revealed: (n, cmd) => `Day ${n}: ${cmd}. Press again to open the card.`,
     },
     groups: { start: 'Moving in', home: 'At home', visit: 'Visit', archive: 'Attic', post: 'Post' },
-    // from 1 January (RSP-197): what replaces the advent texts on the git page, the card pages and the home page
+    // from the last advent day (RSP-197): what replaces the advent texts on the git page, the card pages and the home page
     after: {
       title: 'Git',
       // n = the number of git cards
