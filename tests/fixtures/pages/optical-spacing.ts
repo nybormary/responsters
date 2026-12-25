@@ -135,9 +135,10 @@ async function measure(page: Page, what: 'git' | 'crumbs'): Promise<Gap[]> {
         top(docsHeading),
       );
     } else {
-      // wide: the dashed line of the «Документація» strip under the tallest column, then its heading
+      // wide: the dashed line of the «Документація» strip under the tallest column, then its heading; a column ends
+      // with its last visible block (after the advent the day row under the card is hidden, RSP-197)
       const line = docs.getBoundingClientRect().top;
-      const end = Math.max(...[card, main, side].map((c) => bottom(c.lastElementChild as Element)));
+      const end = Math.max(...[card, main, side].map((c) => bottom([...c.children].filter(shown).at(-1) as Element)));
       add('section → section', 'end of the tallest column', 'dashed line', end, line);
       add(
         'section → section',
