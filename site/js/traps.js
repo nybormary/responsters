@@ -2,15 +2,22 @@
 import { BY } from '../data/http/cards.js';
 import { PAIRS } from '../data/http/traps.js';
 import { tx } from './state.js';
-import { $ } from './util.js';
+import { $, shuffle } from './util.js';
 import { renderCard } from './card.js';
 
+// The situations of a trap come in a new order on every render (RSP-75): in PAIRS the codes alternate, which gave the
+// answers away. `si` stays the index in PAIRS, so the text, the answer and the test id belong together in any order.
 export function renderTraps() {
   $('pairs').innerHTML = PAIRS.map((p, pi) => {
     const T = tx().traps[p.codes.join('-')];
     return `<div class="pair"><h2>${T.title}</h2><p class="rule">${T.rule}</p>
     <div class="duo" style="--n:${p.codes.length}">${p.codes.map((c) => `<div class="cf-box">${renderCard(BY[c])}</div>`).join('')}</div>
-    <div class="scen">${p.s.map((s, si) => `<div class="sc" id="sc-${pi}-${si}" data-testid="situation-${pi}-${si}"><p>${T.s[si]}</p><div class="btns">${p.codes.map((c) => `<button data-sc="${pi}-${si}" data-v="${c}" data-testid="answer-${c}">${c}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+    <div class="scen">${shuffle(p.s.keys())
+      .map(
+        (si) =>
+          `<div class="sc" id="sc-${pi}-${si}" data-testid="situation-${pi}-${si}"><p>${T.s[si]}</p><div class="btns">${p.codes.map((c) => `<button data-sc="${pi}-${si}" data-v="${c}" data-testid="answer-${c}">${c}</button>`).join('')}</div></div>`,
+      )
+      .join('')}</div></div>`;
   }).join('');
 }
 export function scAnswer(key, v) {

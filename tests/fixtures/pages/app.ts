@@ -199,7 +199,22 @@ export class App {
     return this.view('traps').locator('h3');
   }
 
-  /** One situation in Traps (pair index, line index) and its code buttons. */
+  /**
+   * The situations of every trap in the order shown: situationOrder()[1] = [2, 0, 3, 1] is trap 1 with its situation 2
+   * (the index in PAIRS) on top (RSP-75).
+   */
+  async situationOrder(): Promise<number[][]> {
+    return this.view('traps')
+      .locator('.pair')
+      .evaluateAll((traps) =>
+        traps.map((trap) =>
+          [...trap.querySelectorAll('[data-testid^="situation-"]')].map((el) =>
+            Number(el.getAttribute('data-testid')?.split('-')[2]),
+          ),
+        ),
+      );
+  }
+  /** One situation in Traps (pair index, line index: both are places in PAIRS, not on the screen) and its code buttons. */
   situation(pair: number, line: number): Locator {
     return this.view('traps').getByTestId(TID.situation(pair, line));
   }
