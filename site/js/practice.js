@@ -3,7 +3,7 @@ import { D, BY } from '../data/http/cards.js';
 import { CONF } from '../data/http/traps.js';
 import { store } from './store.js';
 import { state, t, tx } from './state.js';
-import { $, cls, art, esc } from './util.js';
+import { $, cls, art, esc, shuffle } from './util.js';
 import { clsSym } from '../data/http/classes.js';
 
 // Weighted random pick; never the same code twice in a row.
@@ -23,8 +23,7 @@ function distractors(d) {
   const conf = (CONF[d.c] || []).map((c) => BY[c]);
   const same = D.filter((x) => cls(x.c) === cls(d.c) && x.c !== d.c && !conf.includes(x));
   const other = D.filter((x) => cls(x.c) !== cls(d.c) && !conf.includes(x));
-  const sh = (a) => a.sort(() => Math.random() - 0.5);
-  return sh([...sh(conf), ...sh(same), ...sh(other)].slice(0, 3).concat(d));
+  return shuffle([...shuffle(conf), ...shuffle(same), ...shuffle(other)].slice(0, 3).concat(d));
 }
 // Distractors also follow RSP-101 for Hardcore: trap partners first (3 at random if more), then the same class, then any class.
 export function newRound() {

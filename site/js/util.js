@@ -10,6 +10,16 @@ export const esc = (s) =>
 export const imgUrl = (p) => (IMG_V ? `${p}?v=${IMG_V}` : p);
 export const art = (c) => imgUrl(`/img/${c}-art.jpg`); // creature art without the card text (absolute: pages live at /<lang>/http/…)
 
+/** A shuffled copy of a list; every order is equally likely (Fisher–Yates). The list itself stays as it was. */
+export function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 // Calendar days as YYYY-MM-DD strings (RSP-195, RSP-196): the advent start, a door's day, the visitor's today. Strings
 // compare in date order, and there is no time of day to go wrong with time zones.
 /** The day `n` days after `iso`: addDays('2026-12-01', 23) → '2026-12-24'. */

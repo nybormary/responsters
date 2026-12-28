@@ -96,7 +96,7 @@ Added after the first screenshots; the numbers continue so the screenshots stay 
 
 | # | Term | Definition | Name in code | Test id | Don't use |
 |---|------|------------|--------------|---------|-----------|
-| 47 | situation | One line in a trap to sort into one of its codes, e.g. "The token has expired." | `traps[key].s[i]`, `.sc`, `.scen` | `situation-<pair>-<line>` (e.g. `situation-0-1`) | scenario, case, example |
+| 47 | situation | One line in a trap to sort into one of its codes, e.g. "The token has expired." | `traps[key].s[i]`, `.sc`, `.scen` | `situation-<pair>-<line>` (e.g. `situation-0-1`): the place in `PAIRS`, not on the screen, where the order is random | scenario, case, example |
 | 48 | answer | One option to pick: a button in Practice or a code button in a trap. After answering, the right one has a thicker frame and a wrong one a ✕ badge, so they differ without colour (RSP-169). | Practice `.opt` (`.imgopt`, `.hardopt`), `data-ans`; Traps `.btns button`, `data-v`; states `.right`, `.wrong` | `answer-<code>` (Practice and Traps) | choice, variant |
 | 49 | feedback | What appears after an answer: the verdict and the right code with its meaning. | Practice `.reveal`, `.verdict` (`ui.ok`, `ui.no`); Traps `.why` | `feedback` (Practice) | result, explanation |
 | 50 | question | The prompt in Practice; one per practice mode. | `.q`, `.nerdq`; `ui.qArt`, `ui.qCode`, `ui.qHard` | `question` (Practice) | task, exercise |
