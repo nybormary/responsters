@@ -63,7 +63,7 @@ export default {
   cards: {
     102: {
       mean: 'Serveren har modtaget forespørgslen og arbejder stadig på den. Der er intet svar endnu.',
-      when: "Lange WebDAV-operationer; sjælden i almindelige API'er.",
+      when: 'Tidligere ved lange WebDAV-operationer. Koden blev fjernet fra specifikationen i 2007 (RFC 4918), men står stadig i IANA-registret. Den ses normalt ikke i Network-fanen: der vises kun det endelige svar.',
       line: 'Jeg er i gang! Intet resultat endnu.',
       art: 'Et lille rundt væsen kigger op over kanten af et revnet æg; skallen er malet som et indlæsningshjul og snurrer rundt.',
     },
@@ -204,7 +204,7 @@ export default {
   qa: {
     102: [
       'Start en lang operation (fx import af en stor fil eller kopiering af en stor mappe), og vent uden at røre siden → siden venter og viser resultatet, ingen timeout-fejl.',
-      'Mens den lange operation kører, så hold øje med dens status i brugerfladen → den viser fremskridt, og „Færdig“ vises først, når operationen virkelig er slut.',
+      'Hvis serveren skal sende 102, så gentag den lange forespørgsel i terminalen med curl -v → først ses 102 Processing og derefter den endelige status, fx 200.',
     ],
     200: [
       'Gem en post med kendte værdier, og åbn den derefter (eller listen, den står i) → hvert felt viser præcis det, der blev gemt, intet mangler og intet er i overskud.',

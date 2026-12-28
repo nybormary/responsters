@@ -63,7 +63,7 @@ export default {
   cards: {
     102: {
       mean: 'Server võttis päringu vastu ja töötleb seda veel. Vastust veel pole.',
-      when: 'Pikad WebDAV toimingud; tavalistes API-des harva.',
+      when: 'Kunagi pikkades WebDAV toimingutes. 2007. aastal eemaldati kood spetsifikatsioonist (RFC 4918), kuid IANA registrisse jäi see alles. Network vahekaardil seda tavaliselt näha pole: seal on ainult lõplik vastus.',
       line: 'Tegelen sellega! Tulemust veel pole.',
       art: 'Pisike ümar olevuke piilub üle pragunenud munakoore serva; koor on maalitud nagu laadimisratas ja keerleb.',
     },
@@ -204,7 +204,7 @@ export default {
   qa: {
     102: [
       'Käivita pikk toiming (nt suure faili import või suure kausta kopeerimine) ja oota lehte puudutamata → leht ootab ja näitab tulemust, timeout-viga ei tule.',
-      'Pika toimingu ajal jälgi selle olekut kasutajaliideses → näha on edenemine ja „Valmis“ ilmub alles siis, kui toiming on päriselt lõppenud.',
+      'Kui server peab saatma 102, korda pikka päringut terminalis käsuga curl -v → kõigepealt on näha 102 Processing ja seejärel lõplik olek, nt 200.',
     ],
     200: [
       'Salvesta kirje teadaolevate väärtustega, siis ava see (või loend, kus see on) → iga väli näitab täpselt seda, mis salvestati, midagi ei puudu ega ole üleliigset.',

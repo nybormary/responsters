@@ -66,7 +66,7 @@ export default {
   cards: {
     102: {
       mean: 'Serveris priėmė užklausą ir vis dar ją apdoroja. Atsakymo dar nėra.',
-      when: 'Ilgos WebDAV operacijos; įprastose API pasitaiko retai.',
+      when: 'Kadaise ilgose WebDAV operacijose. 2007 m. kodas pašalintas iš specifikacijos (RFC 4918), bet IANA registre liko. Network skirtuke jo paprastai nematyti: ten rodomas tik galutinis atsakymas.',
       line: 'Jau dirbu! Rezultato dar nėra.',
       art: 'Mažytis apvalus padarėlis žvilgčioja per įskilusio kiaušinio kraštą; lukštas nupieštas kaip įkėlimo indikatorius ir sukasi.',
     },
@@ -207,7 +207,7 @@ export default {
   qa: {
     102: [
       'Paleisk ilgą operaciją (pvz., didelio failo importą ar didelio aplanko kopijavimą) ir lauk nieko nespaudžiant puslapyje → puslapis laukia ir parodo rezultatą, be timeout klaidos.',
-      'Kol vyksta ilga operacija, stebėk jos būseną sąsajoje → matyti eiga, o „Atlikta“ atsiranda tik tada, kai operacija tikrai baigiasi.',
+      'Jei serveris turi siųsti 102, pakartok ilgą užklausą terminale su curl -v → pirmiausia matyti 102 Processing, o paskui galutinė būsena, pvz., 200.',
     ],
     200: [
       'Išsaugok įrašą su žinomomis reikšmėmis, tada jį atidaryk (arba sąrašą, kuriame jis yra) → kiekvienas laukas rodo būtent tai, kas išsaugota, nieko netrūksta ir nėra nieko nereikalingo.',

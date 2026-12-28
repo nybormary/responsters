@@ -66,7 +66,7 @@ export default {
   cards: {
     102: {
       mean: 'Serwer przyjął żądanie i wciąż je przetwarza. Odpowiedzi jeszcze nie ma.',
-      when: 'Długie operacje WebDAV; w zwykłych API rzadko.',
+      when: 'Dawniej przy długich operacjach WebDAV. W 2007 roku kod usunięto ze specyfikacji (RFC 4918), ale w rejestrze IANA pozostał. W zakładce Network zwykle go nie widać: jest tam tylko ostateczna odpowiedź.',
       line: 'Już się robi! Wyniku jeszcze brak.',
       art: 'Malutkie okrągłe stworzonko wygląda zza krawędzi pękniętego jajka; skorupka jest pomalowana jak wskaźnik ładowania i się kręci.',
     },
@@ -207,7 +207,7 @@ export default {
   qa: {
     102: [
       'Uruchom długą operację (np. import dużego pliku albo kopiowanie dużego folderu) i czekaj, niczego nie dotykając → strona czeka i pokazuje wynik, bez błędu timeoutu.',
-      'Podczas długiej operacji obserwuj jej status w interfejsie → widać postęp, a „Gotowe” pojawia się dopiero po faktycznym zakończeniu.',
+      'Jeśli serwer ma wysyłać 102, powtórz długie żądanie w terminalu z curl -v → najpierw widać 102 Processing, a potem ostateczny status, np. 200.',
     ],
     200: [
       'Zapisz rekord ze znanymi wartościami, potem go otwórz (albo listę, w której jest) → każde pole pokazuje dokładnie to, co zapisano, niczego nie brakuje i nic nie jest zbędne.',
