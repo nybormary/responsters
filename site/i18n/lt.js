@@ -1229,7 +1229,7 @@ export default {
     ],
     whyTitle: 'Kam treniruoti atmintį, jei yra AI?',
     why: [
-      'Jis atsako į klausimus. Bet paklausti gali tik apie tai, apie ką žinai. Jei žurnale šmėstelėjo 429 ir tu žinai, kodėl atsiranda būtent ši būsena, sutaupysi kelis klausimus ir žetonus 😉',
+      'Jis atsako į klausimus. Bet paklausti gali tik apie tai, apie ką žinai. Jei žurnale šmėstelėjo 429 ir tu žinai, kodėl atsiranda būtent ši būsena, sutaupysi kelis klausimus ir žetonus.',
       'Mnemozoo treniruoja būtent atpažinimą. Ši svetainė irgi sukurta su AI, bet atpažinti 429 loguose vis tiek teks tau.',
     ],
     aboutTitle: 'Apie projektą',

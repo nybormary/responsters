@@ -1223,7 +1223,7 @@ export default {
     ],
     whyTitle: 'Hvorfor træne hukommelsen, når der er AI?',
     why: [
-      'Den svarer på spørgsmål. Men du kan kun spørge om det, du ved findes. Hvis en 429 glimter forbi i logfilerne, og du ved, hvorfor netop denne status opstår, sparer du et par spørgsmål og tokens 😉',
+      'Den svarer på spørgsmål. Men du kan kun spørge om det, du ved findes. Hvis en 429 glimter forbi i logfilerne, og du ved, hvorfor netop denne status opstår, sparer du et par spørgsmål og tokens.',
       'Mnemozoo træner netop genkendelsen. Siden er også lavet med AI, men det er stadig dig, der skal genkende en 429 i loggen.',
     ],
     aboutTitle: 'Om projektet',
