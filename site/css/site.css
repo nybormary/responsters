@@ -172,7 +172,7 @@
 }
 @media (max-width: 599.98px) {
   .crumbs + .enclosure-header {
-    padding-top: 2px; /* the app's smaller phone heading sits higher in its box */
+    padding-top: 1px; /* the app's smaller phone heading sits higher in its box */
   }
 }
 .crumbs ol {
