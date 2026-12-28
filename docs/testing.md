@@ -350,3 +350,17 @@ Before the tests, every run does these checks; the first one that fails stops th
   - Known limit: an empty commit or a new **Run workflow** of Production smoke starts a fresh run. The guard stops the habit, not a deliberate bypass.
 - **Production smoke from GitHub** (RSP-179): Actions → **Production smoke** → **Run workflow** runs [variant 10](#10-production-smoke) on mnemozoo.com, reports it to testomat.io and alerts #ci-alerts when red. The button appears once `.github/workflows/prod-smoke.yml` is on `master`.
 - **Not yet:** starting the production smoke by itself after a deploy (RSP-161).
+
+## Dependabot pull requests
+
+Once a month Dependabot opens up to two pull requests: one with all npm updates, one with all GitHub Actions updates. Their titles start with `deps`, without a ticket key. Settings: `.github/dependabot.yml`. Everything in `package.json` is a dev tool, so merging them publishes nothing.
+
+1. Wait for a green **UI tests** check. If it is red, find the cause; don't re-run.
+2. Maryna reads the list of changes in the pull request.
+3. A major version (the first number changes, e.g. 10 → 11) is checked by hand before the merge: read its breaking changes and try the tool on the PR's branch.
+4. Maryna merges.
+
+Don'ts:
+
+- **Don't raise `@types/node` alone.** It stays on the major version of the Node in CI, so Dependabot skips its major updates. Raise both together, by hand: `node-version` in `.github/workflows/ui-tests.yml` and `prod-smoke.yml`, and `@types/node` in `package.json`.
+- **Never run `npm audit fix --force`.** It moves `@testomatio/reporter` back to 1.0.15, and the reports to testomat.io stop working. Findings whose only fix is this downgrade wait for a new version of the reporter.

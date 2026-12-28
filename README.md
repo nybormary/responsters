@@ -11,7 +11,7 @@ Every status code has its own creature, a pun name and a "move" that explains wh
 The backlog in Jira is private, so here is where the process shows in public:
 
 - **The live site:** [mnemozoo.com](https://mnemozoo.com): the home page says what the zoo is; its zoo map leads to every part of the zoo (see [The site](#the-site)).
-- **Pull requests:** each one carries its ticket key, and its checks show the Playwright run against the Netlify deploy preview.
+- **Pull requests:** each one carries its ticket key (Dependabot's monthly updates start with `deps` instead), and its checks show the Playwright run against the Netlify deploy preview.
 - **Commit messages:** ticket key, then *Why* and *Checked* (`RSP-N: … / Why: … / Checked: …`).
 - **[docs/testing.md](docs/testing.md):** how tests are run and reported, from a local check to a production run after a release.
 - **[docs/glossary.md](docs/glossary.md):** one name per concept across code, tests, texts and test ids.
@@ -88,7 +88,7 @@ Your progress is saved in your browser only (localStorage). There's no account, 
 
 ## How it's built
 
-- **Backlog:** Jira project RSP. Branches, commits and pull requests carry the ticket key, so every change links back to its ticket.
+- **Backlog:** Jira project RSP. Branches, commits and pull requests carry the ticket key, so every change links back to its ticket. The one exception is Dependabot's monthly updates: they start with `deps`.
 - **Flow:** one branch per ticket (or per release) → pull request → CI runs the Playwright tests on the Netlify deploy preview and reports them to testomat.io → code review (an AI reviewer, Copilot on request) → fixes → manual check on the preview → merge.
 - **Ticket status follows the stage:** In Progress while it's built; In Review once its code is in the pull request and review fixes run; In test when every review remark is closed and I test on the preview; Done only after the production run.
 - **Release:** tickets that go to production together share a Jira version. Before the merge the version is checked for completeness, and the README and `docs/` are checked against what ships, in the same pull request. After the merge I publish production by hand (see below), run the production checks, write the release notes in Confluence and release the Jira version; a Jira automation then moves its tickets to Done. A release is finished only when the version is released and its release notes exist.
