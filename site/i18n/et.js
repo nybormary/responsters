@@ -1222,7 +1222,7 @@ export default {
     ],
     whyTitle: 'Milleks treenida mälu, kui on AI?',
     why: [
-      'See vastab küsimustele. Aga küsida saad ainult selle kohta, millest tead. Kui logides vilksatab 429 ja sa tead, miks just see olek tekib, säästad paar küsimust ja tokenit 😉',
+      'See vastab küsimustele. Aga küsida saad ainult selle kohta, millest tead. Kui logides vilksatab 429 ja sa tead, miks just see olek tekib, säästad paar küsimust ja tokenit.',
       'Mnemozoo treenib just äratundmist. Ka see sait on tehtud AI-ga, aga 429 logides pead ikkagi ise ära tundma.',
     ],
     aboutTitle: 'Projektist',

@@ -1247,7 +1247,7 @@ export default {
     ],
     whyTitle: 'Why train your memory when there is AI?',
     why: [
-      'It answers questions. But you can only ask about what you know exists. If a 429 flashes by in the logs and you know why exactly this status appears, you save a few questions and tokens 😉',
+      'It answers questions. But you can only ask about what you know exists. If a 429 flashes by in the logs and you know why exactly this status appears, you save a few questions and tokens.',
       'Mnemozoo trains exactly that: recognition. This site was made with AI too, but spotting a 429 in the logs is still up to you.',
     ],
     aboutTitle: 'About the project',

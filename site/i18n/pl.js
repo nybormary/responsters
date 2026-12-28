@@ -1231,7 +1231,7 @@ export default {
     ],
     whyTitle: 'Po co ćwiczyć pamięć, skoro jest AI?',
     why: [
-      'Odpowiada na pytania. Ale zapytać można tylko o to, o czym wiesz, że istnieje. Jeśli w logach mignie 429, a ty wiesz, dlaczego pojawia się właśnie ten status, oszczędzisz kilka pytań i tokenów 😉',
+      'Odpowiada na pytania. Ale zapytać można tylko o to, o czym wiesz, że istnieje. Jeśli w logach mignie 429, a ty wiesz, dlaczego pojawia się właśnie ten status, oszczędzisz kilka pytań i tokenów.',
       'Mnemozoo ćwiczy właśnie rozpoznawanie. Ta strona też powstała z pomocą AI, ale rozpoznanie 429 w logach i tak należy do ciebie.',
     ],
     aboutTitle: 'O projekcie',
