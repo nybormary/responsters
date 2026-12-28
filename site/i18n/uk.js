@@ -462,6 +462,10 @@ export default {
     bugSubject: (t) => `Баг у релізі «${t}»`, // subject of that mail; t = the entry's title
     reported: 'Дякуємо за підказку!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'small-fixes': {
+        title: 'Дрібні виправлення',
+        items: ['Ситуації в Пастках щоразу стоять у новому порядку, тож відповідь не вгадаєш за чергуванням.'],
+      },
       'git-open': {
         title: 'Усі git-картки відкрито',
         line: 'Адвент завершився: 25 команд git тепер на одній сторінці.',

@@ -459,6 +459,10 @@ export default {
     bugSubject: (t) => `Viga väljalaskes „${t}“`, // subject of that mail; t = the entry's title
     reported: 'Aitäh vihje eest!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'small-fixes': {
+        title: 'Väikesed parandused',
+        items: ['Olukorrad Lõksudes on iga kord uues järjekorras, nii et muster ei reeda enam vastuseid.'],
+      },
       'git-open': {
         title: 'Kõik git-kaardid on avatud',
         line: 'Advent on läbi: 25 git-käsku on nüüd ühel lehel.',
