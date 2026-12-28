@@ -66,7 +66,7 @@ export default {
   cards: {
     102: {
       mean: 'The server accepted the request and is still working on it. No response yet.',
-      when: 'Long WebDAV operations; rare in everyday APIs.',
+      when: "Once used for long WebDAV operations. Dropped from the spec in 2007 (RFC 4918), but still in the IANA registry. The Network tab usually doesn't show it, only the final response.",
       line: "I'm on it! No result yet.",
       // art: what the picture shows, one sentence, without the name or the code (RSP-138: alt text on card pages; RSP-19: Practice).
       art: 'A tiny round critter peeks over the rim of a cracked egg; the shell is painted like a loading spinner and spins.',
@@ -208,7 +208,7 @@ export default {
   qa: {
     102: [
       'Start a long operation (e.g., import a big file or copy a large folder) and wait without touching the page → the page keeps waiting and shows the result, no timeout error.',
-      'While the long operation runs, watch its status in the UI → it shows progress, and "Done" appears only when the operation has really finished.',
+      'If the server is meant to send 102, repeat the long request in the terminal with curl -v → you see 102 Processing first, then the final status, e.g., 200.',
     ],
     200: [
       "Save a record with known values, then open it (or the list it's in) → every field shows exactly what was saved, nothing missing or extra.",
