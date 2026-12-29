@@ -152,27 +152,42 @@ jobs:
         # gitUrl(lang, 'status') → /<lang>/git/status/), before Playwright does, all at once: each page up to 3 tries of 30 s
         # (at most ~100 s in all, Copilot review of PR #81: one after another they could outlast the job). A slow page
         # is fine (logged); the step fails only when a page never answers 200: then the preview itself is broken.
+        # RSP-296: also the 404 page in every language (its answer is 404) and then the files it names (styles, scripts,
+        # fonts, the picture): the privacy test takes them from the host, and one that hung kept the page from loading.
+        # Pages and files one after the other: at most ~210 s, within the step's 4 minutes.
         if: steps.preview.outputs.ready == 'true'
         timeout-minutes: 4
         env:
           PR: ${{ github.event.pull_request.number }}
         run: |
           base="https://deploy-preview-$PR--responsters.netlify.app"
-          warm() {
+          warm() { # path, expected status, file for the body (optional)
             for try in 1 2 3; do
-              out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 30 "$base$1" || true)
+              out=$(curl -s -o "${3:-/dev/null}" -w '%{http_code} %{time_total}' --max-time 30 "$base$1" || true)
               echo "$1 try $try: HTTP ${out% *}, ${out#* } s"
-              [ "${out% *}" = "200" ] && return 0
+              [ "${out% *}" = "$2" ] && return 0
               sleep 5
             done
             return 1
           }
           broken=""
+          wait_all() { # waits for the requests in pids; names the ones that never answered as expected
+            for i in "${!paths[@]}"; do wait "${pids[$i]}" || broken="$broken ${paths[$i]}"; done
+            if [ -n "$broken" ]; then echo "::error::The deploy preview never answered as expected for:$broken"; exit 1; fi
+          }
           pids=()
           paths=(/ /en/git/status/ $(for l in en uk pl da lt et; do echo "/$l/ /$l/http/ /$l/git/"; done))
-          for path in "${paths[@]}"; do warm "$path" & pids+=($!); done
-          for i in "${!paths[@]}"; do wait "${pids[$i]}" || broken="$broken ${paths[$i]}"; done
-          if [ -n "$broken" ]; then echo "::error::The deploy preview never answered 200 for:$broken"; exit 1; fi
+          for path in "${paths[@]}"; do warm "$path" 200 & pids+=($!); done
+          bodies=$(mktemp -d)
+          for l in en uk pl da lt et; do
+            paths+=("/$l/no-such-page"); warm "/$l/no-such-page" 404 "$bodies/$l.html" & pids+=($!)
+          done
+          wait_all
+          pids=()
+          paths=($(grep -ohE '(src|href)="/[^"]+\.(css|js|jpg|png|svg|ico|woff2)(\?[^"]*)?"' "$bodies"/*.html | cut -d'"' -f2 | sort -u))
+          if [ "${#paths[@]}" -eq 0 ]; then echo "::error::No files found in the 404 page"; exit 1; fi
+          for path in "${paths[@]}"; do warm "$path" 200 & pids+=($!); done
+          wait_all
 
       - name: UI tests on the deploy preview (variant 8, reported to testomat.io)
         id: tests-preview

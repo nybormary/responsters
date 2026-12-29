@@ -1,6 +1,7 @@
-// One more try after a connection-level error on a deploy preview (RSP-204). For fixtures only (a fetch, the opening of
-// a helper page), never for an assertion or an HTTP status.
-import { test } from '@playwright/test';
+// One more try on a deploy preview, always recorded, never for an assertion or an HTTP status:
+//   - after a connection-level error (RSP-204), for fixtures only: a fetch, the opening of a helper page;
+//   - when a page the test opens doesn't finish loading (RSP-296): page.goto of the test's own page.
+import { errors, test, type Page, type Request } from '@playwright/test';
 import { resolveTarget } from '../targets';
 
 /**
@@ -32,4 +33,46 @@ export async function onceMoreOnReset<T>(path: string, action: () => Promise<T>)
     console.warn(`connection retry (RSP-204) ${description}`);
     return action();
   }
+}
+
+/** How long a page may load on a preview before the second try. Usually it takes under 1 s (RSP-296). */
+const PAGE_LOAD_LIMIT = 12_000;
+
+/**
+ * On a preview, page.goto of this page gets PAGE_LOAD_LIMIT; when the page isn't loaded by then, it opens once more
+ * (RSP-296: one file hung, "load" never came and the test ran out of its 30 s). An annotation and a line in the run log
+ * name the files that didn't finish. The second time in a row the error names them and the test fails.
+ * The test gets the lost time back, so a hang on its last page isn't a timeout either.
+ * On other targets page.goto stays as it is: on production a page that hangs is a real signal.
+ */
+export function openOnceMoreOnHang(page: Page): void {
+  if (!RETRY_CONNECTION) return;
+  const loading = new Set<Request>();
+  page.on('request', (r) => loading.add(r));
+  page.on('requestfinished', (r) => loading.delete(r));
+  page.on('requestfailed', (r) => loading.delete(r));
+
+  const goto = page.goto.bind(page);
+  page.goto = async (url, options) => {
+    const open = async () => {
+      try {
+        return await goto(url, { timeout: PAGE_LOAD_LIMIT, ...options });
+      } catch (e) {
+        if (!(e instanceof errors.TimeoutError)) throw e;
+        const files = [...loading].map((r) => new URL(r.url()).pathname);
+        e.message = `${url} not loaded, still waiting for: ${files.join(', ') || 'no file'}\n${e.message}`;
+        throw e;
+      }
+    };
+    try {
+      return await open();
+    } catch (e) {
+      if (!(e instanceof errors.TimeoutError)) throw e;
+      const description = `${e.message.split('\n')[0]}; opened once more`;
+      test.info().annotations.push({ type: 'page load retry (RSP-296)', description });
+      console.warn(`page load retry (RSP-296) ${description}`);
+      test.info().setTimeout(test.info().timeout + PAGE_LOAD_LIMIT);
+      return open();
+    }
+  };
 }
