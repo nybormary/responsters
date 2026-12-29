@@ -462,6 +462,12 @@ export default {
     bugSubject: (t) => `Bug w wydaniu „${t}”`, // subject of that mail; t = the entry's title
     reported: 'Dzięki za cynk!', // mark on a news item reported by a visitor (RSP-238)
     entries: {
+      'small-fixes': {
+        title: 'Drobne poprawki',
+        items: [
+          'Sytuacje w Pułapkach pojawiają się za każdym razem w nowej kolejności, więc odpowiedzi nie da się odgadnąć po schemacie.',
+        ],
+      },
       'git-open': {
         title: 'Wszystkie karty git są otwarte',
         line: 'Adwent się skończył: 25 poleceń gita jest teraz na jednej stronie.',
