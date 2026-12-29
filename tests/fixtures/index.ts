@@ -29,6 +29,7 @@ import { textsFor, LANGS, type Lang, type Texts } from './texts';
 import { SCREENS, SCREEN_NAMES, type ScreenName } from './screens';
 import { serveAssetsFromRepo } from './local-assets';
 import { blockAnalytics } from './analytics';
+import { openOnceMoreOnHang } from './connection-retry';
 import { resolveTarget } from '../targets';
 import { App } from './pages/app';
 import { LanguageMenu } from './pages/language-menu';
@@ -194,6 +195,7 @@ export const test = base.extend<Options & Omit<Fixtures, keyof Options>>({
         /* about:blank and other pages without storage */
       }
     }, stored);
+    openOnceMoreOnHang(page); // deploy previews only (RSP-296)
     await use(page);
   },
 
