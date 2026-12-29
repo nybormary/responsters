@@ -72,7 +72,7 @@ export function renderPractice() {
   // RSP-19: the picture has the card's scene description as alt, the same scene a sighted player sees.
   p.innerHTML =
     state.mode === 'art'
-      ? `<div class="q">${t().qArt}</div><span class="artwrap">${peekComment()}<img class="art" src="${art(d.c)}" alt="${esc(L.art)}"><i class="pr-sym">${clsSym(cls(d.c))}</i></span>`
+      ? `<div class="q">${t().qArt}</div><span class="artwrap">${peekComment()}<img class="art" src="${art(d.c)}" alt="${esc(L.art)}"><i class="pr-sym" data-testid="group-symbol">${clsSym(cls(d.c))}</i></span>`
       : nerd
         ? `<div class="q">${t().qArt}</div><p class="nerdq">${L.mean}</p>`
         : // Hardcore (RSP-101): the bare code; the creature name only on request, and not after the answer (the reveal has it).
@@ -101,7 +101,7 @@ export function renderPractice() {
         return `<button class="opt hardopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.s}</b></button>`; // status names only, always in English
       return state.mode !== 'code'
         ? `<button class="opt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''}><b>${o.c}</b><span>${o.s}</span></button>`
-        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${esc(`${o.n}. ${tx().cards[o.c].art}`)}"><img src="${art(o.c)}" alt=""><i class="pr-sym">${clsSym(cls(o.c))}</i><span class="nm">${o.n}</span></button>`;
+        : `<button class="opt imgopt ${st}" data-ans="${o.c}" data-testid="answer-${o.c}" ${d.done ? 'disabled' : ''} aria-label="${esc(`${o.n}. ${tx().cards[o.c].art}`)}"><span class="artwrap"><img src="${art(o.c)}" alt=""><i class="pr-sym" data-testid="group-symbol">${clsSym(cls(o.c))}</i></span><span class="nm">${o.n}</span></button>`;
     })
     .join('');
   $('result').innerHTML = d.done

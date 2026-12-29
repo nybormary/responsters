@@ -54,6 +54,7 @@ export const TID = {
   feedback: 'feedback',
   // RSP-169: the question in Practice (its picture tells the right code) and one situation in Traps
   question: 'question',
+  groupSymbol: 'group-symbol', // the group symbol on a picture (RSP-142)
   situation: (pair: number, line: number) => `situation-${pair}-${line}`,
 
   // Tabs and views
