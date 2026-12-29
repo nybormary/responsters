@@ -463,6 +463,7 @@ export default {
         title: 'Små rettelser',
         items: [
           'Situationerne i Fælder kommer i ny rækkefølge hver gang, så et mønster ikke længere afslører svarene.',
+          'I Træning står kodegruppens symbol nu i billedets nederste venstre hjørne.',
         ],
       },
       'git-open': {

@@ -182,6 +182,29 @@ export class App {
   get question(): Locator {
     return this.view('practice').getByTestId(TID.question);
   }
+  /** The group symbols on the pictures of a part of Practice: the question, one answer or the whole view (RSP-142). */
+  groupSymbols(part: Locator): Locator {
+    return part.getByTestId(TID.groupSymbol);
+  }
+  /**
+   * Where the group symbol of the question or of one answer is: its distance in px to each edge of the picture; for an
+   * answer with a picture also the gap down to the creature name.
+   */
+  async groupSymbolPlace(part: Locator) {
+    return this.groupSymbols(part).evaluate((el) => {
+      const box = el.closest('[data-testid^="answer-"], [data-testid="question"]') as Element;
+      const symbol = el.getBoundingClientRect();
+      const picture = (box.querySelector('img') as Element).getBoundingClientRect();
+      const name = box.querySelector('.nm')?.getBoundingClientRect();
+      return {
+        right: picture.right - symbol.right,
+        bottom: picture.bottom - symbol.bottom,
+        left: symbol.left - picture.left,
+        top: symbol.top - picture.top,
+        toName: name ? name.top - symbol.bottom : null,
+      };
+    });
+  }
   get practiceStatus(): Locator {
     return this.view('practice').getByTestId('practice-status');
   }

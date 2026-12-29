@@ -207,17 +207,23 @@
   aspect-ratio: 640/573;
   object-fit: cover;
 }
-/* RSP-124: the class symbol on the art's top-left corner in the picture modes (same white circle as on the cards). */
+/* RSP-124: the class symbol on the art in the picture modes (same white circle as on the cards). RSP-142: in the
+   bottom-left corner: in a top corner it looked like a close button, above all the ✕ of 4xx, and bottom-right it hid
+   details that tell the story (the cave on 302, the "no coffee" sign on 418). .artwrap is exactly the picture
+   (block image, no gap under it), so the symbol keeps to the picture and stays clear of the name below. */
 .artwrap {
   position: relative;
   display: block;
   width: 100%;
   max-width: 440px;
 }
+.artwrap img {
+  display: block;
+}
 .pr-sym {
   position: absolute;
-  top: 8px;
   left: 8px;
+  bottom: 8px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -233,14 +239,11 @@
   height: 62%;
   display: block;
 }
-.opt.imgopt {
-  position: relative;
-}
 .opt.imgopt .pr-sym {
-  top: 12px;
-  left: 12px;
-  width: 28px;
-  height: 28px;
+  left: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
 }
 .bigcode {
   font: 800 clamp(56px, 12vw, 96px)/1 var(--mono); /* fs-exempt: the big status code, decoration */

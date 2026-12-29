@@ -461,7 +461,10 @@ export default {
     entries: {
       'small-fixes': {
         title: 'Väikesed parandused',
-        items: ['Olukorrad Lõksudes on iga kord uues järjekorras, nii et muster ei reeda enam vastuseid.'],
+        items: [
+          'Olukorrad Lõksudes on iga kord uues järjekorras, nii et muster ei reeda enam vastuseid.',
+          'Harjutamises on koodirühma sümbol nüüd pildi alumises vasakus nurgas.',
+        ],
       },
       'git-open': {
         title: 'Kõik git-kaardid on avatud',

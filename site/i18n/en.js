@@ -466,7 +466,10 @@ export default {
     entries: {
       'small-fixes': {
         title: 'Small fixes',
-        items: ['Situations in Traps come in a new order every time, so a pattern no longer gives the answers away.'],
+        items: [
+          'Situations in Traps come in a new order every time, so a pattern no longer gives the answers away.',
+          'In Practice, the symbol of the code group is now in the bottom-left corner of the picture.',
+        ],
       },
       'git-open': {
         title: 'All git cards are open',

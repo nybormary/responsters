@@ -464,7 +464,10 @@ export default {
     entries: {
       'small-fixes': {
         title: 'Smulkūs pataisymai',
-        items: ['Situacijos Spąstuose kaskart pateikiamos nauja tvarka, todėl atsakymų nebeatspėsi pagal dėsningumą.'],
+        items: [
+          'Situacijos Spąstuose kaskart pateikiamos nauja tvarka, todėl atsakymų nebeatspėsi pagal dėsningumą.',
+          'Treniruotėje kodų grupės simbolis dabar yra apatiniame kairiajame paveikslėlio kampe.',
+        ],
       },
       'git-open': {
         title: 'Visos git kortelės atidarytos',

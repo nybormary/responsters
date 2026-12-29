@@ -466,6 +466,7 @@ export default {
         title: 'Drobne poprawki',
         items: [
           'Sytuacje w Pułapkach pojawiają się za każdym razem w nowej kolejności, więc odpowiedzi nie da się odgadnąć po schemacie.',
+          'W Treningu symbol grupy kodów jest teraz w lewym dolnym rogu obrazka.',
         ],
       },
       'git-open': {
